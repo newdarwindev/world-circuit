@@ -2,6 +2,7 @@ extends Node3D
 ## Two live performers, directed from the actual imported cast rigs.
 ## All poses are recomputed from the authored clip each frame, so seeking is deterministic.
 
+const BeadMotion=preload("res://floor/bead_motion.gd")
 const PandaGrip=preload("res://floor/panda_grip.gd")
 const RestHands=preload("res://floor/listening_pose.gd")
 const Acting = preload("res://floor/line_acting.gd")
@@ -24,6 +25,7 @@ const FEET := [Vector3(-1.43, 0.0, 0.42), Vector3(1.43, 0.0, 0.42)]
 const HEIGHTS := [2.48, 2.52]
 const FACING := [Vector3(0.20, 0.0, 1.0), Vector3(-0.20, 0.0, 1.0)]
 const DEVICE_Y := 1.32
+const TIGER_BOW_SCALE := .12
 const HELD_X := [-1.10, 1.05]
 
 var kit: Node
@@ -172,7 +174,20 @@ func perform(cast: Array, owner: int, active: int, act: String, progress: float,
 			role = "idle"
 			strength = 0.26
 		if _mouth_edited[seat]:Acting.reset_mouth(actor)
-		actor.perform(feet, FACING[seat], HEIGHTS[seat], role, t, strength)
+		var facing: Vector3 = FACING[seat]
+		# Tiger's shorter right arm (0.50 m vs 0.90 m) needs the right
+		# shoulder forward before balancing both wide grips.
+		var wide_tiger: bool = (actor.artist == "tiger" and holding and device_live
+			and prop.get("device_kind") in ["tablet", "handheld"]
+			and action not in ["write", "show-page", "beads"] and (seat == owner or action == "hand-over"))
+		if wide_tiger:
+			var phase := p if seat == owner else 1.0 - p
+			var fit := 1.0 - smoothstep(.14, .42, phase) if action == "hand-over" else 1.0
+			feet.x = lerpf(feet.x, HELD_X[seat] + .17, fit)
+			facing = facing.lerp(Vector3(-.42, 0.0, 1.0), fit)
+			if action == "bow":
+				strength *= TIGER_BOW_SCALE
+		actor.perform(feet, facing, HEIGHTS[seat], role, t, strength)
 		_mouth_edited[seat]=speaker==seat
 		if speaker>=0:
 			Acting.apply(actor,articulation,line_progress,seat!=speaker,seat,quiet_line,action=="write")
@@ -182,7 +197,7 @@ func perform(cast: Array, owner: int, active: int, act: String, progress: float,
 			continue
 		if (seat!=owner or not holding) and action not in ["write","beads","hand-over"] and not (seat==active and action in ["wave","raise"]):
 			RestHands.apply(actor,seat,speaker==seat,line_progress,t,quiet_line)
-		_apply_attention(actor, seat, owner, active, action, p, t, gaze, device_center, device_live)
+		_apply_attention(actor, seat, owner, active, action, p, t, gaze, device_center, device_live, wide_tiger)
 		_update_grip(actor, seat, owner, receiver, action, p, prop, device_live, holding, grip_targets, t)
 		if trunks[seat]:
 			if device_live and action not in ["write","beads"]:
@@ -241,7 +256,7 @@ func _replace_actor(seat: int, name_id: String) -> void:
 		push_warning("Ensemble could not prepare approved rig: " + name_id)
 
 
-func _apply_attention(actor: Node3D, seat: int, owner: int, active: int, action: String, p: float, t: float, neutral_target: Vector3, device_center: Vector3, device_live: bool) -> void:
+func _apply_attention(actor: Node3D, seat: int, owner: int, active: int, action: String, p: float, t: float, neutral_target: Vector3, device_center: Vector3, device_live: bool, wide_tiger: bool) -> void:
 	var target := neutral_target
 	if device_live and action in ["read", "show-screen", "show-page", "show-mail", "show-deck", "write", "beads", "hand-over"]:
 		target = device_center + Vector3(0.0, 0.05, 0.05)
@@ -253,14 +268,17 @@ func _apply_attention(actor: Node3D, seat: int, owner: int, active: int, action:
 	var local_target := actor.to_local(target)
 	var yaw := clampf(rad_to_deg(atan2(local_target.x, maxf(0.15, local_target.z))),-25.,25.)
 	var pitch := clampf(rad_to_deg(atan2(1.98-local_target.y, maxf(.7, Vector2(local_target.x, local_target.z).length()))),-7.,20.)
+	if wide_tiger:
+		# Lift the muzzle as the top edge rises toward the whiskers.
+		pitch = minf(pitch, 10. - 8. * smoothstep(DEVICE_Y, DEVICE_Y + .10, device_center.y))
 	actor.aim.turn("neck", Vector3(pitch * 0.30, yaw * 0.30, 0.0))
 	actor.aim.turn("head", Vector3(pitch * 0.56, yaw * 0.56, 0.0))
 	var breathe := sin(t * 1.25 + float(seat) * 0.8)
 	if action == "nod" and seat == active:
 		var nod := sin(PI * clampf(p, 0.0, 1.0))
-		actor.aim.turn("head", Vector3(7.0 * nod, 0.0, 0.0))
+		actor.aim.turn("head", Vector3((5. if wide_tiger else 7.0) * nod, 0.0, 0.0))
 	if action == "bow":
-		var bow := _gesture_envelope(p)
+		var bow := _gesture_envelope(p) * (TIGER_BOW_SCALE if wide_tiger else 1.)
 		actor.aim.turn("spine", Vector3(10.0 * bow, 0.0, 0.0))
 		actor.aim.turn("head", Vector3(7.0 * bow, 0.0, 0.0))
 	if action == "beads" and seat == owner:
@@ -313,6 +331,8 @@ func _update_grip(actor: Node3D, seat: int, owner: int, receiver: int, action: S
 			_expected_hand_targets[seat][side]=joint
 		return
 	var goals := {}
+	var tiger_pass: bool = (action == "hand-over" and actor.artist == "tiger" and device_live
+		and prop.get("device_kind") in ["tablet", "handheld"])
 	for side in hand_sides:
 		var hand_side := 0 if side == "l" else 1
 		var target := grip_targets[hand_side]
@@ -332,14 +352,18 @@ func _update_grip(actor: Node3D, seat: int, owner: int, receiver: int, action: S
 				var slide := smoothstep(.13,.405,phase)
 				target = target.lerp(grip_targets[seat],slide)
 				target.y -= .14 * sin(PI*slide)
-				target.z -= .035 * sin(PI*slide)
+				if tiger_pass and prop.get("device_kind") == "tablet":
+					# Slide the thick paw along the back of the tablet, clear of the glass.
+					target.z -= .115 * smoothstep(.09, .18, phase) * (1.0 - smoothstep(.36, .46, phase))
+				else:
+					target.z -= .035 * sin(PI*slide)
 		if blend > .001:
 			goals[side] = [target,blend]
 	_balance(actor,goals)
 	for side in goals:
 		var target:Vector3 = goals[side][0]
 		var reach:float = goals[side][1]
-		_solve_hand(actor,side,target,reach)
+		_solve_hand(actor, side, target, reach, tiger_pass and reach >= .90)
 		if device_live and prop.get("device_kind") in ["phone","handheld","tablet"] and action!="show-page":
 			_cradle(actor,side,prop,reach)
 		if reach >= .90:
@@ -466,7 +490,7 @@ func _balance(actor: Node3D, goals: Dictionary) -> void:
 	actor.position+=Vector3(clampf(step.x,-max_shift,max_shift),step.y,clampf(step.z,0.,reach_limit))
 
 
-func _solve_hand(actor: Node3D, side: String, world_target: Vector3, weight: float) -> void:
+func _solve_hand(actor: Node3D, side: String, world_target: Vector3, weight: float, refine := false) -> void:
 	var rig: Skeleton3D = actor.rig
 	var aim = actor.aim
 	var joints := _limb(aim,side)
@@ -477,27 +501,30 @@ func _solve_hand(actor: Node3D, side: String, world_target: Vector3, weight: flo
 		return
 	var target := rig.to_local(world_target)
 	if fore >= 0 and hand >= 0 and fore != hand:
-		rig.force_update_all_bone_transforms()
-		var shoulder: Vector3 = rig.get_bone_global_pose(upper).origin
-		var elbow: Vector3 = rig.get_bone_global_pose(fore).origin
-		var palm: Vector3 = rig.get_bone_global_pose(hand).origin
-		if weight < .9:
-			target = palm.lerp(target,smoothstep(.0,.9,weight))
-		var len_a := shoulder.distance_to(elbow)
-		var len_b := elbow.distance_to(palm)
-		var delta := target - shoulder
-		var distance := clampf(delta.length(), absf(len_a - len_b) + 0.002, maxf(0.003, len_a + len_b - 0.002))
-		if delta.length_squared() > 0.00001:
-			var axis := delta.normalized()
-			var bend := (elbow - shoulder).slide(axis).normalized()
-			if bend.length_squared() < 0.001:
-				bend = Vector3.FORWARD.slide(axis).normalized()
-			var reach := (distance * distance + len_a * len_a - len_b * len_b) / (2.0 * distance)
-			var knee := shoulder + axis * reach + bend * sqrt(maxf(0.0, len_a * len_a - reach * reach))
-			var pole := knee
-			aim.aim_joint(upper, fore, pole)
+		# A second pass accounts for nonuniform scale in the animated spine
+		# while the grip slides across the lower edge. Rotate the wrist once.
+		for pass_id in (2 if refine else 1):
 			rig.force_update_all_bone_transforms()
-			aim.aim_joint(fore, hand, target)
+			var shoulder: Vector3 = rig.get_bone_global_pose(upper).origin
+			var elbow: Vector3 = rig.get_bone_global_pose(fore).origin
+			var palm: Vector3 = rig.get_bone_global_pose(hand).origin
+			if weight < .9:
+				target = palm.lerp(target,smoothstep(.0,.9,weight))
+			var len_a := shoulder.distance_to(elbow)
+			var len_b := elbow.distance_to(palm)
+			var delta := target - shoulder
+			var distance := clampf(delta.length(), absf(len_a - len_b) + 0.002, maxf(0.003, len_a + len_b - 0.002))
+			if delta.length_squared() > 0.00001:
+				var axis := delta.normalized()
+				var bend := (elbow - shoulder).slide(axis).normalized()
+				if bend.length_squared() < 0.001:
+					bend = Vector3.FORWARD.slide(axis).normalized()
+				var reach := (distance * distance + len_a * len_a - len_b * len_b) / (2.0 * distance)
+				var knee := shoulder + axis * reach + bend * sqrt(maxf(0.0, len_a * len_a - reach * reach))
+				var pole := knee
+				aim.aim_joint(upper, fore, pole)
+				rig.force_update_all_bone_transforms()
+				aim.aim_joint(fore, hand, target)
 	else:
 		var end_bone := hand if hand >= 0 else fore
 		if end_bone >= 0 and end_bone != upper:
@@ -531,9 +558,7 @@ func _build_mala() -> void:
 	var count := 27
 	var beads := [Color("276253"), Color("b66832"), Color("e7b45f"), Color("286451")]
 	for i in count:
-		var size := .052 if i%3 else .055
-		if i == 0:
-			size *= 1.22
+		var size := BeadMotion.diameter(i)
 		var bead: MeshInstance3D = kit.orb(self, Vector3.ZERO, Vector3.ONE * size, beads[i % beads.size()], 0.18 if i % 3 else 0.36, 0.0)
 		bead.name = "Japa bead %02d" % i
 		bead.visible = false
@@ -564,13 +589,7 @@ func _bead_pull(p:float)->float:
 	return smoothstep(.05,.36,phase)*(1.-smoothstep(.55,.94,phase))
 
 func _strand_at(u:float,pull:float)->Vector3:
-	u=fposmod(u,1.)
-	var across:=u<.32
-	var angle:=0. if across else (u-.32)/.68*PI
-	var x:=u/.32 if across else .5+.5*cos(angle)
-	var h:=.032-.052*sin(x*PI) if across else .032-.336*sin(angle)
-	var y:=h+pull*.035*x
-	return Vector3(lerpf(-.224,.224-.037*pull,x),y,.132-.022*h+.009*pull)
+	return BeadMotion.at(u,pull)
 
 func _update_mala(owner:int,action:String,progress:float,_t:float,_held_z:float)->void:
 	if action!="beads":

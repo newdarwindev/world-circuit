@@ -5,14 +5,18 @@ const InkCanvas = preload("res://floor/scribe_canvas.gd")
 const TABLET_AT := Vector3(-1.12, 1.20, 1.33)
 const TABLET_ROT := Vector3(-1.10, 0.0, 0.0)
 const STYLUS_LENGTH := 0.185
-const CONTACT_TOLERANCE := 0.035
+const NIB_LENGTH := .025
+const CONTACT_TOLERANCE := .001
+const LIFT_HEIGHT := .026
+const QUIET_LIFT_HEIGHT := .009
 const TRUNK_KEYS := ["trunk_01", "trunk_02", "trunk_03", "trunk_04", "trunk_05", "trunk_06", "trunk_07"]
 
 var kit: Node
 var low_detail := false
 var viewport: SubViewport
-var canvas: Control
+var canvas: InkCanvas
 var stylus: Node3D
+var nib: MeshInstance3D
 var trunk: Array[int] = []
 var _last_rig: Skeleton3D
 var tip_error := INF
@@ -20,6 +24,7 @@ var stroke_count := 0
 var last_amount := 0.0
 var _last_tablet: Node3D
 var contact := false
+var pressure := 0.0
 var target_point := Vector3.ZERO
 var tip_point := Vector3.ZERO
 
@@ -35,6 +40,7 @@ func reset() -> void:
 	stroke_count = 0
 	tip_error = INF
 	contact = false
+	pressure = 0.0
 	target_point = Vector3.ZERO
 	tip_point = Vector3.ZERO
 	if canvas:
@@ -48,51 +54,60 @@ func reset() -> void:
 	_last_tablet = null
 
 func ink(actor: Node3D, tablet: Node3D, t: float, amount: float) -> void:
-	if not actor or not tablet or not canvas or not viewport:
+	contact = false
+	pressure = 0.0
+	tip_error = INF
+	if not stylus or not canvas or not viewport:
+		return
+	if not is_instance_valid(actor) or not is_instance_valid(tablet) or not is_finite(amount):
+		stylus.visible = false
 		return
 	_last_tablet = tablet
-	var requested := clampf(amount, 0.0, 1.0)
+	var pose := canvas.sample(amount)
 
 	# The shared prop is presented in world units: the glass lies on the table.
 	tablet.position = TABLET_AT
 	tablet.rotation = TABLET_ROT
 	var screen: Texture2D = viewport.get_texture()
 	if tablet.has_method("present"):
-		tablet.call("present", "tablet", screen, "A -> B", t, last_amount >= .999)
+		tablet.call("present", "tablet", screen, "A -> B", t, pose.progress >= .999)
 	elif tablet.has_method("project"):
 		tablet.call("project", screen, Vector2(viewport.size))
 
-	# Solve toward the requested point, then publish the stroke only if the nib
-	# actually reaches the display. A failed solve remains visible in tip_error.
-	canvas.set_progress(requested)
-	var uv: Vector2 = canvas.tip_uv()
-	var contact := _screen_point(tablet, uv)
-	var normal := tablet.global_transform.basis.z.normalized()
-	if normal.length_squared() < .0001:
-		normal = Vector3.UP
-	var pen_axis := (normal + Vector3(-.32,0,-1.15)).normalized()
-	var reach_point := contact + pen_axis * STYLUS_LENGTH
-	_solve_trunk(actor, reach_point)
-	var tip_id: int = trunk.back() if not trunk.is_empty() else -1
-	if tip_id >= 0 and stylus:
-		actor.rig.force_update_all_bone_transforms()
-		var trunk_tip: Vector3 = actor.rig.to_global(actor.rig.get_bone_global_pose(tip_id).origin)
-		stylus.global_position = trunk_tip
-		stylus.look_at(contact, Vector3.FORWARD)
-		var nib: Vector3 = stylus.to_global(Vector3(0, 0, -STYLUS_LENGTH))
-		tip_point = nib
-		target_point = contact
-		tip_error = nib.distance_to(contact)
-		self.contact = tip_error <= CONTACT_TOLERANCE
-		stylus.visible = true
-	else:
-		tip_error = INF
-		self.contact = false
+	# The ensemble receives the studio's reduced-motion setting for this line.
+	# Keep the timing and shorten the lift while holding the pen angle steady.
+	var ensemble := actor.get_parent()
+	var quiet: bool = kit and "reduced" in kit and kit.reduced
+	if ensemble and "quiet_line" in ensemble:
+		quiet = quiet or ensemble.quiet_line
+	var normal := tablet.global_basis.z.normalized()
+	var lift := (QUIET_LIFT_HEIGHT if quiet else LIFT_HEIGHT) * pose.lift
+	target_point = _screen_point(tablet, pose.uv) + normal * lift
+	var axis := Vector3(-.24, .77, .60)
+	if not quiet:
+		axis.x -= (pose.uv.x - .5) * .22
+		axis.z += pose.lift * .08 - pose.pressure * .045
+	var reach_point := target_point + (tablet.global_basis * axis).normalized() * STYLUS_LENGTH
+	if not reach_point.is_finite() or not _solve_trunk(actor, reach_point):
 		stylus.visible = false
-	last_amount = requested if self.contact else 0.0
-	if not self.contact:
-		canvas.set_progress(0.0)
-	stroke_count = int(canvas.get("completed_strokes"))
+		return
+
+	actor.rig.force_update_all_bone_transforms()
+	var trunk_tip: Vector3 = actor.rig.to_global(actor.rig.get_bone_global_pose(trunk[-1]).origin)
+	stylus.global_position = trunk_tip
+	stylus.look_at(target_point, Vector3.FORWARD)
+	tip_point = nib.to_global(Vector3.DOWN * (.5 * NIB_LENGTH))
+	tip_error = tip_point.distance_to(target_point)
+	stylus.visible = true
+	if not is_finite(tip_error) or tip_error > CONTACT_TOLERANCE:
+		return
+	# A failed reach leaves the previous ink intact. During flight the pose
+	# contains just the completed marks, including on a direct seek.
+	contact = pose.lift == 0.
+	pressure = pose.pressure
+	canvas.commit_pose(pose)
+	last_amount = canvas.progress
+	stroke_count = canvas.completed_strokes
 
 func _make_screen() -> void:
 	viewport = SubViewport.new()
@@ -120,7 +135,9 @@ func _make_stylus() -> void:
 	_cylinder(stylus,0.0072,0.0072,.018,Vector3(0,0,.014),graphite)
 	_cylinder(stylus,0.0075,0.0075,.008,Vector3(0,0,-.040),warm)
 	_cylinder(stylus,0.0070,0.0070,.007,Vector3(0,0,-.123),warm)
-	_cylinder(stylus,0.0054,.0008,.027,Vector3(0,0,-.174),nib_mat)
+	# The narrow end of the mesh is the point measured by the contact solve.
+	var center := Vector3(0, 0, .5 * NIB_LENGTH - STYLUS_LENGTH)
+	nib = _cylinder(stylus, .0054, .0008, NIB_LENGTH, center, nib_mat)
 	var jewel := MeshInstance3D.new()
 	var bead := SphereMesh.new()
 	bead.radius = .006
@@ -159,9 +176,9 @@ func _screen_point(tablet: Node3D, uv: Vector2) -> Vector3:
 	# The private proof plate and the shared tablet use the same landscape surface.
 	return tablet.global_transform * Vector3((uv.x-.5)*.96,(.5-uv.y)*.54,.006)
 
-func _solve_trunk(actor: Node3D, world_target: Vector3) -> void:
-	if not is_instance_valid(actor) or not "rig" in actor or not "aim" in actor or not actor.rig or not actor.aim:
-		return
+func _solve_trunk(actor: Node3D, world_target: Vector3) -> bool:
+	if not "rig" in actor or not "aim" in actor or not actor.rig or not actor.aim:
+		return false
 	if actor.rig != _last_rig:
 		trunk.clear()
 		_last_rig = actor.rig
@@ -169,12 +186,12 @@ func _solve_trunk(actor: Node3D, world_target: Vector3) -> void:
 		for key in TRUNK_KEYS:
 			if actor.aim.bones.has(key):
 				trunk.append(int(actor.aim.bones[key]))
-	if trunk.size() < 2:
-		return
+	if trunk.size() != TRUNK_KEYS.size():
+		return false
 	var target: Vector3 = actor.rig.to_local(world_target)
-	# Fit the trunk along a continuous arc in the vertical plane. Backward
-	# and forward passes preserve the sculpt's individual segment lengths.
-	# A known bend direction avoids folding the tip into the head on a seek.
+	# Preserve the sculpt's segment lengths. Lead the first link out between
+	# the tusks, then bow the chain above the slate. An unconstrained downward
+	# bend puts the last links through the glass even when the nib is on target.
 	var points := PackedVector3Array()
 	var spans := PackedFloat32Array()
 	var total := 0.0
@@ -182,25 +199,34 @@ func _solve_trunk(actor: Node3D, world_target: Vector3) -> void:
 		var pt: Vector3 = actor.rig.get_bone_global_pose(bone).origin
 		if not points.is_empty():
 			var distance := points[-1].distance_to(pt)
+			if not is_finite(distance) or distance < .0001:
+				return false
 			spans.append(distance)
-			total += distance
+			if spans.size() > 1:
+				total += distance
 		points.append(pt)
-	var origin := points[0]
-	var chord := target-origin
-	var radius := sqrt(maxf(0.0,total*total-chord.length_squared()))*.42
-	var pole := Vector3(-.27,-1.,-.25).slide(chord.normalized()).normalized()
+	var origin := points[0] + Vector3(.15, -.39, .95).normalized() * spans[0]
+	var chord := target - origin
+	var radius := sqrt(maxf(0., total * total - chord.length_squared())) * .42
+	var pole := Vector3(1., .86, .45).slide(chord.normalized()).normalized()
 	var walked := 0.0
-	for i in spans.size():
+	for i in range(1, spans.size()):
 		walked += spans[i]
-		var f := walked/total
-		points[i+1] = origin+chord*f+pole*radius*sin(PI*f)
+		var f := walked / total
+		points[i + 1] = origin + chord * f + pole * radius * sin(PI * f)
+
+	# Rebuild the same arc on a seek, then alternate backward and forward
+	# passes with the first segment pinned between the tusks.
+	points[1] = origin
 	for iteration in 15:
 		points[-1] = target
-		for i in range(spans.size()-1,-1,-1):
-			points[i] = points[i+1]+(points[i]-points[i+1]).normalized()*spans[i]
-		points[0] = origin
-		for i in spans.size():
-			points[i+1] = points[i]+(points[i+1]-points[i]).normalized()*spans[i]
-		if points[-1].distance_squared_to(target)<.0000001:break
+		for i in range(spans.size() - 1, 0, -1):
+			points[i] = points[i + 1] + (points[i] - points[i + 1]).normalized() * spans[i]
+		points[1] = origin
+		for i in range(1, spans.size()):
+			points[i + 1] = points[i] + (points[i + 1] - points[i]).normalized() * spans[i]
+		if points[-1].distance_squared_to(target) < 1e-10:
+			break
 	for i in spans.size():
-		actor.aim.aim_joint(trunk[i],trunk[i+1],points[i+1])
+		actor.aim.aim_joint(trunk[i], trunk[i + 1], points[i + 1])
+	return true

@@ -1,70 +1,117 @@
 extends Control
-## A live, private meeting note rendered onto the tablet's glass.
+## The pen and the live ink share one seekable path through the spoken note.
 
 const INK := Color("16385d")
 const DIM := Color("657077")
 const PAPER := Color("eee4ce")
 
+# Fractions of the writing take. Finish A on "listen", make the arrow during
+# "draw the handoff", and start B on "leave". Gaps are pen-up moves.
+const START := [0.0, .202, .292, .494, .61, .832]
+const END := [.163, .25, .462, .556, .832, 1.0]
+const STEPS := 40
+
+class PenPose:
+	var stroke := 0
+	var fraction := 0.0
+	var progress := 0.0
+	var uv := Vector2.ZERO
+	var pressure := 0.0
+	var lift := 0.0
+
 var progress := 0.0
 var completed_strokes := 0
-var active_point := Vector2(0.22, 0.64)
-
+var active_point := Vector2(.22, .64)
 var _strokes: Array[PackedVector2Array] = []
-var _lengths: PackedFloat32Array = PackedFloat32Array()
-var _total_length := 0.0
+var _fraction := 0.0
 
-func _ready() -> void:
+func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_strokes = [
-		PackedVector2Array([Vector2(.22,.64),Vector2(.25,.41),Vector2(.28,.64)]),
-		PackedVector2Array([Vector2(.235,.535),Vector2(.266,.535)]),
-		PackedVector2Array([Vector2(.34,.535),Vector2(.655,.535),Vector2(.622,.495)]),
-		PackedVector2Array([Vector2(.655,.535),Vector2(.622,.575)]),
-		PackedVector2Array([Vector2(.72,.64),Vector2(.72,.41),Vector2(.764,.41),Vector2(.793,.43),Vector2(.799,.46),Vector2(.786,.49),Vector2(.763,.515),Vector2(.72,.52)]),
-		PackedVector2Array([Vector2(.72,.52),Vector2(.766,.52),Vector2(.796,.54),Vector2(.807,.57),Vector2(.798,.605),Vector2(.775,.632),Vector2(.72,.64)])
-	]
-	_lengths.resize(_strokes.size())
-	_total_length = 0.0
-	for i in _strokes.size():
-		var d := _polyline_length(_strokes[i])
-		_lengths[i] = d
-		_total_length += d
-	active_point = _strokes[0][0]
+	for i in START.size():
+		var line := PackedVector2Array()
+		for j in STEPS + 1:
+			line.append(_path(i, float(j) / STEPS))
+		_strokes.append(line)
+
+func _path(i: int, f: float) -> Vector2:
+	# Ease to a stop at the apex, the arrow point and the turn atop the stem.
+	match i:
+		0:
+			var apex := Vector2(.26, .41)
+			if f < .5:
+				return Vector2(.22, .64).lerp(apex, smoothstep(0., .5, f))
+			return apex.lerp(Vector2(.30, .64), smoothstep(.5, 1., f))
+		1:
+			return Vector2(.238, .535).lerp(Vector2(.282, .535), smoothstep(0., 1., f))
+		2:
+			var point := Vector2(.655, .535)
+			if f < .8:
+				return Vector2(.34, .535).lerp(point, smoothstep(0., .8, f))
+			return point.lerp(Vector2(.622, .495), smoothstep(.8, 1., f))
+		3:
+			return Vector2(.655, .535).lerp(Vector2(.622, .575), smoothstep(0., 1., f))
+		4:
+			if f < .4:
+				return Vector2(.72, .64).lerp(Vector2(.72, .41), smoothstep(0., .4, f))
+			return _bowl(.41, .52, .80, smoothstep(.4, 1., f))
+		_:
+			return _bowl(.52, .64, .807, smoothstep(0., 1., f))
+
+func _bowl(top: float, bottom: float, right: float, f: float) -> Vector2:
+	var mid := (top + bottom) * .5
+	if f < .5:
+		return Vector2(.72, top).bezier_interpolate(Vector2(.764, top),
+				Vector2(right, top), Vector2(right, mid), f * 2.)
+	return Vector2(right, mid).bezier_interpolate(Vector2(right, bottom),
+			Vector2(.764, bottom), Vector2(.72, bottom), f * 2. - 1.)
+
+func _pressure(i: int, f: float) -> float:
+	var weight := smoothstep(0., .13, f) * (1. - smoothstep(.84, 1., f))
+	if i == 0:
+		return weight * lerpf(.64, 1., smoothstep(.44, .61, f))
+	if i == 1 or i == 3:
+		return weight * .68
+	return weight * (.81 + .16 * sin(f * PI))
+
+func sample(value: float) -> PenPose:
+	var pose := PenPose.new()
+	var p := clampf(value, 0., 1.) if is_finite(value) else progress
+	for i in START.size():
+		if p > END[i]:
+			continue
+		if p < START[i]:
+			var t := inverse_lerp(END[i - 1], START[i], p)
+			pose.stroke = i - 1
+			pose.fraction = 1.
+			pose.progress = END[i - 1]
+			pose.uv = _strokes[i - 1][-1].lerp(_strokes[i][0], smoothstep(0., 1., t))
+			pose.lift = 16. * t * t * (1. - t) * (1. - t)
+		else:
+			pose.stroke = i
+			pose.fraction = inverse_lerp(START[i], END[i], p)
+			pose.progress = p
+			var cursor := pose.fraction * STEPS
+			var j := mini(floori(cursor), STEPS - 1)
+			pose.uv = _strokes[i][j].lerp(_strokes[i][j + 1], cursor - j)
+			pose.pressure = _pressure(i, pose.fraction)
+		break
+	return pose
 
 func set_progress(value: float) -> void:
-	progress = clampf(value, 0.0, 1.0)
-	var remaining := progress * _total_length
-	completed_strokes = 0
-	active_point = _strokes[0][0] if not _strokes.is_empty() else Vector2(.5,.5)
-	for i in _strokes.size():
-		var path := _strokes[i]
-		var length := _lengths[i]
-		if remaining + 0.00001 >= length:
-			completed_strokes += 1
-			active_point = path[path.size()-1]
-			remaining -= length
-			continue
-		var cursor := 0.0
-		for j in range(1,path.size()):
-			var span := path[j-1].distance_to(path[j])
-			if cursor + span >= remaining:
-				var fraction := clampf((remaining-cursor)/maxf(span,.00001),0.0,1.0)
-				active_point = path[j-1].lerp(path[j],fraction)
-				break
-			cursor += span
-		break
+	commit_pose(sample(value))
+
+func commit_pose(pose: PenPose) -> void:
+	# The end of the visible line stays put as the pen moves to the next mark.
+	if progress == pose.progress:
+		return
+	progress = pose.progress
+	_fraction = pose.fraction
+	completed_strokes = pose.stroke + int(_fraction >= 1.)
+	active_point = _strokes[pose.stroke][-1] if pose.lift > 0. else pose.uv
 	queue_redraw()
 
 func tip_uv() -> Vector2:
 	return active_point
-
-func _polyline_length(points: PackedVector2Array) -> float:
-	var result := 0.0
-	for i in range(1,points.size()): result += points[i-1].distance_to(points[i])
-	return result
-
-func _px(p: Vector2) -> Vector2:
-	return p * size
 
 func _draw() -> void:
 	var w := size.x
@@ -81,34 +128,22 @@ func _draw() -> void:
 	for row in range(3):
 		var y := h*(.315+row*.145)
 		draw_line(Vector2(w*.055,y),Vector2(w*.945,y),Color("c9bdab"),1.0,true)
-	# The ink is the writing itself: one A, a linking arrow, and one B.
-	var amount_left := progress * _total_length
-	completed_strokes = 0
-	for i in _strokes.size():
-		var path := _strokes[i]
-		var length := _lengths[i]
-		if amount_left <= 0.00001: break
-		var fraction := clampf(amount_left/maxf(length,.00001),0.0,1.0)
-		var line := PackedVector2Array()
-		line.append(_px(path[0]))
-		var cursor := 0.0
-		for j in range(1,path.size()):
-			var span := path[j-1].distance_to(path[j])
-			if cursor+span <= length*fraction:
-				line.append(_px(path[j]))
-			else:
-				var f := clampf((length*fraction-cursor)/maxf(span,.00001),0.0,1.0)
-				line.append(_px(path[j-1].lerp(path[j],f)))
-				break
-			cursor += span
-		if line.size()>1:
-			draw_polyline(line,INK,maxf(2.2,h*.008),true)
-		if fraction>=.999:
-			completed_strokes += 1
-		amount_left -= length
-	# A small graphite ruling, rendered beneath the ink.
 	draw_line(Vector2(w*.065,h*.72),Vector2(w*.935,h*.72),Color("d0c2ae"),1.0,true)
-	if progress>0.0 and progress<1.0:
-		var tip := _px(active_point)
-		draw_circle(tip,maxf(2.5,h*.009),Color("173450"))
-		draw_circle(tip,maxf(1.0,h*.003),Color("b8d3de"))
+	for i in completed_strokes:
+		_draw_stroke(i, 1.)
+	if completed_strokes < _strokes.size() and _fraction < 1.:
+		_draw_stroke(completed_strokes, _fraction)
+
+func _draw_stroke(i: int, fraction: float) -> void:
+	# Each stroke has separate round joins. Width depends on the pressure at
+	# that point of the take, so old marks keep their weight on a seek.
+	var path := _strokes[i]
+	var cursor := fraction * STEPS
+	for j in ceili(cursor):
+		var a := path[j] * size
+		var b := path[j + 1] * size if j + 1 <= cursor else active_point * size
+		var width := size.y * lerpf(.0065, .014, _pressure(i, (j + .5) / STEPS))
+		draw_line(a, b, INK, width, true)
+		draw_circle(a, width * .5, INK, true, -1., true)
+		if j + 1 >= cursor:
+			draw_circle(b, width * .5, INK, true, -1., true)

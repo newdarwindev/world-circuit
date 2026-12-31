@@ -11,7 +11,7 @@ var ganesha: Node3D
 var eagle: Node3D
 var tablet: Node3D
 var scribe: Node3D
-var report := {"schema":"wc-scribe-proof/1", "contact_tolerance_mm":35.0, "samples":[], "errors":[]}
+var report := {"schema":"wc-scribe-proof/1", "contact_tolerance_mm":1.0, "samples":[], "errors":[]}
 
 func _initialize() -> void:
 	begin.call_deferred()
