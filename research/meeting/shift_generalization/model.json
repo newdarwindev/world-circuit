@@ -1,0 +1,10 @@
+{
+	"bias": -8.90042948941576,
+	"episodes": 100,
+	"examples": 6800,
+	"features": [
+		"candidate_equals_public_symbol_at_step",
+		"bias"
+	],
+	"match_weight": 17.1075936831454
+}

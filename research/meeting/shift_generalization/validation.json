@@ -1,0 +1,46 @@
+{
+	"checkpoints": [
+		{
+			"bias": -4.25157628015587,
+			"episodes": 1,
+			"match_weight": 7.79580483917733,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -5.89149145752044,
+			"episodes": 5,
+			"match_weight": 11.0874249622697,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -6.59070003139957,
+			"episodes": 10,
+			"match_weight": 12.4870975129069,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -7.51141110911365,
+			"episodes": 25,
+			"match_weight": 14.3292023703322,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -8.20629841525229,
+			"episodes": 50,
+			"match_weight": 15.7192150791487,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -8.90042948941576,
+			"episodes": 100,
+			"match_weight": 17.1075936831454,
+			"successes": 20,
+			"total": 20
+		}
+	]
+}

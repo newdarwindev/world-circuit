@@ -1,0 +1,152 @@
+{
+	"checks": [
+		{
+			"case": "all_training_demonstrations_used_public_signal_reveals",
+			"detail": {
+				"examples": 6800,
+				"passed_training_signal_routes": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "factorized_model_is_two_parameter_and_learned",
+			"detail": {
+				"training_episodes": 100,
+				"weights": {
+					"bias": -8.90042948941576,
+					"episodes": 100,
+					"examples": 6800,
+					"features": [
+						"candidate_equals_public_symbol_at_step",
+						"bias"
+					],
+					"match_weight": 17.1075936831454
+				}
+			},
+			"passed": true
+		},
+		{
+			"case": "learned_signal_policy_replays_full_routes",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "fresh_test_cohort_is_disjoint_and_reproducible",
+			"detail": {
+				"first_trace_decisions": 282,
+				"policy": "learner",
+				"replay_trace_decisions": 282,
+				"seed": 970000,
+				"traces_equal": true
+			},
+			"passed": true
+		}
+	],
+	"deadline_prior_public_feedback": {
+		"estimated_true_of_six": 3,
+		"false": 144,
+		"true": 156
+	},
+	"environment": "actual Session/Shift; local game only",
+	"failures": [],
+	"fresh_heldout_seed_range": [
+		970000,
+		970019
+	],
+	"learned_full_routes": {
+		"complete": 20,
+		"total": 20
+	},
+	"limitations": [
+		"The learner is evaluated only on Signal Jam generalization; other contests use a separately labeled rule-based controller.",
+		"Deadline inspect remains globally intercepted; public training feedback and an empirical prior are used instead."
+	],
+	"model": {
+		"factorized_feature": "candidate action symbol equals public revealed sequence symbol at current step",
+		"kind": "two-parameter logistic imitation model",
+		"parameters": 2,
+		"weights": {
+			"bias": -8.90042948941576,
+			"episodes": 100,
+			"examples": 6800,
+			"features": [
+				"candidate_equals_public_symbol_at_step",
+				"bias"
+			],
+			"match_weight": 17.1075936831454
+		}
+	},
+	"non_signal_policy": "transparent rule-based controller for timing gates, visible Desk options, local practice cue, and public Deadline feedback; Signal answer steps use the selected model/comparator only.",
+	"public_rule_signal_comparator": {
+		"complete": 20,
+		"total": 20
+	},
+	"replay_verification": {
+		"first_trace_decisions": 282,
+		"policy": "learner",
+		"replay_trace_decisions": 282,
+		"seed": 970000,
+		"traces_equal": true
+	},
+	"reproducible": true,
+	"schema": "wc-shift-generalization/1",
+	"signal_training_episodes": 100,
+	"signal_training_passes": 100,
+	"test_labels_used_for_training": false,
+	"training_examples": 6800,
+	"training_seed_range": [
+		130000,
+		130099
+	],
+	"uses_hidden_answers": false,
+	"validation_sample_efficiency": [
+		{
+			"bias": -4.25157628015587,
+			"episodes": 1,
+			"match_weight": 7.79580483917733,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -5.89149145752044,
+			"episodes": 5,
+			"match_weight": 11.0874249622697,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -6.59070003139957,
+			"episodes": 10,
+			"match_weight": 12.4870975129069,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -7.51141110911365,
+			"episodes": 25,
+			"match_weight": 14.3292023703322,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -8.20629841525229,
+			"episodes": 50,
+			"match_weight": 15.7192150791487,
+			"successes": 20,
+			"total": 20
+		},
+		{
+			"bias": -8.90042948941576,
+			"episodes": 100,
+			"match_weight": 17.1075936831454,
+			"successes": 20,
+			"total": 20
+		}
+	],
+	"validation_seed_range": [
+		140000,
+		140019
+	]
+}

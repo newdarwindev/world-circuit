@@ -10,6 +10,7 @@ RUNS = (
     "companion-replays.json", "grounded/evaluation-replays.json",
     "shift_agent/evaluation-replays.json",
     "shift_agent/synthetic_rehearsal/evaluation-replays.json",
+    "shift_generalization/heldout-replays.json",
 )
 
 

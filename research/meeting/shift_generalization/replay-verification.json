@@ -1,0 +1,7 @@
+{
+	"first_trace_decisions": 282,
+	"policy": "learner",
+	"replay_trace_decisions": 282,
+	"seed": 970000,
+	"traces_equal": true
+}
