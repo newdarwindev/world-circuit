@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from typing import Iterable, Mapping
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_REPO = HERE.parents[2]
+DEFAULT_REPO = HERE.parents[1]
 SCHEMA = "wc-native-offline-stage/1"
 
 # The public playable package includes both the main app and Meeting Studio.
