@@ -19,16 +19,6 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_REPO = HERE.parents[1]
 SCHEMA = "wc-native-local-kit/1"
 PLAYWRIGHT_VERSION = "1.66.1"
-LOCAL_FILES = {
-    "native/project/partners/paper-bay.json": "native/project/partners/paper-bay.json",
-    "native/partners/stean/working-copy.html": "native/partners/stean/working-copy.html",
-    "native/partners/stean/harbor-amber.svg": "native/partners/stean/harbor-amber.svg",
-    "native/partners/stean/harbor-blue.svg": "native/partners/stean/harbor-blue.svg",
-    "native/partners/stean/cue_graph.json": "native/partners/stean/cue_graph.json",
-    "native/partners/seat/seat.html": "native/partners/seat/seat.html",
-    "native/partners/seat/fixture-selector.json": "native/partners/seat/fixture-selector.json",
-    "native/partners/conduit/lkl-nx.wasm": "native/partners/conduit/lkl-nx.wasm",
-}
 GIT_OVERLAY_PATHS = (
     "src/games/perspective-break/index.html",
     "native/models/boards/perspective-break.js",
@@ -216,7 +206,7 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
         "native/bridge/workspace.cjs", "native/bridge/workspace-protocol.cjs",
         "native/partners/stean/stean-bridge.js", "native/partners/conduit/source-pins.json",
         "native/MANIFEST.json",
-    }
+    } | offline.LAUNCHER_CHECKS
     absent = sorted(required_base - payload.keys())
     if absent:
         raise ValueError("public native stage lacks Meeting Studio components: " + ", ".join(absent))
@@ -241,8 +231,8 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
     }, {"dispatch-pack.json"})
 
     overlay_rows: list[dict[str, object]] = []
-    for source_path, stage_path in sorted(LOCAL_FILES.items()):
-        data, mode = read_regular(repo, source_path)
+    for stage_path in sorted(offline.LOCAL_OVERLAY_PATHS):
+        data, mode = read_regular(repo, stage_path)
         clean, redaction_count = generated_clean(data, stage_path)
         if stage_path in payload and payload[stage_path] != clean:
             raise ValueError(f"local overlay collides with an existing public-stage file: {stage_path}")
@@ -250,7 +240,7 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
         modes[stage_path] = mode
         overlay_rows.append({
             "path": stage_path,
-            "source_path": source_path,
+            "source_path": stage_path,
             "source_sha256": digest(data),
             "sha256": digest(clean),
             "size": len(clean),

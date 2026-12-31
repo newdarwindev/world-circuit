@@ -95,7 +95,7 @@ def verify_official_app(app: Path) -> tuple[dict[str, object], Path, str, str]:
     if details.returncode or "TeamIdentifier=6K46PWY5DM" not in signature_text or "Identifier=org.godotengine.godot" not in signature_text:
         raise ValueError("Godot app is not signed by the verified official team")
     version_run = subprocess.run(
-        [str(executable), "--version"],
+        [str(executable), "--headless", "--audio-driver", "Dummy", "--version"],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,

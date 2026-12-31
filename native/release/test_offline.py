@@ -11,6 +11,7 @@ import io
 
 from offline import (
     GitBlob,
+    LOCAL_OVERLAY_PATHS,
     build_payload,
     deterministic_zip,
     included_path,
@@ -29,14 +30,33 @@ def synthetic_source() -> dict[str, GitBlob]:
         "native/project/app/entry.tscn": b'[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://app/entry.gd" id="1"]\n[node name="Entry" type="Node"]\nscript = ExtResource("1")\n',
         "native/project/app/entry.gd": b'extends Node\nfunc _ready() -> void:\n\tget_tree().change_scene_to_file("res://app/stage.tscn")\n',
         "native/project/app/stage.tscn": b"[gd_scene format=3]\n[node name=\"Stage\" type=\"Node3D\"]\n",
+        "native/project/app/stage.gd": b"extends Node3D\n",
+        "native/project/app/game_surface.gd": b'const Pictures = preload("res://app/picture_queue.gd")\n',
+        "native/project/app/picture_queue.gd": b"extends RefCounted\n",
+        "native/project/qa/pipe.gd": b'const Stream = preload("res://app/game_surface.gd")\n',
+        "native/project/qa/map.gd": b'extends "res://qa/playback.gd"\n',
+        "native/project/qa/playback.gd": b'const Stage = preload("res://app/stage.gd")\n',
+        "native/project/qa/picture_queue.gd": b"test only\n",
+        "native/project/qa/map.json": b"generated report\n",
         "native/project/floor/room.tscn": b"[gd_scene format=3]\n[node name=\"MeetingStudio\" type=\"Node3D\"]\n",
-        "native/project/floor/room.gd": b"extends Node3D\n",
+        "native/project/floor/room.gd": b'extends Node3D\nconst BUILT_IN = "res://cinema/signal-jam.json"\n',
+        "native/project/floor/screen_room.gd": b'var screening = preload("res://floor/screen_take.gd").new()\n',
+        "native/project/floor/screen_take.gd": b"extends RefCounted\n",
+        "native/project/cinema/signal-jam.json": b'{"take":1}\n',
         "native/project/partners/dispatch.gd": b"extends RefCounted\n",
         "native/bridge/World-Circuit.html": b"<html></html>\n",
         "native/bridge/Studio.html": b"<html></html>\n",
         "native/bridge/bridge.cjs": b"module.exports = {};\n",
+        "native/bridge/observer.cjs": b"module.exports = {};\n",
+        "native/bridge/owned-browser.cjs": b"module.exports = {};\n",
         "native/docs/GODOT-NOTICES.txt": b"Notices\n",
-        "native/launch/Play.command": blob("native/launch/Play.command", b"#!/bin/sh\noriginal-launcher\n", 0o100755),
+        "native/launch/Play.command": blob(
+            "native/launch/Play.command",
+            b'#!/bin/sh\ncase "$1" in\n'
+            b'  --check-arcade) exec "$engine" -s res://qa/pipe.gd ;;\n'
+            b'  --check-map) exec "$engine" -s res://qa/map.gd -- --qa ;;\nesac\n',
+            0o100755,
+        ),
         "native/partners/gnus/service.py": b"def serve(): pass\n",
         "native/partners/stean/export_adapter.py": b"def export(): pass\n",
         "native/partners/roleplay/bridge.py": b"def connect(): pass\n",
@@ -55,6 +75,12 @@ class OfflinePackagerTests(unittest.TestCase):
         accepted = (
             "native/project/project.godot",
             "native/project/app/stage.gd",
+            "native/project/app/picture_queue.gd",
+            "native/project/floor/screen_take.gd",
+            "native/project/cinema/signal-jam.json",
+            "native/project/qa/pipe.gd",
+            "native/project/qa/map.gd",
+            "native/project/qa/playback.gd",
             "native/project/assets/lion.glb",
             "native/project/fonts/OFL.txt",
             "native/bridge/bridge.cjs",
@@ -62,6 +88,11 @@ class OfflinePackagerTests(unittest.TestCase):
         )
         rejected = (
             "native/project/qa/floor_pose.gd",
+            "native/project/qa/pipe.gd.uid",
+            "native/project/qa/map.json",
+            "native/project/qa/subdir/pipe.gd",
+            "native/project/partners/dispatch-pack.json",
+            *LOCAL_OVERLAY_PATHS,
             "native/project/plates/private.jpg",
             "native/project/screenings/round/frame.png",
             "native/project/.godot/imported/model.glb",
@@ -83,7 +114,11 @@ class OfflinePackagerTests(unittest.TestCase):
         payload, modes, manifest = build_payload(synthetic_source(), "a" * 40)
         self.assertIn("project/assets/model.glb", payload)
         self.assertEqual(payload["project/floor/room.tscn"], synthetic_source()["native/project/floor/room.tscn"].data)
-        self.assertEqual(payload["launch/Play.command"], b"#!/bin/sh\noriginal-launcher\n")
+        self.assertEqual(payload["launch/Play.command"], synthetic_source()["native/launch/Play.command"].data)
+        self.assertEqual(
+            {path for path in payload if path.startswith("project/qa/")},
+            {"project/qa/pipe.gd", "project/qa/map.gd", "project/qa/playback.gd"},
+        )
         self.assertIn("partners/gnus/service.py", payload)
         self.assertIn("partners/stean/export_adapter.py", payload)
         self.assertIn("partners/roleplay/bridge.py", payload)
@@ -101,6 +136,25 @@ class OfflinePackagerTests(unittest.TestCase):
         for name, row in listed.items():
             self.assertEqual(row["sha256"], hashlib.sha256(payload[name]).hexdigest())
         self.assertEqual(listed["project/partners/meetings/stage-source.json"]["source_path"], "native/partners/meetings/stage-source.json")
+
+    def test_missing_launcher_targets_and_dependencies_fail_the_build(self) -> None:
+        for name in (
+            "project/qa/pipe.gd", "project/qa/map.gd", "project/qa/playback.gd",
+            "project/app/game_surface.gd", "project/app/picture_queue.gd", "bridge/observer.cjs", "bridge/owned-browser.cjs",
+            "project/floor/screen_take.gd", "project/cinema/signal-jam.json",
+        ):
+            with self.subTest(name=name):
+                files = synthetic_source()
+                del files["native/" + name]
+                with self.assertRaisesRegex(ValueError, name.removeprefix("project/")):
+                    build_payload(files, "a" * 40)
+
+    def test_launcher_cannot_silently_reference_an_excluded_script(self) -> None:
+        files = synthetic_source()
+        path = "native/launch/Play.command"
+        files[path] = blob(path, b'#!/bin/sh\nexec "$engine" -s res://qa/picture_queue.gd\n')
+        with self.assertRaisesRegex(ValueError, "launch/Play.command: res://qa/picture_queue.gd"):
+            build_payload(files, "a" * 40)
 
     def test_deterministic_zip_and_stage_preserve_paths_and_mode(self) -> None:
         payload, modes, _manifest = build_payload(synthetic_source(), "b" * 40)

@@ -36,6 +36,13 @@ PROJECT_SUFFIXES = frozenset({
     ".coat", ".gd", ".gdshader", ".glb", ".import", ".jpg", ".jpeg", ".json",
     ".godot", ".ogv", ".otf", ".png", ".res", ".svg", ".tres", ".tscn", ".ttf", ".uid", ".txt",
 })
+# Only the launcher checks and map.gd's base script belong in the runtime.
+# Keep the qa directory excluded even if new source or output files appear.
+LAUNCHER_CHECKS = frozenset({
+    "native/project/qa/pipe.gd",
+    "native/project/qa/map.gd",
+    "native/project/qa/playback.gd",
+})
 NATIVE_EXACT = frozenset({
     "native/bridge/PLAYWRIGHT-CORE-LICENSE",
     "native/bridge/PLAYWRIGHT-CORE-NOTICE",
@@ -43,6 +50,7 @@ NATIVE_EXACT = frozenset({
     "native/bridge/World-Circuit.html",
     "native/bridge/bridge.cjs",
     "native/bridge/observer.cjs",
+    "native/bridge/owned-browser.cjs",
     "native/bridge/package-lock.json",
     "native/bridge/package.json",
     "native/bridge/workspace-protocol.cjs",
@@ -52,13 +60,26 @@ NATIVE_EXACT = frozenset({
     "native/launch/Play.command",
     "native/launch/Voice.command",
     "native/launch/voice_session.py",
-})
+}) | LAUNCHER_CHECKS
 NATIVE_PARTNER_DIRS = frozenset({"compositor", "conduit", "gnus", "inserts", "isolated", "meetings", "proposals", "roleplay", "seat", "stean", "voice", "workshop"})
-NATIVE_PARTNER_EXCLUDED = frozenset({
+# These inputs must go through local_kit's validation and redaction, even
+# if someone accidentally tracks a generated file in a later revision.
+LOCAL_OVERLAY_PATHS = frozenset({
+    "native/project/partners/paper-bay.json",
+    "native/partners/stean/working-copy.html",
+    "native/partners/stean/harbor-amber.svg",
+    "native/partners/stean/harbor-blue.svg",
+    "native/partners/stean/cue_graph.json",
+    "native/partners/seat/seat.html",
+    "native/partners/seat/fixture-selector.json",
+    "native/partners/conduit/lkl-nx.wasm",
+})
+NATIVE_EXCLUDED = frozenset({
     "native/partners/roleplay/private_library.py",
     "native/partners/roleplay/test_private_library.py",
     "native/partners/seat/seat.template.html",
-})
+    "native/project/partners/dispatch-pack.json",
+}) | LOCAL_OVERLAY_PATHS
 GENERATED_SUPPORT = frozenset({"README.md"})
 STATIC_RES = re.compile(r"res://([^\"'\s)]+)")
 OPTIONAL_RESOURCES = frozenset({"partners/paper-bay.json"})
@@ -89,7 +110,7 @@ def included_path(path: str) -> bool:
     """Return the single explicit inclusion decision for a repo-relative path."""
     if path in NATIVE_EXACT:
         return True
-    if path in NATIVE_PARTNER_EXCLUDED:
+    if path in NATIVE_EXCLUDED:
         return False
     if path.startswith("native/partners/"):
         rel_partner = PurePosixPath(path[len("native/partners/") :])
@@ -186,6 +207,10 @@ already be available. The launcher does not install or fetch them. Without that
 optional bridge, the Studio, room, and recorded silent highlights remain
 available; live child-browser rounds are not.
 
+The launcher includes the headless `--check-arcade` probe and the visible
+`--check-map` tour. Both require the live browser bridge. Only the scripts
+for those checks are included from `project/qa/`.
+
 The stage includes the tracked Meeting Studio floor and project partner
 adapters, plus tracked Gnus, Stean, Roleplay, and insert adapter sources. It
 excludes private Roleplay library code, generated seat-page HTML, private R1
@@ -201,10 +226,10 @@ stage. The manifest covers every staged payload file except itself.
 
 
 def validate_static_resources(project_files: Mapping[str, bytes]) -> list[str]:
-    """Reject missing direct res:// file references in included project text."""
+    """Reject missing direct res:// references in the launcher and project."""
     available = set(project_files)
     missing: list[str] = []
-    text_suffixes = {".gd", ".gdshader", ".tscn", ".tres", ".godot", ".json"}
+    text_suffixes = {".command", ".gd", ".gdshader", ".tscn", ".tres", ".godot", ".json"}
     for stage_path, payload in sorted(project_files.items()):
         if PurePosixPath(stage_path).suffix.lower() not in text_suffixes:
             continue
@@ -251,11 +276,18 @@ def build_payload(files: Mapping[str, GitBlob], revision: str) -> tuple[dict[str
         payload[stage_path] = source.data
         modes[stage_path] = source.mode & 0o777
         source_rows.append({"path": stage_path, "sha256": sha256(source.data), "size": len(source.data), "mode": f"{source.mode:06o}", "source_blob": source.object_id, "source_path": source_path, "runtime_mirror": True})
-    required = {"project/project.godot", "project/app/entry.tscn", "project/floor/room.tscn", "bridge/World-Circuit.html", "bridge/Studio.html", "bridge/bridge.cjs", "launch/Play.command", "docs/GODOT-NOTICES.txt"}
+    required = {
+        "project/project.godot", "project/app/entry.tscn", "project/floor/room.tscn",
+        "bridge/World-Circuit.html", "bridge/Studio.html", "bridge/bridge.cjs",
+        "bridge/observer.cjs", "bridge/owned-browser.cjs", "launch/Play.command", "docs/GODOT-NOTICES.txt",
+    }
     missing = sorted(required - payload.keys())
     if missing:
         raise ValueError("revision is missing required core files: " + ", ".join(missing))
-    project_files = {"project/" + path[len("project/") :]: data for path, data in payload.items() if path.startswith("project/")}
+    project_files = {
+        path: data for path, data in payload.items()
+        if path.startswith("project/") or path == "launch/Play.command"
+    }
     broken = validate_static_resources(project_files)
     if broken:
         raise ValueError("staged project has missing direct resources: " + "; ".join(broken[:12]))
@@ -270,9 +302,10 @@ def build_payload(files: Mapping[str, GitBlob], revision: str) -> tuple[dict[str
         "source_root": "native/",
         "generated": sorted(GENERATED_SUPPORT),
         "excluded": [
-            "native/project/plates", "native/project/qa", "native/project/out",
+            "native/project/plates", "native/project/out",
+            "native/project/qa except " + ", ".join(sorted(PurePosixPath(path).name for path in LAUNCHER_CHECKS)),
             "native/project/screenings", "private Roleplay library code",
-            "generated seat-page HTML", "native/evidence", "native/research",
+            "local overlay inputs and generated dispatch packs", "native/evidence", "native/research",
             "engines, dependency trees, and untracked files",
         ],
         "files": sorted(source_rows, key=lambda item: str(item["path"])),

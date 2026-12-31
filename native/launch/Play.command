@@ -35,9 +35,9 @@ if [ ! -x "$WC_NODE" ] || [ ! -r "$tree/bridge/node_modules/playwright-core/inde
 fi
 cd "$tree"
 case "${1:-}" in
-  --verify-engine) exec "$engine" --version ;;
-  --check-source) exec "$engine" --headless --path "$tree/project" --check-only -s res://app/stage.gd ;;
-  --check-arcade) exec "$engine" --headless --path "$tree/project" -s res://qa/pipe.gd ;;
+  --verify-engine) exec "$engine" --headless --audio-driver Dummy --version ;;
+  --check-source) exec "$engine" --headless --audio-driver Dummy --path "$tree/project" --check-only -s res://app/stage.gd ;;
+  --check-arcade) exec "$engine" --headless --audio-driver Dummy --path "$tree/project" -s res://qa/pipe.gd ;;
   --check-map)
     shift
     test "$#" -eq 1 && test -d "$1" || { echo "Provide an existing absolute QA output directory."; exit 2; }

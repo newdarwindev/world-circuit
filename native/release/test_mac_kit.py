@@ -60,7 +60,7 @@ class MacKitTests(unittest.TestCase):
                 _info, executable, _bundle_version, runtime = mac_kit.verify_official_app(app)
             self.assertTrue(runtime.startswith("4.5.1.stable.official."))
             self.assertEqual(run.call_count, 3)
-            self.assertEqual(run.call_args_list[-1].args[0], [str(executable), "--version"])
+            self.assertEqual(run.call_args_list[-1].args[0], [str(executable), "--headless", "--audio-driver", "Dummy", "--version"])
 
     def test_inventory_is_sorted_hashes_files_and_rejects_symlinks(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_ROOT) as temp:

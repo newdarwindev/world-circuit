@@ -105,6 +105,9 @@ class LocalKitTests(unittest.TestCase):
                 "MANIFEST.json": b'{"schema":"base"}\n',
                 "project/floor/room.tscn": b"room",
                 "project/floor/http_film.gd": b"http film",
+                "project/qa/pipe.gd": b"arcade probe",
+                "project/qa/map.gd": b"map tour",
+                "project/qa/playback.gd": b"map base script",
                 "project/partners/conduit/source-pins.json": json.dumps(pins).encode(),
                 "partners/conduit/source-pins.json": json.dumps(pins).encode(),
                 "launch/Play.command": b"#!/bin/sh\n",
@@ -126,8 +129,21 @@ class LocalKitTests(unittest.TestCase):
             self.assertNotIn(b"/Users/", payload["native/partners/seat/fixture-selector.json"])
             self.assertEqual(manifest["public_manifest"]["sha256"], sha(base["MANIFEST.json"]))
             rows = {row["path"]: row for row in manifest["files"]}
+            for script in ("pipe.gd", "map.gd", "playback.gd"):
+                path = "project/qa/" + script
+                self.assertEqual(payload["native/" + path], base[path])
+                self.assertTrue(rows["native/" + path]["public_stage"])
+                self.assertEqual(rows["native/" + path]["sha256"], sha(base[path]))
             self.assertEqual(rows["native/partners/seat/fixture-selector.json"]["redacted_machine_paths"], 1)
             self.assertEqual(rows["native/bridge/node_modules/playwright-core/index.js"]["version"], "1.66.1")
+
+    def test_missing_launcher_checks_block_the_kit_before_reading_local_inputs(self) -> None:
+        with patch.object(offline, "read_tracked_tree", return_value={}), \
+             patch.object(offline, "build_payload", return_value=({"MANIFEST.json": b"{}"}, {}, {})), \
+             patch.object(local_kit, "scan_directory") as scan:
+            with self.assertRaisesRegex(ValueError, "native/project/qa/pipe.gd"):
+                local_kit.build_local_payload(TEST_ROOT, "a" * 40)
+            scan.assert_not_called()
 
     def test_write_stage_preserves_executable_bit_and_refuses_existing_path(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_ROOT) as temp:

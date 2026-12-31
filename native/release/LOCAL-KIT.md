@@ -17,10 +17,10 @@ python3 native/release/local_kit.py --repo . --revision <commit-or-ref> --check
 
 The stage path must not already exist. `--dry-run` and `--check` do not write.
 The builder requires Python 3.10+ and Git, and does not use the network. It
-copies only the exact local allowlist in `local_kit.py`, validates each input,
-rejects symlinks and unexpected siblings, and copies only the locked
-`playwright-core` package at the bridge's declared version when that exact
-local package is present. If it is absent, the builder still stages the Studio
+validates the local files listed in `offline.LOCAL_OVERLAY_PATHS` and rejects
+symlinks and unexpected siblings. It copies the locked `playwright-core`
+package only when the exact version declared by the bridge is present.
+If it is absent, the builder still stages the Studio
 and marks the live browser seat unavailable. It does not copy other
 `node_modules` packages or browser binaries.
 
@@ -38,6 +38,13 @@ executable if the launcher's default `Engine/` path is unavailable. Node.js 20+
 and a system Chrome or Chromium are also needed for the live seat. Set
 `WC_NODE` or `WC_CHROME` when automatic discovery does not find them. The kit
 does not bundle or install Godot, Node.js, or a browser.
+
+The launcher’s headless `--check-arcade` probe uses `native/project/qa/pipe.gd`.
+The visible `--check-map` tour uses `map.gd` and its base script `playback.gd`
+from that same directory. It requires an existing absolute output directory
+for screenshots and its report. Both checks need the live browser bridge.
+The builder checks their script paths without launching either check. It
+excludes every other file under `native/project/qa/`.
 
 The kit adds the locally generated PB-01 Stean page, Harbor SVGs and cue graph,
 WCSeat page and fixture selector, Paper Bay partner data, and the pinned
