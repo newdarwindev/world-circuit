@@ -40,6 +40,11 @@ var _seat_timeout:=0.
 var desk := preload("res://floor/desk_link.gd").new()
 var coach:=preload("res://floor/rehearsal_coach.gd").new()
 var ledger := Journal.new()
+var _player_journal:Journal
+var _demo_wait := 0.
+var _demo_submitted := false
+var demo_skips := []
+var _demo_settings:Dictionary = {}
 var voice := Voice.new()
 var cues:=preload("res://floor/cue_desk.gd").new()
 var speech := Speech.new()
@@ -131,7 +136,7 @@ func _ready() -> void:
 	library_path=ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir().get_base_dir().path_join(PATH_ROOT)
 	permissioned_voice = not verification and not demo and bool(ProjectSettings.get_setting("audio/driver/enable_input",false))
 	build_set("--lite" in args or "--low" in args)
-	ledger.setup(verification or demo)
+	if not demo:ledger.setup(verification)
 	relay.setup(verification)
 	add_child(seat)
 	seat.setup(self)
@@ -147,7 +152,9 @@ func _ready() -> void:
 	screens.setup(self,lite)
 	projection_desk=screens
 	_load_controls()
-	if Engine.has_meta("wc_back_from_arcade"):
+	if demo:
+		set_demo(true)
+	elif Engine.has_meta("wc_back_from_arcade"):
 		Engine.remove_meta("wc_back_from_arcade")
 		enter("opening")
 		panel="menu"
@@ -163,7 +170,6 @@ func _ready() -> void:
 				inbound={}
 	elif "--director" in args: enter("director-cut")
 	else: enter("opening")
-	if demo: set_demo(true)
 	update_set(.016)
 	if args.has("--observer") and not demo:open_gallery(true)
 
@@ -237,10 +243,10 @@ func enter(which:String,carry:bool=false) -> void:
 		s.owner=0
 		s.active_role=0
 		s.animate("nod","",0)
-	if which=="director-cut" and ledger.friendship:
+	if not demo and which=="director-cut" and ledger.friendship:
 		s.flags["recognition"]=true
 	ledger.begin(s,not demo and not in_booth and not _linked)
-	if ledger.recovered: notice("Restored the previous local copy.")
+	if not demo and ledger.recovered: notice("Restored the previous local copy.")
 
 func _back_to_room() -> void:
 	line_panel=Lines.new()
@@ -355,7 +361,7 @@ func _run_story(dt:float) -> void:
 		if s.scene=="quiet-take" and s.spoken: speech.say("eagle",s.spoken.get_slice("): ",1))
 		if s.scene=="witness":cut_now=true
 		if s.scene=="result" or s.scene=="shift-end":
-			if ledger.finish(s):
+			if not demo and ledger.finish(s):
 				_played_score=true
 				if ledger.last_error: notice(ledger.last_error,4.)
 			if _linked: seat.receipt("completed")
@@ -829,9 +835,11 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		if private_active() or s.replaying or ledger.playback or _linked:return false
 		if demo or source not in ["player", "keyboard"] or who not in [0, 1]:return false
 		if panel or pending_confirm or seat.interruption or s.blocked():return false
-	if demo and source not in ["demo","fixture","queue"]:
+	var took_over:=demo and source not in ["demo","fixture","queue"]
+	if took_over:
 		set_demo(false)
-		if id=="demo":return true
+		# A tap on a performance control must not perform it on a fresh run.
+		if id not in ["menu","home","settings","start-meeting","play-shift","free-studio","review","library","workspace","open-circuit"]:return true
 	if id in ["confirm-voice","cancel-voice"]:
 		return cues.decision(self,id=="confirm-voice",who)
 	if id=="back" and panel in ["voice-type","voice-groups","voice-target","voice-yes","palette"]:
@@ -1000,15 +1008,13 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			return true
 		"start-meeting","play-shift","free-studio":
 			var next_mode:String={"start-meeting":"director-cut","play-shift":"zoo-shift","free-studio":"stage"}[id]
-			enter(next_mode,not private_active())
+			enter(next_mode,not took_over and not private_active())
 			return true
 		"practice","question","tutorial":return open_take(id)
 		"open-circuit":
 			_go_arcade()
 			return true
-		"demo":
-			set_demo(true)
-			return true
+		"demo":return set_demo(true)
 		"replay","checkpoint","repeat":
 			if ledger.last_tape.is_empty():
 				notice("Finish a full take to make its replay available.")
@@ -1407,19 +1413,66 @@ func _exit_tree() -> void:
 		seat.close()
 		close_set()
 
-func set_demo(on:bool) -> void:
+func set_demo(on:bool) -> bool:
+	if on and (private_active() or gallery or ledger.playback or s.replaying or tape.active):return false
+	if not demo and not on:return false
+	if on and not demo:
+		if _linked or seat.interruption or pending_confirm or not cues.pending.is_empty():return false
+		if ledger.enabled:ledger.finish(s)
+		_player_journal=ledger
+		_demo_settings={"coop":coop, "control":control_mode, "feed":feed_layout,
+			"trigger":seat.trigger, "season":seat.season, "entry":seat.current_entry,
+			"permission":permissioned_voice, "focus":focus_seat, "operator":operator_seat}
+	# Every public loop runs on an unbound journal, including any subscene.
+	# No progress is loaded at CLI startup until a real player takes control.
 	demo=on
 	demo_clock=0.
 	demo_step=-1
+	_demo_wait=0.
+	_demo_submitted=false
+	inbound={}
+	scheduled=""
+	wait_for=0.
+	circuit_input.clear(self)
+	desk_input.cancel(self)
+	_end_bridge()
+	voice.stop()
+	speech.set_enabled(false)
+	speech.output_muted=true
+	permissioned_voice=false
 	if on:
-		if private_active():close_private()
-		_end_bridge()
-		speech.set_enabled(false)
-		speech.output_muted=true
-		permissioned_voice=false
-		enter("opening")
+		ledger=Journal.new()
+		coop=0
+		control_mode=0
+		feed_layout=0
+		focus_seat=0
+		operator_seat=0
+		seat.trigger=0
+		seat.season=0
+		seat.current_entry=0
+	else:
+		if _player_journal:
+			ledger=_player_journal
+			_player_journal=null
+		else:
+			ledger=Journal.new()
+			ledger.setup(verification)
 		ledger.enabled=false
-	else:notice("Your turn. Direct the next shot.")
+		if _demo_settings:
+			coop=_demo_settings.coop
+			control_mode=_demo_settings.control
+			feed_layout=_demo_settings.feed
+			seat.trigger=_demo_settings.trigger
+			seat.season=_demo_settings.season
+			seat.current_entry=_demo_settings.entry
+			permissioned_voice=_demo_settings.permission
+			focus_seat=_demo_settings.focus
+			operator_seat=_demo_settings.operator
+			_demo_settings={}
+		_load_controls()
+	enter("opening")
+	if not on:notice("Your turn. Start with Lion’s question.")
+	return true
 
 const REEL := [
 	[0.,"opening"],[.6,"take-cue"],[4.2,"take-next"],[8.6,"take-next"],
@@ -1430,27 +1483,94 @@ const REEL := [
 	[48.5,"show-page"],[52.,"read-depart"],[54.1,"caption-depart"],[56.6,"continue"],
 	[59.1,"write"],[65.6,"shot-0"],[66.3,"show-screen"],[69.0,"beads"],[74.8,"bow"],
 	[78.6,"desk"],[81.5,"seat-preview"],[84.5,"seat-accept"],[87.6,"seat-reject"],
-	[90.3,"seat-discard"],[94.4,"seat-restore"],[97.7,"seat-studio"],[102.4,"seat-return"],[104.5,"again"]
+	[90.3,"seat-discard"],[94.4,"seat-restore"],[97.7,"seat-studio"],[102.4,"seat-return"],
+	[105.,"signal"],[106.8,"inner-shot"],[108.3,"pass-take"],[111.5,"portrait-take"],
+	[117.7,"finish-take"],[120.,"again"]
 ]
 
 func _showcase(dt:float) -> void:
-	demo_clock+=minf(dt,.1)
-	if demo_step+1>=REEL.size() or demo_clock<float(REEL[demo_step+1][0]):return
-	var step:String=REEL[demo_step+1][1]
-	if s.blocked() and step not in ["opening","take-cue","shot-0","again","director"]:return
-	if step=="confirm" and s.scene=="witness" and s.witness<40:return
-	demo_step+=1
-	demo_seen[step]=demo_seen.get(step,0)+1
+	if demo_step+1>=REEL.size():return
+	var frame:Array=REEL[demo_step+1]
+	var due:float=frame[0]
+	var delta:=clampf(dt,0.,.1)
+	demo_clock=minf(due,demo_clock+delta)
+	if demo_clock<due:return
+	var step:String=frame[1]
+	if step=="again":
+		demo_cycle+=1
+		set_demo(true)
+		return
+	# Wait on the actual state, keeping all subsequent beats at their full length.
+	if _demo_cue(step):
+		demo_step+=1
+		demo_seen[step]=demo_seen.get(step,0)+1
+		_demo_wait=0.
+		_demo_submitted=false
+		return
+	_demo_wait+=delta
+	if _demo_wait<6. and not (step.begins_with("seat-") and browser.problem):return
+	# Missing optional workstation inputs or a lost video feed must not hang
+	# the room. A skipped segment never contributes to the accepted cue count.
+	var fallback:="desk" if due<78.6 else ("signal" if due<105. else "again")
+	demo_skips.append({"step":step,"next":fallback})
+	if demo_skips.size()>12:demo_skips.pop_front()
+	while REEL[demo_step+1][1]!=fallback:demo_step+=1
+	demo_clock=float(REEL[demo_step+1][0])-1.
+	_demo_wait=0.
+	_demo_submitted=false
+	notice("This view is unavailable. Continuing with the next scene.",1.)
+
+func _demo_cue(step:String) -> bool:
 	match step:
-		"opening":enter("opening")
-		"director":enter("director-cut",true)
-		"desk":enter("stage",true);open_seat();panel=""
-		"again":
-			demo_cycle+=1
-			set_demo(true)
-		_:
-			if step not in ["compare","inspect-log"]: panel=""
-			command(step,0,"demo")
+		"opening":
+			return in_booth and activity=="opening"
+		"director":
+			enter("director-cut",true)
+			return s.mode=="director-cut"
+		"desk":
+			if not _demo_submitted:
+				enter("stage",true)
+				_demo_submitted=true
+				open_seat()
+				panel=""
+			return browser.online and browser.received>0 and seat.last_confirmed==0
+		"signal":
+			if _demo_submitted:return false
+			_demo_submitted=true
+			_end_bridge()
+			enter("stage")
+			return play_on_set("signal")
+		"inner-shot":
+			if screens.kind!="take" or not screens.screening.picture():return false
+			screens.screening.turn()
+			return not screens.screening.fault
+		"pass-take":
+			if not _demo_submitted and not s.blocked():
+				_demo_submitted=command("hand-over",0,"demo")
+			return _demo_submitted and s.owner==1 and not s.blocked()
+		"portrait-take":
+			if screens.kind!="take":return false
+			s.shot=1
+			cut_now=true
+			return true
+		"finish-take":
+			if not screens.screening.ended():return false
+			s.shot=0
+			cut_now=true
+			return true
+	if s.blocked() and step not in ["take-cue","shot-0"]:return false
+	if step=="confirm" and s.scene=="witness" and s.witness<40:return false
+	if step.begins_with("seat-"):
+		if not _demo_submitted:
+			if not browser.online or seat.request>=0:return false
+			_demo_submitted=command(step,0,"demo")
+			return false
+		match step:
+			"seat-studio":return _linked and seat.return_count>0
+			"seat-return":return not _linked and seat.active==seat.BAY
+			_:return seat.request<0 and seat.last_confirmed==seat.BUTTONS.get(step.trim_prefix("seat-"),-2)
+	if step not in ["compare","inspect-log"]:panel=""
+	return command(step,0,"demo")
 
 func suspend_layer() -> Dictionary:
 	# Only runtime game objects are kept. No document, audio or image enters
@@ -1461,7 +1581,7 @@ func suspend_layer() -> Dictionary:
 		"operator":operator_seat,"shot":s.shot,"scene":_known_scene}
 	s=Session.new()
 	ledger=Journal.new()
-	ledger.setup(verification or demo)
+	if not demo:ledger.setup(verification)
 	relay.setup(verification)
 	return layer
 
@@ -1548,7 +1668,7 @@ func screen_action(action:String) -> bool:
 	return true
 
 func play_on_set(source:String) -> bool:
-	if source not in ["signal","saved","inbox"] or private_active() or demo or gallery or s.replaying or ledger.playback or _linked:return false
+	if source not in ["signal","saved","inbox"] or private_active() or (demo and source!="signal") or gallery or s.replaying or ledger.playback or _linked:return false
 	if s.mode!="stage" and s.scene not in ["result","shift-end"]:
 		notice("Finish the current take or return to Open studio first.")
 		return false
