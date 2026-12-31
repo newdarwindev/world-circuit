@@ -60,7 +60,7 @@ run_game() {
       --tmpfs /tmp:rw,nosuid,nodev,size=128m --user "$common" --env HOME=/tmp \
       --env "DISPLAY=$DISPLAY" --env XAUTHORITY=/run/game.Xauthority \
       --mount "type=bind,src=$bundle,dst=/game,readonly" \
-      --mount "type=bind,src=$output,dst=/output,rw" \
+      --mount "type=bind,src=$output,dst=/output" \
       --mount type=bind,src=/tmp/.X11-unix,dst=/tmp/.X11-unix,readonly \
       --mount "type=bind,src=$XAUTHORITY,dst=/run/game.Xauthority,readonly" \
       --entrypoint "/game/$entry" "$image" "$@"
@@ -70,7 +70,7 @@ run_game() {
     --tmpfs /tmp:rw,nosuid,nodev,size=128m --user "$common" --env HOME=/tmp \
     --env "DISPLAY=$DISPLAY" \
     --mount "type=bind,src=$bundle,dst=/game,readonly" \
-    --mount "type=bind,src=$output,dst=/output,rw" \
+    --mount "type=bind,src=$output,dst=/output" \
     --mount type=bind,src=/tmp/.X11-unix,dst=/tmp/.X11-unix,readonly \
     --entrypoint "/game/$entry" "$image" "$@"
 fi
@@ -78,7 +78,7 @@ fi
     --cpus=2 --memory=2g --pids-limit=96 --cap-drop=ALL --security-opt=no-new-privileges \
     --tmpfs /tmp:rw,nosuid,nodev,size=128m --user "$common" --env HOME=/tmp \
     --mount "type=bind,src=$bundle,dst=/game,readonly" \
-    --mount "type=bind,src=$output,dst=/output,rw" \
+    --mount "type=bind,src=$output,dst=/output" \
     --entrypoint "/game/$entry" "$image" "$@"
 }
 

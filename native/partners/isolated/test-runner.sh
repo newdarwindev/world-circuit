@@ -32,7 +32,7 @@ has --pids-limit=96
 bundle_real=$(cd "$tmp/bundle" && pwd -P)
 out_real=$(cd "$tmp/out" && pwd -P)
 has "type=bind,src=$bundle_real,dst=/game,readonly"
-has "type=bind,src=$out_real,dst=/output,rw"
+has "type=bind,src=$out_real,dst=/output"
 has --entrypoint
 has /game/bin/game
 has local/game:proof

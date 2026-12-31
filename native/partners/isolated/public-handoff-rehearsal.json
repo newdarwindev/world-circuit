@@ -1,0 +1,39 @@
+{
+  "audioDriver": "Dummy",
+  "desktopCapture": false,
+  "engineExit": 0,
+  "errors": [],
+  "inputSHA256": {
+    "evidence/take-01.json": "f2df2f0054efeff1e1386ca411a6cd2fe78df954881f6bf8b63ee224a9c05ec2",
+    "evidence/take-02.json": "4fa63a281e7a9255275f53d420a9021b2ddb94124689a47e37dfc723b399fbb6",
+    "evidence/take-03.json": "4301f6dad71bad5fb4e118276e143f24564e3ad63f6a9c7792cd472b7582fcca",
+    "evidence/take-04.json": "bc4695d05b0e85012e54261c697f6edd9a9dee961a1914b75a6bc892e1abc1f3",
+    "evidence/take-05.json": "e1d57d4f548c4ff713db167694439b0dca7b0ca6e941893a24d52709f5c40863",
+    "godot": "db07cae7de644278a1884d4552bdf2bca3f5d30131b18faf3a0c4d730080b199",
+    "partners/meetings/stage-source.json": "e07de3bc0bfcdbd325cd2b015661251e5d12685da15a4a8b83667e0aa1cc164f",
+    "project/floor/public_relay.gd": "e18b51921a8903c9e104399324bff3f1eaf8374ec0bbdae6419280181bb8fbf0",
+    "project/floor/session.gd": "37ec3ead97e4a3aeeb4572631f665b9589cc8833284a36773f826b17bce80fc7",
+    "project/floor/shift.gd": "d4ec22d444b0567ead3b482d4f3b070460409727fa4f448e97a1c581285f8edd",
+    "project/floor/shift_board.gd": "a40b01d650efd27b83ba45d5d9abf8f508515049fcac0392e23a04423fdd37e2",
+    "project/floor/signal_trace.gd": "71f9ddb4e5bdd4491ba383434a02f00e6a953746fefb0eba5b2146c1853a6ace",
+    "project/project.godot": "7fb13d83dd92123f90f12a2ab98eace7d0afb99572f7ff59e4bfe17fb1894109",
+    "project/qa/duel_comparison.gd": "0d1467b994a075ca03a171923e348cbac7b684f612cb92352a8dac5dcba91a94",
+    "project/qa/isolated_replay.gd": "14f422cca9b738384d4538c6f3b1c7864ec1f28b8f2295ff14ae2be0f2193828",
+    "project/qa/shift_case.gd": "244c7a173ca266702a68c79bc276cf0ff748dead0b0b737b4d3bc73b5e94ff01"
+  },
+  "integration": "lion-strix-public-game-handoff-rehearsal",
+  "metrics": {
+    "duelChecks": 29,
+    "packetsAccepted": 5,
+    "packetsMatched": 5,
+    "shiftChecks": 32,
+    "status": "PASS"
+  },
+  "networkUsed": false,
+  "runner": "ubuntu:24.04 (headless OCI)",
+  "schema": 1,
+  "status": "PASS",
+  "warnings": [
+    "ubuntu-24.04-missing-libfontconfig.so.1"
+  ]
+}

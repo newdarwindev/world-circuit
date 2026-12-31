@@ -2,7 +2,7 @@
   "schema": 1,
   "integration": "bounded-offline-linux-game-container-runner",
   "createdAt": "2026-12-31",
-  "baseline": "f3dbfc1",
+  "baseline": "22a7d1d",
   "checks": {
     "runnerShellSyntax": true,
     "testShellSyntax": true,
@@ -11,15 +11,23 @@
     "rootFilesystemReadOnly": true,
     "inputBundleReadOnly": true,
     "outputMountWritable": true,
-    "boundedResources": { "cpu": 2, "memory": "2g", "pids": 96, "seconds": 300 }
+    "boundedResources": {
+      "cpu": 2,
+      "memory": "2g",
+      "pids": 96,
+      "seconds": 300
+    }
   },
-  "realGameExecution": false,
+  "realGameExecution": true,
   "renderedFrame": false,
   "displayProtocol": "X11 existing desktop socket or game-provided headless mode",
   "containerIsVirtualMachine": false,
   "notes": [
-    "The local test substitutes a fake OCI command and only checks generated arguments.",
-    "A target Linux game bundle and pre-existing OCI image are needed for a real run.",
-    "Direct Chromium app mode is documented for the existing local HTML game; it does not implement the Node/Playwright frame protocol."
-  ]
+    "The shell mock checks arguments only. The separate OCI run replayed all five public handoff packets with exact expected outcomes and passed 29 duel and 32 shift checks.",
+    "The container used the portable offline subset and the existing numeric identity. No interactive X11, desktop or GPU rendering was tested inside it.",
+    "An initial writable mount flag was invalid for Docker. The corrected output bind uses the default writable mount. libfontconfig.so.1 is absent in this image. Its diagnostic remained a warning and the engine completed with exit 0.",
+    "The verified interactive Chromium player remains a separate local process."
+  ],
+  "execution": "Godot 4.5.1 headless, dummy audio, Ubuntu 24.04 OCI",
+  "verification": "public-handoff-rehearsal.json"
 }
