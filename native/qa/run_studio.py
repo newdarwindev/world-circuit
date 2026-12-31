@@ -70,7 +70,57 @@ CORE_CASES = (
         "proposal source revisions and fictional in-game receipts",
     ),
 )
-CASES_BY_NAME = {case.name: case for case in CORE_CASES}
+LOGIC_CASES = (
+    QaCase("cards-check", "cards_check.gd", r"CARDS CHECK\s+\[\]", "fictional printed itinerary variants and deck placement"),
+    QaCase("line-cards", "line_cards.gd", r"LINE_CARDS_QA_OK", "synthetic interview choice and layout model"),
+    QaCase(
+        "interview-duet",
+        "interview_duet.gd",
+        r"INTERVIEW_DUET_QA_OK",
+        "synthetic speaker-cue, exact-turn, omission, and pagination state machine",
+    ),
+    QaCase(
+        "ensemble-smoke",
+        "ensemble_smoke.gd",
+        r"ensemble smoke: low=false frames=120 actors=2 .* beads=27",
+        "headless two-character prop, gesture, and contact smoke check",
+        timeout_s=60,
+    ),
+    QaCase(
+        "insert-player",
+        "insert_player.gd",
+        r"insert player QA: still, fade, pause, resume, skip, silent reel, highlight and missing-input checks passed",
+        "synthetic still, silent insert, pause, resume, and rejection paths",
+    ),
+    QaCase(
+        "voice-router",
+        "voice_router.gd",
+        r'(?=.*"audio_driver":"Dummy")(?=.*"failures":\[\])(?=.*"microphone_used":false)',
+        "typed and synthetic recognizer-intent routing, seat ownership, and confirmation expiry",
+    ),
+    QaCase(
+        "shift-replay",
+        "shift_replay.gd",
+        r"SHIFT REPLAY\s+\d+\s+checks\s+\[\]",
+        "deterministic Zoo Shift state-machine and durable replay reconstruction",
+        timeout_s=60,
+    ),
+    QaCase(
+        "script-director",
+        "script_director.gd",
+        r'DIRECTOR_QA\s+\{"checks":.*?"failures":\[\]\}',
+        "fictional Director Cut evidence and rehearsal state transitions",
+    ),
+    QaCase(
+        "solo-partner",
+        "solo_partner_check.gd",
+        r"SOLO_PARTNER_CHECK checks=\d+ failures=\[\]",
+        "proposal-only assistant choices across rehearsal and Zoo Shift states",
+    ),
+)
+ALL_CASES = CORE_CASES + LOGIC_CASES
+SUITES = {"core": CORE_CASES, "logic": LOGIC_CASES, "full": ALL_CASES}
+CASES_BY_NAME = {case.name: case for case in ALL_CASES}
 
 GODOT_ERROR_RE = re.compile(r"(?im)^\s*(?:SCRIPT ERROR:|ERROR:)")
 SCRIPT_ERROR_RE = re.compile(r"(?im)^\s*SCRIPT ERROR:")
@@ -118,8 +168,8 @@ def validate_case_name(name: str) -> QaCase:
 
 def build_command(godot: Path, case: QaCase, shadow_project: Path, log_path: Path) -> list[str]:
     """Build one strict command; test flags precede project/script arguments."""
-    if case not in CORE_CASES:
-        raise RunStudioError("Only the explicit core QA cases may run.")
+    if case not in ALL_CASES:
+        raise RunStudioError("Only an explicit allowlisted QA case may run.")
     if Path(case.script).name != case.script or not case.script.endswith(".gd"):
         raise RunStudioError("QA case script name is not a direct allowlisted GDScript.")
     return [
@@ -249,13 +299,21 @@ def _run_case(godot: Path, case: QaCase, shadow_project: Path, log_path: Path) -
     }
 
 
-def run_cases(cases: Iterable[QaCase], *, godot: Path, timeout_s: int | None = None) -> dict:
+def run_cases(
+    cases: Iterable[QaCase],
+    *,
+    godot: Path,
+    timeout_s: int | None = None,
+    suite: str = "custom",
+) -> dict:
     """Run selected cases under a temporary project and task-specific user dir."""
     selected = tuple(cases)
     if not selected:
         raise RunStudioError("At least one explicit QA case must be selected.")
-    if any(case not in CORE_CASES for case in selected):
-        raise RunStudioError("The selected list contains a non-core QA case.")
+    if len({case.name for case in selected}) != len(selected):
+        raise RunStudioError("A QA case may be selected only once.")
+    if any(case not in ALL_CASES for case in selected):
+        raise RunStudioError("The selected list contains a non-allowlisted QA case.")
 
     run_id = uuid4().hex
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -279,6 +337,7 @@ def run_cases(cases: Iterable[QaCase], *, godot: Path, timeout_s: int | None = N
         status = "PASS" if all(item["status"] == "PASS" for item in cases_out) else "FAIL"
         report = {
             "schema": "wc-studio-headless-qa/1",
+            "suite": suite,
             "status": status,
             "godot": str(godot),
             "project_revision": "worktree",
@@ -305,7 +364,7 @@ def run_cases(cases: Iterable[QaCase], *, godot: Path, timeout_s: int | None = N
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("core",), default="core")
+    parser.add_argument("--suite", choices=tuple(SUITES), default="core")
     parser.add_argument("--test", choices=tuple(CASES_BY_NAME), action="append", help="run one or more named core tests")
     parser.add_argument("--timeout", type=int, default=None, help="per-test timeout in seconds (1–180)")
     parser.add_argument("--list", action="store_true", help="print the explicit core suite and exit")
@@ -318,12 +377,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     if args.list:
-        print(json.dumps({"suite": "core", "cases": [asdict(case) for case in CORE_CASES]}, indent=2))
+        print(json.dumps({name: [asdict(case) for case in cases] for name, cases in SUITES.items()}, indent=2))
         return 0
     try:
         godot = resolve_godot()
-        selected = tuple(validate_case_name(name) for name in args.test) if args.test else CORE_CASES
-        report = run_cases(selected, godot=godot, timeout_s=args.timeout)
+        selected = tuple(validate_case_name(name) for name in args.test) if args.test else SUITES[args.suite]
+        report = run_cases(selected, godot=godot, timeout_s=args.timeout, suite=args.suite)
     except RunStudioError as exc:
         print(json.dumps({"schema": "wc-studio-headless-qa/1", "status": "ERROR", "message": str(exc)}))
         return 2

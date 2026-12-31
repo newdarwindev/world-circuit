@@ -1,8 +1,33 @@
 extends SceneTree
 ## Headless checks for the printed itinerary variants and deck placement.
 
-const Kit = preload("res://arena/kit.gd")
 const Cards = preload("res://floor/cards.gd")
+
+class CardKitStub extends Node3D:
+	var reduced := false
+
+	func box(parent: Node, position: Vector3, dimensions: Vector3, color: Color, _metal := 0.0, _glow := 0.0, _bevel := 0.035) -> MeshInstance3D:
+		var mesh := BoxMesh.new()
+		mesh.size = dimensions.abs().max(Vector3.ONE * 0.0008)
+		return _install(parent, mesh, position, color)
+
+	func orb(parent: Node, position: Vector3, dimensions: Vector3, color: Color, _metal := 0.0, _glow := 0.0) -> MeshInstance3D:
+		var mesh := SphereMesh.new()
+		mesh.radius = 0.5
+		mesh.height = 1.0
+		var piece := _install(parent, mesh, position, color)
+		piece.scale = dimensions
+		return piece
+
+	func _install(parent: Node, mesh: Mesh, position: Vector3, color: Color) -> MeshInstance3D:
+		var piece := MeshInstance3D.new()
+		piece.mesh = mesh
+		piece.position = position
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		piece.material_override = material
+		parent.add_child(piece)
+		return piece
 
 var errors: Array[String] = []
 
@@ -10,7 +35,9 @@ func _initialize() -> void:
 	check.call_deferred()
 
 func check() -> void:
-	var kit: Node3D = Kit.new()
+	# A small fixture host avoids creating the full stage Kit's unparented
+	# camera/light nodes, which otherwise survive this isolated check.
+	var kit := CardKitStub.new()
 	root.add_child(kit)
 	var cards: Node3D = Cards.new()
 	kit.add_child(cards)

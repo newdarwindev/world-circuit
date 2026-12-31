@@ -57,6 +57,38 @@ class SuiteAndCommandTests(unittest.TestCase):
         )
         self.assertFalse(any("conduit" in name or "render" in name for name in names))
 
+    def test_logic_and_full_tiers_only_contain_explicit_deterministic_checks(self) -> None:
+        logic = {case.name for case in run_studio.LOGIC_CASES}
+        self.assertEqual(
+            logic,
+            {
+                "cards-check",
+                "line-cards",
+                "interview-duet",
+                "ensemble-smoke",
+                "insert-player",
+                "voice-router",
+                "shift-replay",
+                "script-director",
+                "solo-partner",
+            },
+        )
+        self.assertEqual(
+            {case.name for case in run_studio.SUITES["full"]},
+            {case.name for case in run_studio.CORE_CASES} | logic,
+        )
+        self.assertNotIn("speech-check", logic)  # invokes host TTS executables
+        self.assertNotIn("private-room", logic)
+
+    def test_logic_case_command_is_allowlisted_and_headless(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            command = run_studio.build_command(
+                Path("/godot"), run_studio.CASES_BY_NAME["voice-router"], root / "project", root / "test.log"
+            )
+        self.assertEqual(command[1:4], ["--headless", "--audio-driver", "Dummy"])
+        self.assertEqual(command[-1], "res://qa/voice_router.gd")
+
     def test_every_command_requires_headless_and_dummy_audio(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
