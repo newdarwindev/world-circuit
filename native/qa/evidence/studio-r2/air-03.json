@@ -1,0 +1,47 @@
+{
+  "captures": [
+    "fleet-2-pass.png",
+    "fleet-2-article-1.png",
+    "fleet-2-article-2.png",
+    "fleet-2-article-3.png",
+    "fleet-2-receipt.png",
+    "fleet-2-returned.png",
+    "air-01-accepted-r18.png",
+    "air-02-restored-r17.png",
+    "air-03-signed-r17.png",
+    "air-04-signal-jam.png"
+  ],
+  "checks": 161,
+  "confirmed": [
+    0,
+    115,
+    150,
+    285,
+    315,
+    440
+  ],
+  "failure": "",
+  "film_tick": 8,
+  "frame_sequences": [
+    11,
+    13,
+    25,
+    33,
+    40,
+    47
+  ],
+  "handovers": 2,
+  "local_receipts": 1,
+  "opened": 3,
+  "schema": "wc-air-check/1",
+  "signed_view": 6,
+  "status": "PASS",
+  "views": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

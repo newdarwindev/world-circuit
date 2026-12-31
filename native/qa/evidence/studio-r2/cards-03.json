@@ -1,0 +1,375 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "role and animal shown by default without credits",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "optional cast line has both roles, names and rendered lettering",
+      "observed": {
+        "letter_pixels": 567,
+        "line": "CAST    Lion · Requester    /    Eagle · Board owner",
+        "rect": "[P: (21.17647, 572.8235), S: (369.5294, 36.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "hiding credits preserves speaker name",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "witness ready",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "public Ferry 7 comparison opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "both print surfaces preserve the original times and labels",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide actual render dimensions",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide fit both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide fit tickets side by side",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide fit equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (143.0588, 289.5809), S: (570.9412, 356.8383)]",
+        "B": "[P: (726.0001, 289.5809), S: (570.9412, 356.8383)]",
+        "controls": {
+          "back": "[P: (1199.53, 32.0), S: (97.41177, 50.82353)]",
+          "card-zoom": "[P: (143.0588, 817.1765), S: (190.0, 50.82353)]",
+          "quiet": "[P: (345.0588, 817.1765), S: (951.8824, 50.82353)]"
+        },
+        "crop": "[P: (0.0, 0.0), S: (1.0, 1.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide fit actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.83203125,
+        "time_a": 0.252604166666667,
+        "time_b": 0.251302083333333
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide touch magnifies both prints",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide detail both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide detail tickets side by side",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide detail equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (14.00001, 349.1359), S: (700.0, 237.7283)]",
+        "B": "[P: (726.0001, 349.1359), S: (700.0, 237.7283)]",
+        "controls": {
+          "back": "[P: (1328.588, 14.0), S: (97.41177, 50.82353)]",
+          "card-zoom": "[P: (14.0, 835.1766), S: (190.0, 50.82353)]",
+          "quiet": "[P: (216.0, 835.1766), S: (1210.0, 50.82353)]"
+        },
+        "crop": "[P: (0.062, 0.278), S: (0.876, 0.476)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide detail actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.84375,
+        "time_a": 0.252604166666667,
+        "time_b": 0.252604166666667
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide larger legible print",
+      "observed": {
+        "fit": 570.941223144531,
+        "zoom": 799.086769735074
+      },
+      "passed": true
+    },
+    {
+      "case": "03-wide Fit restores both tickets without advancing",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape actual render dimensions",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape fit both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape fit tickets side by side",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape fit equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (121.4782, 116.4619), S: (294.5218, 184.0761)]",
+        "B": "[P: (428.0, 116.4619), S: (294.5218, 184.0761)]",
+        "controls": {
+          "back": "[P: (650.5217, 32.0), S: (72.0, 44.0)]",
+          "card-zoom": "[P: (121.4783, 314.0), S: (190.0, 44.0)]",
+          "quiet": "[P: (323.4782, 314.0), S: (399.0435, 44.0)]"
+        },
+        "crop": "[P: (0.0, 0.0), S: (1.0, 1.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape fit actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.807291666666667,
+        "time_a": 0.23828125,
+        "time_b": 0.247395833333333
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape touch magnifies both prints",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape detail both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape detail tickets side by side",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape detail equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (14.0, 140.238), S: (402.0, 136.524)]",
+        "B": "[P: (428.0, 140.238), S: (402.0, 136.524)]",
+        "controls": {
+          "back": "[P: (757.9999, 14.0), S: (72.0, 44.0)]",
+          "card-zoom": "[P: (14.0, 332.0), S: (190.0, 44.0)]",
+          "quiet": "[P: (216.0, 332.0), S: (613.9999, 44.0)]"
+        },
+        "crop": "[P: (0.062, 0.278), S: (0.876, 0.476)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape detail actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.850260416666667,
+        "time_a": 0.23828125,
+        "time_b": 0.23828125
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape larger legible print",
+      "observed": {
+        "fit": 294.521759033203,
+        "zoom": 458.904116333571
+      },
+      "passed": true
+    },
+    {
+      "case": "04-landscape Fit restores both tickets without advancing",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait actual render dimensions",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait fit both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait fit equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (32.00001, 212.25), S: (326.0, 203.75)]",
+        "B": "[P: (32.00001, 455.0), S: (326.0, 203.75)]",
+        "controls": {
+          "back": "[P: (286.0, 129.25), S: (72.0, 44.0)]",
+          "card-zoom": "[P: (32.0, 670.75), S: (143.44, 44.0)]",
+          "quiet": "[P: (187.44, 670.75), S: (170.56, 44.0)]"
+        },
+        "crop": "[P: (0.0, 0.0), S: (1.0, 1.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait fit actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.84765625,
+        "time_a": 0.23828125,
+        "time_b": 0.23828125
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait touch magnifies both prints",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait detail both printed tickets present",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait detail equal undistorted prints with reachable controls",
+      "observed": {
+        "A": "[P: (14.0, 293.0605), S: (362.0, 122.9395)]",
+        "B": "[P: (14.0, 455.0), S: (362.0, 122.9395)]",
+        "controls": {
+          "back": "[P: (304.0, 210.0605), S: (72.0, 44.0)]",
+          "card-zoom": "[P: (14.0, 589.9395), S: (159.28, 44.0)]",
+          "quiet": "[P: (185.28, 589.9395), S: (190.72, 44.0)]"
+        },
+        "crop": "[P: (0.062, 0.278), S: (0.876, 0.476)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait detail actual frame shows both times and only B has departure ink",
+      "observed": {
+        "label_a": 0.0,
+        "label_b": 0.833333333333333,
+        "time_a": 0.251302083333333,
+        "time_b": 0.251302083333333
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait larger legible print",
+      "observed": {
+        "fit": 326.0,
+        "zoom": 413.242050043271
+      },
+      "passed": true
+    },
+    {
+      "case": "05-portrait Fit restores both tickets without advancing",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "continue with B closes comparison",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "printed copy reaches the camera",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 26048,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

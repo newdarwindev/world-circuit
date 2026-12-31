@@ -1,0 +1,317 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline adapter fixture loaded",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline pair gesture",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline pair apply",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline pair discard",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline pair restore",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "offline pair category",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "silent opt-out",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "original player received",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "category waits without dispatch",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "return to workspace",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "spoken wave from workspace",
+      "observed": {
+        "echo": "wave",
+        "panel": "",
+        "reason": "",
+        "route": "stean"
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate fixture receipt inert",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "typed cue reached the stage",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "recognized apply reached original R18",
+      "observed": {
+        "at": 150,
+        "echo": "apply-18",
+        "reason": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "blue cannot mean amber",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "discard reflected in original player",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "restore reflected in original player",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "forward only prevents stale reissue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "scored cue requests confirmation",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat cannot authorize",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "cancel leaves game intact",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "seat change invalidates",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "timed out cue rejected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "named command awaits a real station",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "expired station held",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "named shot",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "station A cannot take B",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "late ASR payload inert",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown combination rejected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no microphone or playback",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "screen A shot",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "screen B shot",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "named confirmation request",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "B confirms even with A focused",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "correct seat cancellation",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Paper Bay resumes original restored state",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "name required before workspace dispatch",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Eagle receives the named workspace cue with A focused",
+      "observed": {
+        "active": 1,
+        "reason": "other-seat",
+        "seat": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "old browser echo inert",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "stage accepts timed rehearsal",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "second seat queued",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "focus change invalidates delayed echo",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 19069,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

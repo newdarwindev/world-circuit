@@ -1,0 +1,206 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "venue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "view source 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "read without losing time 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume duel 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 3",
+      "observed": {
+        "end": -1,
+        "generation": 4,
+        "pending": 0,
+        "scene": "duel",
+        "step": 0,
+        "turn": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 3",
+      "observed": {
+        "label_a": "RECEIVING SEAT",
+        "label_b": "SENDER ANGLE",
+        "source": "Same device   /   simultaneous camera stills"
+      },
+      "passed": true
+    },
+    {
+      "case": "paired camera positions",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "view source 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "read without losing time 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume duel 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 4",
+      "observed": {
+        "end": -1,
+        "generation": 5,
+        "pending": 0,
+        "scene": "duel",
+        "step": 1,
+        "turn": 4
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 4",
+      "observed": {
+        "label_a": "UNTITLED VIEW",
+        "label_b": "R18-LABELED VIEW",
+        "source": "Rehearsal slate   /   local build label only"
+      },
+      "passed": true
+    },
+    {
+      "case": "rehearsal slate",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 5",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 5",
+      "observed": {
+        "end": -1,
+        "generation": 6,
+        "pending": 0,
+        "scene": "duel",
+        "step": 2,
+        "turn": 5
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 5",
+      "observed": {
+        "label_a": "PARTNER IN MOTION",
+        "label_b": "FROZEN PARTNER",
+        "source": "In the studio   /   Bear live and held at frame 795"
+      },
+      "passed": true
+    },
+    {
+      "case": "independent frozen partner",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "comparison released",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "independent duel",
+      "observed": {
+        "scene": "break",
+        "score": 675
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 20489,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

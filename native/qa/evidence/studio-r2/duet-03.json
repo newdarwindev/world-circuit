@@ -1,0 +1,300 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fictional material selected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two roles offered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two seats",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat refused 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong role refused 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "correct actor and line 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no early advance 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "shared mouth cue 0",
+      "observed": {
+        "frames": 32,
+        "matches": 32,
+        "peak_degrees": 4.86018673600995
+      },
+      "passed": true
+    },
+    {
+      "case": "same turn restaged",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "pause",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "pause protects exact line",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "natural end 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat cannot sign 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "exactly once 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat refused 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong role refused 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "correct actor and line 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no early advance 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "shared mouth cue 1",
+      "observed": {
+        "frames": 32,
+        "matches": 32,
+        "peak_degrees": 11.7250092339829
+      },
+      "passed": true
+    },
+    {
+      "case": "natural end 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat cannot sign 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "exactly once 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat refused 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong role refused 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "correct actor and line 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no early advance 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "natural end 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat cannot sign 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "exactly once 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat refused 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong role refused 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "correct actor and line 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no early advance 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "natural end 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other seat cannot sign 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "exactly once 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "finished four, no reward",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "reset counters",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "restore standard grouping",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 14524,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

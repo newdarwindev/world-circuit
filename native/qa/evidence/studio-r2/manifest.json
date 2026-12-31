@@ -1,0 +1,215 @@
+{
+  "scope": "Public rehearsal captures from the R2 development cycle. Runs are checkpoint-specific. No human acceptance is inferred.",
+  "entries": [
+    {
+      "file": "shift-05.json",
+      "checks": 74,
+      "kind": "rendered checks",
+      "sha256": "51ab6e31feb69be5692bdeaee440de17c86d2b72476d23dcb92cd629692fbfc7",
+      "bytes": 13645
+    },
+    {
+      "file": "inner-02.json",
+      "checks": 19,
+      "kind": "rendered checks",
+      "sha256": "c581f1510080da86bdc30dcf43177e722a4fe9242fbb9f0b48dcd5cd74e1dde9",
+      "bytes": 2590
+    },
+    {
+      "file": "nav-03.json",
+      "checks": 18,
+      "kind": "rendered checks",
+      "sha256": "808f0e23f2126b5a7921f2be8272fdff5f51afbebb40388dde62360da8362143",
+      "bytes": 2225
+    },
+    {
+      "file": "travel-02.json",
+      "checks": 12,
+      "kind": "rendered checks",
+      "sha256": "44b781fafbd78d9f699cbc0e2a9ffeb63df09102ddd9c6aa158a70068cfbe11a",
+      "bytes": 1423
+    },
+    {
+      "file": "tour-01.json",
+      "checks": 13,
+      "kind": "rendered checks",
+      "sha256": "99649a79c0841ad2d37107bf886c13d09b7b0b7fdf7830dc3314f82239bde947",
+      "bytes": 2766
+    },
+    {
+      "file": "tour-lite-02.json",
+      "checks": 11,
+      "kind": "rendered checks",
+      "sha256": "fab0589c5a9efdcae3e22c8413a65dd340d87860b70823b64f97207c725bdc75",
+      "bytes": 2342
+    },
+    {
+      "file": "shield-01.json",
+      "checks": 28,
+      "kind": "rendered checks",
+      "sha256": "02173adc2e1f4adfa1da3c23295474d4fd6834a645f740be27467881a31c641d",
+      "bytes": 2971
+    },
+    {
+      "file": "workshop-04.json",
+      "checks": 12,
+      "kind": "rendered checks",
+      "sha256": "f15adb2573e67ab693a6ed0090101277e7c5219debf565512b5f0b474487cc5f",
+      "bytes": 2659
+    },
+    {
+      "file": "sweep-05.json",
+      "checks": 123,
+      "kind": "rendered checks",
+      "sha256": "c9804ed6db392ca6e23019ad2521a1ed873428cc80e16a4b32b113b406480c9f",
+      "bytes": 28682
+    },
+    {
+      "file": "mimic-06.json",
+      "checks": 55,
+      "kind": "rendered checks",
+      "sha256": "105568a0ca32e64e5badbcd8c087787683449a397842d1d1fc856e82792f841c",
+      "bytes": 19714
+    },
+    {
+      "file": "movie-07.json",
+      "checks": 26,
+      "kind": "rendered checks",
+      "sha256": "766c26b03021ed6cfc1ee290454f2c75b6dbd3e618eeb4f40bfcc258c3059a5d",
+      "bytes": 8257
+    },
+    {
+      "file": "orient-06.json",
+      "checks": 50,
+      "kind": "rendered checks",
+      "sha256": "c459dbb9bae8e40f2d3a6f00337728a3124a772d526dc5b7dff2b9ada460e140",
+      "bytes": 9912
+    },
+    {
+      "file": "duel-03.json",
+      "checks": 25,
+      "kind": "rendered checks",
+      "sha256": "ded7ee00f28ef508329da3ce5481b698da25c7354237437b75350091b726c733",
+      "bytes": 3417
+    },
+    {
+      "file": "edit-02.json",
+      "checks": 12,
+      "kind": "rendered checks",
+      "sha256": "62400706a80454032e75420a97bce7d88e8c0bc2272ef2653c0db04869887304",
+      "bytes": 3894
+    },
+    {
+      "file": "voice-07.json",
+      "checks": 43,
+      "kind": "rendered checks",
+      "sha256": "052424e3252459719ecd2e7fd8bdfad252c7dfb159c87ec1acba024c66f01fa5",
+      "bytes": 5045
+    },
+    {
+      "file": "seats-03.json",
+      "checks": 25,
+      "kind": "rendered checks",
+      "sha256": "f67e635731d75523e5f972f8672e5fe4299b1bb00e95265a6a861fd1b07b8711",
+      "bytes": 3214
+    },
+    {
+      "file": "project-05.json",
+      "checks": 15,
+      "kind": "rendered checks",
+      "sha256": "ff39ec035721aabfe37208e1331d94eb05f8c6119f5b61eb4ca94b9b7e8bb37c",
+      "bytes": 1983
+    },
+    {
+      "file": "project-06.json",
+      "checks": 7,
+      "kind": "rendered checks",
+      "sha256": "18d90fac2ad13a70024ed0658494b292dc8ced6a9d798feb561a6764789b4b80",
+      "bytes": 1322
+    },
+    {
+      "file": "project-07.json",
+      "checks": 15,
+      "kind": "rendered checks",
+      "sha256": "50a9494a2c5b3cf3437f572a00d7be4b6bcfead156c6d3c4b0d85e4cfbcf57e8",
+      "bytes": 1867
+    },
+    {
+      "file": "fit-02.json",
+      "checks": 17,
+      "kind": "rendered checks",
+      "sha256": "4d46c354fee3e168983ce2397ea25f070dc66421cd6884c0dad496a5638b44b1",
+      "bytes": 3350
+    },
+    {
+      "file": "pocket-03.json",
+      "checks": 18,
+      "kind": "rendered checks",
+      "sha256": "4f9a77af3a773a0dfb46ab96e0a45e6ee09fb3dca3c7716b692331ad8ada1b9e",
+      "bytes": 2654
+    },
+    {
+      "file": "duet-03.json",
+      "checks": 41,
+      "kind": "rendered checks",
+      "sha256": "19d40a172a2f6b95e9387bd1df4438aed196c35c4329057efcc93992c651b799",
+      "bytes": 4456
+    },
+    {
+      "file": "cards-03.json",
+      "checks": 43,
+      "kind": "rendered checks",
+      "sha256": "2465aae80552b6a9d81730a627baba11ade2624e07e8082c5e6f3d9eee4dd50f",
+      "bytes": 9272
+    },
+    {
+      "file": "story-08.json",
+      "checks": 18,
+      "kind": "rendered checks",
+      "sha256": "4fd2e917f114dc6283661507059da0c1a548232bcaeff97537ab04b0cd7682db",
+      "bytes": 2317
+    },
+    {
+      "file": "linked-04.json",
+      "checks": 37,
+      "kind": "rendered checks",
+      "sha256": "931d4f45d7aa9837b0a581270c6a6ac74bf0e45559f30b4b6c4cb49a1b100d37",
+      "bytes": 4334
+    },
+    {
+      "file": "fleet-02.json",
+      "checks": 212,
+      "kind": "rendered Gnus checks",
+      "sha256": "e6ff0857b17e103754b9095f491301f74c91a95826d9716e6414fa4c8692fc31",
+      "bytes": 585
+    },
+    {
+      "file": "air-03.json",
+      "checks": 161,
+      "kind": "rendered relay checks",
+      "sha256": "3a71096b5a483b9b12e519ff9b194ca96ce1e0f4379de478b7840b76c6242bef",
+      "bytes": 694
+    },
+    {
+      "file": "headless.json",
+      "checks": 26,
+      "kind": "headless cases",
+      "sha256": "045da928458de9ed516050bde0737c58e892561f7e4771d5037126df7c4031a3",
+      "bytes": 6910
+    },
+    {
+      "file": "components.json",
+      "checks": 24,
+      "kind": "component cases",
+      "sha256": "3765c29d55cb8c0cc11dea2711bb20397a2adee4ab74dfa5bab8491ac4d49830",
+      "bytes": 3873
+    },
+    {
+      "file": "cut.json",
+      "checks": 480,
+      "kind": "captured images",
+      "sha256": "19bcef935733d6406ac79729f1c2eef478bdd7577def89dc55f0ce71c876c1df",
+      "bytes": 2757
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "venue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "pipeline stage",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "beat 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single delivery 0",
+      "observed": {
+        "count": 1,
+        "score": 100
+      },
+      "passed": true
+    },
+    {
+      "case": "beat 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single delivery 1",
+      "observed": {
+        "count": 2,
+        "score": 200
+      },
+      "passed": true
+    },
+    {
+      "case": "beat 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single delivery 2",
+      "observed": {
+        "count": 3,
+        "score": 300
+      },
+      "passed": true
+    },
+    {
+      "case": "beat 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single delivery 3",
+      "observed": {
+        "count": 4,
+        "score": 400
+      },
+      "passed": true
+    },
+    {
+      "case": "Hot Potato Pipeline",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Desk Raid",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "PB-01 live",
+      "observed": {
+        "problem": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "paired cameras 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed edit 0",
+      "observed": {
+        "armed": false,
+        "cue": 0,
+        "note": "F1    ·    R18    ·    Stean player",
+        "player": 165.0,
+        "problem": "",
+        "receipt_count": 6,
+        "response": 0.2,
+        "scene": "raid",
+        "source": "paper-bay-live"
+      },
+      "passed": true
+    },
+    {
+      "case": "observed original slip 0",
+      "observed": {
+        "at": 165,
+        "cue": 34,
+        "fixture": "PB-01",
+        "result": "APPLIED",
+        "revision": "R18",
+        "slip": "F1",
+        "video_frame": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "paired cameras 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed edit 1",
+      "observed": {
+        "armed": false,
+        "cue": 0,
+        "note": "F3    ·    R18    ·    Stean player",
+        "player": 315.0,
+        "problem": "",
+        "receipt_count": 6,
+        "response": 0.183333333333333,
+        "scene": "raid",
+        "source": "paper-bay-live"
+      },
+      "passed": true
+    },
+    {
+      "case": "observed original slip 1",
+      "observed": {
+        "at": 315,
+        "cue": 64,
+        "fixture": "PB-01",
+        "result": "REOPENING",
+        "revision": "R18",
+        "slip": "F3",
+        "video_frame": 7
+      },
+      "passed": true
+    },
+    {
+      "case": "paired cameras 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed edit 2",
+      "observed": {
+        "armed": false,
+        "cue": 0,
+        "note": "X1    ·    R17    ·    Stean player",
+        "player": 450.0,
+        "problem": "",
+        "receipt_count": 6,
+        "response": 0.216666666666667,
+        "scene": "raid",
+        "source": "paper-bay-live"
+      },
+      "passed": true
+    },
+    {
+      "case": "observed original slip 2",
+      "observed": {
+        "at": 450,
+        "cue": 91,
+        "fixture": "PB-01",
+        "result": "MATCH",
+        "revision": "R17",
+        "slip": "X1",
+        "video_frame": 10
+      },
+      "passed": true
+    },
+    {
+      "case": "three pairs",
+      "observed": {
+        "ledger": [
+          {
+            "at": 1400,
+            "evidence": "The review packet",
+            "step": 0,
+            "subgame": "Hot Potato Pipeline"
+          },
+          {
+            "at": 4183,
+            "evidence": "Controller check",
+            "step": 1,
+            "subgame": "Hot Potato Pipeline"
+          },
+          {
+            "at": 7633,
+            "evidence": "The display proof",
+            "step": 2,
+            "subgame": "Hot Potato Pipeline"
+          },
+          {
+            "at": 10533,
+            "evidence": "Ferry notes",
+            "step": 3,
+            "subgame": "Hot Potato Pipeline"
+          },
+          {
+            "at": 14600,
+            "evidence": "F1/R18/paper-bay-live",
+            "step": 0,
+            "subgame": "Desk Raid"
+          },
+          {
+            "at": 17700,
+            "evidence": "F3/R18/paper-bay-live",
+            "step": 1,
+            "subgame": "Desk Raid"
+          },
+          {
+            "at": 20833,
+            "evidence": "X1/R17/paper-bay-live",
+            "step": 2,
+            "subgame": "Desk Raid"
+          },
+          {
+            "at": 33183,
+            "evidence": "Order checked",
+            "step": 0,
+            "subgame": "Signal Jam"
+          },
+          {
+            "at": 40966,
+            "evidence": "Order checked",
+            "step": 1,
+            "subgame": "Signal Jam"
+          },
+          {
+            "at": 49933,
+            "evidence": "Order checked",
+            "step": 2,
+            "subgame": "Signal Jam"
+          },
+          {
+            "at": 58883,
+            "evidence": "Order checked",
+            "step": 3,
+            "subgame": "Signal Jam"
+          },
+          {
+            "at": 61866,
+            "evidence": "F3",
+            "step": 0,
+            "subgame": "Deadline Duel"
+          },
+          {
+            "at": 64199,
+            "evidence": "F1",
+            "step": 1,
+            "subgame": "Deadline Duel"
+          },
+          {
+            "at": 65283,
+            "evidence": "A1",
+            "step": 2,
+            "subgame": "Deadline Duel"
+          },
+          {
+            "at": 67533,
+            "evidence": "Camera demo 1",
+            "step": 3,
+            "subgame": "Deadline Duel"
+          },
+          {
+            "at": 70683,
+            "evidence": "Camera demo 2",
+            "step": 4,
+            "subgame": "Deadline Duel"
+          },
+          {
+            "at": 73933,
+            "evidence": "Camera demo 3",
+            "step": 5,
+            "subgame": "Deadline Duel"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "Signal Jam turn 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "physical gesture 0",
+      "observed": {
+        "error_m": 0.00141786504536867,
+        "pen": true
+      },
+      "passed": true
+    },
+    {
+      "case": "sequence witnessed 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "order hidden 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong mark restores caller",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "retry keeps the same sequence",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Signal Jam turn 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "physical gesture 1",
+      "observed": {
+        "error_m": 0.00142665242310613,
+        "pen": false
+      },
+      "passed": true
+    },
+    {
+      "case": "sequence witnessed 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "order hidden 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Signal Jam turn 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "sequence witnessed 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "order hidden 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Signal Jam turn 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "sequence witnessed 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "order hidden 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Signal Jam completed",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "view source 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "read without losing time 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume duel 0",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 3",
+      "observed": {
+        "end": -1,
+        "generation": 4,
+        "pending": 0,
+        "scene": "duel",
+        "step": 0,
+        "turn": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 3",
+      "observed": {
+        "label_a": "RECEIVING SEAT",
+        "label_b": "SENDER ANGLE",
+        "source": "Same device   /   simultaneous camera stills"
+      },
+      "passed": true
+    },
+    {
+      "case": "paired camera positions",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "view source 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "read without losing time 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume duel 4",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 4",
+      "observed": {
+        "end": -1,
+        "generation": 6,
+        "pending": 0,
+        "scene": "duel",
+        "step": 1,
+        "turn": 4
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 4",
+      "observed": {
+        "label_a": "UNTITLED VIEW",
+        "label_b": "R18-LABELED VIEW",
+        "source": "Desk Raid   /   PB-01   ·   F1   ·   R18 applied"
+      },
+      "passed": true
+    },
+    {
+      "case": "two physical displays differ",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Desk Raid still",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "duel 5",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two inserts prepared 5",
+      "observed": {
+        "end": -1,
+        "generation": 7,
+        "pending": 0,
+        "scene": "duel",
+        "step": 2,
+        "turn": 5
+      },
+      "passed": true
+    },
+    {
+      "case": "inserts 5",
+      "observed": {
+        "label_a": "PARTNER IN MOTION",
+        "label_b": "FROZEN PARTNER",
+        "source": "In the studio   /   Bear live and held at frame 4289"
+      },
+      "passed": true
+    },
+    {
+      "case": "independent frozen partner",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "comparison released",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "all four contests",
+      "observed": {
+        "awards": 18,
+        "errors": 1,
+        "events": 67,
+        "live_slips": [
+          {
+            "at": 165,
+            "cue": 34,
+            "fixture": "PB-01",
+            "result": "APPLIED",
+            "revision": "R18",
+            "slip": "F1",
+            "video_frame": 3
+          },
+          {
+            "at": 315,
+            "cue": 64,
+            "fixture": "PB-01",
+            "result": "REOPENING",
+            "revision": "R18",
+            "slip": "F3",
+            "video_frame": 7
+          },
+          {
+            "at": 450,
+            "cue": 91,
+            "fixture": "PB-01",
+            "result": "MATCH",
+            "revision": "R17",
+            "slip": "X1",
+            "video_frame": 10
+          }
+        ],
+        "passes": 9,
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "one local result",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "durable replay",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 0",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 1",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 2",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 3",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 4",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay 5",
+      "observed": {
+        "error": "",
+        "scene": "shift-end",
+        "score": 2350
+      },
+      "passed": true
+    },
+    {
+      "case": "replay never resubmits",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 82860,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

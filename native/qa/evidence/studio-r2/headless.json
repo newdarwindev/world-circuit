@@ -1,0 +1,239 @@
+{
+  "scope": "studio headless, public fixtures",
+  "cases": [
+    {
+      "name": "interview-playback",
+      "summary": "synthetic interview playback and exact-turn grouping",
+      "status": "PASS",
+      "duration_ms": 372.62,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "take-reader",
+      "summary": "synthetic ordered-take checksums and schema rejection",
+      "status": "PASS",
+      "duration_ms": 370.25,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "shift-board",
+      "summary": "headless room projection layout and simulated labels",
+      "status": "PASS",
+      "duration_ms": 465.75,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "shift-case",
+      "summary": "core Zoo Shift contest transitions and offline evidence",
+      "status": "PASS",
+      "duration_ms": 364.49,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "proposal-desk",
+      "summary": "proposal source revisions and fictional in-game receipts",
+      "status": "PASS",
+      "duration_ms": 362.38,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "cards-check",
+      "summary": "fictional printed itinerary variants and deck placement",
+      "status": "PASS",
+      "duration_ms": 368.23,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "line-cards",
+      "summary": "synthetic interview choice and layout model",
+      "status": "PASS",
+      "duration_ms": 656.26,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "interview-duet",
+      "summary": "synthetic speaker-cue, exact-turn, omission, and pagination state machine",
+      "status": "PASS",
+      "duration_ms": 353.83,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "line-acting",
+      "summary": "deterministic character line-acting response and quiet-mode checks",
+      "status": "PASS",
+      "duration_ms": 1265.05,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "ensemble-smoke",
+      "summary": "headless two-character prop, gesture, and contact smoke check",
+      "status": "PASS",
+      "duration_ms": 2650.13,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "insert-player",
+      "summary": "synthetic still, silent insert, pause, resume, and rejection paths",
+      "status": "PASS",
+      "duration_ms": 786.64,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "voice-router",
+      "summary": "typed and synthetic recognizer-intent routing, seat ownership, and confirmation expiry",
+      "status": "PASS",
+      "duration_ms": 368.22,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "voice-targets",
+      "summary": "synthetic voice target binding, station selection, and scored-action confirmation",
+      "status": "PASS",
+      "duration_ms": 366.26,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "speech-level",
+      "summary": "synthetic PCM and WAV speech-energy meter checks without playback or microphone capture",
+      "status": "PASS",
+      "duration_ms": 1146.44,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "gnus-challenge",
+      "summary": "synthetic reviewed-excerpt challenge through the local offline Gnus service",
+      "status": "PASS",
+      "duration_ms": 11562.19,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "shift-replay",
+      "summary": "deterministic Zoo Shift state-machine and durable replay reconstruction",
+      "status": "PASS",
+      "duration_ms": 453.6,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "public-relay",
+      "summary": "bounded public rehearsal packet schema, shadow replay, and slot replacement",
+      "status": "PASS",
+      "duration_ms": 373.92,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "relay-tape",
+      "summary": "late joins, ordered cuts, interrupted copies and closed takes",
+      "status": "PASS",
+      "duration_ms": 361.01,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "duel-slip",
+      "summary": "active and blocked evidence inspection through the session handler",
+      "status": "PASS",
+      "duration_ms": 356.8,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "partner-set",
+      "summary": "bounded geometry and two palette variants for each participant camera",
+      "status": "PASS",
+      "duration_ms": 357.59,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "duel-comparison",
+      "summary": "headless camera-comparison panel contract with generated in-memory textures",
+      "status": "PASS",
+      "duration_ms": 452.35,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "script-director",
+      "summary": "fictional Director Cut evidence and rehearsal state transitions",
+      "status": "PASS",
+      "duration_ms": 355.08,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "solo-partner",
+      "summary": "proposal-only assistant choices across rehearsal and Zoo Shift states",
+      "status": "PASS",
+      "duration_ms": 377.12,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "game-pads",
+      "summary": "synthetic gamepad mapping, deduplication, mode changes, and invalid-seat checks",
+      "status": "PASS",
+      "duration_ms": 371.84,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "director-lens",
+      "summary": "headless three-angle Director lens composition and pose-preservation checks",
+      "status": "PASS",
+      "duration_ms": 669.21,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "name": "panda-grip",
+      "summary": "headless Panda tablet grip, wrist alignment, and seek-idempotence measurements",
+      "status": "PASS",
+      "duration_ms": 986.8,
+      "pass_marker_seen": true,
+      "timed_out": false,
+      "exit_code": 0
+    }
+  ]
+}

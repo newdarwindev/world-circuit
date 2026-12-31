@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "tour active",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "one complete loop",
+      "observed": {
+        "accepted": {
+          "agree": 1,
+          "beads": 1,
+          "bow": 1,
+          "caption-depart": 1,
+          "close-a": 1,
+          "compare": 1,
+          "confirm": 1,
+          "continue": 3,
+          "director": 1,
+          "finish-take": 1,
+          "hand-over": 1,
+          "inner-shot": 1,
+          "inspect-log": 1,
+          "mail-question": 1,
+          "opening": 1,
+          "pass-take": 1,
+          "portrait-take": 1,
+          "quiet": 1,
+          "read-depart": 1,
+          "request": 1,
+          "shot-0": 1,
+          "show-card-a": 1,
+          "show-page": 1,
+          "show-screen": 2,
+          "signal": 1,
+          "switch-board": 1,
+          "take-cue": 1,
+          "take-next": 2,
+          "wave": 1,
+          "write": 1
+        },
+        "elapsed_ms": 25960,
+        "skips": [
+          {
+            "next": "signal",
+            "step": "desk"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "unbound journal and silent public scenes throughout",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "one literal handoff and the verified printed time",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Ganesha writes",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "missing desk skipped honestly",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "new holder receives the playing tablet",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "recorded play finishes behind the glass, outer score intact",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "back on the opening without a child",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "play takeover starts clean",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 25962,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

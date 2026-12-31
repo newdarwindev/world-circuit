@@ -8,6 +8,8 @@ A playable offline circuit of eight games with a native Godot studio, a Blender-
 
 Direct a meeting, pass a running game to a partner and check what they can see. Compare a printed departure time with a spoken claim, draw on the tablet and reconstruct a public take inside another 3D scene. The owner-local kit adds the original Paper Bay workspace and Gnus Fleet Workbench. The public game keeps private recordings and correspondence out of its assets.
 
+[Watch the filmed rehearsal](docs/images/studio-r2/Meeting-04.mp4) · [Check the candidate](docs/R2-QUALIFICATION.md) · [Download tagged source](https://github.com/newdarwindev/world-circuit/archive/refs/tags/meeting-studio-r2.zip)
+
 ## Play the browser build
 
 Open [Release/World-Circuit.html](Release/World-Circuit.html) in a local browser after cloning. No service or build step is required. The eight standalone editions are under [Release/Games](Release/Games), with the historical rollback beside the game. [Circuit Lab](Release/Circuit-Lab.html) plays back offline simulation results. The [playtest guide](Release/PLAYTEST.html) describes the controls.

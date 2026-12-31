@@ -1,0 +1,191 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "original Windowball ready",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "two players selected in original browser",
+      "observed": {
+        "mode": "classic-two"
+      },
+      "passed": true
+    },
+    {
+      "case": "real two-player match",
+      "observed": {
+        "phase": "play"
+      },
+      "passed": true
+    },
+    {
+      "case": "active 3D game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "hit the raised D-pad",
+      "observed": {
+        "ray": "{ \"surface\": \"button\", \"key\": \"up\", \"second\": false }"
+      },
+      "passed": true
+    },
+    {
+      "case": "touch moved Cat only",
+      "observed": {
+        "after": "(176.67, 210.0)",
+        "start": "(210.0, 210.0)"
+      },
+      "passed": true
+    },
+    {
+      "case": "second touch keeps the first held",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "first touch unaffected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "release outside clears all",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "dual operators",
+      "observed": {
+        "controls": 2,
+        "seats": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "simultaneous opposite motion",
+      "observed": {
+        "from": "(135.0, 210.0)",
+        "keys": [
+          "KeyS",
+          "ArrowUp"
+        ],
+        "to": "(193.33, 168.33)"
+      },
+      "passed": true
+    },
+    {
+      "case": "pad release retains keyboard",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "only Owl remains",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "third controller ignored",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "controller pauses game, not room",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "partner resumes same match",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "seat A held before disconnect",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "disconnect releases game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "replacement claims only free seat",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resume after replacement",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "replacement still controls Cat",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "new single pad uses primary",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "one-pad reconnect stays primary",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "inputs cleared on close",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 8004,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

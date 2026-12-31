@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "select Director",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "game is ready on set",
+      "observed": {
+        "mode": "director-cut",
+        "panel": "",
+        "status": "Director’s Cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "both outputs sample the original game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "physical ray reaches Play",
+      "observed": {
+        "hit": "{ \"surface\": \"deck\", \"uv\": (0.806667, 0.752777), \"second\": false }",
+        "target": "(521.8948, 437.9299)"
+      },
+      "passed": true
+    },
+    {
+      "case": "click on actor device starts real round",
+      "observed": {
+        "after": "play",
+        "before": "",
+        "focus": true
+      },
+      "passed": true
+    },
+    {
+      "case": "keyboard belongs to player",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "paused in flight and keys cleared",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "receiver inherits same running browser",
+      "observed": {
+        "handoffs": 1,
+        "owner": 1,
+        "status": "Director’s Cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "live board reaches both surfaces",
+      "observed": {
+        "status": "Director’s Cut · 3D board"
+      },
+      "passed": true
+    },
+    {
+      "case": "lens resolves board",
+      "observed": {
+        "uv": "(0.352538, 0.47484)"
+      },
+      "passed": true
+    },
+    {
+      "case": "nested pick sent at the resolved board coordinates",
+      "observed": {
+        "received": "(0.352537, 0.47484)",
+        "target": "(0.352538, 0.47484)"
+      },
+      "passed": true
+    },
+    {
+      "case": "virtual pad reaches player",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "back releases pad",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "manual hold",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "manual pause survives the return",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "resumes without a new game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "clean return",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 14143,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

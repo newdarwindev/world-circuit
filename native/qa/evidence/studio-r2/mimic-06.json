@@ -1,0 +1,852 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ready for the director",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "selected activity started",
+      "observed": {
+        "buttons": 0,
+        "note": "",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut",
+        "tick": 62.0,
+        "title": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "actual board mounted",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 0.0",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 78.0,
+        "title": "Ollo · Bow"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 0.1",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 1.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 157.0,
+        "title": "Ollo · Hop"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 0.2",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 2.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 230.0,
+        "title": "Ollo · Gasp"
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 0.0",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 0.0,
+        "progress": 0.426875,
+        "status": "Director’s Cut · 3D board",
+        "tick": 480.0,
+        "title": "Move 1 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 0.0",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.448125,
+          "status": "Director’s Cut · 3D board",
+          "tick": 482.0,
+          "title": "Move 1 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.426875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 480.0,
+          "title": "Move 1 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 0.1",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 1.0,
+        "progress": 0.425164473684211,
+        "status": "Director’s Cut · 3D board",
+        "tick": 566.0,
+        "title": "Move 2 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 0.1",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.452302631578947,
+          "status": "Director’s Cut · 3D board",
+          "tick": 568.0,
+          "title": "Move 2 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.425164473684211,
+          "status": "Director’s Cut · 3D board",
+          "tick": 566.0,
+          "title": "Move 2 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 0.2",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 2.0,
+        "progress": 0.425520833333333,
+        "status": "Director’s Cut · 3D board",
+        "tick": 657.0,
+        "title": "Move 3 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 0.2",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.442708333333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 659.0,
+          "title": "Move 3 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.425520833333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 657.0,
+          "title": "Move 3 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "phrase clear",
+      "observed": {
+        "buttons": 0,
+        "note": "Spot on +100",
+        "phase": "finish",
+        "position": 2.0,
+        "progress": 0.9984375,
+        "status": "Director’s Cut",
+        "tick": 724.0,
+        "title": "Move 3 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "original next button visible",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "start next watch",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 766.0,
+        "title": "Ollo · Bow"
+      },
+      "passed": true
+    },
+    {
+      "case": "rendering resumes in next phrase",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 1.0",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 766.0,
+        "title": "Ollo · Bow"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 1.1",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 1.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 861.0,
+        "title": "Ollo · Hop"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 1.2",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 2.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 934.0,
+        "title": "Ollo · Gasp"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 1.3",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 3.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1050.0,
+        "title": "Ollo · Grin"
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 1.0",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 0.0,
+        "progress": 0.426875,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1261.0,
+        "title": "Move 1 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 1.0",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.458125,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1264.0,
+          "title": "Move 1 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.426875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1261.0,
+          "title": "Move 1 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 1.1",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 1.0,
+        "progress": 0.438322368421053,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1348.0,
+        "title": "Move 2 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 1.1",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.466282894736842,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1350.0,
+          "title": "Move 2 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.438322368421053,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1348.0,
+          "title": "Move 2 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 1.2",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 2.0,
+        "progress": 0.425520833333333,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1438.0,
+        "title": "Move 3 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 1.2",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.442708333333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1440.0,
+          "title": "Move 3 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.425520833333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1438.0,
+          "title": "Move 3 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 1.3",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 3.0,
+        "progress": 0.4296875,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1538.0,
+        "title": "Move 4 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 1.3",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 3.0,
+          "progress": 0.45546875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1540.0,
+          "title": "Move 4 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 3.0,
+          "progress": 0.4296875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 1538.0,
+          "title": "Move 4 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "phrase clear",
+      "observed": {
+        "buttons": 0,
+        "note": "Spot on +100",
+        "phase": "finish",
+        "position": 3.0,
+        "progress": 0.98984375,
+        "status": "Director’s Cut",
+        "tick": 1582.0,
+        "title": "Move 4 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "original next button visible",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "start next watch",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1625.0,
+        "title": "Ollo · Bow"
+      },
+      "passed": true
+    },
+    {
+      "case": "rendering resumes in next phrase",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 2.0",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 0.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1625.0,
+        "title": "Ollo · Bow"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 2.1",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 1.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1720.0,
+        "title": "Ollo · Hop"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 2.2",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 2.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1793.0,
+        "title": "Ollo · Gasp"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 2.3",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 3.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1910.0,
+        "title": "Ollo · Grin"
+      },
+      "passed": true
+    },
+    {
+      "case": "watch 2.4",
+      "observed": {
+        "buttons": 0,
+        "note": "Watch only",
+        "phase": "watch",
+        "position": 4.0,
+        "progress": -1.0,
+        "status": "Director’s Cut · 3D board",
+        "tick": 1986.0,
+        "title": "Ollo · Wave"
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 2.0",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 0.0,
+        "progress": 0.426875,
+        "status": "Director’s Cut · 3D board",
+        "tick": 2216.0,
+        "title": "Move 1 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 2.0",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.46875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2220.0,
+          "title": "Move 1 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 0.0,
+          "progress": 0.426875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2216.0,
+          "title": "Move 1 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 2.1",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 1.0,
+        "progress": 0.425164473684211,
+        "status": "Director’s Cut · 3D board",
+        "tick": 2302.0,
+        "title": "Move 2 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 2.1",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.466282894736842,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2305.0,
+          "title": "Move 2 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 1.0,
+          "progress": 0.425164473684211,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2302.0,
+          "title": "Move 2 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 2.2",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 2.0,
+        "progress": 0.425520833333333,
+        "status": "Director’s Cut · 3D board",
+        "tick": 2393.0,
+        "title": "Move 3 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 2.2",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.442708333333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2395.0,
+          "title": "Move 3 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 2.0,
+          "progress": 0.425520833333333,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2393.0,
+          "title": "Move 3 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 2.3",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 3.0,
+        "progress": 0.44296875,
+        "status": "Director’s Cut · 3D board",
+        "tick": 2494.0,
+        "title": "Move 4 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 2.3",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 3.0,
+          "progress": 0.48203125,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2497.0,
+          "title": "Move 4 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 3.0,
+          "progress": 0.44296875,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2494.0,
+          "title": "Move 4 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "visible cue 2.4",
+      "observed": {
+        "buttons": 5,
+        "note": "Now!",
+        "phase": "play",
+        "position": 4.0,
+        "progress": 0.4375,
+        "status": "Director’s Cut · 3D board",
+        "tick": 2579.0,
+        "title": "Move 5 ?"
+      },
+      "passed": true
+    },
+    {
+      "case": "game acted 2.4",
+      "observed": {
+        "after": {
+          "buttons": 0,
+          "note": "Spot on +100",
+          "phase": "play",
+          "position": 4.0,
+          "progress": 0.458125,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2581.0,
+          "title": "Move 5 ?"
+        },
+        "before": {
+          "buttons": 5,
+          "note": "Now!",
+          "phase": "play",
+          "position": 4.0,
+          "progress": 0.4375,
+          "status": "Director’s Cut · 3D board",
+          "tick": 2579.0,
+          "title": "Move 5 ?"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "real source verdict",
+      "observed": {
+        "gestures": 12,
+        "round": {
+          "assisted": false,
+          "mode": "director-cut",
+          "outcome": "win",
+          "score": [
+            1200.0,
+            0.0
+          ],
+          "status": "complete"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "one reaction per scored cue",
+      "observed": {
+        "events": [
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "cheer",
+          "win"
+        ],
+        "input_count": 12
+      },
+      "passed": true
+    },
+    {
+      "case": "reaction visible without dislodging the device",
+      "observed": {
+        "grip": 0.0000346261440427043,
+        "partner_gesture": 0.794653075209434,
+        "player_smile": 0.89197513153233
+      },
+      "passed": true
+    },
+    {
+      "case": "no control after terminal frame",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fresh attempt is uncompleted",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "retry cleared the previous cast cue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "game stopped",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 50178,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

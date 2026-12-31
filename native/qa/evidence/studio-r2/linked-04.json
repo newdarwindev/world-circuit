@@ -1,0 +1,283 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fictional cue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "compact readable",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "log proof",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single survivor",
+      "observed": {
+        "frames": 78
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed voice gate",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "authorized action once",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "received physical prop",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong time rejected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "caption mismatch blocked",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "nib contact",
+      "observed": {
+        "error_mm": 0.00248702122007671,
+        "strokes": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "optional japa",
+      "observed": {
+        "points": 900
+      },
+      "passed": true
+    },
+    {
+      "case": "recipient understands",
+      "observed": {
+        "count": 1,
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "reloaded local episode",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 0",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 1",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 2",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "pinned public exercise",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "visible relay choice",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fictional thread only",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no premature desk",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Lion has it",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "article 1",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "article 2",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "article 3",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "local submission",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "local receipt",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "physical return",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fresh PB-01 on the prop",
+      "observed": {
+        "bay": true,
+        "first": 0,
+        "frames": 1,
+        "init": false,
+        "live": true,
+        "lock": false,
+        "no_mail": true
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed preview",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed accept",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed reject",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed discard",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed restore",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "old answer held",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "signed new answer",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "returned to public 3D film",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 82430,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

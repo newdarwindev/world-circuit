@@ -1,0 +1,209 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "matched initial view",
+      "observed": {
+        "mode": 2,
+        "seats": 1,
+        "serial": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "separate gamepad focus",
+      "observed": {
+        "selection": [
+          0,
+          1
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "keyboard back to A",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "first accepted only",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed preview",
+      "observed": {
+        "edits": [
+          {
+            "action": "advance_to",
+            "after": 2,
+            "before": 1,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 3,
+            "before": 2,
+            "seat": 1
+          },
+          {
+            "action": "advance_to",
+            "after": 4,
+            "before": 3,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 5,
+            "before": 4,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 6,
+            "before": 5,
+            "seat": 0
+          }
+        ],
+        "pending": {
+
+        },
+        "reason": "",
+        "revision": 2
+      },
+      "passed": true
+    },
+    {
+      "case": "B must sync",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "stale B edit never submitted",
+      "observed": {
+        "status": "Review the new revision, then choose Sync."
+      },
+      "passed": true
+    },
+    {
+      "case": "B accepted after sync",
+      "observed": {
+        "edits": [
+          {
+            "action": "advance_to",
+            "after": 2,
+            "before": 1,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 3,
+            "before": 2,
+            "seat": 1
+          },
+          {
+            "action": "advance_to",
+            "after": 4,
+            "before": 3,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 5,
+            "before": 4,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 6,
+            "before": 5,
+            "seat": 0
+          }
+        ],
+        "pending": {
+
+        },
+        "reason": "",
+        "revision": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "A now stale",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "trace returned to R17",
+      "observed": {
+        "edits": [
+          {
+            "action": "advance_to",
+            "after": 2,
+            "before": 1,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 3,
+            "before": 2,
+            "seat": 1
+          },
+          {
+            "action": "advance_to",
+            "after": 4,
+            "before": 3,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 5,
+            "before": 4,
+            "seat": 0
+          },
+          {
+            "action": "advance_to",
+            "after": 6,
+            "before": 5,
+            "seat": 0
+          }
+        ],
+        "ledger": [
+          0,
+          115,
+          150,
+          285,
+          315,
+          440
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "first R17 token is still stale",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 11701,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "inactive by default",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "moving image source",
+      "observed": {
+        "failure": "",
+        "state": "HTTP  ·  local film   /   6 frames   /   0 dropped"
+      },
+      "passed": true
+    },
+    {
+      "case": "same surface on device",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "decoded image changed",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "projected wall moved",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "cast view has physical screen",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "click on mesh held exact pixels",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "other camera advances through hold",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "image transferred while paused",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wall output",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "handheld output",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "new pixels after resume",
+      "observed": {
+        "state": "HTTP  ·  local film   /   21 frames   /   7 dropped"
+      },
+      "passed": true
+    },
+    {
+      "case": "HTTP stream",
+      "observed": {
+        "decode_us": 1011,
+        "drops": 7,
+        "reconnects": 1,
+        "seen": 34
+      },
+      "passed": true
+    },
+    {
+      "case": "stopped with ownership intact",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 8405,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "case": "Arcade wing opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "world map",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Camera Tag selected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Camera Tag frames",
+      "observed": {
+        "active": true,
+        "frames": 8,
+        "mode": "camera-tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "live physical board",
+      "observed": {
+        "model": "camera-tag",
+        "phase": "play",
+        "snapshots": 13
+      },
+      "passed": true
+    },
+    {
+      "case": "simulation advancing",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "back to stop",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "session closed",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "back to meeting",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "reopened scene browser",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no relaunch of showcase or observer on return",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "remembers stop",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "schema": "wc-travel/1"
+}

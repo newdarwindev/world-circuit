@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "genuine browser",
+      "observed": {
+        "cue": 0,
+        "revision": "R17",
+        "width": 1024
+      },
+      "passed": true
+    },
+    {
+      "case": "mid-display acknowledgment",
+      "observed": {
+        "ack": 3,
+        "request": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "scrubber inspects R18 without credit",
+      "observed": {
+        "mode": "Inspect only",
+        "trace": [
+          0,
+          115,
+          150,
+          285,
+          315,
+          440
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "cue preview",
+      "observed": {
+        "caption": "The new copy has a name of its own, R18.",
+        "request": -1,
+        "revision": "R17",
+        "second": 115,
+        "title": "Try amber on a copy"
+      },
+      "passed": true
+    },
+    {
+      "case": "cue accept",
+      "observed": {
+        "caption": "At this point the operator accepts R18.",
+        "request": -1,
+        "revision": "R18",
+        "second": 150,
+        "title": "Make amber active"
+      },
+      "passed": true
+    },
+    {
+      "case": "cue reject",
+      "observed": {
+        "caption": "The check rejects R19.",
+        "request": -1,
+        "revision": "R18",
+        "second": 285,
+        "title": "The draft fails its check"
+      },
+      "passed": true
+    },
+    {
+      "case": "cue discard",
+      "observed": {
+        "caption": "Discard R19 and leave the good copy alone.",
+        "request": -1,
+        "revision": "R18",
+        "second": 315,
+        "title": "Open Harbor again"
+      },
+      "passed": true
+    },
+    {
+      "case": "cue restore",
+      "observed": {
+        "caption": "Then the saved blue copy replaces amber.",
+        "request": -1,
+        "revision": "R17",
+        "second": 440,
+        "title": "Close in three steps"
+      },
+      "passed": true
+    },
+    {
+      "case": "revision chain",
+      "observed": {
+        "ledger": [
+          0,
+          115,
+          150,
+          285,
+          315,
+          440
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "workspace into live studio",
+      "observed": {
+        "active": "world-circuit/free-studio",
+        "frames": 1,
+        "status": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "returned",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 15149,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

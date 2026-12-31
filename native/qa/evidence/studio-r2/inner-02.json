@@ -1,0 +1,149 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no implicit inbox fallback",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "included take opened",
+      "observed": {
+        "message": "Choose a public take under five minutes. Signal Jam is included.",
+        "screen": "Playing"
+      },
+      "passed": true
+    },
+    {
+      "case": "one nested 3D room only",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wall and tablet sample the inner camera",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "inner camera rendered animation",
+      "observed": {
+        "scene": "reveal",
+        "size": 2880,
+        "tick": 58
+      },
+      "passed": true
+    },
+    {
+      "case": "freeze without stopping the outer room",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "recompose a held inner shot",
+      "observed": {
+        "camera_delta": 3.13961911201477
+      },
+      "passed": true
+    },
+    {
+      "case": "outer handoff independent",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "recorded handoff in flight",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "recorded answer and natural end",
+      "observed": {
+        "owner": 0,
+        "scene": "reveal",
+        "score": 125,
+        "tick": 639,
+        "turn": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "no score or session leak",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "restart affects only the film",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "staged public copies",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "film-saved loads validated copy",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "film-saved preserves original serial",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "film-inbox loads validated copy",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "film-inbox preserves original serial",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "no remaining replay stage",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 21250,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

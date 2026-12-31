@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "browser loaded",
+      "observed": {
+        "documentHeight": 932.0,
+        "focused": "",
+        "height": 932.0,
+        "top": 0.0,
+        "width": 1702.0
+      },
+      "passed": true
+    },
+    {
+      "case": "complete original page",
+      "observed": {
+        "documentHeight": 932.0,
+        "focused": "",
+        "height": 932.0,
+        "top": 0.0,
+        "width": 1702.0
+      },
+      "passed": true
+    },
+    {
+      "case": "margin cannot scroll",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "original inside iframe started",
+      "observed": {
+        "geometry": {
+          "documentHeight": 932.0,
+          "focused": "primary",
+          "height": 932.0,
+          "top": 0.0,
+          "width": 1702.0
+        },
+        "mode": "Playing"
+      },
+      "passed": true
+    },
+    {
+      "case": "space paused the player",
+      "observed": {
+        "mode": "Paused"
+      },
+      "passed": true
+    },
+    {
+      "case": "arrow advanced a cue",
+      "observed": {
+        "at": 5
+      },
+      "passed": true
+    },
+    {
+      "case": "F2 released input",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "reading view expanded",
+      "observed": {
+        "documentHeight": 687.0,
+        "focused": "primary",
+        "height": 465.0,
+        "top": 0.0,
+        "width": 1008.0
+      },
+      "passed": true
+    },
+    {
+      "case": "wheel reaches original controls",
+      "observed": {
+        "documentHeight": 687.0,
+        "focused": "primary",
+        "height": 465.0,
+        "top": 222.0,
+        "width": 1008.0
+      },
+      "passed": true
+    },
+    {
+      "case": "scroll up",
+      "observed": {
+        "documentHeight": 687.0,
+        "focused": "primary",
+        "height": 465.0,
+        "top": 0.0,
+        "width": 1008.0
+      },
+      "passed": true
+    },
+    {
+      "case": "compact single-finger scroll",
+      "observed": {
+        "documentHeight": 687.0,
+        "focused": "primary",
+        "height": 465.0,
+        "top": 222.0,
+        "width": 1008.0
+      },
+      "passed": true
+    },
+    {
+      "case": "readable source scale",
+      "observed": {
+        "rect": "[P: (17.32852, 93.25359), S: (445.343, 596.7852)]",
+        "source": "[P: (0.007812, 0.175347), S: (0.338867, 0.807292)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "horizontal pan keeps scroll and revision",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fitted page restored",
+      "observed": {
+        "documentHeight": 932.0,
+        "focused": "primary",
+        "height": 932.0,
+        "top": 0.0,
+        "width": 1702.0
+      },
+      "passed": true
+    },
+    {
+      "case": "compact tap reaches primary",
+      "observed": {
+        "documentHeight": 932.0,
+        "focused": "primary",
+        "height": 932.0,
+        "top": 0.0,
+        "width": 1702.0
+      },
+      "passed": true
+    },
+    {
+      "case": "desk focus cleared",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 5623,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

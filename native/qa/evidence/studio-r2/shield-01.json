@@ -1,0 +1,205 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fictional opening only",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "pause hides the stage",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "only resume or leave",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 4194306",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 4194305",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 4194332",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 4194343",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 86",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 67",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 87",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 80",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "ignored shortcut 49",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused menu",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused back",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused settings",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused lens",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused voice",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused camera",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused relay-go",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused demo",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused workspace",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused take-next",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused confirm-voice",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "refused pause",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "blocked delayed voice and queued exits",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "explicit resume",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "explicit exit",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 16732,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

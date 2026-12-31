@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "camera tag selected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "startup hub ignored",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "projected Pause reached original game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "studio adopts original Pause",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "one studio Play resumes",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "studio Pause reached game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "in-game Resume releases studio",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "sources creates an automatic hold only",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Hold frame keeps the game paused after leaving Sources",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Play on Sources returns to the same live game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wall active and deck unpatched",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wall lens accepts picks",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "Back to hub returns to Studio Sources",
+      "observed": {
+        "mode": "",
+        "panel": "screen-room"
+      },
+      "passed": true
+    },
+    {
+      "case": "prior controls and stream gone",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "startup hold acknowledged on selected game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "new title resumes",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "clean return to cameras",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 7237,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

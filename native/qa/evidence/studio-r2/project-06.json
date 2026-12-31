@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "inactive by default",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "real room payload",
+      "observed": {
+        "bytes": 234.0,
+        "message": "Hermes room state passed the pinned offline Conduit LKL/GX handoff checks."
+      },
+      "passed": true
+    },
+    {
+      "case": "Wasm checked projected surface",
+      "observed": {
+        "monitor": {
+          "height": 576.0,
+          "surfaceId": 3.0,
+          "width": 1024.0
+        },
+        "window": [
+          1440,
+          900
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "source checked and staged",
+      "observed": {
+        "msg": "Staged Director’s Cut · P02 for fictional review.",
+        "sources": "all 8 source revisions match"
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong mode produces no observation",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "receipt from live room only",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 3754,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

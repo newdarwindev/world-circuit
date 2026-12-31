@@ -1,5 +1,7 @@
 # Meeting Studio R2
 
+[Watch the silent 24-second rehearsal](images/studio-r2/Meeting-04.mp4) · [Transcript and cues](images/studio-r2/Meeting-04.vtt) · [Verification report](R2-QUALIFICATION.md)
+
 Start with **Meeting 04**. Lion remembers two colors on the board. Eagle says he approved amber. Your first job is to find out how much the turn log can prove.
 
 ## Open the studio
@@ -19,12 +21,26 @@ The fictional interview, board review and Zoo Shift rehearsal need no microphone
 1. Choose **Cue Lion**, then **Next turn** for Eagle’s reply. **Find the log** opens the review. You can also jump there with **Scenes → Director’s Cut**.
 2. Choose **Join the call → Ask Eagle → Close turn 1 → Inspect turn log**. The log confirms the amber choice. Two later views leave the action count unknown. Choose **Submit the question**, then **Continue rehearsal**.
 3. **Open two feeds**. Once both pictures appear, choose **Close A**. Watch Eagle move before choosing **B kept moving**. Use **Show screen → Pass the Deck → Wave back**. Let each gesture finish.
-4. Choose **Compare A and B → Frame the labeled copy → Show printout**. Check the departure row, choose **Read 18:40 aloud**, then select the matching caption and **Keep the verified fact**.
+4. Choose **Compare A and B → Zoom print**. The same two times appear on both cards. Only B labels the rows. Choose **Fit cards → Frame the labeled copy → Show printout**. Check the departure row, choose **Read 18:40 aloud**, then select the matching caption and **Keep the verified fact**.
 5. Choose **Write on iPad → Show iPad**, then **Count beads** or **Continue quietly**. **Bow together** finishes the take. Revisit it under **Scenes → Screening room → Play last take**.
 
 ![Ganesha draws an arrow beside the letter A on the tablet. A smaller live view shows the same strokes from the receiver’s seat.](images/studio-r2/ink.jpg)
 
 *Field notes. Watch the stylus in the main view and check what Eagle can see in the recipient view.*
+
+![The printed times align side by side. Card B identifies boarding and departure.](images/studio-r2/cards.jpg)
+
+## Follow the second call
+
+After the bow, the owner kit offers **Next · Gnus relay**. The new thread is a different sailing. Remember the departure in the second message. Open all three messages through **Open next**, confirm locally and return the tablet. This chapter needs the local Workbench and original Paper Bay player. It never sends mail.
+
+1. Choose **Check Paper Bay**. The reader closes before the workspace opens.
+2. Choose **Preview → Accept R18 → Check R19 → Discard draft → Restore R17**. Wait for each change and the character’s response. If you skipped a step in the full workspace, choose **Restart review**.
+3. Identify the departure for this report. The original card and the new boarding time are both wrong. After the cast shares the corrected view, choose **Show Signal Jam**. The outer studio and the performance on the tablet have separate scores.
+
+![Eagle presents the restored Paper Bay view while Lion watches.](images/studio-r2/mail-return.jpg)
+
+Use **Scenes → Watch a shift** for a silent two-minute tour. It uses an independent journal. Choosing an activity leaves the tour and starts a new playable session. The tour skips an unavailable workspace and continues with the built-in 3D performance.
 
 ## Share the controls
 

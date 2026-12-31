@@ -1,0 +1,443 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "meeting room ready",
+      "observed": {
+        "running": true
+      },
+      "passed": true
+    },
+    {
+      "case": "Windowball selected",
+      "observed": {
+        "mode": "windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "Windowball source started",
+      "observed": {
+        "status": "Starting Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "original Windowball ready",
+      "observed": {
+        "pid": 3305460,
+        "status": "Windowball",
+        "tick": 5.0
+      },
+      "passed": true
+    },
+    {
+      "case": "open live game lens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "actual glass click and Space start Windowball",
+      "observed": {
+        "phase": "play",
+        "pid": 3305460
+      },
+      "passed": true
+    },
+    {
+      "case": "rendered viewport and HUD resize to (390, 844)",
+      "observed": {
+        "hud": "(390.0, 844.0)",
+        "texture": "(390.0, 844.0)",
+        "window": "(390, 844)"
+      },
+      "passed": true
+    },
+    {
+      "case": "rotation preserves the open lens",
+      "observed": {
+        "glass": "[P: (12.67148, 203.7365), S: (364.657, 218.7942)]",
+        "label": "Reduce"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait can close the existing lens",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait orientation keeps the same game",
+      "observed": {
+        "mobile": true,
+        "pid": 3305460,
+        "status": "Windowball",
+        "viewport": "(390, 844)"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 8,
+        "viewport": "(390, 844)"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait offers Enlarge",
+      "observed": {
+        "label": "Enlarge",
+        "magnify": false
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait Enlarge target exists",
+      "observed": {
+        "glass": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait Enlarge target is at least 40 pixels",
+      "observed": {
+        "rect": "[P: (12.0, 740.0), S: (179.5, 44.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "touch Enlarge is delivered once",
+      "observed": {
+        "magnify": true,
+        "writes_delta": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "Reduce state is offered",
+      "observed": {
+        "label": "Reduce"
+      },
+      "passed": true
+    },
+    {
+      "case": "enlarged portrait controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 9,
+        "viewport": "(390, 844)"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait zoom opens by touch",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "close-up shows native pixels without stretching",
+      "observed": {
+        "crop": "[P: (0.348333, 0.158333), S: (0.303333, 0.683333)]",
+        "glass": "[P: (13.0, 67.0), S: (364.0, 492.0)]",
+        "texture": "(1200.0, 720.0)"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait close-up controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 13,
+        "viewport": "(390, 844)"
+      },
+      "passed": true
+    },
+    {
+      "case": "pan reaches bottom-left rules without sending game input",
+      "observed": {
+        "crop": "[P: (0.0, 0.316667), S: (0.303333, 0.683333)]",
+        "writes_delta": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "panned touch reaches the original X and Y and releases",
+      "observed": {
+        "actual": "(0.224467, 0.5695)",
+        "expected": "(0.224467, 0.5695)",
+        "screen": "(282.36, 249.04)",
+        "writes_delta": 2
+      },
+      "passed": true
+    },
+    {
+      "case": "pan reverses on both axes",
+      "observed": {
+        "from": "[P: (0.0, 0.316667), S: (0.303333, 0.683333)]",
+        "to": "[P: (0.2425, 0.0), S: (0.303333, 0.683333)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "Fit restores the whole game without sending another input",
+      "observed": {
+        "crop": "[P: (0.0, 0.0), S: (1.0, 1.0)]",
+        "glass": "[P: (12.67148, 203.7365), S: (364.657, 218.7942)]",
+        "writes_delta": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "touch Reduce closes lens once",
+      "observed": {
+        "game_write_delta": 0,
+        "magnify": false
+      },
+      "passed": true
+    },
+    {
+      "case": "lens touches never write game actions",
+      "observed": {
+        "after": 7,
+        "before": 7
+      },
+      "passed": true
+    },
+    {
+      "case": "live key is held before pause",
+      "observed": {
+        "down": [
+          "ArrowRight"
+        ],
+        "focused": true
+      },
+      "passed": true
+    },
+    {
+      "case": "touch Pause control is reachable",
+      "observed": {
+        "targets": 9
+      },
+      "passed": true
+    },
+    {
+      "case": "pause sends one key release and one pause",
+      "observed": {
+        "down": [],
+        "manual_hold": true,
+        "paused": true,
+        "writes_delta": 2
+      },
+      "passed": true
+    },
+    {
+      "case": "held game rejects new input",
+      "observed": {
+        "status": "Paused",
+        "writes_after": 12,
+        "writes_before": 12
+      },
+      "passed": true
+    },
+    {
+      "case": "one touch resumes the same game",
+      "observed": {
+        "pid": 3305460,
+        "resumed": true,
+        "status": "Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "portrait can return to the studio after resume",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "rendered viewport and HUD resize to (844, 390)",
+      "observed": {
+        "hud": "(844.0, 390.0)",
+        "texture": "(844.0, 390.0)",
+        "window": "(844, 390)"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape orientation keeps the same game",
+      "observed": {
+        "mobile": false,
+        "pid": 3305460,
+        "viewport": "(844, 390)"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 11,
+        "viewport": "(844, 390)"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape exposes its Enlarge control",
+      "observed": {
+        "glass": "[P: (0.0, 0.0), S: (0.0, 0.0)]",
+        "label": "Enlarge"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape touch enlarges the game",
+      "observed": {
+        "glass": "[P: (160.3333, 8.0), S: (523.3333, 314.0)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "enlarged landscape controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 11,
+        "viewport": "(844, 390)"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape gives the game more space",
+      "observed": {
+        "landscape": "[P: (160.3333, 8.0), S: (523.3333, 314.0)]",
+        "portrait": "[P: (12.67148, 203.7365), S: (364.657, 218.7942)]"
+      },
+      "passed": true
+    },
+    {
+      "case": "landscape touch reduces the game",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "rendered viewport and HUD resize to (1440, 900)",
+      "observed": {
+        "hud": "(1440.0, 900.0)",
+        "texture": "(1440.0, 900.0)",
+        "window": "(1440, 900)"
+      },
+      "passed": true
+    },
+    {
+      "case": "return to wide keeps one live game",
+      "observed": {
+        "pid": 3305460,
+        "status": "Windowball",
+        "viewport": "(1440, 900)"
+      },
+      "passed": true
+    },
+    {
+      "case": "restored wide controls are bounded and touch-sized",
+      "observed": {
+        "duplicates": [],
+        "invalid": [],
+        "missing": [],
+        "overlaps": [],
+        "targets": 12,
+        "viewport": "(1440, 900)"
+      },
+      "passed": true
+    },
+    {
+      "case": "restore the game lens and keyboard focus",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "board switch starts with a held key",
+      "observed": {
+        "down": [
+          "ArrowRight"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "select native 3D board",
+      "observed": {
+        "wanted": true
+      },
+      "passed": true
+    },
+    {
+      "case": "3D board is the actual device texture and releases input",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "down": [],
+        "pid": 3305460
+      },
+      "passed": true
+    },
+    {
+      "case": "return to original board without restart",
+      "observed": {
+        "active": true,
+        "pid": 3305460
+      },
+      "passed": true
+    },
+    {
+      "case": "stop leaves no child process or held input",
+      "observed": {
+        "active": false,
+        "down": {
+
+        },
+        "pid": -1,
+        "tabletop": false,
+        "writes_at_start": 5
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 9368,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

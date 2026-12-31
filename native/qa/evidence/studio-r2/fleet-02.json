@@ -1,0 +1,27 @@
+{
+  "captures": [
+    "fleet-1-pass.png",
+    "fleet-1-article-1.png",
+    "fleet-1-receipt.png",
+    "fleet-1-returned.png",
+    "fleet-2-pass.png",
+    "fleet-2-article-1.png",
+    "fleet-2-article-2.png",
+    "fleet-2-article-3.png",
+    "fleet-2-receipt.png",
+    "fleet-2-returned.png",
+    "fleet-3-pass.png",
+    "fleet-3-article-1.png",
+    "fleet-3-receipt.png",
+    "fleet-3-returned.png"
+  ],
+  "checks": 212,
+  "completed": 3,
+  "failure": "",
+  "handovers": 6,
+  "local_receipts": 3,
+  "opened": 5,
+  "rendered": true,
+  "schema": "wc-fleet-stage/1",
+  "status": "PASS"
+}

@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "fictional cue",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "compact readable",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "log proof",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "single survivor",
+      "observed": {
+        "frames": 79
+      },
+      "passed": true
+    },
+    {
+      "case": "confirmed voice gate",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "authorized action once",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "received physical prop",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong time rejected",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "caption mismatch blocked",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "nib contact",
+      "observed": {
+        "error_mm": 0.00248702122007671,
+        "strokes": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "optional japa",
+      "observed": {
+        "points": 900
+      },
+      "passed": true
+    },
+    {
+      "case": "recipient understands",
+      "observed": {
+        "count": 1,
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "reloaded local episode",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 0",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 1",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "rebuild 2",
+      "observed": {
+        "error": "",
+        "points": 1000,
+        "scene": "result"
+      },
+      "passed": true
+    },
+    {
+      "case": "carry into Zoo Shift",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 46284,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

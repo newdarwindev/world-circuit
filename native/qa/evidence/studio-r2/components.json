@@ -1,0 +1,208 @@
+{
+  "schema": "wc-studio-components-r2/1",
+  "status": "PASS",
+  "counts": {
+    "PASS": 24,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "flags": [
+    "--headless",
+    "--audio-driver",
+    "Dummy"
+  ],
+  "cases": [
+    {
+      "case": "arcade_acting",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.78
+    },
+    {
+      "case": "solo_decisions",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.45
+    },
+    {
+      "case": "partner_room",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 1.85
+    },
+    {
+      "case": "demo_takeover",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 1.34
+    },
+    {
+      "case": "demo_takeover-cli",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 1.34
+    },
+    {
+      "case": "workspace_lifecycle",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.37
+    },
+    {
+      "case": "ledger_restore",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.75
+    },
+    {
+      "case": "shift_replay",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.46
+    },
+    {
+      "case": "ink_registration",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 1.33
+    },
+    {
+      "case": "bead_motion",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 2.83
+    },
+    {
+      "case": "screen_take",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 1.06
+    },
+    {
+      "case": "cue_guard",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.35
+    },
+    {
+      "case": "picture_queue",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.55
+    },
+    {
+      "case": "tiger_grip",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 11.23
+    },
+    {
+      "case": "workstation_recovery",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 9.06
+    },
+    {
+      "case": "gnus_challenge",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 180,
+      "elapsed_s": 12.34
+    },
+    {
+      "case": "fleet_stage",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 180,
+      "elapsed_s": 33.44
+    },
+    {
+      "case": "director_lens",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.67
+    },
+    {
+      "case": "game_pads",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.35
+    },
+    {
+      "case": "scribe_qa",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 0.66
+    },
+    {
+      "case": "pocket_circuit",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 4.65
+    },
+    {
+      "case": "arcade_decode",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 10.28
+    },
+    {
+      "case": "bead_motion-low",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 2.56
+    },
+    {
+      "case": "tiger_grip-low",
+      "status": "PASS",
+      "errors": [],
+      "exit": 0,
+      "timeout_s": 90,
+      "elapsed_s": 4.39
+    }
+  ]
+}

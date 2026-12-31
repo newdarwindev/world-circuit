@@ -1,0 +1,1279 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "meeting room ready",
+      "observed": {
+        "running": true
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade source selected",
+      "observed": {
+        "selected": "portal-arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade arcade source started",
+      "observed": {
+        "status": "Starting Portal Arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade original live frame",
+      "observed": {
+        "board_version": 1.0,
+        "items": 11,
+        "mode": "portal-arcade",
+        "offline": true,
+        "phase": "ready",
+        "requested_mode": "portal-arcade",
+        "round": {
+          "assisted": null,
+          "mode": "portal-arcade",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 11.0
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 11,
+        "mode": "portal-arcade",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "portal-arcade",
+        "round": {
+          "assisted": null,
+          "mode": "portal-arcade",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 36.0
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 29,
+        "pixels_changed": true,
+        "tick": 36.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 178,
+          "luminance_span": 0.903637651354074,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "portal-arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 256,
+        "luminance_span": 0.980900391936302,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade projected board retains observed evidence",
+      "observed": {
+        "items": 11,
+        "mode": "portal-arcade",
+        "phase": "play",
+        "tick": 36.0
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade source returns to original arcade",
+      "observed": {
+        "status": "Portal Arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Portal Arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "portal-arcade no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift source selected",
+      "observed": {
+        "selected": "zoo-shift"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift arcade source started",
+      "observed": {
+        "status": "Starting Zoo Shift"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift original live frame",
+      "observed": {
+        "board_version": 0,
+        "items": 0,
+        "mode": "zoo-shift",
+        "offline": true,
+        "phase": "",
+        "requested_mode": "zoo-shift",
+        "round": {
+          "assisted": null,
+          "mode": "zoo-shift",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 24.0
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 10,
+        "mode": "zoo-shift",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "zoo-shift",
+        "round": {
+          "assisted": null,
+          "mode": "zoo-shift",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 61.0
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 28,
+        "pixels_changed": true,
+        "tick": 61.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 156,
+          "luminance_span": 0.921474535018206,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "zoo-shift"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 264,
+        "luminance_span": 0.791502021253109,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift projected board retains observed evidence",
+      "observed": {
+        "items": 10,
+        "mode": "zoo-shift",
+        "phase": "play",
+        "tick": 61.0
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift source returns to original arcade",
+      "observed": {
+        "status": "Zoo Shift"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Zoo Shift"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "zoo-shift no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation source selected",
+      "observed": {
+        "selected": "game-mutation"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation arcade source started",
+      "observed": {
+        "status": "Starting Game Mutation"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation original live frame",
+      "observed": {
+        "board_version": 1.0,
+        "items": 16,
+        "mode": "game-mutation",
+        "offline": true,
+        "phase": "ready",
+        "requested_mode": "game-mutation",
+        "round": {
+          "assisted": null,
+          "mode": "game-mutation",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 24.0
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 16,
+        "mode": "game-mutation",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "game-mutation",
+        "round": {
+          "assisted": null,
+          "mode": "game-mutation",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 34.0
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 29,
+        "pixels_changed": true,
+        "tick": 34.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 145,
+          "luminance_span": 0.914076864719391,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "game-mutation"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 270,
+        "luminance_span": 0.959007054567337,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation projected board retains observed evidence",
+      "observed": {
+        "items": 16,
+        "mode": "game-mutation",
+        "phase": "play",
+        "tick": 34.0
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation source returns to original arcade",
+      "observed": {
+        "status": "Game Mutation"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Game Mutation"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "game-mutation no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag source selected",
+      "observed": {
+        "selected": "camera-tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag arcade source started",
+      "observed": {
+        "status": "Starting Camera Tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag original live frame",
+      "observed": {
+        "board_version": 0,
+        "items": 0,
+        "mode": "camera-tag",
+        "offline": true,
+        "phase": "",
+        "requested_mode": "camera-tag",
+        "round": {
+          "assisted": null,
+          "mode": "camera-tag",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 13.0
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 37,
+        "mode": "camera-tag",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "camera-tag",
+        "round": {
+          "assisted": null,
+          "mode": "camera-tag",
+          "outcome": null,
+          "phaseSource": "game-ui",
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 277.0
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 21,
+        "pixels_changed": true,
+        "tick": 277.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 132,
+          "luminance_span": 0.932724677026272,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "camera-tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 269,
+        "luminance_span": 0.951410977169871,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag projected board retains observed evidence",
+      "observed": {
+        "items": 37,
+        "mode": "camera-tag",
+        "phase": "play",
+        "tick": 277.0
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag source returns to original arcade",
+      "observed": {
+        "status": "Camera Tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Camera Tag"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "camera-tag no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy source selected",
+      "observed": {
+        "selected": "world-anarchy"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy arcade source started",
+      "observed": {
+        "status": "Starting Floor Is Lava"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy original live frame",
+      "observed": {
+        "board_version": 1.0,
+        "items": 12,
+        "mode": "world-anarchy",
+        "offline": true,
+        "phase": "ready",
+        "requested_mode": "world-anarchy",
+        "round": {
+          "assisted": null,
+          "mode": "world-anarchy",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 14.0
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 12,
+        "mode": "world-anarchy",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "world-anarchy",
+        "round": {
+          "assisted": null,
+          "mode": "world-anarchy",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 35.0
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 22,
+        "pixels_changed": true,
+        "tick": 35.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 169,
+          "luminance_span": 0.923681613057852,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "world-anarchy"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 229,
+        "luminance_span": 0.888254884630442,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy projected board retains observed evidence",
+      "observed": {
+        "items": 12,
+        "mode": "world-anarchy",
+        "phase": "play",
+        "tick": 35.0
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy source returns to original arcade",
+      "observed": {
+        "status": "Floor Is Lava"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Floor Is Lava"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "world-anarchy no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball source selected",
+      "observed": {
+        "selected": "windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball arcade source started",
+      "observed": {
+        "status": "Starting Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball original live frame",
+      "observed": {
+        "board_version": 1.0,
+        "items": 10,
+        "mode": "windowball",
+        "offline": true,
+        "phase": "ready",
+        "requested_mode": "windowball",
+        "round": {
+          "assisted": null,
+          "mode": "windowball",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 13.0
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 10,
+        "mode": "windowball",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "windowball",
+        "round": {
+          "assisted": null,
+          "mode": "windowball",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 36.0
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 21,
+        "pixels_changed": true,
+        "tick": 36.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 151,
+          "luminance_span": 0.93379919603467,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 284,
+        "luminance_span": 0.893657252192497,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball projected board retains observed evidence",
+      "observed": {
+        "items": 10,
+        "mode": "windowball",
+        "phase": "play",
+        "tick": 36.0
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball source returns to original arcade",
+      "observed": {
+        "status": "Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break source selected",
+      "observed": {
+        "selected": "perspective-break"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break arcade source started",
+      "observed": {
+        "status": "Starting Perspective Break"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break original live frame",
+      "observed": {
+        "board_version": 0,
+        "items": 0,
+        "mode": "perspective-break",
+        "offline": true,
+        "phase": "",
+        "requested_mode": "perspective-break",
+        "round": {
+          "assisted": null,
+          "mode": "perspective-break",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 23.0
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 5,
+        "mode": "perspective-break",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "perspective-break",
+        "round": {
+          "assisted": null,
+          "mode": "perspective-break",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 33.0
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 28,
+        "pixels_changed": true,
+        "tick": 33.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 167,
+          "luminance_span": 0.896414935588837,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "perspective-break"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 233,
+        "luminance_span": 0.893430605530739,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break projected board retains observed evidence",
+      "observed": {
+        "items": 5,
+        "mode": "perspective-break",
+        "phase": "play",
+        "tick": 33.0
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break source returns to original arcade",
+      "observed": {
+        "status": "Perspective Break"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Perspective Break"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "perspective-break no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut projection desk opened",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut source selected",
+      "observed": {
+        "selected": "director-cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut arcade source started",
+      "observed": {
+        "status": "Starting Director’s Cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut original live frame",
+      "observed": {
+        "board_version": 0,
+        "items": 0,
+        "mode": "director-cut",
+        "offline": true,
+        "phase": "",
+        "requested_mode": "director-cut",
+        "round": {
+          "assisted": null,
+          "mode": "director-cut",
+          "outcome": null,
+          "score": null,
+          "status": "ready"
+        },
+        "tick": 23.0
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut hand-held lens opens",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut observed substantive live state",
+      "observed": {
+        "board_version": 1.0,
+        "items": 7,
+        "mode": "director-cut",
+        "offline": true,
+        "phase": "play",
+        "requested_mode": "director-cut",
+        "round": {
+          "assisted": null,
+          "mode": "director-cut",
+          "outcome": null,
+          "score": null,
+          "status": "playing"
+        },
+        "tick": 126.0
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut live screenshot visible and advanced",
+      "observed": {
+        "idle_tick": 28,
+        "pixels_changed": true,
+        "tick": 126.0,
+        "visual": {
+          "available": true,
+          "distinct_samples": 156,
+          "luminance_span": 0.897505104541779,
+          "size": [
+            1200,
+            720
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut native source selected",
+      "observed": {
+        "source": "arcade"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut actual native tabletop projected",
+      "observed": {
+        "active": true,
+        "device_matches": true,
+        "view_mode": "director-cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut native projection contains rendered detail",
+      "observed": {
+        "available": true,
+        "distinct_samples": 268,
+        "luminance_span": 0.935197696089745,
+        "size": [
+          1600,
+          960
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut projected board retains observed evidence",
+      "observed": {
+        "items": 7,
+        "mode": "director-cut",
+        "phase": "play",
+        "tick": 126.0
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut source returns to original arcade",
+      "observed": {
+        "status": "Director’s Cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut original texture restored",
+      "observed": {
+        "device_matches": true,
+        "status": "Director’s Cut"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut source stopped cleanly",
+      "observed": {
+        "status": "Stopped"
+      },
+      "passed": true
+    },
+    {
+      "case": "director-cut no live process remains",
+      "observed": {
+        "active": false,
+        "pid": -1,
+        "tabletop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "all eight modes exercised",
+      "observed": {
+
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 39869,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "forward_plus",
+  "schema": "wc-studio-checks/1"
+}

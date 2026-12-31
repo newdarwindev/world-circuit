@@ -1,0 +1,155 @@
+{
+  "audio": false,
+  "count": 480,
+  "failure": "",
+  "first": 0,
+  "fps": 20,
+  "handoffs": 1,
+  "ink_contact_frames": 99,
+  "low_detail": false,
+  "pattern": "%05d.jpg",
+  "peak_nib_error_mm": 0.010153979928873,
+  "pen_lifts": 4,
+  "quality": 0.96,
+  "schema": "wc-meeting-reel/1",
+  "seconds": 24.0,
+  "shots": [
+    {
+      "action": "",
+      "cast": [
+        "lion",
+        "eagle"
+      ],
+      "count": 42,
+      "first": 0,
+      "owner": 0,
+      "scene": "witness",
+      "title": "On air"
+    },
+    {
+      "action": "show-screen",
+      "cast": [
+        "lion",
+        "eagle"
+      ],
+      "count": 36,
+      "first": 42,
+      "owner": 0,
+      "scene": "first-look",
+      "title": "Eagle on the deck"
+    },
+    {
+      "action": "hand-over",
+      "cast": [
+        "lion",
+        "eagle"
+      ],
+      "count": 48,
+      "first": 78,
+      "owner": 0,
+      "scene": "pass",
+      "title": "Lion passes the deck"
+    },
+    {
+      "action": "wave",
+      "cast": [
+        "lion",
+        "eagle"
+      ],
+      "count": 26,
+      "first": 126,
+      "owner": 1,
+      "scene": "read-back",
+      "title": "Eagle receives"
+    },
+    {
+      "action": "show-page",
+      "cast": [
+        "lion",
+        "eagle"
+      ],
+      "count": 40,
+      "first": 152,
+      "owner": 1,
+      "scene": "paper",
+      "title": "Ferry 7 departure"
+    },
+    {
+      "action": "write",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 30,
+      "first": 192,
+      "owner": 0,
+      "scene": "notes",
+      "title": "Ganesha takes the minutes"
+    },
+    {
+      "action": "write",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 89,
+      "first": 222,
+      "owner": 0,
+      "scene": "notes",
+      "title": "Drawing the handoff"
+    },
+    {
+      "action": "show-screen",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 36,
+      "first": 311,
+      "owner": 0,
+      "scene": "notes-show",
+      "title": "The finished note"
+    },
+    {
+      "action": "beads",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 35,
+      "first": 347,
+      "owner": 0,
+      "scene": "prayer",
+      "title": "Quiet moment"
+    },
+    {
+      "action": "beads",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 64,
+      "first": 382,
+      "owner": 0,
+      "scene": "prayer",
+      "title": "Japa"
+    },
+    {
+      "action": "bow",
+      "cast": [
+        "ganesha",
+        "eagle"
+      ],
+      "count": 34,
+      "first": 446,
+      "owner": 0,
+      "scene": "last",
+      "title": "Closing bow"
+    }
+  ],
+  "size": [
+    1152,
+    720
+  ],
+  "source": "Director’s Cut / fictional offline rehearsal"
+}
