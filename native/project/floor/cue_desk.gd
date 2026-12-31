@@ -44,6 +44,9 @@ func _clear(room) -> void:
 	until=0
 	router.clear_category()
 
+func _unfinished() -> bool:
+	return not pending.is_empty() or not waiting.is_empty() or category!="" or awaiting_station or typed!=""
+
 func _set_scope(room,now:int) -> void:
 	var s=room.s
 	var seat=room.seat
@@ -51,21 +54,24 @@ func _set_scope(room,now:int) -> void:
 	var at_desk:bool=room.route()=="stean"
 	var station:String="deck" if at_desk else ("screen-a" if who==0 else "screen-b")
 	var scored:bool=seat.season==2 if at_desk else s.mode in ["director-cut","zoo-shift"]
+	var player:int=room.browser.pid if at_desk and room.browser.online else -1
 	var key:=[who,room.control_mode,room.operator_seat,room.coop,room.speech_target,
-		s.mode,s.scene,s.owner,s.paused,s.handover_count,s.cast[0],s.cast[1],
-		room.route(),seat.active,seat.last_confirmed,seat.last_revision,seat.season,
+		s.mode,s.scene,s.visit,s.shift.turn if s.mode=="zoo-shift" else -1,
+		s.owner,s.paused,s.handover_count,s.cast[0],s.cast[1],_quiet(room),room.demo,
+		room.route(),player,seat.active,seat.last_confirmed,seat.last_revision,seat.season,
 		seat.writers.current,room.private_active(),room.ledger.playback,s.replaying]
 	if scope!=key:
-		var changed:bool=not pending.is_empty() or category!="" or awaiting_station or not waiting.is_empty()
+		var changed:=_unfinished()
 		scope=key
 		serial+=1
 		router=Router.new()
 		waiting={}
+		typed=""
 		_clear(room)
 		if changed:
 			expired+=1
 			reason="focus-changed"
-			if room.panel in ["voice-yes","voice-target"]:
+			if room.panel in ["voice-yes","voice-target","voice-type"]:
 				room.panel="palette"
 				room.notice("The scene or seat changed. Choose a new command.")
 		for i in 2:
@@ -78,15 +84,15 @@ func _set_scope(room,now:int) -> void:
 	router.set_focus(who,station,scored,now,serial)
 
 func clock_step(room,now:int) -> void:
-	if pending.is_empty() and waiting.is_empty() and not category and not awaiting_station and capture_serial<0:return
+	if capture_serial<0 and not _unfinished():return
 	_set_scope(room,now)
 	if waiting and now>int(waiting.until):
 		waiting={}
 		expired+=1
 		_decline(room,"no-response","Stean did not return the command. Try again.")
 	if pending and now>int(pending.expires_at) or category and now>until or awaiting_station and now>until:
-		var confirming:=not pending.is_empty()
-		if confirming:router.confirm(pending.ticket,false,now)
+		capture_serial=-1
+		if pending:router.confirm(pending.ticket,false,now)
 		_clear(room)
 		expired+=1
 		if room.panel in ["voice-target","voice-yes"]:room.panel="palette"
@@ -97,15 +103,18 @@ func capture(room) -> void:
 	capture_serial=serial
 
 func recognizer(room,action:String,target:String) -> bool:
+	# One result per capture. A manual choice can supersede an in-flight result.
+	if capture_serial==-1:return false
 	var now:=Time.get_ticks_msec()
 	_set_scope(room,now)
 	var old:=capture_serial
 	capture_serial=-1
-	if old!=-1 and old!=serial:
-		return _decline(room,"capture-changed","The seat changed during listening. Try again.")
+	if old!=serial:
+		return _decline(room,"capture-changed","The scene or seat changed during listening. Try again.")
 	return _resolve(room,router.resolve_intent(action,target,"recognizer",now),now)
 
 func phrase(room,text:String,source:String="typed") -> bool:
+	capture_serial=-1
 	var now:=Time.get_ticks_msec()
 	_set_scope(room,now)
 	return _resolve(room,router.resolve_phrase(text,source,now),now)
@@ -158,7 +167,9 @@ func _resolve(room,result:Dictionary,now:int) -> bool:
 			return true
 		"dispatch":
 			_clear(room)
-			return _dispatch(room,result)
+			var accepted:=_dispatch(room,result)
+			if not accepted and room.panel in ["voice-target","voice-yes"]:room.panel="palette"
+			return accepted
 	return false
 
 func decision(room,yes:bool,who:int) -> bool:
@@ -192,14 +203,19 @@ func _action(room,action:String,t:String) -> String:
 			if t=="blue":return "restore-17"
 	return ""
 
+func _quiet(room) -> bool:
+	return room.s.act=="beads" or room.s.flags.has("bead_count")
+
 func _dispatch(room,out:Dictionary) -> bool:
 	if room.private_active() or room.ledger.playback or room.s.replaying or room.demo:
 		return _decline(room,"restricted-view","Return to a live rehearsal to cue this action.")
-	if room.s.act=="beads" or room.s.flags.has("bead_count"):return _decline(room,"quiet","Wait for the quiet moment to finish.")
+	if _quiet(room):return _decline(room,"quiet","Wait for the quiet moment to finish.")
 	var id:=_action(room,out.action,out.target)
 	var who:int=out.seat
 	if id=="":return _decline(room,"invalid-operation","Choose Apply amber or Restore blue for this fixture.")
 	if not room._allowed(id,who,"voice"):return false
+	if room.s.paused and id=="pause":
+		return _decline(room,"already-paused","Already paused. Choose Resume to continue.")
 	if room.s.paused and id not in ["resume","stop","pause"]:
 		return _decline(room,"paused","Resume the scene before giving that cue.")
 	if id=="shot-3":
@@ -246,7 +262,8 @@ func echo(room,id:String,nonce:int) -> bool:
 	if not room._allowed(id,item.who,"voice"):return false
 	if id in EDITS:
 		if not room._allowed("work-input",item.who,"voice"):return false
-		if not room.seat.advance_to(EDITS[id]):return _decline(room,"rejected","The workspace could not make that change.")
+		# A named cue can belong to the other writer while focus stays here.
+		if not room.seat.advance_to(EDITS[id],int(item.who)):return _decline(room,"rejected","The workspace could not make that change.")
 	elif not room.from_seat(id,int(item.who)):return _decline(room,"stage-busy","The scene did not accept that cue. Wait for the current action to finish.")
 	received+=1
 	last_id=id
@@ -282,11 +299,13 @@ func restore(room,to_set:bool=false) -> void:
 	previous=""
 
 func cancel(room) -> void:
+	capture_serial=-1
 	if pending:router.confirm(pending.ticket,false)
 	_clear(room)
 	restore(room)
 
 func button(room,id:String) -> bool:
+	capture_serial=-1
 	var now:=Time.get_ticks_msec()
 	_set_scope(room,now)
 	if id.begins_with("group-"):return phrase(room,id.trim_prefix("group-"),"palette")
@@ -298,10 +317,12 @@ func button(room,id:String) -> bool:
 			typed=""
 			room.panel="voice-type"
 		"send":
+			if room.panel!="voice-type":return false
 			var text:=typed
 			typed=""
 			return phrase(room,text)
 		"groups":
+			typed=""
 			_clear(room)
 			room.panel="voice-groups"
 		_:return false

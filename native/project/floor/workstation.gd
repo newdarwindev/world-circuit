@@ -44,6 +44,11 @@ var rolled_back := false
 var observed := ""
 var _need_init := true
 var _last_return := ""
+var _player_pid := -1
+var _view := 0
+var _pending := {}
+var _writers_suspended := false
+var _exit_deadline := 0
 
 func setup(host) -> void:
 	room = host
@@ -53,17 +58,55 @@ func setup(host) -> void:
 	browser.appeared.connect(_appeared)
 
 func _failed(reason:String) -> void:
+	_cancel_write(reason)
 	room.notice(reason)
 
 func _appeared() -> void:
-	writers.setup(room.coop==1 and room.control_mode==2)
 	room.notice("Stean is live. Tap the screen or bring it closer.")
-	_need_init = true
+
+func _check_player() -> void:
+	# The player serial starts over in each new bridge process. Opening the
+	# existing player again must preserve both its run and the two seat cursors.
+	if _player_pid==browser.pid:return
+	_player_pid=browser.pid
+	_cancel_write("The player reopened.")
+	_view=0
+	room.paper={}
+	latest=-1
+	last_confirmed=-1
+	last_revision=""
+	observed=""
+	revision_ledger.clear()
+	queue.clear()
+	awaiting=""
+	passed=false
+	writers.setup(false)
+	_writers_suspended=false
+	_exit_deadline=0
+	_need_init=true
+
+func _sync_writers() -> void:
+	# Nested scenes can have different controls. Returning to the same
+	# PB-01 must not silently synchronize the operator who missed an edit.
+	if room._linked:
+		if writers.enabled:
+			_writers_suspended=true
+			writers.enabled=false
+		return
+	if _writers_suspended:
+		_writers_suspended=false
+		writers.enabled=true
+		if writers.current!=_view:writers.last_actor=-1
+		writers.observe(_view)
+	var coupled:bool=room.coop==1 and room.control_mode==2 and room.s.mode=="stage" and active==BAY
+	if writers.enabled!=coupled:writers.setup(coupled,_view)
 
 func open() -> bool:
+	if room.private_active() or room.s.replaying or interruption:return false
 	if browser.problem or browser.pid<=0:
 		browser.stop()
 		if not browser.start(): return false
+		_check_player()
 	if browser.online: browser.send({"op":"resume"})
 	room.backing = "stean"
 	room.s.prop = "handheld"
@@ -75,13 +118,22 @@ func note(kind:String,info:Dictionary={}) -> void:
 	if event_log.size()>240: event_log.pop_front()
 
 func action(id:String) -> bool:
+	if room.private_active() or room.s.replaying:return false
+	if id=="release":return release_hold()
+	if interruption and id!="recover":
+		room.notice("Resume the held take before editing Paper Bay.")
+		return false
 	if id=="open": return open()
 	if not browser.online:
 		room.notice("The local player is warming up.")
 		return false
+	if _exit_deadline>Time.get_ticks_msec():return false
 	if BUTTONS.has(id): return advance_to(BUTTONS[id])
 	match id:
 		"shift","studio":
+			if _pending:
+				room.notice("Wait for Paper Bay to confirm the edit.")
+				return false
 			if back_stack.size()>=4 or not returning.is_empty():
 				room.notice("Go back one view before opening another.")
 				return false
@@ -89,7 +141,11 @@ func action(id:String) -> bool:
 				room.notice("Return to the preceding view first.")
 				return false
 			return browser.action("launch_fixture",{"fixtureId":SHIFT if id=="shift" else STUDIO,"entry":entries[current_entry]})
-		"return": return browser.action("exit_fixture",{})
+		"return":
+			if returning or (active==BAY and not room._linked):return false
+			if not browser.action("exit_fixture",{}):return false
+			_exit_deadline=Time.get_ticks_msec()+4000
+			return true
 		"toggle": return paper_action("play_pause")
 		"step": return paper_action("next_cue")
 		"slips": return paper_action("open_receipts")
@@ -120,25 +176,43 @@ func action(id:String) -> bool:
 			return browser.action("fixture_command",{"id":"next"})
 	return false
 
-func paper_action(op:String,args:Dictionary={}) -> bool:
+func paper_action(op:String,args:Dictionary={},actor:int=-1) -> bool:
+	if interruption:return false
+	return _submit(op,args,actor)
+
+func _submit(op:String,args:Dictionary,actor:int=-1,transition:String="") -> bool:
+	if room.private_active() or room.s.replaying:return false
+	if actor==-1:actor=room.focus_seat
+	if actor not in [0,1]:return false
 	if not browser.online or active!=BAY:
 		room.notice("Return to Paper Bay first.")
 		return false
+	if _pending or _view<=0:
+		room.notice("Wait for Paper Bay to confirm the current view.")
+		return false
 	var envelope:={"action":op,"args":args}
-	if writers.enabled and op in writers.WRITES and room.s.mode=="stage":
-		if not writers.begin(room.focus_seat,op,Time.get_ticks_msec()):
+	if op in writers.WRITES:
+		_sync_writers()
+		if writers.enabled and not writers.begin(actor,op,Time.get_ticks_msec()):
 			room.notice(writers.refusal)
 			return false
-		envelope.expected_revision=writers.current
+		envelope.expected_revision=_view
 	var sent:bool=browser.action("paper_action",envelope)
 	if not sent:writers.cancel("Could not reach the local player.")
+	elif op in writers.WRITES:
+		request=int(args.get("time_seconds",-1))
+		request_age=0.
+		_pending={"op":op,"before":_view,"id":"","after":0,"transition":transition}
 	return sent
 
-func advance_to(seconds:int) -> bool:
+func advance_to(seconds:int,actor:int=-1) -> bool:
 	if locks or lock_pending or season==2 or request>=0 or seconds not in [0,115,150,165,285,315,440,450]:return false
-	if not paper_action("advance_to",{"time_seconds":seconds}):return false
-	request=seconds
-	request_age=0.
+	# The original player's advance_to accepts a zero-step no-op. In stage
+	# view the run position survives inspection and guards all input paths.
+	if room.s.mode=="stage" and seconds<=latest and not (seconds==0 and room.paper.get("mode") in ["Ready","Step mode"]):
+		room.notice("That cue has already played. Choose a later cue or start a new run.")
+		return false
+	if not paper_action("advance_to",{"time_seconds":seconds},actor):return false
 	note("run",{"at":seconds})
 	return true
 
@@ -151,27 +225,91 @@ func seek(seconds:int) -> bool:
 		room.notice("Waiting for the active revision.")
 		return false
 	if not paper_action("seek_cue",{"time_seconds":seconds}): return false
-	request = seconds
-	request_age = 0.
 	note("seek",{"seconds":seconds})
 	return true
 
-func dispatch(kind:String,d:Dictionary) -> void:
-	if not room.running or room.private_active(): return
-	if kind in ["paper.action","paper.result"]:
+func _cancel_write(reason:String) -> void:
+	writers.cancel(reason)
+	request=-1
+	_pending={}
+	if interruption:
+		interruption.phase="changed"
+
+func _whole(value:Variant,limit:int=2147483647) -> int:
+	if value is int or value is float:
+		if value>=0 and value<=limit and floor(value)==value:return int(value)
+	return -1
+
+func _paper_event(kind:String,d:Dictionary) -> void:
+	# Parent-page clicks share this stream. Only a matching, fenced action
+	# can bind a request ID. A pipe ACK or a different result is insufficient.
+	if not _pending or d.get("action")!=_pending.op:return
+	var id:Variant=d.get("requestId")
+	if not id is String or id.is_empty():return
+	if kind=="paper.action":
+		if _pending.id!="" or d.get("expected_revision")!=_pending.before:return
+		if request>=0 and (not d.get("args") is Dictionary or d.args.get("time_seconds")!=request):return
+		_pending.id=id
 		writers.event(kind,d)
-		if kind=="paper.result" and not d.get("result",{}).get("accepted",false):
-			var reason:String=d.get("result",{}).get("reason","")
-			if d.get("action") in ["seek_cue","advance_to"]:request=-1
-			if reason=="stale_revision":room.notice("The other seat changed the view. Sync first.")
-			elif d.get("action")=="next_cue":room.notice("Press Play before stepping through cues.")
-			else:room.notice("That action is unavailable here. Check the current take.")
 		return
+	if id!=_pending.id or _pending.after>0 or not d.get("result") is Dictionary:return
+	var result:Dictionary=d.result
+	var serial:=_whole(d.get("view_revision"))
+	if result.get("accepted")!=true or serial<=_pending.before:
+		var reason:=_refusal(str(result.get("reason","")))
+		_cancel_write(reason)
+		room.notice(reason)
+		return
+	_pending.after=serial
+	_pending.result=d
+	_settle_write()
+
+func _refusal(reason:String) -> String:
+	match reason:
+		"stale_revision":return "Paper Bay changed. Review the current view before editing."
+		"close_panel_first":return "Close the receipts panel before advancing."
+		"new_run_required","forward_only":return "Start a new run to revisit that cue."
+		"control_unavailable":return "That control is unavailable in the current view."
+	return "Paper Bay did not confirm a change. Check the current take."
+
+func _settle_write() -> void:
+	if not _pending or _pending.after==0 or _view<_pending.after:return
+	var mode:String=room.paper.mode
+	var transition:String=_pending.transition
+	var matches:bool=_view==_pending.after
+	if _pending.op=="advance_to":
+		matches=matches and mode=="Paused" and room.paper.time_seconds==request
+		if REVISIONS.has(request):matches=matches and _revision(room.paper)==REVISIONS[request]
+	elif _pending.op=="seek_cue":
+		matches=matches and mode=="Inspect only" and room.paper.time_seconds==request
+	if transition:
+		matches=matches and _same_take() and mode==("Paused" if transition=="hold" else "Playing")
+		if transition=="resume":
+			matches=matches and room.paper.time_seconds==interruption.second and _revision(room.paper)==interruption.revision
+	if not matches:
+		_cancel_write("Paper Bay changed before confirmation.")
+		room.notice("Paper Bay changed before confirmation. Check the current view.")
+		return
+	# Only a confirmed matching view counts as the other operator's edit.
+	writers.event("paper.result",_pending.result)
+	_pending={}
+	request=-1
+	if transition=="hold":_save_hold()
+	elif transition=="resume":_finish_hold("resume")
+
+func dispatch(kind:String,d:Dictionary) -> void:
+	if not room.running or room.private_active() or room.s.replaying:return
+	_check_player()
+	if kind in ["paper.action","paper.result"]:
+		_paper_event(kind,d)
+		return
+	if interruption and kind in ["fixture.command","fixture.launch","fixture.exit","native.point"]:return
 	match kind:
 		"fixture.launch":
 			if room.route()!="stean" and not room._linked: return
 			var code := str(d.get("fixtureId",""))
 			if code not in [BAY,SHIFT,STUDIO]: return
+			if code==active and code!=BAY and room._linked and returning.is_empty():return
 			if active!=BAY and active!=code and recursion==1 and returning.is_empty() and back_stack.size()<4:
 				var previous:Dictionary=room.suspend_layer()
 				if previous:back_stack.append(previous)
@@ -195,6 +333,10 @@ func dispatch(kind:String,d:Dictionary) -> void:
 			elif room._linked:
 				room.return_from_seat()
 		"fixture.exit":
+			if returning or d.get("previousFixture",active)!=active:return
+			if active==BAY and not room._linked:return
+			_exit_deadline=0
+			last_picture=-1
 			if not back_stack.is_empty():
 				returning=back_stack.pop_back()
 				active=BAY
@@ -230,7 +372,7 @@ func dispatch(kind:String,d:Dictionary) -> void:
 				lock_pending=true
 				browser.action("lock_seek",{"locked":season==2})
 		"native.image":
-			if d.get("accepted",false):
+			if active!=BAY and d.get("accepted",false) and d.get("frame")==last_picture and last_picture>last_accepted:
 				last_accepted = int(d.frame)
 				return_count += 1
 		"native.point":
@@ -241,23 +383,34 @@ func dispatch(kind:String,d:Dictionary) -> void:
 			note("declined")
 			room.notice("Stean declined that command. Check the selected take.")
 
+func _revision(data:Dictionary) -> String:
+	var raw:=str(data.get("visible_fixture_text",""))
+	return "R18" if raw.contains("R18") else ("R17" if raw.contains("R17") else "")
+
 func confirm_state(data:Dictionary) -> void:
+	if room.private_active() or room.s.replaying:return
 	if data.get("fixture")!="PB-01" or data.get("source")!="synthetic / offline": return
-	var seconds := int(data.get("time_seconds",-1))
-	if seconds<0 or seconds>480: return
-	writers.observe(int(data.get("view_revision",0)))
-	var raw := str(data.get("visible_fixture_text",""))
-	var revision := "R18" if raw.contains("R18") else ("R17" if raw.contains("R17") else "")
+	var serial:=_whole(data.get("view_revision"))
+	if serial<=0 or serial<_view:return
+	var seconds:=_whole(data.get("time_seconds"),480)
+	if seconds<0:return
+	if not data.get("visible_fixture_text") is String:return
+	if data.get("mode") not in ["Ready","Step mode","Playing","Paused","Complete","Inspect only","Fixture replay","Stopped"]:return
+	var revision:=_revision(data)
 	if revision.is_empty(): return
+	# A focus/scroll update can share a serial, but cannot replace the
+	# selected cue, mode or revision with an older snapshot.
+	if serial==_view:
+		if data.mode!=room.paper.mode or data.visible_fixture_text!=room.paper.visible_fixture_text:return
+		if seconds<room.paper.time_seconds or int(seconds/5.)!=int(room.paper.time_seconds/5.):return
+	_view=serial
+	writers.observe(serial)
 	room.paper = data
-	if str(data.get("mode","")) in ["Inspect only","Fixture replay"]:
-		if seconds==request:request=-1
-		return
-	if data.get("mode") not in ["Ready","Step mode","Playing","Paused","Complete"]:return
+	_settle_write()
+	if data.mode in ["Inspect only","Fixture replay","Stopped"]:return
 	if room.route()=="stean" and room.s.mode!="zoo-shift" and not room.s.replaying:
 		room.s.stean_cue = mini(96,int(seconds/5.)+1)
 		room.s.stean_active = revision
-	if request>=0 and seconds==request: request=-1
 	if room.s.mode=="zoo-shift" or room.s.replaying:return
 	if latest==seconds and last_revision==revision: return
 	var was := latest
@@ -268,7 +421,7 @@ func confirm_state(data:Dictionary) -> void:
 	var caption := str(data.get("caption","")).to_lower()
 	if seconds==285 and not (caption.contains("reject") and caption.contains("r19")): return
 	if seconds==315 and not (caption.contains("discard") and caption.contains("r19")): return
-	note("confirmed",{"revision":revision,"at":seconds,"cue":room.s.stean_cue,"restart":seconds<was})
+	note("confirmed",{"revision":revision,"at":seconds,"cue":room.s.stean_cue,"restart":seconds<was,"view":serial})
 	if seconds==0 or was>seconds:
 		revision_ledger.clear()
 		passed = false
@@ -278,7 +431,7 @@ func confirm_state(data:Dictionary) -> void:
 	if not revision_ledger.has(seconds): revision_ledger.append(seconds)
 	passed = revision_ledger==[0,115,150,285,315,440]
 	if passed: room.notice("Revision trace complete. The original blue tile is back.")
-	if room.route()!="stean" or active!=BAY: return
+	if room.route()!="stean" or active!=BAY or interruption: return
 	var motion:String = PERF[seconds]
 	if trigger == 0:
 		if seconds in [150,285,315,440]: _enqueue(motion)
@@ -297,37 +450,83 @@ func perform(id:String) -> bool:
 	return true
 
 func interrupt_take() -> bool:
-	if last_confirmed<0 or room.s.paused: return false
-	interruption = {"owner":room.s.owner,"second":last_confirmed,"revision":last_revision,"take":room.s.takes,"act":room.s.act,"ms":roundi(room.s.act_age*1000.)}
+	if room.private_active() or room.s.replaying or room.s.paused or interruption:return false
+	if not browser.online or active!=BAY or room.route()!="stean" or room.s.mode!="stage":return false
+	if _pending or writers.pending or _view<=0 or room.paper.get("mode") not in ["Playing","Paused","Ready","Step mode","Complete"]:
+		room.notice("Return to the run and wait for the current cue before holding.")
+		return false
+	# Bridge pause freezes screenshots only. Stop the actual PB-01 clock
+	# with a fenced toggle and wait for the Paused state before saving.
+	var playing:bool=room.paper.mode=="Playing"
+	if playing and not _submit("play_pause",{},-1,"hold"):return false
+	interruption={"phase":"holding","playing":playing,"owner":room.s.owner,"round":room.s.round_id,
+		"take":room.s.takes,"act":room.s.act,"ms":roundi(room.s.act_age*1000.)}
 	room.s.handle("pause","stean")
-	browser.send({"op":"pause"})
-	note("interrupted",interruption.duplicate())
+	if not playing:_save_hold()
 	return true
+
+func _save_hold() -> void:
+	interruption.phase="held"
+	interruption.second=int(room.paper.time_seconds)
+	interruption.revision=_revision(room.paper)
+	interruption.view=_view
+	note("interrupted",interruption.duplicate())
+	room.notice("Holding %s at %02d:%02d."%[interruption.revision,int(interruption.second/60.),interruption.second%60])
+
+func _same_take() -> bool:
+	return not interruption.is_empty() and room.s.paused and active==BAY and room.route()=="stean" \
+		and room.s.round_id==interruption.round and room.s.owner==interruption.owner \
+		and room.s.takes==interruption.take and room.s.act==interruption.act \
+		and roundi(room.s.act_age*1000.)==interruption.ms
+
+func hold_changed() -> bool:
+	if not interruption:return false
+	if interruption.phase=="changed" or not browser.online or not _same_take():return true
+	return interruption.phase=="held" and (interruption.view!=_view or interruption.second!=room.paper.time_seconds or interruption.revision!=last_revision)
 
 func recover() -> bool:
-	if interruption.is_empty() or not room.s.paused: return false
-	if room.s.owner!=int(interruption.owner) or room.s.takes!=int(interruption.take):
-		room.notice("The take changed before recovery.")
+	if not interruption or room.private_active() or room.s.replaying:return false
+	if hold_changed():
+		room.notice("The held view changed. Use the current view or return Home.")
 		return false
-	browser.send({"op":"resume"})
-	room.s.handle("resume","stean")
-	if last_revision!=interruption.revision or latest!=int(interruption.second):
-		if not seek(interruption.second): return false
-	note("resume",interruption.duplicate())
-	interruption.clear()
+	if interruption.phase!="held":
+		room.notice("Waiting for Paper Bay to confirm playback.")
+		return false
+	if interruption.playing:
+		if not _submit("play_pause",{},-1,"resume"):return false
+		interruption.phase="resuming"
+	else:_finish_hold("resume")
 	return true
 
+func release_hold() -> bool:
+	if room.private_active() or room.s.replaying or not hold_changed():return false
+	queue.clear()
+	awaiting=""
+	_finish_hold("released")
+	return true
+
+func _finish_hold(kind:String) -> void:
+	if room.s.paused:room.s.handle("resume","stean")
+	note(kind,interruption.duplicate())
+	interruption.clear()
+
 func receipt(status:String) -> bool:
-	if room.private_active() or not browser.online: return false
+	if room.private_active() or room.s.replaying or not browser.online or not room._linked:return false
+	if _exit_deadline>Time.get_ticks_msec():return false
 	receipt_seq+=1
-	return browser.receipt({"schema":SEAT,"seq":receipt_seq,"ack":browser.ack,"fixture":active,
+	var sent:bool=browser.receipt({"schema":SEAT,"seq":receipt_seq,"ack":browser.ack,"fixture":active,
 		"scene":room.s.scene,"status":status,"paused":room.s.paused,"frame":room.live_frames,
 		"operator":room.s.owner,"score":room.s.score,"revision":last_revision})
+	if sent:_last_return=_return_stamp()
+	return sent
+
+func _return_stamp() -> String:
+	return "%s/%s/%s/%s/%d/%s"%[active,room.s.scene,room.s.act,room.s.owner,room.s.score,room.s.paused]
 
 func tick(delta:float) -> void:
-	if not browser.online or room.private_active(): return
-	var coupled:bool=room.coop==1 and room.control_mode==2 and room.s.mode=="stage" and active==BAY
-	if writers.enabled!=coupled:writers.setup(coupled)
+	if not browser.online or room.private_active() or room.s.replaying:return
+	_check_player()
+	_sync_writers()
 	writers.step(Time.get_ticks_msec())
 	if browser.last.get("paper") is Dictionary:
 		confirm_state(browser.last.paper)
@@ -338,21 +537,20 @@ func tick(delta:float) -> void:
 		_need_init = false
 		browser.action("stage_mode",{"value":["rehearsal","preview","show"][season]})
 		browser.action("lock_seek",{"locked":season==2})
-	if request>=0:
+	if _pending:
 		request_age+=delta
 		if request_age>4:
 			note("unconfirmed",{"second":request})
-			request = -1
-			room.notice("The cue was not confirmed. Try again.")
+			_cancel_write("No receipt arrived.")
+			room.notice("No receipt arrived. Check the current view before trying again.")
+	if _exit_deadline>Time.get_ticks_msec():return
+	if active!=BAY and room._linked and _return_stamp()!=_last_return:
+		receipt(room.s.act if room.s.act else "on set")
 	if room.s.paused: return
 	if queue and active==BAY and room.route()=="stean" and not room.s.blocked():
 		var move:String = queue.pop_front()
 		if room.s.mode=="stage" and room.s.animate(move): note("motion",{"action":move})
 	if active==BAY: return
-	var stamp := "%s/%s/%s/%d"%[room.s.scene,room.s.act,room.s.owner,room.s.score]
-	if stamp!=_last_return:
-		_last_return = stamp
-		receipt(room.s.act if room.s.act else "on set")
 	return_wait -= delta
 	if return_wait>0 or room.live_frames<4: return
 	return_wait = .20 if recursion else 1.
