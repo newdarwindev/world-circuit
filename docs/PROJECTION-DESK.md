@@ -18,6 +18,10 @@ Use **Next game** to find one of the eight originals. Choose **Play live** to st
 
 You can also hold the handheld’s raised D-pad and tap a face button with a second finger. Its L button switches views and Menu pauses play.
 
+### Read the original rules on a narrow screen
+
+With a game running, choose **Enlarge → Zoom in to read**. Use **Left**, **Up**, **Down** and **Right** to move across the game. The gold indicators mark the visible portion. Taps and drags go to that portion of the original board. Choose **Fit** to see the entire game or **Reduce** to return to the set.
+
 ## Try Monster Mimic
 
 1. Select **Director’s Cut** on the desk and choose **Play live**. In the original game, choose **Monster Mimic → Watch Ollo**.
@@ -44,7 +48,7 @@ The player validates the cues and rebuilds a separate scene. Limits are 256 cues
 
 ## Run from a prepared checkout
 
-Use the [studio toolchain](../README.md#run-the-studio-from-source) with Godot 4.5.1, Node.js 20+, local Chromium or Chrome and the pinned Playwright Core package. Set `GODOT_BIN`, `WC_NODE` and `CHROMIUM` to existing executables as needed. Run both commands from the repository root.
+Use the [studio toolchain](../README.md#run-the-studio-from-source) with Godot 4.5.1, Node.js 20+, local Chromium or Chrome and the pinned Playwright Core package. Set `GODOT_BIN`, `WC_NODE` and `WC_CHROME` to existing executables as needed. Run both commands from the repository root.
 
 ```sh
 sh native/launch/Play.command --check-arcade
