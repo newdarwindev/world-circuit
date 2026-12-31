@@ -627,6 +627,9 @@ func _dispatch(id:String)->bool:
 			evidence.shots.append({"shot":shot,"ms":roundi(instant*1000.),"cast":cast.slice(0,2),"a_live":live_a,"b_live":live_b,"score":score})
 		return true
 	if id=="inspect":
+		if mode=="zoo-shift" and scene=="duel":
+			if blocked():return false
+			return shift.handle(self,id)
 		shot=0 if shot!=0 else 2 if scene in ["paper","read-card"] else 1
 		return true
 	if blocked():return false

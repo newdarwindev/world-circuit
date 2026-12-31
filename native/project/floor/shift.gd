@@ -270,6 +270,35 @@ func prepare_signal(s)->void:
 func receipt()->Array:
 	return SLIPS[orders[turn]]
 
+## Public, neutral inspection readout. It returns only the displayed claim and
+## the cue's source detail; validation and hidden outcomes are never exposed.
+func inspection()->Dictionary:
+	if track!=3:return {}
+	if turn>=3 and turn<6:
+		var demo_index:=turn-3
+		var demo:Array=DEMOS[demo_index]
+		var views:Array=DEMO_VIEWS[demo_index]
+		var demo_ids:=["DEMO-A","DEMO-B","DEMO-C"]
+		return {"id":demo_ids[demo_index],"claim":str(demo[0]),"source":"Camera demonstration brief","detail":"Compare %s with %s. %s"%[str(views[0]),str(views[1]),str(demo[2])],"revision":"R18" if demo_index==1 else ""}
+	if turn<0 or turn>=3 or orders.size()<=turn:return {}
+	var slip:Array=receipt()
+	var cue:=int(slip[0])
+	var source_node:=harbor_node(cue)
+	var detail:=str(slip[3])
+	var revision:=""
+	var source_label:="Zoo Shift game brief fallback · no PB-01 validation"
+	if fixture_kind.begins_with("pinned") and not source_node.is_empty():
+		var pinned_slip:Variant=source_node.get("slip",{})
+		var active:Variant=source_node.get("active",{})
+		if pinned_slip is Dictionary and str(pinned_slip.get("id",""))==str(slip[1]):
+			detail=str(pinned_slip.get("detail",detail))
+			source_label="PB-01 pinned offline graph"
+		if active is Dictionary:revision=str(active.get("revision",""))
+	elif not source_node.is_empty():
+		var fallback_active:Variant=source_node.get("active",{})
+		if fallback_active is Dictionary:revision=str(fallback_active.get("revision",""))
+	return {"id":str(slip[1]),"claim":str(slip[2]),"source":source_label,"detail":detail,"revision":revision}
+
 func prepare_receipt(s)->void:
 	variant="urgent mail reply" if turn<3 else "camera-ready demonstration"
 	submitted=false
@@ -494,8 +523,7 @@ func handle(s,id:String)->bool:
 			return true
 		"duel":
 			if id=="inspect":
-				s.message(str(DEMOS[turn-3][2]) if turn>=3 else str(receipt()[3]))
-				return true
+				return not inspection().is_empty()
 			if turn>=3:
 				if id not in ["demo-a","demo-b"]:return false
 				if not on_mark():return miss(s,"Choose the take while the camera mark is inside the striped band.")

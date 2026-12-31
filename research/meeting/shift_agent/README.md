@@ -18,7 +18,7 @@ It trains Q for 500 full-route episodes on seeds `120000–120499`, then tests d
 | Scripted | 0/20 | 80 | 8,000 | 60 | Desk Raid retry cap |
 | Trained Q | 0/20 | 80 | 8,000 | 0 | Desk Raid decision budget |
 
-This preserves the original public-interface baseline: normal mode hides Desk workstation option values and provides only `cancel` at the source confirmation. It also records that global `inspect` does not expose a Deadline Duel slip.
+The ordinary mode hides Desk workstation option values from this policy and provides only `cancel` at the source confirmation. The original study at `d9253e7` exposed an inspection shortcut that moved the camera instead of displaying the slip. A new interface check requires the dedicated slip panel to preserve camera position and score. The policy still ignores the optional detail panel.
 
 ## Observation contract
 

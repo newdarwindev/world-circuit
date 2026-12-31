@@ -56,7 +56,7 @@ func run_interface_checks() -> void:
 	var old_turn: int = d.shift.turn
 	check("deadline_view_cue_is_offered", _offered(d, "inspect"))
 	var inspect_ok: bool = d.handle("inspect", "shift-agent-check")
-	check("global_inspect_does_not_reach_shift_slip", inspect_ok and d.shift.turn == old_turn and d.caption == old_caption and d.shot != 0,
+	check("duel_inspection_keeps_camera_and_score", inspect_ok and d.shift.turn == old_turn and d.caption == old_caption and d.shot == 0 and d.score == 0 and not d.shift.inspection().is_empty(),
 		{"choices":_choice_ids(d),"caption_changed":d.caption != old_caption,"shot":d.shot})
 
 	d.shift.start(d, 1)

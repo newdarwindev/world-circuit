@@ -473,7 +473,7 @@ func make_report() -> Dictionary:
 		"checks":checks,"failures":failures,"uses_hidden_answers":false,"test_labels_used_for_training":false,
 		"non_signal_policy":"transparent rule-based controller for timing gates, visible Desk options, local practice cue, and public Deadline feedback; Signal answer steps use the selected model/comparator only.",
 		"limitations":["The learner is evaluated only on Signal Jam generalization; other contests use a separately labeled rule-based controller.",
-			"Deadline inspect remains globally intercepted; public training feedback and an empirical prior are used instead."],
+			"The policy excludes the optional Deadline detail pane. Its prior comes from public feedback on training seeds."],
 		"replay_verification":replay_verification,
 		"reproducible":true}
 

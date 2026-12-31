@@ -24,7 +24,7 @@ The recorded run passed all four QA checks. All 100 training rehearsals reached 
 
 The first held-out learner route was replayed from the same seed and its complete trace matched byte-for-byte after JSON serialization. Training and evaluation used ordinary `Session.choices()` and `Session.handle()` calls in rehearsal mode. The full-route comparison therefore measures the learner only on Signal Jam; Pipeline timing, Desk actions, Deadline behavior and the optional practice cue are rule-based. The comparator’s equal score makes clear that this study does not show an advantage over the simple public rule.
 
-Deadline’s empirical true/false prior is estimated from public feedback gathered only in training-seed sessions. The game's `inspect` action is globally intercepted, so the controller uses a smoothed public-feedback prior for unseen claims. The logged 144 false and 156 true captions are training observations, not hidden labels.
+Deadline’s empirical true/false prior is estimated from public feedback gathered only in training-seed sessions. The controller uses a smoothed public-feedback prior for unseen claims. Its observation set excludes the optional slip pane added after the original study at `d9253e7`. The logged 144 false and 156 true captions are training observations, not hidden labels.
 
 ## Limits
 

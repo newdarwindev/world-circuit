@@ -29,7 +29,7 @@
 			"passed": true
 		},
 		{
-			"case": "global_inspect_does_not_reach_shift_slip",
+			"case": "duel_inspection_keeps_camera_and_score",
 			"detail": {
 				"caption_changed": false,
 				"choices": [
@@ -37,7 +37,7 @@
 					"withhold",
 					"inspect"
 				],
-				"shot": 1
+				"shot": 0
 			},
 			"passed": true
 		},

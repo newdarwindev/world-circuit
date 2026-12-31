@@ -61,7 +61,7 @@
 	},
 	"limitations": [
 		"The learner is evaluated only on Signal Jam generalization; other contests use a separately labeled rule-based controller.",
-		"Deadline inspect remains globally intercepted; public training feedback and an empirical prior are used instead."
+		"The policy excludes the optional Deadline detail pane. Its prior comes from public feedback on training seeds."
 	],
 	"model": {
 		"factorized_feature": "candidate action symbol equals public revealed sequence symbol at current step",
