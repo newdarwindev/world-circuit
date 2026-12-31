@@ -1,0 +1,143 @@
+{
+  "engine_sha256": "0d214c6c85e47e7060ac13b035b404ce4dda653992503914963e149a45cd0dca",
+  "group": "headless",
+  "passed": true,
+  "project_sha256": "ad11fd66a254e02ec5d31a791dc8ae64d5422a6a345ca35f54dfce7973aec705",
+  "results": {
+    "clearance": {
+      "elapsed_s": 5.146,
+      "exit": 0,
+      "outputs": {
+        "clearance.json": "765bc6508fe5c58b0b75489af4c593911ea3d42a56f4982db35fe4ddf32f5e1b",
+        "engine.log": "4c09bf5aa050eb23854d368319de72a4c9729d26c0ae76e394a2701391933262"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "coats": {
+      "elapsed_s": 1.585,
+      "exit": 0,
+      "outputs": {
+        "coats.json": "219bfb4b31e2b858c91eb0e648c38b6df5c9421ba39fac68061a5a9b1715e7e4",
+        "engine.log": "584052cecb227555966a0600a3a39756f97a4394026d5318dcc44ad4b139577d"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "contacts": {
+      "elapsed_s": 2.154,
+      "exit": 0,
+      "outputs": {
+        "contacts.json": "8823b1d40cf429913f445a64258afcfddec43bd86def2b0e10056025faff00af",
+        "engine.log": "f90b630bd5272439c81b7fb605a23d0dff06fb376e16475bde7df81966c20e60"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "desk": {
+      "elapsed_s": 2.01,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "a6bb181a32ed0903c91b88da86934ea1d32674ad302a794c8ddc834c93705461"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "features": {
+      "elapsed_s": 1.989,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "e660bea85e386bc409206eacd093b88562169547f68b80c6c70eda720fd855c2",
+        "expressions.json": "1e4ff14564c87c6b81e41c2ab02a1235702ff33322d105275f6893c8d09a698b"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "grip": {
+      "elapsed_s": 5.216,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "9fa36789eaef4f2cbc50b4656a5d3605c3d0838204ec3dfb78c3041941e9e359",
+        "grip.json": "72b885cf80ad2675acc28d2cfd78a70b999be6bcad12d0afc06960129b41fa63"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "navigation": {
+      "elapsed_s": 2.103,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "ca64c5bf66837688b273632bc77e2e53af466d119ca7c0f20bf3e8fb96f39e8f",
+        "navigation.json": "69284ca143058a1d6dc2819d3c9c67f3af3743d6cffbcd0aec5e02232f0405d7"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "optics": {
+      "elapsed_s": 5.207,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "274ec005b57c961bff590f5882ff78f4a7526d2c36c0619780b0335db48a3ec8",
+        "optics.csv": "6a09f374546964d6eaffb4c9777537559ae94af0236cac2cf7580454f1aca682",
+        "optics.json": "dea284eb7bfd1b5ad0e2b8d8e4be896e835be259eb5141a87a4ccc849e3c3d1c"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "portrait-math": {
+      "elapsed_s": 2.141,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "a4cb0000d7e8e7836152f47ddf960ca5bae36c40b1d776081117d6335dfdbd88",
+        "portraits.json": "c4dad81b80d1b037f7deb367ce0e6e59a59a0e53a90351431ac041ae88a4a300"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "poses": {
+      "elapsed_s": 2.292,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "0e02ffc0db40630e2b38fcf174c30403dd55f6e8d4363fc11f59c1d14c8a15bd",
+        "poses.json": "dec88cd9ad79f95ef7a24dc0b59d91f846c033a6c58bf0c447cf9ce4deed6a45"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "registration": {
+      "elapsed_s": 5.707,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "14b5d954d1515b72ebfc3cd4eee3b6d7771ff7a9e59c40ec52c352e16679c129",
+        "registration.json": "a56f18788deaf19bc4268e98be632e00d16996da33add8b5340264fd57e95591"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "support": {
+      "elapsed_s": 3.088,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "5e77b7999b2cb40cf0e155ff77e92dca0f891a8bcf4ac67e64e1defcb4b96856",
+        "support.json": "bfc5fe4c887c4683a4d18cde9ce28221989d014bf3bbf65426a59d6e53a8b104"
+      },
+      "passed": true,
+      "problems": []
+    }
+  },
+  "schema": "wc-qualify/1",
+  "selected": [
+    "poses",
+    "features",
+    "coats",
+    "contacts",
+    "clearance",
+    "grip",
+    "support",
+    "optics",
+    "registration",
+    "navigation",
+    "desk",
+    "portrait-math"
+  ]
+}

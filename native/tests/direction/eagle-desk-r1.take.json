@@ -1,0 +1,163 @@
+{
+  "protocol": "director/1",
+  "revision": 2,
+  "take": {
+    "schema": "take/1",
+    "id": "owl-review-r01",
+    "fps": [
+      24,
+      1
+    ],
+    "frames": [
+      0,
+      192
+    ],
+    "seed": 17,
+    "room": "owl-study-v1",
+    "actor": "eagle",
+    "motion": [
+      [
+        0,
+        48,
+        "idle"
+      ],
+      [
+        48,
+        120,
+        "point"
+      ],
+      [
+        120,
+        192,
+        "settle"
+      ]
+    ],
+    "expression": [
+      [
+        0,
+        "neutral",
+        0
+      ],
+      [
+        38,
+        "focus",
+        0.78
+      ],
+      [
+        48,
+        "focus",
+        0.75
+      ],
+      [
+        122,
+        "delight",
+        0.85
+      ],
+      [
+        144,
+        "neutral",
+        0
+      ]
+    ],
+    "blendFrames": 8,
+    "cameras": {
+      "A": {
+        "mm": 45.0,
+        "aim": "eyes",
+        "path": "locked",
+        "position": [
+          -0.42,
+          -2.75,
+          1.43
+        ],
+        "target": [
+          -0.33,
+          -0.2,
+          1.2
+        ]
+      },
+      "B": {
+        "mm": 62.0,
+        "aim": "card",
+        "path": "desk-slide-v1",
+        "focusM": [
+          1.19,
+          0.94
+        ],
+        "fStop": 5.6,
+        "ease": "ease-in",
+        "roll": -2.8
+      }
+    },
+    "cuts": [
+      [
+        0,
+        "A"
+      ],
+      [
+        68,
+        "B"
+      ],
+      [
+        72,
+        "B"
+      ],
+      [
+        114,
+        "A"
+      ],
+      [
+        120,
+        "A"
+      ]
+    ],
+    "views": [
+      [
+        "program",
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "mock-card",
+        0.64,
+        0.05,
+        0.31,
+        0.31,
+        0.5,
+        1
+      ]
+    ],
+    "insetFrames": [
+      72,
+      120
+    ],
+    "fit": "contain",
+    "motionConfig": {
+      "speed": 1.0,
+      "root_path": "locked",
+      "contact": "card"
+    },
+    "expressionOptions": {
+      "38": {
+        "eye_target": "card",
+        "blend_frames": 10
+      },
+      "122": {
+        "eye_target": "eyes",
+        "blend_frames": 9
+      }
+    }
+  },
+  "permissions": {
+    "mock-card": {
+      "kind": "synthetic",
+      "preview": false,
+      "output": false
+    }
+  },
+  "sha256": "eaa9a9f38307040e3b337db732bc2df52b84b7ec321b3bd491dd920b4ee0d131"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "app_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "viewer_sha256": "c929a7651565afe00253c6871e13e5e1467b8f458d9787a25201128ece4f37e2",
+  "errors": [],
+  "requests": 0,
+  "browser": "159.0.8154.113",
+  "desktop": {
+    "viewport": {
+      "width": 1180,
+      "height": 965
+    },
+    "checked": "192 stop outcomes, 24 venue chains, 27 specialist rows, 3 Mimic rows, aggregate and methods",
+    "input": "pointer and keyboard"
+  },
+  "touch": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "checked": "192 stop outcomes, 24 venue chains, 27 specialist rows, 3 Mimic rows, aggregate and methods",
+    "input": "emulated touch"
+  }
+}

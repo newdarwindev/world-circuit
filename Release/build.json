@@ -1,0 +1,220 @@
+{
+  "bytes": 797088,
+  "games": [
+    {
+      "base_sha256": "f8b334839f4e8b7e42ec043472f3dc1f6b94262c52223fa516a5d39b47acdad2",
+      "embedded_sha256": "3d2aeda64ef2bb2d6ea348b1fbb9263cae9255878e2aec8348ab802d1b0f12e8",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "portal-arcade",
+      "rulesDigest": "c2671b1a497b38c010f73a89883beaf1dbbd7a4c231db2550f212601bac017ee",
+      "source_sha256": "8356a7b512742b7b7debaa7ec0c2dab77b150f35b57abfe29527de8333ce626c",
+      "subgames": [
+        "Frogfall",
+        "Last Light",
+        "Quiet Circuit",
+        "Twin Comets"
+      ],
+      "title": "Portal Arcade"
+    },
+    {
+      "base_sha256": "d8eca44b59adc25dee8d92c667cd523b9460f9fd6c4081da503b71ac5b39a69b",
+      "embedded_sha256": "2917fc0dffc6ef45f17f1db949302b50b182a88d6dff7910f2bb6a93baa33df6",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "zoo-shift",
+      "rulesDigest": "1560f340b63e7984ec1d515fb1c13e806301091b51223e4cef1abcc9d3fc1ca7",
+      "source_sha256": "434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652",
+      "subgames": [
+        "Hot Potato Pipeline",
+        "Desk Raid",
+        "Signal Jam",
+        "Deadline Duel"
+      ],
+      "title": "Zoo Shift"
+    },
+    {
+      "base_sha256": "e900b12e775432d1f2d805a501bc9de79d57d7faa652e5f95735ef310ec6d589",
+      "embedded_sha256": "7cec859fadf038aef23b743a1b50f4c0ed45e9418246ae54177c6a3db8c96bee",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "game-mutation",
+      "rulesDigest": "24a38fe5f7471574266054cb6536b83f99c5a7625b1378e0831c7d8194af9920",
+      "source_sha256": "2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157",
+      "subgames": [
+        "Parcel Pinball",
+        "Lantern Relay",
+        "Bridge Parade",
+        "Stack Garden"
+      ],
+      "title": "Game Mutation"
+    },
+    {
+      "base_sha256": "8bbe115c7007cf2e503efa709e88f4c0403b9df3a1537e24380fb1f49ddc6c96",
+      "embedded_sha256": "da9b71d82078c0e285d078d9c3105201dad1d9aa591f7f62139002187771d7a1",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "camera-tag",
+      "rulesDigest": "4a0eca6514bcafa415a29cdc0e2c7cd7c9b6aa445fccbbced8bdc58fb2e6ed55",
+      "source_sha256": "0bdf9ac7abb4eb219b8c60ba90fcfdbbed35c56afe34794382a548923446dfdd",
+      "subgames": [
+        "Window Sprint",
+        "Classic Chase"
+      ],
+      "title": "Camera Tag"
+    },
+    {
+      "base_sha256": "8325b0948c9bdfdbf02c584247c9423a2334c5009276202d5e6ef2e2a33bef12",
+      "embedded_sha256": "1ac2a3e846a058049f27dde086857a1dd72cdac18351266831c4aebe476f105f",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "world-anarchy",
+      "rulesDigest": "ad1794546cc1808232516035ce402f4efc88d9f5341f7eeb58b681cae5c52f86",
+      "source_sha256": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317",
+      "subgames": [
+        "Archive Perch",
+        "Lantern Ruins",
+        "Glacier Workshop",
+        "Floating Garden"
+      ],
+      "title": "Floor Is Lava — World Anarchy"
+    },
+    {
+      "base_sha256": "1aef0b9a74bc5821035f056903a45511f93593f4c4315227ad6ea07c89f53a52",
+      "embedded_sha256": "eedb1259593470468bc222a7eb85270ba985338455cc867b78bb00a56320941a",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "windowball",
+      "rulesDigest": "e3a6a12bd5de97050d871617a455f8ed69bc3299ee8eeaa2a53c1c5677ade8a5",
+      "source_sha256": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124",
+      "subgames": [
+        "Solo vs CPU",
+        "Two players"
+      ],
+      "title": "Windowball"
+    },
+    {
+      "base_sha256": "82edf547584ef5c4140818440d2320068ee0973d9ff249fcef46259240118559",
+      "embedded_sha256": "69d8c0097bfdea11d128000de0caf5c204fe0ff60db5a24ab9d5a0a5cb91fb69",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "perspective-break",
+      "rulesDigest": "e0076f242c6b72629d2ac2da940f958bd902f6c2e3ff44665432fe5711bd7dcf",
+      "source_sha256": "0e941df370cd037de6b3b51b999c80435644554a41eb3c2dcccdd96766bdacca",
+      "subgames": [
+        "The Library Splice",
+        "The Hanging Stair",
+        "The Relay Turn",
+        "The Mirror Wing",
+        "The Last Meridian"
+      ],
+      "title": "Perspective Break"
+    },
+    {
+      "base_sha256": "1156f832998d62e67607fb346dca642d01786db5f3d4ab589df93386543b2d7e",
+      "embedded_sha256": "36ac26c633cb85ef07869efaadf45abe733fa580fda5104ff377e7e77e947dc5",
+      "lifecycle": "wc-runtime-v1",
+      "modeVersion": "v1",
+      "mode_id": "director-cut",
+      "rulesDigest": "839069343af8766e1b4de3ba14e4b3e03b980a6690e646997712c0555b0471dc",
+      "source_sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+      "subgames": [
+        {
+          "access": "Select Monster Mimic in Director's Cut",
+          "id": "monster-mimic",
+          "on_failure": "Rotate arena and retry the same pattern",
+          "round_lengths": [
+            3,
+            4,
+            5
+          ],
+          "title": "Monster Mimic"
+        }
+      ],
+      "title": "Director's Cut"
+    }
+  ],
+  "live_modes": [
+    "camera-tag",
+    "director-cut",
+    "game-mutation",
+    "perspective-break",
+    "portal-arcade",
+    "windowball",
+    "world-anarchy",
+    "zoo-shift"
+  ],
+  "product": "World Circuit",
+  "reference": "bd9d88f80e7887140dfd1120360af22e6064547528fc0c64e5db0b445b5a51ec",
+  "revision": "RC6",
+  "sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "shared": {
+    "display": "13bbed56c30d87f01aaea1ced98d2a04487628114b0116c5260c7f40aa2bf117",
+    "layout": "67795b7c606beb9bf47b33288fddde2e5ad9cdee90f82c9b1d7f3f05d1095ad6",
+    "runtime": "4194671834ce7d51b5553bd02bbd6eb68118add1ee7c142df1e64c9c3fe7b452",
+    "wire": "6b439eb33cc427adb788708174fdd8cd782abd5a0af957d48b6732622f34fae2"
+  },
+  "sources": {
+    "reference/rc1/World-Circuit.html": "bd9d88f80e7887140dfd1120360af22e6064547528fc0c64e5db0b445b5a51ec",
+    "reference/seed.json": "d4b6f832b65059baca6633c4148c94b0143c750cee9120594172dd14d0df98eb",
+    "src/art/venues.js": "0434be8c57a45d7a7396ebef71e95dfb03c97a5e8fdce31cbbc213f229ab1731",
+    "src/config.json": "d7e474a7b78a108c226c29b308228ae92f1f9cedb0e3b390154cdc3f059818e8",
+    "src/core/input/base.css": "67795b7c606beb9bf47b33288fddde2e5ad9cdee90f82c9b1d7f3f05d1095ad6",
+    "src/core/input/controls.js": "6aed9086325527c09140cfe6fcd32086fc7c6f6c561c9b26ee12de37df9ee960",
+    "src/core/input/dialog.js": "ac0301c3b301eae5d7e901bcfae9a6151937d9c7348d01cbcdf1cd1521cee9e3",
+    "src/core/input/layouts.js": "785b42a2a9ecc682fcc91f75519110ca4c3aa257d8d18ae48949da48c40db063",
+    "src/core/input/pads.js": "8936418c4c71ea5a8ecbefe031116b31a35726fa6be0e02d7e38a7474ce4c5b4",
+    "src/core/persistence/ledger.js": "f9de168a9cab585010fc8cc5c442aa7ac21909d4d1aa3659de3f5097fd43c6ba",
+    "src/core/rules/ballot.js": "377d531618ab0817750451a13ad943b28dd2a6fade59bc55c5445e6f694c18d3",
+    "src/core/rules/shelf.js": "327182479cb2f45baacee19e5a3d93bfd51f04b3f9abd86cbb30a7f862c0f18c",
+    "src/core/rules/tour.js": "fba001f7651004c770ec1d229e0e9bb48f0b9507d0acf349e7cec60a58df6453",
+    "src/core/runtime/bridge.js": "6b439eb33cc427adb788708174fdd8cd782abd5a0af957d48b6732622f34fae2",
+    "src/core/runtime/clock.js": "8e3ed4dd18d0fd7eb96639c30d5dcf88bbe2dcfccc940a10c499db761e4f02f2",
+    "src/core/runtime/observers.json": "32e721860740e45f356082b7fe9a6ac8178d4d3a6f5ab20f7f19b7c4588c3ec6",
+    "src/core/runtime/portal.js": "1ecb5348c8b530596f75964b99ac6c8cba3877ce26b2e127916f825d10ebad74",
+    "src/core/runtime/schema.js": "08b55ebaace4f85502f39f677e45d3500898d074e254162c966b1f73bcf6efad",
+    "src/core/scene/scene.js": "353ce5b8edd4288a550b5742613f6a53c205d95bd2f7a0da7b448904c22934c3",
+    "src/games/camera-tag/index.html": "0bdf9ac7abb4eb219b8c60ba90fcfdbbed35c56afe34794382a548923446dfdd",
+    "src/games/director-cut/index.html": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+    "src/games/game-mutation/index.html": "2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157",
+    "src/games/perspective-break/index.html": "0e941df370cd037de6b3b51b999c80435644554a41eb3c2dcccdd96766bdacca",
+    "src/games/portal-arcade/index.html": "8356a7b512742b7b7debaa7ec0c2dab77b150f35b57abfe29527de8333ce626c",
+    "src/games/windowball/index.html": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124",
+    "src/games/windowball/trail.js": "4c89bbef5447c9beef943fd19facb7dcedbb03807eb2efd89dd2cb2f7f97c77a",
+    "src/games/world-anarchy/index.html": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317",
+    "src/games/world-anarchy/quarry.js": "8100d321fd50d9fe26902a15a13cf94f59a86f7b22a8560759921818b22de4e5",
+    "src/games/zoo-shift/index.html": "434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652",
+    "src/hub/attempts.js": "2c8bf9c975cc47da56324bba9b34c4753e557d2bed1cbd2b6eec4d6b88a4ee34",
+    "src/hub/campaign.css": "a5bb88e3b3432468c93d24ce2a28e4defc91e5a7181219a85e5937c99dc115d3",
+    "src/hub/campaign.js": "7e1ed2f1ca932d53e8554f176b0905d3f62b43c1962f8a2f88e4c88c850e9ab6",
+    "src/hub/cast.css": "ce88f7ab7db41266a58ff42b9306b45368dfd5916486fd9b3ad7a982d2ffecc6",
+    "src/hub/cast.js": "0e79ddb1f5c4e3c552dbfe90bbfd12aa25ba4ba84b6e1e3a2b4002d9299e9b7a",
+    "src/hub/catalog.json": "b6750990d0b9caa989bc7ce68c8b73391f7277660de5b4419e06d5e02bd6ff50",
+    "src/hub/host.js": "ffb29224273c3c7b94393e19714251e7488f7523fba936cb2a1f68d7b670b8c7",
+    "src/hub/index.html": "aecf7883280bc383c599fbdfcad35cae1b1a270c85f60dde2dedb9d3190f3939",
+    "src/hub/navigation.js": "8bb99d1850e89201cb595c451b707a44b862ddb14201479febc62f08410e8760",
+    "src/hub/passport.css": "742f88e96ecdc4c3fbe46309786bbb0f5aa30f1e2f2d58d9b1f03e6f75a10c29",
+    "src/hub/passport.js": "2f5159b6b034f0759bf6ec6613fc0883f9e1bcfa6e0e4dad19da5b7b7fc82bb8",
+    "src/hub/postcards.css": "87c8898fabdb9500465bd52abe18226a7d95979f83dd6ad6d319a654146578b4",
+    "src/hub/postcards.js": "64442f34452f2634ca0e15e414d75691638bd04554df17961f858d97d8146bb4",
+    "src/hub/preferences.js": "013f84331b1d1ff59c40cf5447186c227a6cd91e3e86bb1262face9df0a8f6b3",
+    "src/hub/progress.js": "624542fc96e2d48f9245bac3805a3fd98c1ef8a1cb2abcac66880221048073e9",
+    "src/hub/recordings.js": "3065bfb0649a697a63ddafef613bd6aa1cc6fa2dabeff9cb4c4757b8d227d2ed",
+    "src/hub/shell.css": "85e590b647cfeb99d165ce8d1c51a847b5b9387618b4269a59b65b86bb89eb2c",
+    "src/presentation/client.js": "13bbed56c30d87f01aaea1ced98d2a04487628114b0116c5260c7f40aa2bf117",
+    "src/studio/studio.js": "2c5372174056e8b309cc254378919790a03153e19f3c3152539f77180bdeeb9d",
+    "tools/build.py": "a27ea8aa8551e4208e95980d51e134f7dceaaf7614180713a6eef3f54314153b"
+  },
+  "stage": "E",
+  "standalone": {
+    "camera-tag": "493436fc437616ba367a36a6dd55621f65a26aeba7feaa379bd1346858625108",
+    "director-cut": "fb4a0ff123d3794a867b07cf2c1aebd3928cf5cfce7ddb865f31bfaf5fd6d444",
+    "game-mutation": "dacb1823e651e19715aa5924ba3acdb8c4596ed5170f43612fb127f6f6b2c25c",
+    "perspective-break": "e31c6f94bca6d01e22a441dc850603a4082941ff9635ac02dc54aef2e62b1d38",
+    "portal-arcade": "91ecde9743dfc748360346be00a871d05bc29d799052fef846a84503ec3d7cda",
+    "windowball": "ca0f8e94d9fbf6a61f6fe25c0b3f0d23c0ae873f7427242d815f47d799ef4786",
+    "world-anarchy": "c31f0cc53c2b20fcb9fadded33f93962e36eadd21dc332ef76f82a7338d8e606",
+    "zoo-shift": "59f5a662b94ba7cce07051ca8d71ed28765ff22d3b9700327f7e68b918917f3b"
+  },
+  "version": 1
+}

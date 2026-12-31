@@ -1,0 +1,6566 @@
+{
+  "rules": "g01-last-light-source-derived-v1",
+  "sourceSha256": "8356a7b512742b7b7debaa7ec0c2dab77b150f35b57abfe29527de8333ce626c",
+  "fixtures": [
+    {
+      "fixtureId": "g01-trace-01",
+      "prompt": "Light lanterns a a one",
+      "promptSeed": 7758,
+      "orderIndex": 0,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 123"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 123"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-02",
+      "prompt": "Light lanterns a a quiet",
+      "promptSeed": 17563,
+      "orderIndex": 1,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "Wrong lamp. Start with 1.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "Wrong lamp. Start with 1.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 4,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 3,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 4,
+              "elapsedSeconds": 0.06666666666666667,
+              "sourceOrderVisible": true,
+              "variant": "Order 132"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 3,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 4,
+        "elapsedSeconds": 0.06666666666666667,
+        "sourceOrderVisible": true,
+        "variant": "Order 132"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-03",
+      "prompt": "Light lanterns a a warm",
+      "promptSeed": 8198,
+      "orderIndex": 2,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 5,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 6,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 3,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 6,
+              "elapsedSeconds": 0.1,
+              "sourceOrderVisible": true,
+              "variant": "Order 213"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 5,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 6,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 6,
+        "elapsedSeconds": 0.1,
+        "sourceOrderVisible": true,
+        "variant": "Order 213"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-04",
+      "prompt": "Light lanterns a a three",
+      "promptSeed": 50721,
+      "orderIndex": 3,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 231"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 231"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-05",
+      "prompt": "Light lanterns a a a",
+      "promptSeed": 2104,
+      "orderIndex": 4,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 312"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 312"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-06",
+      "prompt": "Light lanterns a a the",
+      "promptSeed": 12377,
+      "orderIndex": 5,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "Wrong lamp. Start with 3.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "Wrong lamp. Start with 3.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 4,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 3,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 4,
+              "elapsedSeconds": 0.06666666666666667,
+              "sourceOrderVisible": true,
+              "variant": "Order 321"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 3,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 4,
+        "elapsedSeconds": 0.06666666666666667,
+        "sourceOrderVisible": true,
+        "variant": "Order 321"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-07",
+      "prompt": "Light lanterns a a one",
+      "promptSeed": 7758,
+      "orderIndex": 0,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 5,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 6,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 3,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 6,
+              "elapsedSeconds": 0.1,
+              "sourceOrderVisible": true,
+              "variant": "Order 123"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 5,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 6,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 6,
+        "elapsedSeconds": 0.1,
+        "sourceOrderVisible": true,
+        "variant": "Order 123"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-08",
+      "prompt": "Light lanterns a a quiet",
+      "promptSeed": 17563,
+      "orderIndex": 1,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 132"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 132"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-09",
+      "prompt": "Light lanterns a a warm",
+      "promptSeed": 8198,
+      "orderIndex": 2,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 213"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 213"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-10",
+      "prompt": "Light lanterns a a three",
+      "promptSeed": 50721,
+      "orderIndex": 3,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "Wrong lamp. Start with 2.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "Wrong lamp. Start with 2.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 4,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 3,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 4,
+              "elapsedSeconds": 0.06666666666666667,
+              "sourceOrderVisible": true,
+              "variant": "Order 231"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 3,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 4,
+        "elapsedSeconds": 0.06666666666666667,
+        "sourceOrderVisible": true,
+        "variant": "Order 231"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-11",
+      "prompt": "Light lanterns a a a",
+      "promptSeed": 2104,
+      "orderIndex": 4,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 5,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 6,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 3,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 6,
+              "elapsedSeconds": 0.1,
+              "sourceOrderVisible": true,
+              "variant": "Order 312"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 5,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 6,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 6,
+        "elapsedSeconds": 0.1,
+        "sourceOrderVisible": true,
+        "variant": "Order 312"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-12",
+      "prompt": "Light lanterns a a the",
+      "promptSeed": 12377,
+      "orderIndex": 5,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 321"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 321"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-13",
+      "prompt": "Light lanterns a a one",
+      "promptSeed": 7758,
+      "orderIndex": 0,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 123"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 123"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-14",
+      "prompt": "Light lanterns a a quiet",
+      "promptSeed": 17563,
+      "orderIndex": 1,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "Wrong lamp. Start with 1.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "Wrong lamp. Start with 1.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 4,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 3,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 4,
+              "elapsedSeconds": 0.06666666666666667,
+              "sourceOrderVisible": true,
+              "variant": "Order 132"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 3,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 4,
+        "elapsedSeconds": 0.06666666666666667,
+        "sourceOrderVisible": true,
+        "variant": "Order 132"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-15",
+      "prompt": "Light lanterns a a warm",
+      "promptSeed": 8198,
+      "orderIndex": 2,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 5,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 6,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 3,
+              "variant": "Order 213",
+              "visibleGoal": "Light 2 → 1 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 6,
+              "elapsedSeconds": 0.1,
+              "sourceOrderVisible": true,
+              "variant": "Order 213"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 5,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 6,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 6,
+        "elapsedSeconds": 0.1,
+        "sourceOrderVisible": true,
+        "variant": "Order 213"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-16",
+      "prompt": "Light lanterns a a three",
+      "promptSeed": 50721,
+      "orderIndex": 3,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 231",
+              "visibleGoal": "Light 2 → 3 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 231"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 231"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-17",
+      "prompt": "Light lanterns a a a",
+      "promptSeed": 2104,
+      "orderIndex": 4,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 312",
+              "visibleGoal": "Light 3 → 1 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 312"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 312"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-18",
+      "prompt": "Light lanterns a a the",
+      "promptSeed": 12377,
+      "orderIndex": 5,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "Wrong lamp. Start with 3.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "Wrong lamp. Start with 3.",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 1,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 2,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 4,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 3,
+              "variant": "Order 321",
+              "visibleGoal": "Light 3 → 2 → 1. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 4,
+              "elapsedSeconds": 0.06666666666666667,
+              "sourceOrderVisible": true,
+              "variant": "Order 321"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 3,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 4,
+        "elapsedSeconds": 0.06666666666666667,
+        "sourceOrderVisible": true,
+        "variant": "Order 321"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-19",
+      "prompt": "Light lanterns a a one",
+      "promptSeed": 7758,
+      "orderIndex": 0,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "wait",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 0,
+          "rewardComponents": {
+            "scoreDelta": 0
+          },
+          "events": []
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 3,
+              "timeRemainingSeconds": 19.950000000000003,
+              "score": 0,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 4,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 4,
+              "timeRemainingSeconds": 19.933333333333337,
+              "score": 1,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 5,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 5,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 2,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 6,
+              "timeRemainingSeconds": 19.91666666666667,
+              "score": 3,
+              "variant": "Order 123",
+              "visibleGoal": "Light 1 → 2 → 3. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 6,
+              "elapsedSeconds": 0.1,
+              "sourceOrderVisible": true,
+              "variant": "Order 123"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 5,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 6,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 6,
+        "elapsedSeconds": 0.1,
+        "sourceOrderVisible": true,
+        "variant": "Order 123"
+      }
+    },
+    {
+      "fixtureId": "g01-trace-20",
+      "prompt": "Light lanterns a a quiet",
+      "promptSeed": 17563,
+      "orderIndex": 1,
+      "transitions": [
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 0,
+              "timeRemainingSeconds": 20,
+              "score": 0,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 1",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "1",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 1,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 1,
+              "timeRemainingSeconds": 19.983333333333334,
+              "score": 1,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 3",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "3",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "score_progress",
+              "frame": 2,
+              "scoreDelta": 1
+            }
+          ]
+        },
+        {
+          "before": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "live",
+              "frame": 2,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 2,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp 2",
+              "visibleFeedback": "",
+              "legalActions": [
+                "wait",
+                "1",
+                "2",
+                "3"
+              ],
+              "assisted": false,
+              "terminal": false,
+              "outcome": null
+            },
+            "actionMask": [
+              "wait",
+              "1",
+              "2",
+              "3"
+            ],
+            "terminal": false,
+            "terminalResult": null
+          },
+          "action": "2",
+          "accepted": true,
+          "after": {
+            "modeId": "G01",
+            "rulesVersion": "g01-last-light-source-derived-v1",
+            "state": {
+              "phase": "end",
+              "frame": 3,
+              "timeRemainingSeconds": 19.96666666666667,
+              "score": 3,
+              "variant": "Order 132",
+              "visibleGoal": "Light 1 → 3 → 2. A wrong lamp resets the sequence.",
+              "visibleStatus": "Press 1, 2 or 3 · Next lamp complete",
+              "visibleFeedback": "",
+              "legalActions": [],
+              "assisted": false,
+              "terminal": true,
+              "outcome": "win"
+            },
+            "actionMask": [],
+            "terminal": true,
+            "terminalResult": {
+              "outcome": "win",
+              "score": [
+                3,
+                0
+              ],
+              "assisted": false,
+              "elapsedFrames": 3,
+              "elapsedSeconds": 0.05,
+              "sourceOrderVisible": true,
+              "variant": "Order 132"
+            }
+          },
+          "reward": 1,
+          "rewardComponents": {
+            "scoreDelta": 1
+          },
+          "events": [
+            {
+              "type": "toy_cleared",
+              "frame": 2,
+              "points": 3
+            },
+            {
+              "type": "score_progress",
+              "frame": 3,
+              "scoreDelta": 1
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          3,
+          0
+        ],
+        "assisted": false,
+        "elapsedFrames": 3,
+        "elapsedSeconds": 0.05,
+        "sourceOrderVisible": true,
+        "variant": "Order 132"
+      }
+    }
+  ]
+}

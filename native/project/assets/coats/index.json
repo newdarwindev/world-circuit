@@ -1,0 +1,158 @@
+{
+	"engine": "4.5.1",
+	"records": {
+		"bat": {
+			"groups": {
+				"bat back fur": 4676,
+				"bat blush fur": 483,
+				"bat brushed facial fur": 6340,
+				"bat deep fur": 425,
+				"bat face fur": 3236,
+				"bat forepaw fur": 342,
+				"bat ivory fur": 7,
+				"bat shadow fur": 83,
+				"bat throat fur.001": 2898,
+				"bat warm fur": 5304
+			},
+			"parent": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+			"sha256": "2fefc05d8a7beeb302cfcb6ea6e1798ecec29bc16478ca591e1985af26046c48",
+			"triangles": 23794
+		},
+		"bear": {
+			"groups": {
+				"bear brushed facial fur": 12502,
+				"bear fur": 7799,
+				"bear fur tufts": 1064,
+				"bear muzzle": 2426
+			},
+			"parent": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+			"sha256": "8a042836301ac8c23c60935333f3dce2da4498f28d461b95fae5ca437f1c3c74",
+			"triangles": 23791
+		},
+		"cat": {
+			"groups": {
+				"cat brushed facial fur": 9081,
+				"cat cream cheek and bib": 1629,
+				"cat ear rim fur": 579,
+				"cat markings": 71,
+				"cat shadow fur": 2604,
+				"cat short plush coat": 3263,
+				"cat warm fur highlights": 6571
+			},
+			"parent": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+			"sha256": "2e6f8075284d83d10237333811ce63f4e91db1edb5e5b29bfb3e4f8507983518",
+			"triangles": 23798
+		},
+		"fox": {
+			"groups": {
+				"fox amber fur": 2310,
+				"fox back fur": 1067,
+				"fox blush fur": 133,
+				"fox brushed facial fur": 3803,
+				"fox chestnut fur": 3390,
+				"fox copper fur": 6005,
+				"fox deep fur": 180,
+				"fox face fur": 344,
+				"fox forepaw fur": 191,
+				"fox shadow fur": 41,
+				"fox tail cream tip": 51,
+				"fox tail russet": 206,
+				"fox throat fur": 817,
+				"fox throat fur.001": 1606,
+				"fox warm fur": 571,
+				"fox white fur": 3080
+			},
+			"parent": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+			"sha256": "7663f9d69a714ecac6c83e5a6de317d182e06c845f9d8303cc6a5a43fbf8e2af",
+			"triangles": 23795
+		},
+		"leopard": {
+			"groups": {
+				"leopard brushed facial fur": 9314,
+				"leopard cream cheek and bib": 1518,
+				"leopard ear rim fur": 514,
+				"leopard markings": 199,
+				"leopard shadow fur": 2638,
+				"leopard short plush coat": 4300,
+				"leopard warm fur highlights": 5316
+			},
+			"parent": "4f417cda6b1bb703ac7d532869939ff55bfbfa02854c4599d27f97cddad6cb19",
+			"sha256": "996f57896910b85802d227d4e2bb10aafc8c35ec340da83519a8870aa4412c10",
+			"triangles": 23799
+		},
+		"lion": {
+			"groups": {
+				"lion brushed facial fur": 3939,
+				"lion cream cheek and bib": 698,
+				"lion ear rim fur": 217,
+				"lion mane deep auburn": 6637,
+				"lion mane gold locks": 2087,
+				"lion mane shadow": 5212,
+				"lion mane strand glints": 93,
+				"lion shadow fur": 1115,
+				"lion short plush coat": 1555,
+				"lion warm fur highlights": 2246
+			},
+			"parent": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+			"sha256": "8fac91aa39dac3f60cfb04dbc8fe43639ac91b15f423bb03d2a2aad2972fb9f4",
+			"triangles": 23799
+		},
+		"otter": {
+			"groups": {
+				"otter brushed facial fur": 13475,
+				"otter fur": 6573,
+				"otter fur tufts": 910,
+				"otter muzzle": 2836
+			},
+			"parent": "57f6c6334335907138ecb1c67f5f3074cae97d04f5273d05f68222a43915cb4e",
+			"sha256": "a64e4d9b23ff4ae19e7fa8b6b5e6ceff22c84e1559030ad1f88145d751939f08",
+			"triangles": 23794
+		},
+		"panda": {
+			"groups": {
+				"panda brushed facial fur": 13610,
+				"panda fur": 2584,
+				"panda fur tufts": 839,
+				"panda markings": 4175,
+				"panda muzzle": 2582
+			},
+			"parent": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+			"sha256": "dad1629b78db05ea316a1782ff8f4d4e2b60d4f7997d58760f49faeca5f86c78",
+			"triangles": 23790
+		},
+		"tiger": {
+			"groups": {
+				"tiger brushed facial fur": 9406,
+				"tiger cream cheek and bib": 1533,
+				"tiger ear rim fur": 519,
+				"tiger markings": 293,
+				"tiger shadow fur": 2665,
+				"tiger short plush coat": 4008,
+				"tiger warm fur highlights": 5371
+			},
+			"parent": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+			"sha256": "f08cb0218235c6d129671f824d98f78ebb155461c57168d0e786a0435bf149f2",
+			"triangles": 23795
+		},
+		"wolf": {
+			"groups": {
+				"wolf back fur": 2762,
+				"wolf blush fur": 225,
+				"wolf brushed facial fur": 6624,
+				"wolf deep fur": 305,
+				"wolf face fur": 2516,
+				"wolf forepaw fur": 126,
+				"wolf shadow fur": 70,
+				"wolf tail silver": 133,
+				"wolf throat fur": 1386,
+				"wolf throat fur.001": 2724,
+				"wolf warm fur": 1118,
+				"wolf white fur": 5806
+			},
+			"parent": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+			"sha256": "0a69fdd4f5c36cc54a4b06acf53dcb60394aa169c36fb8db33abf265b41cc6ea",
+			"triangles": 23795
+		}
+	},
+	"schema": "wc-coat/1"
+}

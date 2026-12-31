@@ -1,0 +1,114 @@
+{
+	"cameras": [
+		"A",
+		"B",
+		"C",
+		"D"
+	],
+	"errors": [],
+	"hands": {
+		"bat/hand.R": {
+			"bad_frames": [],
+			"behind": 0,
+			"min_physical_mm": 266.643166542053,
+			"min_projected_margin_mm": 2.24834680557251,
+			"most_intersections": 0,
+			"rays": 957696,
+			"transforms": 239424,
+			"vertices": 1247
+		},
+		"bear/Hand.R": {
+			"bad_frames": [],
+			"behind": 66048,
+			"min_physical_mm": 142.647862434387,
+			"min_projected_margin_mm": 106.27818107605,
+			"most_intersections": 0,
+			"rays": 3310848,
+			"transforms": 893760,
+			"vertices": 4655
+		},
+		"cat/hand.R": {
+			"bad_frames": [],
+			"behind": 0,
+			"min_physical_mm": 175.478085875511,
+			"min_projected_margin_mm": 33.675879240036,
+			"most_intersections": 0,
+			"rays": 1829376,
+			"transforms": 457344,
+			"vertices": 2382
+		},
+		"fox/hand.R": {
+			"bad_frames": [],
+			"behind": 238035,
+			"min_physical_mm": 15.6392827630043,
+			"min_projected_margin_mm": 16.1642730236053,
+			"most_intersections": 0,
+			"rays": 83892,
+			"transforms": 259008,
+			"vertices": 1349
+		},
+		"leopard/hand.R": {
+			"bad_frames": [],
+			"behind": 0,
+			"min_physical_mm": 175.478085875511,
+			"min_projected_margin_mm": 33.675879240036,
+			"most_intersections": 0,
+			"rays": 1979136,
+			"transforms": 494784,
+			"vertices": 2577
+		},
+		"lion/hand.R": {
+			"bad_frames": [],
+			"behind": 0,
+			"min_physical_mm": 175.478085875511,
+			"min_projected_margin_mm": 33.675879240036,
+			"most_intersections": 0,
+			"rays": 1714176,
+			"transforms": 428544,
+			"vertices": 2232
+		},
+		"otter/Hand.R": {
+			"bad_frames": [],
+			"behind": 210048,
+			"min_physical_mm": 20.4495806246996,
+			"min_projected_margin_mm": 13.6733949184418,
+			"most_intersections": 0,
+			"rays": 110592,
+			"transforms": 237696,
+			"vertices": 1238
+		},
+		"panda/Hand.R": {
+			"bad_frames": [],
+			"behind": 214848,
+			"min_physical_mm": 512.52543926239,
+			"min_projected_margin_mm": null,
+			"most_intersections": 0,
+			"rays": 0,
+			"transforms": 214848,
+			"vertices": 1119
+		},
+		"tiger/hand.R": {
+			"bad_frames": [],
+			"behind": 173579,
+			"min_physical_mm": 66.6899234056473,
+			"min_projected_margin_mm": 34.8487496376038,
+			"most_intersections": 0,
+			"rays": 1135060,
+			"transforms": 457344,
+			"vertices": 2382
+		},
+		"wolf/hand.R": {
+			"bad_frames": [],
+			"behind": 109040,
+			"min_physical_mm": 50.2229444682598,
+			"min_projected_margin_mm": 40.5684113502502,
+			"most_intersections": 0,
+			"rays": 665152,
+			"transforms": 275328,
+			"vertices": 1434
+		}
+	},
+	"samples": 1920,
+	"schema": "wc-screen-clearance/1",
+	"unit": "mm"
+}

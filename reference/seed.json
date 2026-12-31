@@ -1,0 +1,17 @@
+{
+  "src/core/persistence/ledger.js": "fbd2693d9abaaf391e1d9e3d62616ad94bd4e54c6bfea6484289264bf12e9bcd",
+  "src/hub/progress.js": "898c110778d1c65e5439f1a64235920dd36fa4c736135737e76db741d239fdab",
+  "src/hub/host.js": "4ec3451cf9af5d06ec84d40a4f4f468e66d36be2d2a362f9e08dd21b0cba5b1f",
+  "src/hub/attempts.js": "8f71337f183fa93d63236a8f721b8dccaaf8ec671889fc08ea2e320e524e98a6",
+  "src/hub/index.html": "15764c7ec07754f5833fe08402f249c0f735477deacea8930d51f0ca5789ba68",
+  "src/hub/catalog.json": "b6750990d0b9caa989bc7ce68c8b73391f7277660de5b4419e06d5e02bd6ff50",
+  "src/core/runtime/bridge.js": "ef5b3f6974f65281ff3b45ed334b4f5224f566a3f65c41a291d2dbbb2a9359fc",
+  "src/games/portal-arcade/index.html": "87135e251be57b1f587c07f712ae3638511c90d0f3373f5d1493a3c5382b52d7",
+  "src/games/zoo-shift/index.html": "1c4b5ad4639186dff81df6e419df8d75d535b8f442f161ed8145af8c979fd460",
+  "src/games/game-mutation/index.html": "9e552f59b9e2d666b31b27cce288c605400ad7bf737ae2f34294e10a8561ef8c",
+  "src/games/camera-tag/index.html": "8bbe115c7007cf2e503efa709e88f4c0403b9df3a1537e24380fb1f49ddc6c96",
+  "src/games/world-anarchy/index.html": "f732add2b1934044457adda283e508424963dfbf8593a19357fc18e26e4c3e21",
+  "src/games/windowball/index.html": "4d39445fd370e5d1419fa3556b8c8240d244d792d6b8aa8bfbd7725fcafde6e8",
+  "src/games/perspective-break/index.html": "c27739b9cd2f6b6379a3564d1a75564f741f06b6edbf5943ff155fabf2a90a68",
+  "src/games/director-cut/index.html": "ba030da774630ac62d2c0d7f9f6b5efe7b814bd56680a511f42cb0ffdf39f1b7"
+}

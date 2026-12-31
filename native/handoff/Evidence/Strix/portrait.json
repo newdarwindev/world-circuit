@@ -1,0 +1,802 @@
+{
+	"actors": {
+		"bat": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 271.43,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.232538551092148,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 27232,
+			"retained_triangles": 87082,
+			"solids": 34,
+			"source": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+			"stills": [
+				{
+					"black_fraction": 0.000389408099688474,
+					"file": "bat-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "6a25e48fb58cfd44860fc645b1d293c8fc23b6dfd4e066b6cefebc9f395ab7c1"
+				},
+				{
+					"black_fraction": 0.000389408099688474,
+					"file": "bat-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "6a069860c0e187c2be9c9509a4e8c1ed9f37fc060d2ce5c122dac48c98fc2b8e"
+				},
+				{
+					"black_fraction": 0.000428348909657321,
+					"file": "bat-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "71a8ebc09f34d9cb8b8f28024907cab579517497ba4bbabad6d62041a410b298"
+				},
+				{
+					"black_fraction": 0.000428348909657321,
+					"file": "bat-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "659ab5cc57003ab5ad63eb789891c2f10da22a41d74028f6a5fa7d8874389bfa"
+				}
+			],
+			"vista": "moon_sea"
+		},
+		"bear": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 230.345,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.197818040847778,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 33284,
+			"retained_triangles": 70191,
+			"solids": 33,
+			"source": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+			"stills": [
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "bear-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "01e3c74082ad9c82eaee894684bd51ed2fa93caf70bea77847ea132b6016f055"
+				},
+				{
+					"black_fraction": 0.000194704049844237,
+					"file": "bear-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "84a01a837245786c6f48d57d51cb8ff36d29bb8ef5385bb0530e3cd60f5016f5"
+				},
+				{
+					"black_fraction": 0.000194704049844237,
+					"file": "bear-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "9c7dfea742c93ddf00989621f664f70cae8ba5988a3b91678d79d1eb68b19373"
+				},
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "bear-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "9913f0965af51499baaad37f596c786d38ecf332f69120f70d823b189d5931b5"
+				}
+			],
+			"vista": "pine_lake"
+		},
+		"cat": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 212.16,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.192551136016846,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 35015,
+			"retained_triangles": 54593,
+			"solids": 35,
+			"source": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+			"stills": [
+				{
+					"black_fraction": 0.000116822429906542,
+					"file": "cat-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "a22260857c449902a75de8536c48078774c2f4c66125570f4afdda25a8258c49"
+				},
+				{
+					"black_fraction": 0.0000778816199376947,
+					"file": "cat-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "f6258d4c5c77aefaf51818d4f341b1ecb7a34c50d819999d1e6e1bdc1c2ee253"
+				},
+				{
+					"black_fraction": 0.0000778816199376947,
+					"file": "cat-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "91a442085754db69d3f70f69bc69e51ca15ade49bbe88e8fe9e056108fed8c7c"
+				},
+				{
+					"black_fraction": 0.0000778816199376947,
+					"file": "cat-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "38124a25c235e560d389b5458f378380762010f5fec8d2703953f70cbacee8e6"
+				}
+			],
+			"vista": "rain_city"
+		},
+		"eagle": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 151.323,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.214507728815079,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "eagle-left.glb",
+					"sha256": "0df53955834c055c28c1db58529da93a257204fd6e2a88f7374dd98c4ef5fc46",
+					"triangles": 24472
+				},
+				"right": {
+					"file": "eagle-right.glb",
+					"sha256": "3c8bc8fd528729b67f692ca9af014beb1ee6fd24a43d5903875ffcaf160265bd",
+					"triangles": 23560
+				}
+			},
+			"removed_triangles": 41834,
+			"retained_triangles": 38926,
+			"solids": 43,
+			"source": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+			"stills": [
+				{
+					"black_fraction": 0.00159657320872274,
+					"file": "eagle-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "499b5c6257590b613d80139cee02b4d31d0bbe6ed3593dc8800274385845bb7a"
+				},
+				{
+					"black_fraction": 0.00144080996884735,
+					"file": "eagle-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "8b8752aa42a2a70cf7e497568426fff7d650a94df9fe7bdf823d159b67bb6a41"
+				},
+				{
+					"black_fraction": 0.00179127725856698,
+					"file": "eagle-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "2489245341d53aa6b4bef3aa64c6c09390bd18d3182d5037b96bc675d0098b37"
+				},
+				{
+					"black_fraction": 0.0014797507788162,
+					"file": "eagle-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "eb1e8bdc0a9c310faab3d98d2b4ed1c6c871f3766f8b63748310560c3f861491"
+				}
+			],
+			"vista": "alpine_lake"
+		},
+		"fox": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 278.904,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.217192709445953,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 28262,
+			"retained_triangles": 95721,
+			"solids": 33,
+			"source": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+			"stills": [
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "fox-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "2453c5ad4850ad41e7097a4cdc49b54b8733633f3efd9a7f0dce3a8fe49bcf4f"
+				},
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "fox-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "600f8b35e580f86612e2dfe0984f2bcf993166f3002e71163c7eec65c0822e87"
+				},
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "fox-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "7010f567cb6d6e9e2eb45a7ebf84748fe5b2eecd3b725c72d70f005dbe3ecbbd"
+				},
+				{
+					"black_fraction": 0.000272585669781931,
+					"file": "fox-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "9769f6a472fff949888f0c99d05240090f93725fa38697248005592803ccba5e"
+				}
+			],
+			"vista": "twilight_garden"
+		},
+		"frog": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 122.664,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379579663277,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.204243317246437,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "frog-left.glb",
+					"sha256": "339652382f7144d84613f2f334ea3a9408d29fd0f6a0289a6629cc7de53e1637",
+					"triangles": 20760
+				},
+				"right": {
+					"file": "frog-right.glb",
+					"sha256": "02c86c9149d4b92b44d90855540a6d5733b673a09bcf07acb7f721d415e3d712",
+					"triangles": 20404
+				}
+			},
+			"removed_triangles": 44540,
+			"retained_triangles": 36456,
+			"solids": 50,
+			"source": "b86c4b9e3e86c83fbca9f81ad45c9cbcbae0f75bcdfb9b3eceea59135019db94",
+			"stills": [
+				{
+					"black_fraction": 0.0,
+					"file": "frog-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "efa899256ba7e1c363fd8850f3b79d6903c40a9216e5feeb8e418ca535c13274"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "frog-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "38ae4f447339129af65903651ab0f59299c41fb215097843da58d8ef7b3e9bed"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "frog-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "f86c02259303da5a1dc9e8e83744fe91152e1772c97fb9f3477b30488c45fde6"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "frog-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "55d5819435d49a65ce4c7e33447281c181b404d815a4bdd1d923d29d8d32297b"
+				}
+			],
+			"vista": "sunroom"
+		},
+		"ganesha": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 114.435,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.18668133020401,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "elephant-left.glb",
+					"sha256": "3c5945c87657ba6ccda9dfb7f60f35195ff88c920ddbb2d797ab0f0ef06cc363",
+					"triangles": 20364
+				},
+				"right": {
+					"file": "elephant-right.glb",
+					"sha256": "2231c5acc6afbb592f856941f2f8468ece0102e138211abe063216c264e27905",
+					"triangles": 19788
+				}
+			},
+			"portrait_head": "7eb3c5e5df6b208945b18da2e3b8238db4f782d8c2906e98142d09072eb63a01",
+			"removed_triangles": 84056,
+			"retained_triangles": 84394,
+			"solids": 71,
+			"source": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+			"stills": [
+				{
+					"black_fraction": 0.0,
+					"file": "ganesha-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "695b7fa563c69afe3589f818efcc44ba36f9375f10a1cfaca9f51a2db99388c6"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "ganesha-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "39c5a352f7772f032783377437e13604bff3f95ef43abfaa9b9434bba8c0fd85"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "ganesha-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "69acfb519fae53b6f70ffc13f8af0c462337347f202bf9671838b182493aa732"
+				},
+				{
+					"black_fraction": 0.0,
+					"file": "ganesha-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "3e4f36d4f3f8bd4f2adb09ec809b1de2b7c632c79457dc4a4276d8b96e0621e4"
+				}
+			],
+			"vista": "lotus_dawn"
+		},
+		"lion": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 201.412,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.169302940368652,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 28371,
+			"retained_triangles": 86142,
+			"solids": 37,
+			"source": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+			"stills": [
+				{
+					"black_fraction": 0.000116822429906542,
+					"file": "lion-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "49fcbcfdaa15d7ca2129e2f4e907d2ebb99a7a4096d74264bf9edf182feec1ff"
+				},
+				{
+					"black_fraction": 0.000194704049844237,
+					"file": "lion-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "bc5451388d5add710a6c0514fe88acefc424f84a0f6c29475b5cd830cd2031f4"
+				},
+				{
+					"black_fraction": 0.000194704049844237,
+					"file": "lion-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "895b4ca5072a1d25feb1d064e8c98a512ca2526fee0ff0680b23d2397f94ae44"
+				},
+				{
+					"black_fraction": 0.000116822429906542,
+					"file": "lion-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "418133a106b1ae0316e94c5c114c79d5fb29ecc7312a2e7c8be2de71cbe26055"
+				}
+			],
+			"vista": "sunset_mountain"
+		},
+		"owl": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 154.036,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379579663277,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.20192152261734,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "owl-left.glb",
+					"sha256": "c41a26ba6764ce215b237ba0b9e23e318b3b389b58af645ba14acd2ca8116c97",
+					"triangles": 24472
+				},
+				"right": {
+					"file": "owl-right.glb",
+					"sha256": "11deb03fc77dc554a4293c218fc7c4a1db9e58b8ebcb3c91ad922da2badd20c7",
+					"triangles": 23560
+				}
+			},
+			"removed_triangles": 32994,
+			"retained_triangles": 78984,
+			"solids": 38,
+			"source": "410186d6092312e2d59aa57e48691b9ca6fe9dd7d41a6e76e315cf3e2a850172",
+			"stills": [
+				{
+					"black_fraction": 0.00112928348909657,
+					"file": "owl-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "dbeb3c7eb09217866817f9a99713ac4e2b0a753e2b2b2140d35d2a4f7a22850d"
+				},
+				{
+					"black_fraction": 0.00128504672897196,
+					"file": "owl-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "e5ce3be0e00f50e3eed136536a89938395b9a9a22458ee9354e002dd655822f2"
+				},
+				{
+					"black_fraction": 0.00128504672897196,
+					"file": "owl-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "aee459c2f67115ea7521dfe882fd4861da157511ff22e84774f24bfe3b5bd8cc"
+				},
+				{
+					"black_fraction": 0.00132398753894081,
+					"file": "owl-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "9e389528c48cbe2d33455b964b3592e6666742f4dd7a59111551f8ca2379ff71"
+				}
+			],
+			"vista": "moon_garden"
+		},
+		"panda": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 203.03,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.178956568241119,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 27984,
+			"retained_triangles": 58956,
+			"solids": 36,
+			"source": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+			"stills": [
+				{
+					"black_fraction": 0.000389408099688474,
+					"file": "panda-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "5ec205219fb49bf137c25d0ee306028e51072c9c507d44988dc9f01c2b1e9e6a"
+				},
+				{
+					"black_fraction": 0.000389408099688474,
+					"file": "panda-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "e60ebd7656bf3ce4aa0ee0d911a14580dc020579dc475423e18dccfba3613359"
+				},
+				{
+					"black_fraction": 0.000311526479750779,
+					"file": "panda-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "eab8ed1bde4a9ff602ac662bf8ba777f456ee57d302b4346cec40b77cdf54a13"
+				},
+				{
+					"black_fraction": 0.000311526479750779,
+					"file": "panda-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "656b2fcc5b489042ec9fbca379d38cb27b03836569524cb0631ffadb914112c8"
+				}
+			],
+			"vista": "spring_garden"
+		},
+		"tiger": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 196.202,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.193544030189514,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 35180,
+			"retained_triangles": 54585,
+			"solids": 33,
+			"source": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+			"stills": [
+				{
+					"black_fraction": 0.000272585669781931,
+					"file": "tiger-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "24c9bf634bc0b1205e46dd70960a79466efbefec6c456526b5a43135d8a22edb"
+				},
+				{
+					"black_fraction": 0.000467289719626168,
+					"file": "tiger-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "762272609b5a11977c7af6e6b0e3c3bf5f8f06004b8fd703e30a090210856233"
+				},
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "tiger-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "90b39991ac97859a13985e05103ae4d5ac4642f3ac6597de66f24881f58f1b12"
+				},
+				{
+					"black_fraction": 0.000272585669781931,
+					"file": "tiger-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "5e8e4d18cc5dac58c60555a793dc4ccfd3229a4098cb25a460161419b87ff3ce"
+				}
+			],
+			"vista": "warm_city"
+		},
+		"wolf": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 212.605,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.222467422485352,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 27919,
+			"retained_triangles": 79552,
+			"solids": 35,
+			"source": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+			"stills": [
+				{
+					"black_fraction": 0.000272585669781931,
+					"file": "wolf-000.png",
+					"frame": 0,
+					"neck_black_fraction": 0.0,
+					"sha256": "8f8aa681683ed4a12d8d231d55fd1a6b0f8d3dd890959843870c255a1fd240e4"
+				},
+				{
+					"black_fraction": 0.000194704049844237,
+					"file": "wolf-039.png",
+					"frame": 39,
+					"neck_black_fraction": 0.0,
+					"sha256": "ae53eb0428038e4269a93cc981d2a8b3e309e18bbb42c4a506fc89ae521cfbb7"
+				},
+				{
+					"black_fraction": 0.000155763239875389,
+					"file": "wolf-081.png",
+					"frame": 81,
+					"neck_black_fraction": 0.0,
+					"sha256": "387adf9769340d4f5fa0722dd6d48d7934e1dafe67287f04c890ea0ab648b744"
+				},
+				{
+					"black_fraction": 0.000233644859813084,
+					"file": "wolf-138.png",
+					"frame": 138,
+					"neck_black_fraction": 0.0,
+					"sha256": "c0b9c662c8725d4bcce96bd91a7f1b355bcd0f17269d78e760ddfbbd4c1f7611"
+				}
+			],
+			"vista": "dusk_mountain"
+		}
+	},
+	"engine": "4.5.1-stable (official)",
+	"errors": [],
+	"instance_check": "submitted + GPU readback",
+	"pictures": true,
+	"schema": "wc-studio-portrait/1"
+}

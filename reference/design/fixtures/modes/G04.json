@@ -1,0 +1,74 @@
+{
+  "architecture_id": "G04",
+  "version": "v1",
+  "title": "Camera Tag",
+  "package_path": "games/camera-tag",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: ND-GAME04-Camera-Tag-R1.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Implement one runner/sight/capture ruleset with standalone and guest presets; deterministic rectangles, three camera anchors, occlusion, capture immunity and gate/capture tie order. Guest result returns only to caller.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/scene",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype includes a Camera Tag mode and guest tile in Portal Arcade. The named fixtures’ 45/90-second presets, consecutive 90-tick sight check, immunity, same-tick gate priority and no guest root badge are not verified by the integration record.",
+  "open_decisions": "Confirm timeout priority, fixed mount behavior, solo scripted rival and spectator-only viewpoint semantics.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass C01–C04 with sight reset on wall/mount/release, exact capture and expiry ticks, gate winning same-tick tie, guest-only result, no guest badge, and cancel/return preserving parent tick/layout.",
+  "acceptance_gate": "Pass C01–C04 with sight reset on wall/mount/release, exact capture and expiry ticks, gate winning same-tick tie, guest-only result, no guest badge, and cancel/return preserving parent tick/layout.",
+  "cases": [
+    {
+      "case_id": "C01",
+      "mode_id": "G04",
+      "package_path": "games/camera-tag",
+      "seed": 106,
+      "starting_state": "Unobstructed camera with 89 ticks of focus",
+      "actions": "On tick 90, insert a wall. Remove it and hold for another 90 ticks.",
+      "expected_observation": "First count resets. Exactly one capture occurs after the second hold.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "C02",
+      "mode_id": "G04",
+      "package_path": "games/camera-tag",
+      "seed": 106,
+      "starting_state": "Final capture and final runner gate due",
+      "actions": "Resolve both on the same tick.",
+      "expected_observation": "Runner wins once with reason gate.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "C03",
+      "mode_id": "G04",
+      "package_path": "games/camera-tag",
+      "seed": 106,
+      "starting_state": "One preset per fresh run",
+      "actions": "Advance with no captures or gates through ticks 2699 and 5399 respectively.",
+      "expected_observation": "Guest expires after 2700 ticks and standalone after 5400. Runner wins both.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "C04",
+      "mode_id": "G04",
+      "package_path": "games/camera-tag",
+      "seed": 106,
+      "starting_state": "Guest with one capture and 1 tick of immunity left",
+      "actions": "Hold focus through immunity, then 90 valid ticks.",
+      "expected_observation": "Exactly one more capture. One guest win returns, no root G04 badge.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/camera-tag",
+  "proposal_file_references": [
+    "ND-GAME04-Camera-Tag-R1.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

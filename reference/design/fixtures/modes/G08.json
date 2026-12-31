@@ -1,0 +1,75 @@
+{
+  "architecture_id": "G08",
+  "version": "v1",
+  "title": "Director’s Cut",
+  "package_path": "games/directors-cut",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: Director-Cut-Owner-Review.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Implement deterministic silent 60-second cue timeline and 3x20-second shot scoring (framing, actor visibility, pose). Implement Mimic as optional labelled take with beat windows, phrase restart, assist; cancel restores edit.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/scene",
+    "packages/asset-catalog",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype reports assisted Monster Mimic completion, but does not establish the 60-second scene score, exact cue timeline, beat windows, assist policy, edit preservation, or that Mimic grants no separate badge.",
+  "open_decisions": "Confirm exact 6/9 clear threshold, assist activation after two misses, saved-edit interaction and solo directing semantics.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass D01–D04: six-of-nine at 3600 ticks, replay awards zero duplicates, first-press beat matching/tolerance, assist and retained phrase score, cancel without empty cue; verify ordinary scene still clears.",
+  "acceptance_gate": "Pass D01–D04: six-of-nine at 3600 ticks, replay awards zero duplicates, first-press beat matching/tolerance, assist and retained phrase score, cancel without empty cue; verify ordinary scene still clears.",
+  "cases": [
+    {
+      "case_id": "D01",
+      "mode_id": "G08",
+      "package_path": "games/directors-cut",
+      "seed": 110,
+      "starting_state": "Three 20-second shots at 60 ticks/s",
+      "actions": "Hit exactly six of nine checks, then replay twice.",
+      "expected_observation": "One root clear at 3600 ticks. Each replay scores 6 and grants zero extra badges.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "D02",
+      "mode_id": "G08",
+      "package_path": "games/directors-cut",
+      "seed": 110,
+      "starting_state": "Mimic phrase 1, first beat centered at tick 30",
+      "actions": "Press the correct direction at tick 15, then again at 31. Try tick 46 alone in a fresh run.",
+      "expected_observation": "First case grants one match only. Second case misses.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "D03",
+      "mode_id": "G08",
+      "package_path": "games/directors-cut",
+      "seed": 110,
+      "starting_state": "Two misses in phrase 2",
+      "actions": "Enable slow assist and complete phrases 2 and 3.",
+      "expected_observation": "3 retained plus 4 plus 5 poses. One assisted take and no root badge.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "D04",
+      "mode_id": "G08",
+      "package_path": "games/directors-cut",
+      "seed": 110,
+      "starting_state": "Saved three-shot edit before filming",
+      "actions": "Cancel Mimic mid-phrase, then complete the edit without a take.",
+      "expected_observation": "Edit remains intact. No empty pose is forced. The ordinary scene can still clear.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/directors-cut",
+  "proposal_file_references": [
+    "Director-Cut-Owner-Review.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

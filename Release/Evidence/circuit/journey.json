@@ -1,0 +1,5303 @@
+{
+  "started": "2026-12-31T09:21:12.092+00:00",
+  "app_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "name": "journey",
+  "status": "PASS",
+  "requests": 0,
+  "errors": [],
+  "console_errors": [],
+  "touch": false,
+  "modes": [
+    {
+      "mode": "portal-arcade",
+      "visible": {
+        "title": "Cleared!",
+        "stamps": "★ 1 stamp"
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "portal-arcade",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          1,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 113,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708875823
+      },
+      "badges": [
+        "portal-arcade"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "director-cut",
+      "visible": {
+        "title": "Print it!",
+        "visible_grades": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ]
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "director-cut",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          420,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 676,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708887819
+      },
+      "badges": [
+        "director-cut",
+        "portal-arcade"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "perspective-break",
+      "visible": {
+        "rooms": [
+          {
+            "room": "The Library Splice",
+            "lens_seat": 0,
+            "angles": [
+              90
+            ],
+            "points": 375
+          },
+          {
+            "room": "The Hanging Stair",
+            "lens_seat": 1,
+            "angles": [
+              45,
+              135
+            ],
+            "points": 925
+          },
+          {
+            "room": "The Relay Turn",
+            "lens_seat": 0,
+            "angles": [
+              180,
+              270,
+              0
+            ],
+            "points": 1650
+          },
+          {
+            "room": "The Mirror Wing",
+            "lens_seat": 1,
+            "angles": [
+              225,
+              315,
+              135
+            ],
+            "points": 2375
+          },
+          {
+            "room": "The Last Meridian",
+            "lens_seat": 0,
+            "angles": [
+              270,
+              0,
+              90,
+              180
+            ],
+            "points": 3275
+          }
+        ],
+        "score": 3275,
+        "variation": 0,
+        "swapped": true,
+        "grace_recovery": false
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "perspective-break",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          3275,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 780,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708901391
+      },
+      "badges": [
+        "director-cut",
+        "perspective-break",
+        "portal-arcade"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "zoo-shift",
+      "visible": {
+        "title": "Shift complete!",
+        "parcels": 15,
+        "recap": "Every parcel made it on time.\n\n1875 points · 7 / 7 complete\nIncludes 125 time bonus"
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "zoo-shift",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          1875,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1335,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708923946
+      },
+      "badges": [
+        "director-cut",
+        "perspective-break",
+        "portal-arcade",
+        "zoo-shift"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "game-mutation",
+      "visible": {
+        "cards": [
+          "A\nDouble carry\n◆◆\nCARRY CAPACITY\n1 → 2\nL01",
+          "A\nQuick round\n◷\nROUND LENGTH\n30s → 20s\nL08",
+          "A\nTuned round\n◷\nROUND LENGTH\n20s → 25s\nL09",
+          "A\nLasting light\n◴◴◴◴◴\nLIGHT DURATION\n8 s → 12 s\nL02",
+          "A\nSteady glow\n◴◴◴◴◴\nLIGHT DURATION\n12 s → 10 s\nL06"
+        ],
+        "recap": "5 / 5 lit · 5 points · 3s\n\nBoard seed 1729 · rule version v5 · round clock 25s\n\nBaseline 5 pts → Round 5 5 pts\n\nCarry capacity\n1 → 2\nLight duration\n8 s → 10 s\nRound length\n30s → 25s\n\nPractice replays the same deterministic board without changing recorded score. Undo last patch restores only the most recent voted version and replays that rematch.\n\nSeries win · at least one changed rematch cleared.\n\nChanged rematch clears: 5"
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "game-mutation",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          5,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1108,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708942842
+      },
+      "badges": [
+        "director-cut",
+        "game-mutation",
+        "perspective-break",
+        "portal-arcade",
+        "zoo-shift"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "windowball",
+      "visible": {
+        "title": "5 – 4 · Best rally 0",
+        "two_seats": true
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "windowball",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          5,
+          4
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1878,
+        "summary": {
+          "rally": 0,
+          "bankShot": false
+        },
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708975057
+      },
+      "badges": [
+        "director-cut",
+        "game-mutation",
+        "perspective-break",
+        "portal-arcade",
+        "windowball",
+        "zoo-shift"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "camera-tag",
+      "visible": {
+        "title": "Lion wins!",
+        "score": "Lion 10 / 200 (5%) · Owl 0 / 90 (0%). Higher percentage wins. 1 gates, 0 laps, 0 tags and 0 escapes.",
+        "style": "Two seats operated by one script. Camera pans away."
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "camera-tag",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          10,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 5589,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798709069223
+      },
+      "badges": [
+        "camera-tag",
+        "director-cut",
+        "game-mutation",
+        "perspective-break",
+        "portal-arcade",
+        "windowball",
+        "zoo-shift"
+      ],
+      "film": true,
+      "replay_issue": ""
+    },
+    {
+      "mode": "world-anarchy",
+      "visible": {
+        "score": 800,
+        "seed": 1557547908,
+        "terminal_status": "SEED 1557547908 · WIN · quarry\n♥ 3 ▰ 2 Score 800\nBeacons 3/3\nQuarry · safe route ready\nQUARRY CLEARED · WIN",
+        "visible_score": 800,
+        "route_actions": 20
+      },
+      "terminal": {
+        "v": 1,
+        "modeId": "world-anarchy",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          800,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 852,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798709084027
+      },
+      "badges": [
+        "camera-tag",
+        "director-cut",
+        "game-mutation",
+        "perspective-break",
+        "portal-arcade",
+        "windowball",
+        "world-anarchy",
+        "zoo-shift"
+      ],
+      "film": true,
+      "replay_issue": ""
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "geometry": {
+    "css": [
+      1350,
+      940
+    ],
+    "outer": [
+      1350,
+      1110
+    ]
+  },
+  "scope": "Real timers and visible controls. One driver operates both seats, including a cooperative camera opponent. Lava uses the Quarry ballot and three beacons. No terminal injections.",
+  "after_reload": {
+    "badges": [
+      "camera-tag",
+      "director-cut",
+      "game-mutation",
+      "perspective-break",
+      "portal-arcade",
+      "windowball",
+      "world-anarchy",
+      "zoo-shift"
+    ],
+    "history": [
+      {
+        "v": 1,
+        "modeId": "portal-arcade",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          1,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 113,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708875823
+      },
+      {
+        "v": 1,
+        "modeId": "director-cut",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          420,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 676,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708887819
+      },
+      {
+        "v": 1,
+        "modeId": "perspective-break",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          3275,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 780,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708901391
+      },
+      {
+        "v": 1,
+        "modeId": "zoo-shift",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          1875,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1335,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708923946
+      },
+      {
+        "v": 1,
+        "modeId": "game-mutation",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          5,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1108,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708942842
+      },
+      {
+        "v": 1,
+        "modeId": "windowball",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          5,
+          4
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 1878,
+        "summary": {
+          "rally": 0,
+          "bankShot": false
+        },
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798708975057
+      },
+      {
+        "v": 1,
+        "modeId": "camera-tag",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          10,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 5589,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798709069223
+      },
+      {
+        "v": 1,
+        "modeId": "world-anarchy",
+        "modeVersion": "v1",
+        "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "outcome": "win",
+        "reason": "round-complete",
+        "score": [
+          800,
+          0
+        ],
+        "assist": "standard",
+        "qualifying": true,
+        "tick": 852,
+        "route": "standalone",
+        "assisted": false,
+        "completedAt": 1798709084027
+      }
+    ],
+    "profileRevision": 8,
+    "court": {
+      "count": 1,
+      "bank": false,
+      "rally": 0,
+      "last": "5–4"
+    },
+    "cosmetics": [
+      "circuit-frame"
+    ],
+    "clips": [
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+      "result-r-606e91e14e22f4da7440bbcf872fa36f-2"
+    ]
+  },
+  "playback": [
+    {
+      "mode": "portal-arcade",
+      "observed": {
+        "status": "matched",
+        "checks": 2,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "error": "",
+        "tick": 113
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "director-cut",
+      "observed": {
+        "status": "matched",
+        "checks": 4,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "error": "",
+        "tick": 676
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "perspective-break",
+      "observed": {
+        "status": "matched",
+        "checks": 4,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+        "error": "",
+        "tick": 780
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "zoo-shift",
+      "observed": {
+        "status": "matched",
+        "checks": 6,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+        "error": "",
+        "tick": 1335
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "game-mutation",
+      "observed": {
+        "status": "matched",
+        "checks": 5,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "error": "",
+        "tick": 1108
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "windowball",
+      "observed": {
+        "status": "matched",
+        "checks": 8,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "error": "",
+        "tick": 1878
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "camera-tag",
+      "observed": {
+        "status": "matched",
+        "checks": 20,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "error": "",
+        "tick": 5589
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    },
+    {
+      "mode": "world-anarchy",
+      "observed": {
+        "status": "matched",
+        "checks": 4,
+        "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "error": "",
+        "tick": 852
+      },
+      "before_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      },
+      "after_watch": {
+        "history": [
+          {
+            "v": 1,
+            "modeId": "portal-arcade",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 113,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708875823
+          },
+          {
+            "v": 1,
+            "modeId": "director-cut",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              420,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 676,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708887819
+          },
+          {
+            "v": 1,
+            "modeId": "perspective-break",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-5",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              3275,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 780,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708901391
+          },
+          {
+            "v": 1,
+            "modeId": "zoo-shift",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-7",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              1875,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1335,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708923946
+          },
+          {
+            "v": 1,
+            "modeId": "game-mutation",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1108,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708942842
+          },
+          {
+            "v": 1,
+            "modeId": "windowball",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              5,
+              4
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 1878,
+            "summary": {
+              "rally": 0,
+              "bankShot": false
+            },
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798708975057
+          },
+          {
+            "v": 1,
+            "modeId": "camera-tag",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              10,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 5589,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709069223
+          },
+          {
+            "v": 1,
+            "modeId": "world-anarchy",
+            "modeVersion": "v1",
+            "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+            "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "outcome": "win",
+            "reason": "round-complete",
+            "score": [
+              800,
+              0
+            ],
+            "assist": "standard",
+            "qualifying": true,
+            "tick": 852,
+            "route": "standalone",
+            "assisted": false,
+            "completedAt": 1798709084027
+          }
+        ],
+        "profileRevision": 8,
+        "badges": [
+          "camera-tag",
+          "director-cut",
+          "game-mutation",
+          "perspective-break",
+          "portal-arcade",
+          "windowball",
+          "world-anarchy",
+          "zoo-shift"
+        ],
+        "cosmetics": [
+          "circuit-frame"
+        ],
+        "resultCount": 0,
+        "court": {
+          "count": 1,
+          "bank": false,
+          "rally": 0,
+          "last": "5–4"
+        },
+        "durableWrites": 0,
+        "journal": [
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+            "modeId": "game-mutation",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              0
+            ],
+            "completedAt": 1798708942842
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+            "modeId": "windowball",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              5,
+              4
+            ],
+            "completedAt": 1798708975057
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+            "modeId": "camera-tag",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              10,
+              0
+            ],
+            "completedAt": 1798709069223
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+            "modeId": "world-anarchy",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              800,
+              0
+            ],
+            "completedAt": 1798709084027
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+            "modeId": "portal-arcade",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1,
+              0
+            ],
+            "completedAt": 1798708875823
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+            "modeId": "director-cut",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              420,
+              0
+            ],
+            "completedAt": 1798708887819
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-6",
+            "modeId": "perspective-break",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              3275,
+              0
+            ],
+            "completedAt": 1798708901391
+          },
+          {
+            "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-8",
+            "modeId": "zoo-shift",
+            "route": "standalone",
+            "outcome": "win",
+            "assisted": false,
+            "score": [
+              1875,
+              0
+            ],
+            "completedAt": 1798708923946
+          }
+        ],
+        "epoch": "legacy-v1",
+        "block": null
+      }
+    }
+  ],
+  "ended": "2026-12-31T09:25:38.261+00:00"
+}

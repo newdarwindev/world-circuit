@@ -1,0 +1,3236 @@
+{
+	"errors": [],
+	"godot": "4.5.1-stable (official)",
+	"gpu": "Apple M1 Pro (Apple7)",
+	"renderer": "forward_plus",
+	"resolution": [
+		1324,
+		856
+	],
+	"schema": "wc-studio-survey/1",
+	"sets": [
+		{
+			"artist": "owl",
+			"load_ms": 84.104,
+			"scene": {
+				"actor": "owl",
+				"casement": {
+					"draws": 6,
+					"triangles": 752
+				},
+				"cast": {
+					"materials_upgraded": 21,
+					"meshes": 1,
+					"surfaces": 30,
+					"triangles": 80052
+				},
+				"cast_file": "res://cast/owl.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						63
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 0,
+				"foliage": {
+					"leaf_count": 80,
+					"materials": 1,
+					"triangles": 4200
+				},
+				"guard_hairs": 0,
+				"joints": 21,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29844
+				},
+				"props": {
+					"China": {
+						"surfaces": 4,
+						"triangles": 8866
+					},
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 65036
+				},
+				"tracks": 63
+			},
+			"shots": [
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "A",
+					"draws": 251,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 220774400,
+					"picture": "owl-room.png",
+					"primitives": 489998,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 106968064
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 226803712,
+					"picture": "owl-cinema.png",
+					"primitives": 2274,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 110900224
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "C",
+					"draws": 213,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 222871552,
+					"picture": "owl-face.png",
+					"primitives": 466874,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 103035904
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "A",
+					"draws": 398,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 235634688,
+					"picture": "owl-feed.png",
+					"primitives": 877198,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 103969792
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "D",
+					"draws": 251,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 235634688,
+					"picture": "owl-orbit.png",
+					"primitives": 489998,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 103969792
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "B",
+					"draws": 219,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 242384896,
+					"picture": "owl-director.png",
+					"primitives": 424228,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 110720000
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "B",
+					"draws": 240,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 242384896,
+					"picture": "owl-device.png",
+					"primitives": 474708,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 110720000
+				},
+				{
+					"actor_digest": "08e014ef98049d9ba3bde763ea8694f73d7dc695ca62b13857f705a960b78f3a",
+					"cam": "A",
+					"draws": 210,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265076736,
+					"picture": "owl-split.png",
+					"primitives": 395903,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 130413440
+				},
+				{
+					"actor_digest": "58ab3872c62b410f49eb016345c49cf8c88efe05159c104a7ac20824be015236",
+					"cam": "C",
+					"draws": 229,
+					"focus_m": 2.52,
+					"frame": 21,
+					"graphics_bytes": 251461632,
+					"picture": "owl-open.png",
+					"primitives": 478060,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 106444032
+				},
+				{
+					"actor_digest": "b8d359b85e429830663f9e7c9c3409eb59ae23bf42a99269b28cf2c851f020cc",
+					"cam": "C",
+					"draws": 231,
+					"focus_m": 2.52,
+					"frame": 26,
+					"graphics_bytes": 251461632,
+					"picture": "owl-closed.png",
+					"primitives": 479740,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 106444032
+				},
+				{
+					"actor_digest": "bdb1b2fcf70a946283dde4db31f63bcd4999ba6cabc4bd0237135574fd92d52c",
+					"cam": "C",
+					"draws": 213,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 251461632,
+					"picture": "owl-delight.png",
+					"primitives": 466874,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 106444032
+				},
+				{
+					"actor_digest": "99d19a4d39b36e3911342a521e03e6dc1f9f64c0b4984e7c020a5646ac329fbd",
+					"cam": "C",
+					"draws": 213,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 251461632,
+					"picture": "owl-concern.png",
+					"primitives": 466874,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 106444032
+				}
+			]
+		},
+		{
+			"artist": "cat",
+			"load_ms": 124.336,
+			"scene": {
+				"actor": "cat",
+				"casement": {
+					"draws": 6,
+					"triangles": 942
+				},
+				"cast": {
+					"materials_upgraded": 12,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 65810
+				},
+				"cast_file": "res://cast/cat.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 88,
+					"materials": 1,
+					"triangles": 5144
+				},
+				"guard_hairs": 23798,
+				"joints": 22,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"China": {
+						"surfaces": 4,
+						"triangles": 8866
+					},
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 22,
+					"triangles": 46508
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 486
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 224,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-room.png",
+					"primitives": 432930,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 113521920
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 269926400,
+					"picture": "cat-cinema.png",
+					"primitives": 2278,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 117454080
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "C",
+					"draws": 186,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-face.png",
+					"primitives": 414572,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 109589760
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 350,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-feed.png",
+					"primitives": 771482,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 109589760
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "D",
+					"draws": 224,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-orbit.png",
+					"primitives": 432930,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 109589760
+				},
+				{
+					"actor_digest": "234b9afe05c19beb02c6b73f4d673942843b69f30f1d447126bfbc1c0be10a37",
+					"cam": "B",
+					"draws": 194,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-director.png",
+					"primitives": 375288,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 109589760
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "B",
+					"draws": 213,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-device.png",
+					"primitives": 422642,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 109589760
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 171,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 279609344,
+					"picture": "cat-split.png",
+					"primitives": 311387,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 120370048
+				},
+				{
+					"actor_digest": "ffa059eef02db71cd1c88ce828328d17ea1a71ca4207cc8cd01f6cc32c008419",
+					"cam": "C",
+					"draws": 202,
+					"focus_m": 2.52,
+					"frame": 20,
+					"graphics_bytes": 265994240,
+					"picture": "cat-open.png",
+					"primitives": 423280,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 96400640
+				},
+				{
+					"actor_digest": "8deab6b6bc210d58ae0ce107327c9bd4fbd8d280114232005fdd2008278df437",
+					"cam": "C",
+					"draws": 202,
+					"focus_m": 2.52,
+					"frame": 25,
+					"graphics_bytes": 265994240,
+					"picture": "cat-closed.png",
+					"primitives": 423280,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 96400640
+				},
+				{
+					"actor_digest": "3ab5fdd25b7c53b52598e1fa1e6e6fc6c96c5ade747e6516f29b150771e11067",
+					"cam": "C",
+					"draws": 186,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-delight.png",
+					"primitives": 414572,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 96400640
+				},
+				{
+					"actor_digest": "06b187115060c499d6ae2947ded3d59716cabb8fd218e2524496f581ce0d743e",
+					"cam": "C",
+					"draws": 186,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 265994240,
+					"picture": "cat-concern.png",
+					"primitives": 414572,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 96400640
+				}
+			]
+		},
+		{
+			"artist": "beetle",
+			"load_ms": 84.885,
+			"scene": {
+				"actor": "beetle",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 4,
+					"meshes": 17,
+					"surfaces": 17,
+					"triangles": 77196
+				},
+				"cast_file": "res://cast/beetle.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						120
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 3,
+				"foliage": {
+					"leaf_count": 88,
+					"materials": 1,
+					"triangles": 6474
+				},
+				"guard_hairs": 0,
+				"joints": 40,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 30016
+				},
+				"props": {
+					"China": {
+						"surfaces": 4,
+						"triangles": 8866
+					},
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 50108
+				},
+				"tailoring": {
+					"bone": "torso",
+					"draw_calls": 4,
+					"triangles": 424
+				},
+				"tracks": 120
+			},
+			"shots": [
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "A",
+					"draws": 266,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-room.png",
+					"primitives": 387630,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 86324480
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "A",
+					"draws": 44,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 261849088,
+					"picture": "beetle-cinema.png",
+					"primitives": 2164,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 90256640
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "C",
+					"draws": 220,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-face.png",
+					"primitives": 363316,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 82392320
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "A",
+					"draws": 400,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-feed.png",
+					"primitives": 743114,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 82392320
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "D",
+					"draws": 266,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-orbit.png",
+					"primitives": 387630,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 82392320
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "B",
+					"draws": 222,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-director.png",
+					"primitives": 352106,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 82392320
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "B",
+					"draws": 236,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-device.png",
+					"primitives": 363576,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 82392320
+				},
+				{
+					"actor_digest": "ca5908ab7e14ea6fe3b89e90b8d585057bb9a39047c7ff4d86a830964cf4b0d4",
+					"cam": "A",
+					"draws": 184,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271532032,
+					"picture": "beetle-split.png",
+					"primitives": 334085,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 93172608
+				},
+				{
+					"actor_digest": "f0ef82afc54a08c6c85798aefa18dacad6c423661b77c5a332fddd7ec5469321",
+					"cam": "C",
+					"draws": 240,
+					"focus_m": 2.52,
+					"frame": 18,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-open.png",
+					"primitives": 375102,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 69203200
+				},
+				{
+					"actor_digest": "beba1ce8381906fa54449cc810fcbf3c8f08210b8b0876abc386e49d3878ed87",
+					"cam": "C",
+					"draws": 242,
+					"focus_m": 2.52,
+					"frame": 23,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-closed.png",
+					"primitives": 376782,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 69203200
+				},
+				{
+					"actor_digest": "a6b89df6ca97c91ec80ec50f0c0cff838b025c3f0bbe883cc1e6c05867215ceb",
+					"cam": "C",
+					"draws": 220,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-delight.png",
+					"primitives": 363316,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 69203200
+				},
+				{
+					"actor_digest": "8bf3eb0e044782c8e9441f64da6da2e5abc67b5d9d289d1551427fb2c4b6e834",
+					"cam": "C",
+					"draws": 220,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257916928,
+					"picture": "beetle-concern.png",
+					"primitives": 363316,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 69203200
+				}
+			]
+		},
+		{
+			"artist": "eagle",
+			"load_ms": 70.472,
+			"scene": {
+				"actor": "eagle",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 19,
+					"meshes": 1,
+					"surfaces": 27,
+					"triangles": 80760
+				},
+				"cast_file": "res://cast/eagle.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						63
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 0,
+				"foliage": {
+					"leaf_count": 95,
+					"materials": 1,
+					"triangles": 5810
+				},
+				"guard_hairs": 0,
+				"joints": 21,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29844
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 25,
+					"triangles": 43748
+				},
+				"tracks": 63
+			},
+			"shots": [
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "A",
+					"draws": 243,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-room.png",
+					"primitives": 433222,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 70284544
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 262553600,
+					"picture": "eagle-cinema.png",
+					"primitives": 2286,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 74216704
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "C",
+					"draws": 205,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-face.png",
+					"primitives": 415064,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 66352384
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "A",
+					"draws": 388,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-feed.png",
+					"primitives": 772258,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 66352384
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "D",
+					"draws": 243,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-orbit.png",
+					"primitives": 433222,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 66352384
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "B",
+					"draws": 216,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-director.png",
+					"primitives": 376054,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 66352384
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "B",
+					"draws": 236,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 258621440,
+					"picture": "eagle-device.png",
+					"primitives": 423420,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 66352384
+				},
+				{
+					"actor_digest": "fe586ca399320b0939a5392ecc8a00f6d57585e3aa9bed245f5f605644d1325d",
+					"cam": "A",
+					"draws": 202,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 272105472,
+					"picture": "eagle-split.png",
+					"primitives": 341627,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 77132672
+				},
+				{
+					"actor_digest": "1f94e9983bb7d1d2c065d7556993707cc93911be8a3b7fedb6b251ba979a5178",
+					"cam": "C",
+					"draws": 221,
+					"focus_m": 2.52,
+					"frame": 21,
+					"graphics_bytes": 258490368,
+					"picture": "eagle-open.png",
+					"primitives": 423772,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 53163264
+				},
+				{
+					"actor_digest": "bd7f3092117bbd6ebd37edf0da35c98c5ed10faca5f5f3c945bb96bca52dbaa1",
+					"cam": "C",
+					"draws": 223,
+					"focus_m": 2.52,
+					"frame": 26,
+					"graphics_bytes": 258490368,
+					"picture": "eagle-closed.png",
+					"primitives": 425452,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 53163264
+				},
+				{
+					"actor_digest": "22951ec2ed08232996afceb48264c62d33761c32fb709ff57c4233f62c564ca5",
+					"cam": "C",
+					"draws": 205,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258490368,
+					"picture": "eagle-delight.png",
+					"primitives": 415064,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 53163264
+				},
+				{
+					"actor_digest": "c4736b42b89940861ea1f90dc8a0b368365fc8518cf56ebe3542ccad9fbb380c",
+					"cam": "C",
+					"draws": 205,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 258490368,
+					"picture": "eagle-concern.png",
+					"primitives": 415064,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 53163264
+				}
+			]
+		},
+		{
+			"artist": "ganesha",
+			"load_ms": 57.307,
+			"scene": {
+				"actor": "ganesha",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 32,
+					"meshes": 47,
+					"surfaces": 47,
+					"triangles": 84056
+				},
+				"cast_file": "res://cast/ganesha.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						72
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 3,
+				"foliage": {
+					"leaf_count": 23,
+					"materials": 1,
+					"triangles": 2334
+				},
+				"guard_hairs": 0,
+				"joints": 25,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 30016
+				},
+				"props": {
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 61420
+				},
+				"tracks": 72
+			},
+			"shots": [
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "A",
+					"draws": 241,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-room.png",
+					"primitives": 379096,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 53703936
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 260997120,
+					"picture": "ganesha-cinema.png",
+					"primitives": 2294,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 57636096
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "C",
+					"draws": 214,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-face.png",
+					"primitives": 364938,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 49771776
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "A",
+					"draws": 394,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-feed.png",
+					"primitives": 726946,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 49771776
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "D",
+					"draws": 240,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-orbit.png",
+					"primitives": 378744,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 49771776
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "B",
+					"draws": 192,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-director.png",
+					"primitives": 277162,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 49771776
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "B",
+					"draws": 194,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-device.png",
+					"primitives": 279730,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 49771776
+				},
+				{
+					"actor_digest": "7e74e9eb0a8bb5edaea22b8a58df21a8e96c622005f5c16462033d7cce435532",
+					"cam": "A",
+					"draws": 226,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270680064,
+					"picture": "ganesha-split.png",
+					"primitives": 372879,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 60552064
+				},
+				{
+					"actor_digest": "df86b817e593749c8b4ae1f018641f36136cfa951429a05f3e2f587fbe91300f",
+					"cam": "C",
+					"draws": 224,
+					"focus_m": 2.52,
+					"frame": 31,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-open.png",
+					"primitives": 370030,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 36582656
+				},
+				{
+					"actor_digest": "6f856caaeede1fba5fb2563ea47e8e221c3b5c6ec9732df050380d13ef1e83af",
+					"cam": "C",
+					"draws": 226,
+					"focus_m": 2.52,
+					"frame": 36,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-closed.png",
+					"primitives": 371710,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 36582656
+				},
+				{
+					"actor_digest": "3b496280b761039cde93d6e040ad4a62d3ed14b2b25c65924495ff1106d508f6",
+					"cam": "C",
+					"draws": 214,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-delight.png",
+					"primitives": 364938,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 36582656
+				},
+				{
+					"actor_digest": "9d8bdfed41aacd333da2e028ae01a8202ac5c4f68d3fae9956cefb2aa11d4586",
+					"cam": "C",
+					"draws": 214,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 257064960,
+					"picture": "ganesha-concern.png",
+					"primitives": 364938,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 36582656
+				}
+			]
+		},
+		{
+			"artist": "lion",
+			"load_ms": 115.039,
+			"scene": {
+				"actor": "lion",
+				"casement": {
+					"draws": 6,
+					"triangles": 942
+				},
+				"cast": {
+					"materials_upgraded": 14,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 90714
+				},
+				"cast_file": "res://cast/lion.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 77,
+					"materials": 1,
+					"triangles": 4056
+				},
+				"guard_hairs": 23799,
+				"joints": 22,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 23,
+					"triangles": 40712
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 438
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "A",
+					"draws": 232,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270221312,
+					"picture": "lion-room.png",
+					"primitives": 469969,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 42611968
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 274153472,
+					"picture": "lion-cinema.png",
+					"primitives": 2284,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 46544128
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "C",
+					"draws": 194,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270221312,
+					"picture": "lion-face.png",
+					"primitives": 451611,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 38679808
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "A",
+					"draws": 366,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270483456,
+					"picture": "lion-feed.png",
+					"primitives": 845554,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 2766080
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "D",
+					"draws": 232,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270483456,
+					"picture": "lion-orbit.png",
+					"primitives": 469969,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 2766080
+				},
+				{
+					"actor_digest": "c61deeef3c3646e54c5f6dd6583a081e3e7b2e92e315b012964f15a8fba1a3fb",
+					"cam": "B",
+					"draws": 202,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270483456,
+					"picture": "lion-director.png",
+					"primitives": 412375,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 2766080
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "B",
+					"draws": 221,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270483456,
+					"picture": "lion-device.png",
+					"primitives": 459729,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 2766080
+				},
+				{
+					"actor_digest": "d640e303f0ef4d20bf80fcd180cfcb407cda946c92c6b9b4fe56869432484682",
+					"cam": "A",
+					"draws": 191,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 283836416,
+					"picture": "lion-split.png",
+					"primitives": 378172,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 13546368
+				},
+				{
+					"actor_digest": "7f4eadbf529e842628eba95f196b3d9d40cbb380a7edac03be3ee0da326cad73",
+					"cam": "C",
+					"draws": 210,
+					"focus_m": 2.52,
+					"frame": 20,
+					"graphics_bytes": 270221312,
+					"picture": "lion-open.png",
+					"primitives": 460319,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "dcf5801c3dcb00b4e574b29d95d11a02ce1e569469f089341dd085e08125faf1",
+					"cam": "C",
+					"draws": 210,
+					"focus_m": 2.52,
+					"frame": 25,
+					"graphics_bytes": 270221312,
+					"picture": "lion-closed.png",
+					"primitives": 460319,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "f5663b5cc2d2577e363d8eb53eb6f61aa9e86ff0c8a79b0ed383822a9bcfe529",
+					"cam": "C",
+					"draws": 194,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270221312,
+					"picture": "lion-delight.png",
+					"primitives": 451611,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5cc61ab0cf55cc900fcd7f47b684bc10165555ff1100d76f8d668c3af21273bb",
+					"cam": "C",
+					"draws": 194,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270221312,
+					"picture": "lion-concern.png",
+					"primitives": 451611,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "bear",
+			"load_ms": 107.526,
+			"scene": {
+				"actor": "bear",
+				"casement": {
+					"draws": 6,
+					"triangles": 752
+				},
+				"cast": {
+					"materials_upgraded": 11,
+					"meshes": 1,
+					"surfaces": 18,
+					"triangles": 81100
+				},
+				"cast_file": "res://cast/bear.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 94,
+					"materials": 1,
+					"triangles": 5982
+				},
+				"guard_hairs": 23791,
+				"joints": 23,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 58804
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "A",
+					"draws": 237,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-room.png",
+					"primitives": 405357,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 275398656,
+					"picture": "bear-cinema.png",
+					"primitives": 2282,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "C",
+					"draws": 193,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-face.png",
+					"primitives": 396901,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "A",
+					"draws": 349,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-feed.png",
+					"primitives": 792804,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "D",
+					"draws": 237,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-orbit.png",
+					"primitives": 405357,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "22f1f93baa0417455aefe2d539d72eb8ff04abd46953a6f0e929b90e965d2420",
+					"cam": "B",
+					"draws": 216,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-director.png",
+					"primitives": 392279,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "B",
+					"draws": 226,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 271466496,
+					"picture": "bear-device.png",
+					"primitives": 394883,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7eb0c821dd06571d11ae59e92ff7ce31d5856125391e07c79fdc81189e1c53cb",
+					"cam": "A",
+					"draws": 157,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 284950528,
+					"picture": "bear-split.png",
+					"primitives": 360290,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "af967b347ea2a96de393afb2a6e4020a8f3383243735e5764a9be6b93a3916f6",
+					"cam": "C",
+					"draws": 212,
+					"focus_m": 2.52,
+					"frame": 30,
+					"graphics_bytes": 271335424,
+					"picture": "bear-open.png",
+					"primitives": 400753,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "295400460a4b384bec053011958d84ee246974cda9cfed8d8c866a23bc48c68b",
+					"cam": "C",
+					"draws": 212,
+					"focus_m": 2.52,
+					"frame": 35,
+					"graphics_bytes": 271335424,
+					"picture": "bear-closed.png",
+					"primitives": 400753,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "a79cb1e39819d6f90be1b4ac027b759bbee0cdb75f95af61132f815904d49b84",
+					"cam": "C",
+					"draws": 193,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271335424,
+					"picture": "bear-delight.png",
+					"primitives": 396901,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "f833af07264a7c195dfff114a32043dc8eb77e223982d56c7d782caad3a79749",
+					"cam": "C",
+					"draws": 193,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271335424,
+					"picture": "bear-concern.png",
+					"primitives": 396901,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "frog",
+			"load_ms": 63.442,
+			"scene": {
+				"actor": "frog",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 4,
+					"meshes": 14,
+					"surfaces": 14,
+					"triangles": 76732
+				},
+				"cast_file": "res://cast/frog.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						108
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 3,
+				"foliage": {
+					"leaf_count": 111,
+					"materials": 1,
+					"triangles": 8028
+				},
+				"guard_hairs": 0,
+				"joints": 36,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 9,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 29764
+				},
+				"tracks": 108
+			},
+			"shots": [
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "A",
+					"draws": 196,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 263176192,
+					"picture": "frog-room.png",
+					"primitives": 320192,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 267108352,
+					"picture": "frog-cinema.png",
+					"primitives": 2288,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "C",
+					"draws": 170,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 263176192,
+					"picture": "frog-face.png",
+					"primitives": 299630,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "A",
+					"draws": 306,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 260014080,
+					"picture": "frog-feed.png",
+					"primitives": 616746,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "D",
+					"draws": 196,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 260014080,
+					"picture": "frog-orbit.png",
+					"primitives": 320192,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "B",
+					"draws": 168,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 260014080,
+					"picture": "frog-director.png",
+					"primitives": 293326,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "B",
+					"draws": 190,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 260014080,
+					"picture": "frog-device.png",
+					"primitives": 314056,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ac95e339526d8d6657905801febdbeeac744adc027397a20e6b57ec35ff931ab",
+					"cam": "A",
+					"draws": 160,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273498112,
+					"picture": "frog-split.png",
+					"primitives": 275543,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5694f4233211a2e3c3542e97c5a3dad4699549583d8a550d0649dbfb58a3a49d",
+					"cam": "C",
+					"draws": 180,
+					"focus_m": 2.52,
+					"frame": 18,
+					"graphics_bytes": 259883008,
+					"picture": "frog-open.png",
+					"primitives": 309540,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "1d1ee6ffb65430688b82648145cc54ad8faafe0d93f549e2360d12bb9a94f50e",
+					"cam": "C",
+					"draws": 182,
+					"focus_m": 2.52,
+					"frame": 23,
+					"graphics_bytes": 259883008,
+					"picture": "frog-closed.png",
+					"primitives": 311220,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "0c34691f5d18b9ba9c11538eda389e89c26b5c93fcc2ab92fc6a0ee9bb7b93d9",
+					"cam": "C",
+					"draws": 170,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 259883008,
+					"picture": "frog-delight.png",
+					"primitives": 299630,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "98f85bd2bca4379c918a1a0d22c7c1bb985f7d389c1e5029f4ede0418624839f",
+					"cam": "C",
+					"draws": 170,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 259883008,
+					"picture": "frog-concern.png",
+					"primitives": 299630,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "panda",
+			"load_ms": 96.137,
+			"scene": {
+				"actor": "panda",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 17,
+					"triangles": 63150
+				},
+				"cast_file": "res://cast/panda.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 94,
+					"materials": 1,
+					"triangles": 6872
+				},
+				"guard_hairs": 23790,
+				"joints": 23,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 9,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 32612
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "A",
+					"draws": 197,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "panda-room.png",
+					"primitives": 320568,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 274710528,
+					"picture": "panda-cinema.png",
+					"primitives": 2290,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "C",
+					"draws": 179,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "panda-face.png",
+					"primitives": 316954,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "A",
+					"draws": 316,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271007744,
+					"picture": "panda-feed.png",
+					"primitives": 626758,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "D",
+					"draws": 197,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 271007744,
+					"picture": "panda-orbit.png",
+					"primitives": 320568,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ec26757df337083e81aa7804f09adbb985f6c292d848bee899784ff7599fbac8",
+					"cam": "B",
+					"draws": 181,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 271007744,
+					"picture": "panda-director.png",
+					"primitives": 303590,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "B",
+					"draws": 187,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 271007744,
+					"picture": "panda-device.png",
+					"primitives": 305566,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "5ee80a4968a3157c6c4bf54a27778af2d75843309691673ebe230dbb54beee34",
+					"cam": "A",
+					"draws": 169,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 284491776,
+					"picture": "panda-split.png",
+					"primitives": 285183,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "960562a983cdb183caa880bcaadef018c954a213c9bdced7b4ecc3e8000d3175",
+					"cam": "C",
+					"draws": 185,
+					"focus_m": 2.52,
+					"frame": 30,
+					"graphics_bytes": 270876672,
+					"picture": "panda-open.png",
+					"primitives": 318390,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "52063749ef77d4debcde6119f2dbb4a5a81c08d093b98afdd1ff856b3466a045",
+					"cam": "C",
+					"draws": 185,
+					"focus_m": 2.52,
+					"frame": 35,
+					"graphics_bytes": 270876672,
+					"picture": "panda-closed.png",
+					"primitives": 318390,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "68762a5d6b00e7eb0f70b051ffd772fd2b44b28036fc6a5265176cdc650a5328",
+					"cam": "C",
+					"draws": 179,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270876672,
+					"picture": "panda-delight.png",
+					"primitives": 316954,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "55f91e3900cb6ec1c38c954d31b24c4d5f441364b8401f1b6a83a0eb6271984b",
+					"cam": "C",
+					"draws": 179,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270876672,
+					"picture": "panda-concern.png",
+					"primitives": 316954,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "otter",
+			"load_ms": 94.472,
+			"scene": {
+				"actor": "otter",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 7,
+					"meshes": 1,
+					"surfaces": 18,
+					"triangles": 66858
+				},
+				"cast_file": "res://cast/otter.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 72,
+					"materials": 1,
+					"triangles": 3926
+				},
+				"guard_hairs": 23794,
+				"joints": 23,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 9,
+					"meshes": 1,
+					"surfaces": 24,
+					"triangles": 25760
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "A",
+					"draws": 211,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270565376,
+					"picture": "otter-room.png",
+					"primitives": 312000,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "A",
+					"draws": 44,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 274497536,
+					"picture": "otter-cinema.png",
+					"primitives": 2160,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "C",
+					"draws": 173,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270565376,
+					"picture": "otter-face.png",
+					"primitives": 279166,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "A",
+					"draws": 338,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-feed.png",
+					"primitives": 600490,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "D",
+					"draws": 211,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-orbit.png",
+					"primitives": 312000,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "1852f623f1e446ea895dd818c2d0144c9f5d20f32b3743d77140f62039063ba9",
+					"cam": "B",
+					"draws": 191,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-director.png",
+					"primitives": 294626,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "B",
+					"draws": 211,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-device.png",
+					"primitives": 312000,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "42f4211a126b1b844c706af6915734a23f8fc66f1050c6def4c14e162e0b9a0d",
+					"cam": "A",
+					"draws": 169,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 284409856,
+					"picture": "otter-split.png",
+					"primitives": 261211,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "dd8146b00e65e87e48d7347e7372f3b171ad5beedbdfd6e1b33ee3f2650414a4",
+					"cam": "C",
+					"draws": 189,
+					"focus_m": 2.52,
+					"frame": 30,
+					"graphics_bytes": 270794752,
+					"picture": "otter-open.png",
+					"primitives": 295212,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "68977f21aafa2ca9561f0abb76ed34a968e7002fb1f805cc047839ffb0d56929",
+					"cam": "C",
+					"draws": 189,
+					"focus_m": 2.52,
+					"frame": 35,
+					"graphics_bytes": 270794752,
+					"picture": "otter-closed.png",
+					"primitives": 295212,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "52de82716ac652af1aa368143e294576322a793993fc0190313e6f7e63735a81",
+					"cam": "C",
+					"draws": 173,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-delight.png",
+					"primitives": 279166,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "341c4ce0d7ad003b5e01081b4c29562b17864f59e25f50d0945cc124fe6a7322",
+					"cam": "C",
+					"draws": 173,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270794752,
+					"picture": "otter-concern.png",
+					"primitives": 279166,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "tiger",
+			"load_ms": 103.362,
+			"scene": {
+				"actor": "tiger",
+				"casement": {
+					"draws": 6,
+					"triangles": 942
+				},
+				"cast": {
+					"materials_upgraded": 12,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 65970
+				},
+				"cast_file": "res://cast/tiger.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 86,
+					"materials": 1,
+					"triangles": 5598
+				},
+				"guard_hairs": 23795,
+				"joints": 22,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 9,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 41812
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 410
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "A",
+					"draws": 226,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 267386880,
+					"picture": "tiger-room.png",
+					"primitives": 424949,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 271319040,
+					"picture": "tiger-cinema.png",
+					"primitives": 2278,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "C",
+					"draws": 188,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 267386880,
+					"picture": "tiger-face.png",
+					"primitives": 406591,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "A",
+					"draws": 354,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-feed.png",
+					"primitives": 755520,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "D",
+					"draws": 226,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-orbit.png",
+					"primitives": 424949,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "0cdc2e2e3bdf1376ac695e65f8e6cd161f2d7fc5741bd1f58fd3423b91a6a015",
+					"cam": "B",
+					"draws": 192,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-director.png",
+					"primitives": 366987,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "B",
+					"draws": 211,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-device.png",
+					"primitives": 414341,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "25a270ff76e56bbe4e8bee945ac20f4dd83c336b60d90bd664a68c76d8e8a49b",
+					"cam": "A",
+					"draws": 173,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 284393472,
+					"picture": "tiger-split.png",
+					"primitives": 303406,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "440a473d9f327bec1f9cbf294dc38bf53017339fa525464dac42b5e97f10be08",
+					"cam": "C",
+					"draws": 204,
+					"focus_m": 2.52,
+					"frame": 20,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-open.png",
+					"primitives": 415299,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "b1c52eb1d23582b560173078dae5f0882fe761c3f58efa7de1c852ee1fb744e2",
+					"cam": "C",
+					"draws": 204,
+					"focus_m": 2.52,
+					"frame": 25,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-closed.png",
+					"primitives": 415299,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "825b8d58d540f73fbe7a26c98268f2d5e73671b9032c4137bc7015bb38f15257",
+					"cam": "C",
+					"draws": 188,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-delight.png",
+					"primitives": 406591,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7120ec57f2e9cac6fe28e4ee0df3649b04f91059ac4c13efc7c46852b51f4f6e",
+					"cam": "C",
+					"draws": 188,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 270778368,
+					"picture": "tiger-concern.png",
+					"primitives": 406591,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "bat",
+			"load_ms": 106.048,
+			"scene": {
+				"actor": "bat",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 20,
+					"meshes": 1,
+					"surfaces": 29,
+					"triangles": 90520
+				},
+				"cast_file": "res://cast/bat.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						99
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 78,
+					"materials": 1,
+					"triangles": 4334
+				},
+				"guard_hairs": 23794,
+				"joints": 33,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 18504
+				},
+				"props": {
+					"China": {
+						"surfaces": 4,
+						"triangles": 8866
+					},
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 44204
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 416
+				},
+				"tracks": 99
+			},
+			"shots": [
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "A",
+					"draws": 225,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273317888,
+					"picture": "bat-room.png",
+					"primitives": 374324,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 277118976,
+					"picture": "bat-cinema.png",
+					"primitives": 2296,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "C",
+					"draws": 181,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273186816,
+					"picture": "bat-face.png",
+					"primitives": 333134,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "A",
+					"draws": 359,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273186816,
+					"picture": "bat-feed.png",
+					"primitives": 715758,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "D",
+					"draws": 225,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273186816,
+					"picture": "bat-orbit.png",
+					"primitives": 374324,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c8e143eccd7da9eec770beb8af763a5a8c7eba92e594be4bd8deffad305814c0",
+					"cam": "B",
+					"draws": 205,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 273186816,
+					"picture": "bat-director.png",
+					"primitives": 333148,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "B",
+					"draws": 209,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 273186816,
+					"picture": "bat-device.png",
+					"primitives": 358258,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ef2dc4089c4b9509e16a62dcc5d03ae5e4b2b706b4e26cb9605f1015ab19fe86",
+					"cam": "A",
+					"draws": 197,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 286670848,
+					"picture": "bat-split.png",
+					"primitives": 350181,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "2ad08e625ac6c96cd7e8504e2faad63515dd5ed0c0ef8ecca1ef759b7eae09d9",
+					"cam": "C",
+					"draws": 200,
+					"focus_m": 2.52,
+					"frame": 21,
+					"graphics_bytes": 273055744,
+					"picture": "bat-open.png",
+					"primitives": 353358,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "922a11ea5706e20e00810df3379dc07ba093353b5558ca1b273ce79457ad54da",
+					"cam": "C",
+					"draws": 200,
+					"focus_m": 2.52,
+					"frame": 26,
+					"graphics_bytes": 273055744,
+					"picture": "bat-closed.png",
+					"primitives": 353358,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "8e1d96e4f5b7b60bcc22b76e579967b8d9777617a474f3b0af1ca3d1aa50d8f3",
+					"cam": "C",
+					"draws": 181,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273055744,
+					"picture": "bat-delight.png",
+					"primitives": 333134,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "9b59ced692e7742002e78da8368cdc2a5e1cc89f23df82c85cf910af124c6ae0",
+					"cam": "C",
+					"draws": 181,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273055744,
+					"picture": "bat-concern.png",
+					"primitives": 333134,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "wolf",
+			"load_ms": 102.851,
+			"scene": {
+				"actor": "wolf",
+				"casement": {
+					"draws": 6,
+					"triangles": 752
+				},
+				"cast": {
+					"materials_upgraded": 23,
+					"meshes": 1,
+					"surfaces": 30,
+					"triangles": 83676
+				},
+				"cast_file": "res://cast/wolf.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						87
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 74,
+					"materials": 1,
+					"triangles": 4022
+				},
+				"guard_hairs": 23795,
+				"joints": 29,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29844
+				},
+				"props": {
+					"China": {
+						"surfaces": 4,
+						"triangles": 8866
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 23,
+					"triangles": 43384
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 408
+				},
+				"tracks": 87
+			},
+			"shots": [
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "A",
+					"draws": 275,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-room.png",
+					"primitives": 378739,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 278085632,
+					"picture": "wolf-cinema.png",
+					"primitives": 2284,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "C",
+					"draws": 233,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-face.png",
+					"primitives": 370851,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "A",
+					"draws": 425,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-feed.png",
+					"primitives": 739566,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "D",
+					"draws": 275,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-orbit.png",
+					"primitives": 378739,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "6c07c77af209fe0b66904c5c19506b9ef0a40334f0f3a10e9acd54e72f4cfb9a",
+					"cam": "B",
+					"draws": 250,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-director.png",
+					"primitives": 365253,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "B",
+					"draws": 260,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 274153472,
+					"picture": "wolf-device.png",
+					"primitives": 367857,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "32043851a4ed2f41a80fab6ef721154131e7109e47a20fb85227316ca9526536",
+					"cam": "A",
+					"draws": 195,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 287637504,
+					"picture": "wolf-split.png",
+					"primitives": 333570,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "424a9ed08a7e9628bcc6f23d33b1d178136653a679b806b0af314e1fd98f852d",
+					"cam": "C",
+					"draws": 251,
+					"focus_m": 2.52,
+					"frame": 21,
+					"graphics_bytes": 274022400,
+					"picture": "wolf-open.png",
+					"primitives": 374419,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "6be66cbcad0d94dafa20b312f4f0a5e5a04b30b83386c9ef7ed929cd6b091ed2",
+					"cam": "C",
+					"draws": 251,
+					"focus_m": 2.52,
+					"frame": 26,
+					"graphics_bytes": 274022400,
+					"picture": "wolf-closed.png",
+					"primitives": 374419,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "711cc8e42f4d25fe26249f5615784fb418c67a0e2cc29430e28b4b76a1fa4b71",
+					"cam": "C",
+					"draws": 233,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274022400,
+					"picture": "wolf-delight.png",
+					"primitives": 370851,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "24fef0f6b79a8c5652fbdca1516dd6e37407e29c79e643c81234d28dbeb9c052",
+					"cam": "C",
+					"draws": 233,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274022400,
+					"picture": "wolf-concern.png",
+					"primitives": 370851,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "fox",
+			"load_ms": 111.284,
+			"scene": {
+				"actor": "fox",
+				"casement": {
+					"draws": 6,
+					"triangles": 742
+				},
+				"cast": {
+					"materials_upgraded": 27,
+					"meshes": 1,
+					"surfaces": 34,
+					"triangles": 100188
+				},
+				"cast_file": "res://cast/fox.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						96
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 98,
+					"materials": 1,
+					"triangles": 6624
+				},
+				"guard_hairs": 23795,
+				"joints": 32,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 30016
+				},
+				"props": {
+					"Folios": {
+						"surfaces": 6,
+						"triangles": 6136
+					},
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 10,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 50716
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 413
+				},
+				"tracks": 96
+			},
+			"shots": [
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "A",
+					"draws": 249,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 277823488,
+					"picture": "fox-room.png",
+					"primitives": 449211,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "A",
+					"draws": 46,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 281755648,
+					"picture": "fox-cinema.png",
+					"primitives": 2286,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "C",
+					"draws": 207,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 277823488,
+					"picture": "fox-face.png",
+					"primitives": 416097,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "A",
+					"draws": 414,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-feed.png",
+					"primitives": 875434,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "D",
+					"draws": 249,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-orbit.png",
+					"primitives": 449211,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "a07245d9b7b030d1777e58f24f24071615b5d6784a365a10dde899bb2f6e0b0f",
+					"cam": "B",
+					"draws": 223,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-director.png",
+					"primitives": 423206,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "B",
+					"draws": 245,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-device.png",
+					"primitives": 440345,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "c79db5d40d2619d1c0d11e9155f5408158830130f3717afe1805446dd41017d7",
+					"cam": "A",
+					"draws": 221,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 288276480,
+					"picture": "fox-split.png",
+					"primitives": 428812,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "e51460114afc299dd19b72ba7a314b49d269c3fdd7e958951fafbe3ae4eed2c6",
+					"cam": "C",
+					"draws": 225,
+					"focus_m": 2.52,
+					"frame": 21,
+					"graphics_bytes": 274661376,
+					"picture": "fox-open.png",
+					"primitives": 432283,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "7a6b8f2a8d785ab6c9daf43c979099cd62c594b513f62fdee3c7afeff4e16947",
+					"cam": "C",
+					"draws": 225,
+					"focus_m": 2.52,
+					"frame": 26,
+					"graphics_bytes": 274661376,
+					"picture": "fox-closed.png",
+					"primitives": 432283,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "4cefadfe219a5c29214fdb3717ac5ce0699ff5cb71c347902573655956240af2",
+					"cam": "C",
+					"draws": 207,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-delight.png",
+					"primitives": 416097,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "2d5e5b33102b01778765a112b5399170e9aa5c80ed22f46b3efa5d6ea3df2456",
+					"cam": "C",
+					"draws": 207,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 274661376,
+					"picture": "fox-concern.png",
+					"primitives": 416097,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "leopard",
+			"load_ms": 94.009,
+			"scene": {
+				"actor": "leopard",
+				"casement": {
+					"draws": 6,
+					"triangles": 942
+				},
+				"cast": {
+					"materials_upgraded": 12,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 66354
+				},
+				"cast_file": "res://cast/leopard.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 0,
+				"dressing_library": {
+					"materials_upgraded": 8,
+					"meshes": 5,
+					"surfaces": 24,
+					"triangles": 33778
+				},
+				"eye_materials": 1,
+				"foliage": {
+					"leaf_count": 80,
+					"materials": 1,
+					"triangles": 4200
+				},
+				"guard_hairs": 23799,
+				"joints": 22,
+				"library": {
+					"materials_upgraded": 8,
+					"meshes": 1,
+					"surfaces": 12,
+					"triangles": 29740
+				},
+				"props": {
+					"Orchids": {
+						"surfaces": 8,
+						"triangles": 9262
+					},
+					"Pen": {
+						"surfaces": 2,
+						"triangles": 648
+					},
+					"Tea": {
+						"surfaces": 4,
+						"triangles": 8866
+					}
+				},
+				"room": {
+					"materials_upgraded": 9,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 28324
+				},
+				"tailoring": {
+					"bone": "spine",
+					"draw_calls": 4,
+					"triangles": 440
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 224,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 269697024,
+					"picture": "leopard-room.png",
+					"primitives": 402755,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 44,
+					"focus_m": 2.52,
+					"frame": 1,
+					"graphics_bytes": 273629184,
+					"picture": "leopard-cinema.png",
+					"primitives": 2166,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "C",
+					"draws": 182,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 269697024,
+					"picture": "leopard-face.png",
+					"primitives": 378145,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 350,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273088512,
+					"picture": "leopard-feed.png",
+					"primitives": 708118,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "D",
+					"draws": 224,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 273088512,
+					"picture": "leopard-orbit.png",
+					"primitives": 402755,
+					"program_fov": 46.7281303405762,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "234b9afe05c19beb02c6b73f4d673942843b69f30f1d447126bfbc1c0be10a37",
+					"cam": "B",
+					"draws": 192,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 273088512,
+					"picture": "leopard-director.png",
+					"primitives": 342033,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "B",
+					"draws": 213,
+					"focus_m": 1.07600965104071,
+					"frame": 81,
+					"graphics_bytes": 273088512,
+					"picture": "leopard-device.png",
+					"primitives": 392513,
+					"program_fov": 26.3960094451904,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "cc4a27b09eb562bb55c1123a37397315d8bb37264891c2e47b44d1b3f1068fe2",
+					"cam": "A",
+					"draws": 169,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 286572544,
+					"picture": "leopard-split.png",
+					"primitives": 278098,
+					"program_fov": 42.6962738037109,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "ffa059eef02db71cd1c88ce828328d17ea1a71ca4207cc8cd01f6cc32c008419",
+					"cam": "C",
+					"draws": 200,
+					"focus_m": 2.52,
+					"frame": 20,
+					"graphics_bytes": 272957440,
+					"picture": "leopard-open.png",
+					"primitives": 389979,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "8deab6b6bc210d58ae0ce107327c9bd4fbd8d280114232005fdd2008278df437",
+					"cam": "C",
+					"draws": 200,
+					"focus_m": 2.52,
+					"frame": 25,
+					"graphics_bytes": 272957440,
+					"picture": "leopard-closed.png",
+					"primitives": 389979,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "3ab5fdd25b7c53b52598e1fa1e6e6fc6c96c5ade747e6516f29b150771e11067",
+					"cam": "C",
+					"draws": 182,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 272957440,
+					"picture": "leopard-delight.png",
+					"primitives": 378145,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "06b187115060c499d6ae2947ded3d59716cabb8fd218e2524496f581ce0d743e",
+					"cam": "C",
+					"draws": 182,
+					"focus_m": 2.52,
+					"frame": 81,
+					"graphics_bytes": 272957440,
+					"picture": "leopard-concern.png",
+					"primitives": 378145,
+					"program_fov": 34.4188194274902,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		}
+	]
+}

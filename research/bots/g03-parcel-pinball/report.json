@@ -1,0 +1,145 @@
+{
+  "id": "SYN-G03-PARCEL-PINBALL-v1",
+  "status": "source-derived simulator; independent source parity pending",
+  "mode": {
+    "modeId": "G03",
+    "toy": "Parcel Pinball",
+    "sourcePath": "src/games/game-mutation/index.html",
+    "sourceSha256": "2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157",
+    "sourceRules": "native seed 1729, target 6, base rules [1,1,30]; source aim/launch/arrival/tick/checkEnd functions",
+    "score": "source gate points plus wall-bounce bonus; matching target and bounce limit required"
+  },
+  "interface": {
+    "reset": "ParcelEpisode({seed:1729,rules})",
+    "step": "start, move_left, move_right, launch, wait; one fixed 60 Hz tick per accepted action",
+    "observe": "visible native hint, score, deliveries, aim, flight, legal action list",
+    "reward": "native score delta and delivered count delta"
+  },
+  "split": {
+    "sourceSeed": 1729,
+    "trainingRuleCards": [
+      "BASE",
+      "P01",
+      "P02"
+    ],
+    "heldOutRuleCard": "P03",
+    "independentLayoutFamilies": 1,
+    "note": "The held-out task is a source-authored rule card, not a new layout; game seed remains fixed and there is no per-episode RNG.",
+    "leakage": "Policies receive only visible rule values, hint-derived target shape, aim presentation, score, and public flight status."
+  },
+  "experiment": {
+    "trainingRuns": 5,
+    "episodesPerRun": 100,
+    "heldOutRecords": 75,
+    "policies": [
+      "visible_hint_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "visible rule tuple, target shape, visible aim position, and visible flight status",
+      "actions": [
+        "move_left",
+        "wait",
+        "move_right",
+        "launch"
+      ],
+      "alpha": 0.2,
+      "gamma": 0.95,
+      "epsilon": "linear from 0.35 to 0.05 by 80% of training",
+      "reward": "source score delta + 0.5 per delivery"
+    },
+    "sampleEfficiency": {
+      "firstSuccessfulHeldOutCardEpisodeByRun": {
+        "0": null,
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null
+      },
+      "checkEveryEpisodes": 20
+    },
+    "metrics": {
+      "visible_hint_script": {
+        "episodes": 25,
+        "successes": 25,
+        "clearRate": 1,
+        "meanScore": 6,
+        "meanDelivered": 6,
+        "meanFrames": 169,
+        "illegalActions": 0
+      },
+      "uniform_legal": {
+        "episodes": 25,
+        "successes": 2,
+        "clearRate": 0.08,
+        "meanScore": 3.84,
+        "meanDelivered": 3.16,
+        "meanFrames": 1769.88,
+        "illegalActions": 0
+      },
+      "tabular_q": {
+        "episodes": 25,
+        "successes": 0,
+        "clearRate": 0,
+        "meanScore": 0,
+        "meanDelivered": 0,
+        "meanFrames": 1800,
+        "illegalActions": 0
+      }
+    },
+    "heldOutFailureCount": 48,
+    "parityFixtureCount": 20
+  },
+  "resources": {
+    "cpuSeconds": 3.170106,
+    "trainingEpisodes": 500,
+    "evaluationRecords": 75
+  },
+  "sourceParity": {
+    "status": "LOCAL_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "scope": "Bounded local Node tests pass against the packaged src/games tree. Independent native QA replay is pending where stated in the sourceParity record."
+  },
+  "limitations": [
+    "Only fixed-seed Parcel Pinball is covered; the held-out task changes an authored rule card, not the target-layout family.",
+    "The visible hint already names the target shape, so the scripted baseline has direct task information.",
+    "The Q table sees source card families in training and one different card at development/evaluation; this is narrow rule-card transfer only.",
+    "This is not a browser input-event, full four-toy mutation series, full-circuit, or general 60 Hz result."
+  ],
+  "sourcePins": {
+    "src/games/game-mutation/index.html": "2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157",
+    "research/bots/g03-parcel-pinball/port.js": "25e46c9ac324bdebac3a5c12a66c9ad20270584162860ba6c566ba662ae91801",
+    "research/bots/g03-parcel-pinball/policies.js": "d95264bce75e923068cb9168893bceb0a06a87cc209a992385676198a318271d",
+    "research/bots/g03-parcel-pinball/study.js": "3c1482552aa7327022471bffc1cd8db1c640edef56ec47edbba70215f91e38da"
+  },
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "42b277fb30db6eb15b03b849f8e892ddd3896f6c73add9a107bca21ed470eceb",
+      "bytes": 57411
+    },
+    "training-curve.csv": {
+      "sha256": "bf0e727c9530a83053c53ca9d621067a98f014e92f2244ce98063ff150626b93",
+      "bytes": 848
+    },
+    "development-curve.csv": {
+      "sha256": "debc50f0cc319defb57c4ab457681e552d0a5a3b30f52c0966e2d6a70c4a4c4f",
+      "bytes": 2303
+    },
+    "evaluation.csv": {
+      "sha256": "5992db5f36b47435689236c2504e610b9e2a96f09aca2244d7b264bfce22c7e2",
+      "bytes": 10561
+    },
+    "held-out-failures.csv": {
+      "sha256": "a8f5bfec2a1e97a4de9c344d56d2a7fca10642b7dd5ed68fad7f07d310b57fd3",
+      "bytes": 6353
+    },
+    "q-tables.json": {
+      "sha256": "ab3acd7f240bbddae1c9a3e194fe82116321bfc96ba19228c6ec9a2223bd1ab3",
+      "bytes": 104672
+    },
+    "parity-fixtures.json": {
+      "sha256": "70d8a19ad127ae02ee339f46bff652569dce89758c78df886e03ec9b4ed71b0f",
+      "bytes": 3613066
+    }
+  }
+}

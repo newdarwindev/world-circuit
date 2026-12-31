@@ -1,0 +1,2 @@
+GAME-ONLY-RESULTS.json verified (27 per-game policy rows; 6 circuit policy rows).
+PASS active Stage E evidence: 8 source pins, sealed RC5 dev25, declared report artifacts, and 33 aggregate policy rows (archive excluded).

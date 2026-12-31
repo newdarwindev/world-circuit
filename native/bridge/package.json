@@ -1,0 +1,9 @@
+{
+  "name": "world-circuit-native-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private offline Godot display bridge for World Circuit",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

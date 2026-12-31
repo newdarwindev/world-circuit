@@ -1,0 +1,198 @@
+{
+  "source_sha256": "8100d321fd50d9fe26902a15a13cf94f59a86f7b22a8560759921818b22de4e5",
+  "cases": {
+    "determinism": {
+      "seed": 107,
+      "repeatEqual": true,
+      "world": "orchard",
+      "layout_sha256": "49066ad76327471646886f397abcbc8162d78cb8fb95a52b7fe244cf997813d5"
+    },
+    "L01": {
+      "seed": 107,
+      "attempts": 4,
+      "fallback": true,
+      "accepted": {
+        "style": "quarry",
+        "start": 36,
+        "beacons": [
+          20,
+          58,
+          24
+        ],
+        "exit": 40,
+        "route": [
+          36,
+          37,
+          38,
+          29,
+          20,
+          21,
+          22,
+          31,
+          40,
+          49,
+          58,
+          59,
+          60,
+          51,
+          42,
+          33,
+          24,
+          23
+        ],
+        "connected": true
+      }
+    },
+    "L02": {
+      "openedAt": 720,
+      "closesAt": 1200,
+      "voteAt": 1140,
+      "warningThrough": 1319,
+      "effectAt": 1320,
+      "locked": {
+        "tick": 1200,
+        "type": "ballot-locked",
+        "kind": "monster",
+        "pollId": "monster-poll",
+        "winner": "yak",
+        "counts": {
+          "snail": 0,
+          "yak": 1
+        },
+        "total": 1,
+        "order": [
+          "yak",
+          "snail"
+        ],
+        "closedAt": 1200
+      },
+      "appeared": {
+        "tick": 1320,
+        "type": "monster-appeared",
+        "kind": "yak",
+        "row": 8
+      },
+      "warnedRowRecovery": {
+        "tick": 1320,
+        "type": "recovery",
+        "reason": "yak-charge",
+        "hearts": 2,
+        "checkpoint": 36,
+        "immuneUntil": 1440
+      }
+    },
+    "object": {
+      "openAt": 1920,
+      "closeAt": 2400,
+      "effectAt": 2520,
+      "effect": {
+        "tick": 2520,
+        "type": "object-appeared",
+        "kind": "shell",
+        "cell": 35,
+        "until": 2880
+      }
+    },
+    "hazard": {
+      "openAt": 3120,
+      "closeAt": 3600,
+      "effectAt": 3720,
+      "effect": {
+        "tick": 3720,
+        "type": "hazard-applied",
+        "choice": "pair-a",
+        "accepted": true,
+        "reason": "applied",
+        "pair": [
+          35,
+          39
+        ]
+      },
+      "connected": true
+    },
+    "L03": {
+      "at359": {
+        "seed": 107,
+        "phase": "playing",
+        "tick": 359,
+        "world": "quarry",
+        "player": 37,
+        "beacon": 0,
+        "hearts": 3,
+        "bridges": 1,
+        "score": 0,
+        "monster": null,
+        "object": null,
+        "hazard": null,
+        "vote": null,
+        "hostTick": 0,
+        "route": 18,
+        "fallback": false
+      },
+      "bridgeState": {
+        "from": 36,
+        "cell": 37,
+        "until": 360
+      },
+      "at360": {
+        "seed": 107,
+        "phase": "playing",
+        "tick": 360,
+        "world": "quarry",
+        "player": 36,
+        "beacon": 0,
+        "hearts": 2,
+        "bridges": 1,
+        "score": 0,
+        "monster": null,
+        "object": null,
+        "hazard": null,
+        "vote": null,
+        "hostTick": 0,
+        "route": 18,
+        "fallback": false
+      },
+      "bridgePlaced": {
+        "tick": 0,
+        "type": "bridge-placed",
+        "from": 36,
+        "cell": 37,
+        "until": 360
+      },
+      "recovery": {
+        "tick": 360,
+        "type": "recovery",
+        "reason": "bridge-expired",
+        "hearts": 2,
+        "checkpoint": 36,
+        "immuneUntil": 480
+      }
+    },
+    "timeout": {
+      "terminalTick": 5400,
+      "phase": "loss",
+      "terminal": {
+        "tick": 0,
+        "type": "terminal",
+        "outcome": "loss",
+        "reason": "time"
+      }
+    },
+    "L04": {
+      "pair": [
+        37,
+        38
+      ],
+      "accepted": false,
+      "reason": "protected-route",
+      "layout_before_sha256": "6f2aa7319debf6a91c1593500eeeecd502682cca15f51401c7a9ae3907246427",
+      "layout_after_sha256": "6f2aa7319debf6a91c1593500eeeecd502682cca15f51401c7a9ae3907246427",
+      "connected": true
+    },
+    "no_vote": {
+      "monster": null,
+      "object": null,
+      "hazardPending": null
+    }
+  }
+}

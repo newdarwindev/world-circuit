@@ -1,0 +1,38 @@
+#badge-line{gap:10px;flex-wrap:wrap}
+#badge-line .map-stop,#map-stations .map-stop{width:44px;height:44px;min-width:0;display:grid;border-radius:50%;padding:6px;place-items:center}
+#map-open{color:var(--yellow);border-color:#77694b;background:#251f22}
+#show-record{margin-left:auto}
+#circuit-map{width:min(94vw,590px);max-height:94dvh;overflow:auto;background:#101c31;border:1px solid #465a78;border-radius:21px;color:#f7f7f2;padding:18px;overscroll-behavior:contain}
+#circuit-map::backdrop{background:#060b19d9}
+.map-top,.map-bottom,#map-stations{display:flex;gap:9px;justify-content:space-between;align-items:center}
+.map-top{flex-wrap:wrap}
+.map-top form{margin:0}
+#map-position,#map-count{color:var(--tone)}
+#map-count{margin-left:auto;font-size:14px}
+#map-star{color:var(--yellow);font-size:15px}
+.map-poster{margin:12px 0;border-radius:13px;overflow:hidden}
+.map-poster svg{width:100%;height:auto;display:block}
+.map-page h2{font-size:clamp(22px,4vw,30px);line-height:1.05;letter-spacing:-.035em}
+.map-page p{font-size:15px;line-height:1.42;color:#e4edf9;margin:9px 0}
+#map-last,#map-neighbors{color:var(--tone);font-size:14px}
+.map-page button{width:100%;margin-top:3px}
+.map-court{padding:14px;border-radius:13px;background:color-mix(in srgb,var(--tone) 8%,#0c172c);margin-top:17px}
+.map-court b{color:var(--tone);font-size:11px}
+.map-court button{background:#0a1426;color:var(--tone)}
+#map-stations{margin:14px auto}
+#map-stations .map-stop{background:#1b2b43;color:var(--tone)}
+#map-stations .map-stop.bright{color:#0d1725;background:var(--tone)}
+#map-stations .map-stop[aria-current=page]{outline:2px solid white;outline-offset:2px}
+#map-stations .map-stop:focus-visible{outline:3px solid var(--yellow)}
+@media(max-width:760px){
+ #badge-line{gap:5px}
+ #badge-line .medals{order:3;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;gap:2px;justify-items:center}
+ #badge-line .map-stop,#map-stations .map-stop{width:min(10vw,44px);height:min(10vw,44px);min-height:30px;padding:4px}
+ #circuit-map{padding:12px}
+ #map-stations{gap:3px}
+ #map-stations .map-stop svg{width:min(6vw,26px)}
+ #map-count{font-size:12px}
+ .map-page p{font-size:14px}
+ .map-bottom button{padding-inline:9px}
+ .map-poster{max-height:18dvh}
+}

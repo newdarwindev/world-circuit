@@ -1,0 +1,31 @@
+{
+  "sha256": "850528208f4ae32dd7d31035ea6c70a77e2e2c2db93ead227568c26fa3d74b27",
+  "bytes": 3034376,
+  "triangles": 79732,
+  "joints": 21,
+  "joint_names": [
+    "Root",
+    "Torso",
+    "Neck",
+    "Head",
+    "Bill",
+    "Eye.L",
+    "Lid.L",
+    "Brow.L",
+    "Eye.R",
+    "Lid.R",
+    "Brow.R",
+    "Wing.L",
+    "Wrist.L",
+    "WingTip.L",
+    "Wing.R",
+    "Wrist.R",
+    "WingTip.R",
+    "Hip.L",
+    "Foot.L",
+    "Hip.R",
+    "Foot.R"
+  ],
+  "animation": "Take",
+  "seconds": 8
+}

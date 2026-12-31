@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Camera Tag · AniAgents</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#100f23;--line:#454263;--panel:#211f3b;--text:#faf6ff;--muted:#cbc6e3;--gold:#ffda6d;--mint:#77f4e6;--rose:#ff9c95}
+body{margin:0;background:radial-gradient(ellipse at 40% 0,#272146,transparent 73%),var(--bg);min-height:100svh;font:16px/1.45 system-ui,sans-serif;color:var(--text)}
+main{width:min(94%,1320px);margin:auto;padding:clamp(10px,3vh,36px) 0}
+header,.logo,nav,footer,.options,#pad,#runnerPad,#directorPad,.strip,.group{display:flex;align-items:center;gap:10px}
+header,footer,.strip,#pad{justify-content:space-between}
+header{margin-bottom:18px}svg{width:54px;color:var(--gold)}
+h1{font:bold italic clamp(28px,3vw,44px)/1 Arial,sans-serif;letter-spacing:-1.7px;margin:0;text-transform:uppercase}
+em{color:var(--gold)}small,label,summary{font-size:13px;color:var(--muted);font-weight:650}
+small{letter-spacing:1.5px;display:block;font:bold 12px/1.6 ui-monospace,monospace}
+button,select{font:inherit;font-size:14px;font-weight:690;cursor:pointer;min-height:44px;padding:9px 13px;color:inherit;border:1px solid var(--line);border-radius:11px;background:#302e50;touch-action:manipulation}
+button:hover,select:hover{border-color:var(--mint)}button:active{transform:translateY(1px)}
+button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#24414e}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid white;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,352px);gap:18px;align-items:start}
+aside,#stage,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #08031535}
+#stage{min-width:0}.hud{display:grid;grid-template-columns:1fr auto 1fr;padding:10px 20px}
+.hud>div:last-child{text-align:right;color:var(--mint)}.hud>div:first-child{color:var(--gold)}
+.hud small{color:inherit}.hud strong{display:block;font:850 29px/1.05 ui-monospace,monospace}
+.clock{text-align:center}.clock small{color:var(--muted)}
+.field{position:relative}canvas{width:100%;height:auto;display:block;touch-action:none}
+#ready{position:absolute;inset:40% 0 auto;text-align:center;background:#131226de;color:white;font:bold 32px/2 system-ui;pointer-events:none}
+.strip{padding:12px 18px;font:700 14px/1.45 ui-monospace,monospace}.strip #next{color:var(--gold);margin-right:auto}
+meter{width:24%;height:21px;accent-color:var(--mint)}meter::-webkit-meter-bar{background:#403e5b;border:0}meter::-webkit-meter-optimum-value{background:var(--mint)}
+aside{padding:clamp(15px,1.6vw,23px)}
+aside small,dialog small{color:var(--mint)}
+.group{gap:6px;margin-top:10px}.group button{flex:1;padding-inline:3px}
+#setup label{display:block;margin:16px 0 5px}select{width:100%}select:disabled{opacity:.8;cursor:default}
+h2{margin:8px 0;font-size:24px;line-height:1.2}
+p,#events{color:var(--muted);font-size:15px}b{color:var(--text)}
+.primary{background:var(--gold);color:#221c35;font-weight:800;font-size:17px;width:100%;border-color:transparent;min-height:50px;margin-top:6px}
+.primary:hover{background:#ffecad}
+.stats>div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;color:var(--muted);font-size:14px}
+#event{color:var(--gold);margin-top:12px;font-weight:700;min-height:24px}#events{max-height:145px;overflow:auto;font-variant-numeric:tabular-nums;padding-left:20px}summary{cursor:pointer;margin-bottom:10px}
+footer{margin-top:18px;font-size:13px;color:var(--muted)}.options{gap:16px}.options label{display:flex;align-items:center;cursor:pointer}input{accent-color:var(--mint);width:18px;height:18px}
+dialog{max-width:min(540px,95vw);padding:24px;max-height:90svh;overflow:auto}dialog::backdrop{background:#060516bc}#quit{width:100%;margin-top:10px}
+#pad{margin-top:12px;touch-action:none;user-select:none;justify-content:space-around}
+#pad button{touch-action:none;min-height:54px;min-width:54px}#left,#right{font-size:24px}#stick{position:relative;width:100px;height:100px;flex:none;display:grid;place-items:center;border-radius:50%;background:#393657;border:2px solid #aaa5cb;touch-action:none}#stick i{display:block;background:var(--gold);border-radius:50%;width:42%;height:42%;box-shadow:0 4px 0 #a45539}
+#dash{color:var(--gold)}#directorPad button{color:var(--mint)}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.high{--panel:#080715;--line:#aca9c2;--muted:white;--gold:#ffe540;--mint:#5effff}
+@media(max-width:940px),(max-height:620px){
+ main{width:min(96%,840px);padding:8px 0}.layout{display:flex;flex-direction:column;gap:10px}#stage,aside{width:100%}
+ header{margin-bottom:10px}aside{padding:14px}.hud{padding:6px 14px}.strip{padding:8px 14px}
+ #pad{margin-top:4px}footer{flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
+ #live{display:grid;grid-template-columns:auto 1fr;gap:6px}#live p,#live small{display:none}#live h2{font-size:16px;margin:0}#event{margin:0;text-align:right;font-size:14px}.stats{grid-row:2;grid-column:1/-1;display:flex;justify-content:space-between}.stats>div{display:grid;padding:4px 0;font-size:12px}
+ body.playing .layout{display:contents}body.playing main{display:flex;flex-direction:column}body.playing aside{order:1;margin-top:6px}body.playing footer{order:2}
+}
+@media(max-width:620px){
+ .logo small,svg{display:none}h1{font-size:22px;white-space:nowrap;letter-spacing:-1px}
+ nav{gap:4px}nav button{padding:6px 8px;font-size:12px}.hud small,small{font-size:10px;letter-spacing:.4px}.hud strong{font-size:21px}.strip{font-size:11px;padding:6px 9px;gap:5px}
+ #stage,aside{border-radius:12px}.strip meter{width:20%}.options{gap:5px}.options label{font-size:12px}
+ #pad,#runnerPad,#directorPad{gap:4px}#pad button{padding:5px;min-width:43px;font-size:13px}#pad #left,#pad #right{font-size:24px}
+ #stick{width:85px;height:85px}#setup label{margin-top:8px}#brief{margin:10px 0}
+ body.playing #help{display:none}header{gap:2px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ body.playing main{width:100%;padding:0;display:block}
+ body.playing header{position:absolute;right:1%;top:8px;z-index:1}
+ body.playing .logo,body.playing #help,body.playing aside,body.playing footer{display:none}
+ body.playing #stage{width:min(75vw,calc((100svh - 80px) * 1.739));margin:auto}
+ body.playing .hud{padding:3px 10px}body.playing .hud strong{font-size:20px}body.playing .hud small{font-size:9px}
+ body.playing .strip{font-size:11px;padding:2px 10px}
+ body.playing #pad{position:fixed;inset:56px 0 0;pointer-events:none;justify-content:space-between;align-items:end;margin:8px}
+ body.playing #pad>div{flex-direction:column;pointer-events:auto}#directorPad{margin-left:auto}
+ body.playing nav{flex-direction:column}#pad button{min-height:44px;min-width:44px;padding:5px}#stick{width:77px;height:77px}
+}
+
+#pace{font-size:14px;color:var(--mint);font-weight:650}
+@media(min-width:941px) and (min-height:621px){
+ aside #pad{flex-direction:column}
+ body.playing main{width:min(94%,calc((100svh - 245px) * 1.739 + clamp(318px,28vw,370px)),1320px)}
+ body.playing header{margin-bottom:10px}
+ body.playing main{padding-top:10px}
+ body.playing #event{margin:5px 0}
+}
+@media(max-width:940px),(max-height:620px){
+ #pace{grid-row:3;grid-column:1/-1;font-size:13px}
+}
+@media(max-width:365px){#stick{width:74px;height:74px}nav button{font-size:11px;padding:4px}h1{font-size:19px}}
+
+/* Use the narrow setup area first. Play keeps the stage and controls first. */
+@media (max-width:940px),(max-height:620px){
+  body:not(.playing) aside{order:-1}
+  body:not(.playing) .layout{gap:9px}
+  #pad button{min-width:44px}
+}
+@media (max-width:365px) {
+  .options label{display:flex;align-items:center;font-size:11px;gap:2px}
+  .options input{margin-inline:0}
+}
+@media (orientation:landscape) and (max-height:480px) {
+  body:not(.playing) main{padding-block:5px}
+  body:not(.playing) header{margin-bottom:5px}
+  body:not(.playing) .logo small,body:not(.playing) .logo svg{display:none}
+  body:not(.playing) h1{font-size:22px}
+  body:not(.playing) aside{padding:10px 14px}
+  #setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5px 16px;align-items:center}
+  #setup>small{grid-area:1/1}
+  #setup #mode{grid-area:2/1}
+  #setup label[for="room"]{grid-area:1/2}
+  #setup select{grid-area:2/2;min-width:0}
+  #setup label:not([for]){grid-area:3/1}
+  #setup #role{grid-area:4/1}
+  #setup label[for="difficulty"]{grid-area:3/2}
+  #setup #difficulty{grid-area:4/2;min-width:0}
+  #setup #difficulty-note{grid-area:5/1/6/3;font-size:11px;line-height:1.25}
+  #setup label[for="composition"]{grid-area:6/1}
+  #setup #composition{grid-area:7/1;min-width:0}
+  #setup #composition-note{grid-area:6/2/8/3;font-size:11px;line-height:1.25}
+  #setup #start{grid-area:8/1/9/3;min-height:44px}
+  #setup #brief{grid-area:9/1/10/3;font-size:13px}
+  #setup label,#setup .group,#setup #start,#setup #brief{margin:0}
+  #setup button,#setup select{padding:6px 4px;font-size:13px}
+  body.playing header{top:5px;right:6px}
+  body.playing nav{gap:5px}
+  body.playing nav button{width:94px;min-height:44px;padding:5px 2px;font-size:11px}
+}
+</style></head>
+<body>
+<main>
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 18V6H18M34 6H47V18M47 34V46H34M18 46H5V34"/><circle cx="26" cy="26" r="11"/><circle cx="26" cy="26" r="4" fill="currentColor" stroke="none"/></svg>
+<div><small>ANIAGENTS &nbsp; / &nbsp; STUDIO ARCADE</small><h1>Camera <em>Tag</em></h1></div></div>
+<nav><button id="hub" hidden>← Back to hub</button><button id="help">How to play</button><button id="pause" hidden>Pause</button></nav>
+</header>
+<div class="layout">
+<section id="stage" aria-label="Game">
+<div class="hud"><div><small id="lionName">LION · RUNNER</small><strong id="lion">0</strong></div>
+<div class="clock"><small id="round">WINDOW SPRINT</small><strong id="clock">0:45</strong></div>
+<div><small id="owlName">OWL · DIRECTOR</small><strong id="owl">0</strong></div></div>
+<div class="field">
+<canvas width="1440" height="828" tabindex="0" id="world" aria-label="Studio chase. Move Lion to numbered diamonds and the flag. Aim Owl’s bright inner cone to tag."></canvas>
+<div id="ready" hidden></div>
+</div>
+<div class="strip"><span id="next"></span><span id="signal" role="status"></span><meter id="lock" min="0" max="1.5" value="0" aria-label="Tag progress · 90 consecutive ticks"></meter></div>
+</section>
+<aside>
+<section id="setup">
+<small>ROUND SETUP</small>
+<div class="group" id="mode" aria-label="Round length" role="group"><button data-value="guest">Guest · 45s</button><button data-value="full">Full · 90s</button></div>
+<label for="room">Studio</label>
+<select id="room"><option value="0">Owl’s Edit Suite</option><option value="1">Ganesha’s Sketch Studio</option></select>
+<label for="difficulty">CPU challenge</label>
+<select id="difficulty" aria-describedby="difficulty-note"><option value="approachable">Approachable</option><option value="standard" selected>Standard</option><option value="challenge">Challenge</option></select>
+<small id="difficulty-note"></small>
+<label for="composition">Optional composition</label>
+<select id="composition" aria-describedby="composition-note"><option value="classic" selected>Classic</option><option value="shutters">Shutters challenge</option></select>
+<small id="composition-note">Classic Camera Tag rules.</small>
+<label>Play as</label>
+<div class="group roles" id="role" role="group" aria-label="Play as"><button data-value="runner">Runner</button><button data-value="director">Director</button><button data-value="duo">Local 2P</button></div>
+<p id="brief"></p>
+<button class="primary" id="start">Start chase &nbsp; <span aria-hidden="true">▸</span></button>
+</section>
+<section id="live" hidden>
+<small id="roomName"></small>
+<h2 id="objective"></h2>
+<p id="instruction"></p>
+<div class="stats"><div><span>Gates / laps</span><b id="laps"></b></div><div><span>Tags / escapes</span><b id="tags"></b></div><div><span>Shield / recovery</span><b id="cool"></b></div></div>
+<div id="pace"></div><div id="route-goal" role="status"></div><div id="composition-status" role="status" hidden></div><div id="event" role="status"></div>
+</section>
+<section id="end" hidden>
+<small>FINAL CUT</small><h2 id="winner"></h2><p id="result"></p>
+<details><summary>Round events</summary><ol id="events"></ol></details>
+<button class="primary" id="retry">Play again</button><div class="group"><button id="switch">Swap roles</button><button id="menu">Setup</button></div>
+</section>
+</aside>
+</div>
+<div id="pad" hidden>
+<div id="runnerPad"><div id="stick" aria-label="Drag to move Lion"><i></i></div><button id="dash">Dash</button></div>
+<div id="directorPad"><button id="left" aria-label="Pan counterclockwise">↶</button><button id="anchor">Switch</button><button id="focus" data-pad hidden aria-label="Hold to focus (F)">Hold Focus · F</button><button id="right" aria-label="Pan clockwise">↷</button></div>
+</div>
+<footer>
+<div>Fictional studio game · No camera access</div>
+<div class="options"><label><input type="checkbox" id="motion"> Less motion</label><label><input type="checkbox" id="contrast"> Contrast</label><label><input type="checkbox" id="slow"> 75% speed</label></div>
+</footer>
+<div class="sr" id="announcer" role="status"></div>
+</main>
+<dialog id="dialog"><small>CAMERA TAG &nbsp; / &nbsp; FIELD GUIDE</small><h2 id="dialogTitle">How to play</h2>
+<p><b>Lion</b> · Use WASD, arrows or the round pad to reach the glowing numbers in order, then the flag. Start a new lap each time. Space or Dash bursts forward every 3.5 seconds. Hide behind furniture to break a tag.</p>
+<p><b>Owl</b> · Aim by holding J / L, the curved arrows, or dragging on the map. Hold Lion’s center in the bright middle of the beam for 1.5 seconds. The outer band warns Lion. K or Switch moves between three cameras in full rounds. Moving takes 2 seconds and cancels a lock.</p>
+<p><b>Optional Shutters challenge</b> · A closed panel blocks movement and the beam. It changes every 2 seconds and warns for the final 0.5 seconds. Hold F or Hold Focus to build the lock; Snap / K changes mounts. Owl wins at 2 captures in Guest or 3 in Full. Lion wins at 3 gates in Guest or 5 in Full, or survives the timeout.</p>
+<p><b>Local 2P</b> · Share this screen and the same view. One player runs, one directs. Esc or P pauses. Solo players face a computer opponent.</p>
+<p><b>Scoring</b> · Gates +10, finish +20. Tags give Owl 10 and cost Lion 5. Break a lock after 0.55 seconds for +2, up to three times. Lion gets 3 seconds of protection at launch and 2 seconds after a tag. Owl recovers for 2 seconds.</p>
+<p id="targets"></p><button id="close" class="primary">Got it</button><button id="quit" hidden>End round &amp; return to setup</button>
+</dialog>
+<!-- WC_COMPOSITION_INLINE_BEGIN -->
+<script id="wc-composition">
+/* Pure optional Shutters composition rules for Camera Tag.
+ * The host supplies the active room rectangles and the three stable anchors.
+ * This module does not render, score, judge sight or access browser devices.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.NDWC_CameraTagComposition = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+
+  const TICKS_PER_SECOND = 60;
+  const VERSION = 'shutters-v1';
+  const OPEN_TICKS = 120;
+  const CLOSED_TICKS = 120;
+  const WARNING_TICKS = 30;
+  const SNAP_SETTLE_TICKS = 18;
+  const DEFAULT_SHUTTERS = Object.freeze([
+    Object.freeze({ id: 'midpoint', rect: Object.freeze([500, 218, 18, 150]), phaseTicks: 0 }),
+  ]);
+
+  function copyRect(rect) {
+    if (!Array.isArray(rect) || rect.length !== 4 || !rect.every(Number.isFinite) ||
+        rect[2] <= 0 || rect[3] <= 0) throw new TypeError('shutter rect must be [x,y,width,height]');
+    return [rect[0], rect[1], rect[2], rect[3]];
+  }
+
+  function create(options) {
+    const config = options || {};
+    const preset = config.preset || 'guest';
+    if (preset !== 'guest' && preset !== 'full') throw new TypeError('preset must be guest or full');
+    const anchors = config.anchors || [];
+    if (!Array.isArray(anchors) || anchors.length !== 3) throw new TypeError('exactly three anchors are required');
+    const shutters = (config.shutters || DEFAULT_SHUTTERS).map((item, index) => {
+      if (!item || typeof item.id !== 'string' || !item.id) throw new TypeError('shutter needs a stable id');
+      const phaseTicks = Number.isInteger(item.phaseTicks) ? item.phaseTicks : index * 60;
+      return Object.freeze({ id: item.id, rect: Object.freeze(copyRect(item.rect)), phaseTicks });
+    });
+    const state = {
+      version: VERSION,
+      preset,
+      durationTicks: preset === 'guest' ? 45 * TICKS_PER_SECOND : 90 * TICKS_PER_SECOND,
+      runnerGateGoal: preset === 'guest' ? 3 : 5,
+      directorCaptureGoal: preset === 'guest' ? 2 : 3,
+      tick: 0,
+      mountIndex: 0,
+      settleTicks: 0,
+      focusHeld: false,
+      snapCount: 0,
+      shutters,
+      lastEvent: 'ready',
+    };
+    return state;
+  }
+
+  function shutterAt(shutter, tick) {
+    const cycle = OPEN_TICKS + CLOSED_TICKS;
+    const phase = ((tick + shutter.phaseTicks) % cycle + cycle) % cycle;
+    const open = phase < OPEN_TICKS;
+    const untilChange = open ? OPEN_TICKS - phase : cycle - phase;
+    return {
+      id: shutter.id,
+      rect: shutter.rect,
+      open,
+      warning: untilChange <= WARNING_TICKS,
+      ticksUntilChange: untilChange,
+    };
+  }
+
+  function step(state, input) {
+    if (!state || !Array.isArray(state.shutters)) throw new TypeError('invalid composition state');
+    const action = input || {};
+    state.tick = Math.min(state.durationTicks, state.tick + 1);
+    state.settleTicks = Math.max(0, state.settleTicks - 1);
+    if (action.snapPressed) {
+      state.mountIndex = (state.mountIndex + 1) % 3;
+      state.settleTicks = SNAP_SETTLE_TICKS;
+      state.focusHeld = false;
+      state.snapCount += 1;
+      state.lastEvent = 'snap';
+    } else {
+      state.focusHeld = !!action.focusHeld && state.settleTicks === 0;
+      state.lastEvent = state.settleTicks ? 'settling' : state.focusHeld ? 'focus-held' : 'waiting-focus';
+    }
+    const shutters = state.shutters.map(shutter => shutterAt(shutter, state.tick));
+    const changed = shutters.filter(shutter => shutter.ticksUntilChange === 1);
+    if (changed.length) state.lastEvent = 'shutter-change-next-tick';
+    return view(state);
+  }
+
+  function view(state) {
+    const shutters = state.shutters.map(shutter => shutterAt(shutter, state.tick));
+    const warning = shutters.find(shutter => shutter.warning);
+    const status = warning
+      ? warning.id + (warning.open ? ' closes in ' : ' opens in ') + warning.ticksUntilChange + ' ticks'
+      : state.lastEvent === 'snap' || state.lastEvent === 'settling'
+        ? 'Mount ' + (state.mountIndex + 1) + ' settling · ' + state.settleTicks + ' ticks'
+        : state.lastEvent === 'focus-held' ? 'Focus held'
+          : state.lastEvent === 'shutter-change-next-tick' ? 'Shutter changes next tick'
+            : 'Hold Focus to build the sight lock';
+    return Object.freeze({
+      tick: state.tick,
+      preset: state.preset,
+      version: state.version,
+      runnerGateGoal: state.runnerGateGoal,
+      directorCaptureGoal: state.directorCaptureGoal,
+      remainingTicks: state.durationTicks - state.tick,
+      mountIndex: state.mountIndex,
+      focusHeld: state.focusHeld && state.settleTicks === 0,
+      lockReset: state.settleTicks === SNAP_SETTLE_TICKS,
+      settleTicks: state.settleTicks,
+      closedOccluders: Object.freeze(shutters.filter(shutter => !shutter.open).map(shutter => shutter.rect)),
+      shutters: Object.freeze(shutters.map(shutter => Object.freeze({
+        id: shutter.id,
+        open: shutter.open,
+        warning: shutter.warning,
+        ticksUntilChange: shutter.ticksUntilChange,
+      }))),
+      status,
+    });
+  }
+
+  function snapshot(state) {
+    return {
+      version: state.version,
+      preset: state.preset,
+      durationTicks: state.durationTicks,
+      runnerGateGoal: state.runnerGateGoal,
+      directorCaptureGoal: state.directorCaptureGoal,
+      tick: state.tick,
+      mountIndex: state.mountIndex,
+      settleTicks: state.settleTicks,
+      focusHeld: state.focusHeld,
+      snapCount: state.snapCount,
+      shutters: state.shutters.map(shutter => ({
+        id: shutter.id,
+        rect: [...shutter.rect],
+        phaseTicks: shutter.phaseTicks,
+      })),
+      lastEvent: state.lastEvent,
+    };
+  }
+
+  function restore(saved, anchors) {
+    if (!saved || !Array.isArray(saved.shutters)) throw new TypeError('invalid composition snapshot');
+    const state = create({ preset: saved.preset, anchors, shutters: saved.shutters });
+    if (saved.version !== VERSION || saved.durationTicks !== state.durationTicks || saved.runnerGateGoal !== state.runnerGateGoal ||
+        saved.directorCaptureGoal !== state.directorCaptureGoal ||
+        !Number.isInteger(saved.tick) || saved.tick < 0 || saved.tick > state.durationTicks ||
+        !Number.isInteger(saved.mountIndex) || saved.mountIndex < 0 || saved.mountIndex > 2 ||
+        !Number.isInteger(saved.settleTicks) || saved.settleTicks < 0 || saved.settleTicks > SNAP_SETTLE_TICKS ||
+        !Number.isInteger(saved.snapCount) || saved.snapCount < 0 || typeof saved.focusHeld !== 'boolean' ||
+        typeof saved.lastEvent !== 'string') throw new TypeError('invalid composition snapshot fields');
+    state.tick = saved.tick;
+    state.mountIndex = saved.mountIndex;
+    state.settleTicks = saved.settleTicks;
+    state.focusHeld = saved.focusHeld;
+    state.snapCount = saved.snapCount;
+    state.lastEvent = saved.lastEvent;
+    return state;
+  }
+
+  function deadlinePolicy(input) {
+    const decision = input || {};
+    const timedOut = decision.remainingTicks === 0;
+    const endpointPriority = timedOut && !!decision.reachedFinalEndpoint;
+    const runnerGatePriority = !!decision.reachedWinningGate;
+    const qualified = Number(decision.gates) >= Number(decision.requiredGates);
+    return Object.freeze({
+      endpointPriority,
+      runnerGatePriority,
+      suppressCapture: endpointPriority || runnerGatePriority,
+      runnerQualified: qualified,
+      outcome: runnerGatePriority ? 'runner' : !timedOut ? null : endpointPriority ? 'runner' : !qualified ? 'owl' : null,
+    });
+  }
+
+  function challengeOutcome(input) {
+    const state = input || {};
+    if (state.terminalOutcome === 'runner' || state.terminalOutcome === 'owl') return state.terminalOutcome;
+    if (Number(state.gates) >= Number(state.runnerGateGoal)) return 'runner';
+    if (Number(state.captures) >= Number(state.directorCaptureGoal)) return 'owl';
+    if (state.remainingTicks === 0) return 'runner';
+    return null;
+  }
+
+  function roundOutcome(input) {
+    const state = input || {};
+    if (state.composition) return challengeOutcome(state.composition);
+    const gates = Number(state.gates) || 0;
+    const required = Number(state.requiredGates) || 0;
+    if (state.gatePriority && gates >= required) return 'runner';
+    if (state.role !== 'duo' && gates < required) return 'owl';
+    const lion = Number(state.lionPercent) || 0;
+    const owl = Number(state.owlPercent) || 0;
+    return lion === owl ? 'draw' : lion > owl ? 'runner' : 'owl';
+  }
+
+  return Object.freeze({
+    create,
+    step,
+    view,
+    snapshot,
+    restore,
+    deadlinePolicy,
+    roundOutcome,
+    challengeOutcome,
+    defaultShutters: DEFAULT_SHUTTERS,
+    constants: Object.freeze({ VERSION, TICKS_PER_SECOND, OPEN_TICKS, CLOSED_TICKS, WARNING_TICKS, SNAP_SETTLE_TICKS }),
+  });
+});
+</script>
+<!-- WC_COMPOSITION_INLINE_END -->
+<script>
+(()=>{'use strict';
+// Camera Tag • fixed-step game rules. All positions are room-local pixels.
+const W=960,H=552, PI=Math.PI, DEG=PI/180, HALF=30*DEG, CORE=15*DEG;
+const RADIUS=16, STEP=1/60, LOCK=90/60, TAG_IMMUNITY=120/60;
+const CPU={
+ approachable:{runnerSpeed:106,runDashAt:.50,directorTurn:1.02,directorWait:.54,directorSway:.28,minimumGates:0},
+ standard:{runnerSpeed:128,runDashAt:.38,directorTurn:1.36,directorWait:.36,directorSway:.19,minimumGates:2},
+ challenge:{runnerSpeed:150,runDashAt:.26,directorTurn:1.72,directorWait:.24,directorSway:.08,minimumGates:3}
+};
+const cpuProfile=level=>CPU[level]||CPU.standard;
+const minimumGates=level=>cpuProfile(level).minimumGates;
+const parseRunId=value=>{
+ if(typeof value!=='string')return null;
+ let match=/^r([1-9][0-9]*)$/.exec(value);
+ if(match)return {nonce:null,counter:BigInt(match[1])};
+ match=/^r-([0-9a-f]{32})-([1-9][0-9]*)$/.exec(value);
+ return match?{nonce:match[1],counter:BigInt(match[2])}:null;
+};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const diff=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const point=(x,y)=>({x,y});
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const bearing=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const anchors=[{x:480,y:516,home:-PI/2},{x:33,y:278,home:0},{x:927,y:278,home:PI}];
+const rooms=[
+ {name:"Owl’s Edit Suite", props:[
+ [140,164,166,64,'shelf'],[654,164,166,64,'shelf'],
+ [364,268,114,65,'desk'],[554,347,110,68,'cart'],
+ [137,365,132,64,'cart'],[787,326,67,99,'panel']],
+ gates:[[530,132],[888,465],[82,288],[750,276]], ends:[[321,476],[656,479]],start:[334,298]},
+ {name:"Ganesha’s Sketch Studio",props:[
+ [203,115,82,119,'panel'],[431,171,125,65,'desk'],[708,124,142,63,'cart'],
+ [109,334,154,62,'shelf'],[376,368,112,67,'cart'],[681,295,86,106,'panel']],
+ gates:[[610,305],[880,469],[90,152],[342,126]],ends:[[283,475],[538,479]],start:[312,303]}
+];
+// Slab intersection. The same rectangle data stops movement, clips light and breaks a lock.
+function ray(o,dx,dy,props,pad=0,limit=Infinity){
+ let best=limit;
+ for(const [x,y,w,h] of props){
+   let a=(x-pad-o.x)/(dx||1e-10),b=(x+w+pad-o.x)/(dx||1e-10);
+   let c=(y-pad-o.y)/(dy||1e-10),d=(y+h+pad-o.y)/(dy||1e-10);
+   const enter=Math.max(0,Math.min(a,b),Math.min(c,d));
+   if(enter<=Math.min(Math.max(a,b),Math.max(c,d)) && enter<best)best=enter;
+ }
+ return best;
+}
+function shutterView(s){return s.compositionState?NDWC_CameraTagComposition.view(s.compositionState):null}
+function shutterRects(s){return shutterView(s)?.closedOccluders||[]}
+function clear(a,b,room,pad=0,extra=[]){return ray(a,b.x-a.x,b.y-a.y,room.props.concat(extra),pad)>1}
+function valid(p,room,extra=[]){
+ return p.x>=39 && p.x<=921 && p.y>=95 && p.y<=509 &&
+ !room.props.concat(extra).some(([x,y,w,h])=>p.x>x-RADIUS&&p.x<x+w+RADIUS&&p.y>y-RADIUS&&p.y<y+h+RADIUS);
+}
+// Shortest path around inflated furniture silhouettes, recomputed only at a gate.
+function route(start,goal,room,extra=[]){
+ const nodes=[point(start.x,start.y),goal];
+ for(const [x,y,w,h] of room.props.concat(extra))for(const X of [x-20,x+w+20])
+  for(const Y of [y-20,y+h+20])if(valid(point(X,Y),room,extra))nodes.push(point(X,Y));
+ const cost=nodes.map(()=>Infinity),seen=[],from=[]; cost[0]=0;
+ for(;;){
+  let a=-1;
+  for(let i=0;i<nodes.length;i++)if(!seen[i]&&cost[i]<(a<0?Infinity:cost[a]))a=i;
+  if(a<0)return [goal];
+  if(a===1)break;
+  seen[a]=true;
+  nodes.forEach((p,i)=>{
+   const next=cost[a]+dist(p,nodes[a]);
+   if(!seen[i]&&next<cost[i]&&clear(nodes[a],p,room,15.95,extra)){from[i]=a;cost[i]=next}
+  });
+ }
+ const path=[];for(let i=1;i;i=from[i])path.unshift(nodes[i]);return path;
+}
+function setGates(s){
+ const order=s.guest?[0,1]:[0,1,2,3];
+ if(s.laps%2)order.reverse();
+ s.goals=order.map(i=>point(...s.room.gates[i]));
+ s.goals.push(point(...s.room.ends[s.laps%2]));
+ s.index=0;s.path=[];
+}
+function createRound(role,guest,roomIndex,level,compositionMode='classic'){
+ const room=rooms[guest?0:roomIndex];
+ const s={role,guest,room,level,cpu:cpuProfile(level),runner:point(...room.start),time:guest?45:90,elapsed:0,
+   angle:-1.32,anchor:0,change:0,lock:0,immune:3,recover:0,dash:0,boost:0,heading:-.68,
+   steps:0,moving:false,laps:0,gates:0,tags:0,breaks:0,points:0,events:[],pop:0,hiddenTime:0,gatePriority:false,
+   aim:null,aimWait:0,aiAngle:-1.32,aiPan:0,compositionMode,
+   compositionState:compositionMode==='shutters'?NDWC_CameraTagComposition.create({preset:guest?'guest':'full',anchors}):null};
+ setGates(s);return s;
+}
+function frame(s){
+ const a=anchors[s.anchor],delta=Math.abs(diff(bearing(a,s.runner)-s.angle));
+ if(s.change>0)return 'Moving';
+ if(!clear(a,s.runner,s.room,0,shutterRects(s)))return 'Cover';
+ if(delta>HALF)return 'Clear';
+ return delta>CORE?'Edge':'In frame';
+}
+function moveAnchor(s,allowGuest=false){
+ if((s.guest&&!allowGuest)||s.change>0)return;
+ s.change=s.compositionState?18*STEP:2;s.aim=null;s.lock=0;s.hiddenTime=0;
+}
+function dash(s){
+ if(s.dash<=0){s.boost=.27;s.dash=3.5}
+}
+function record(s,txt){
+ s.events.push([Math.floor(s.elapsed),txt]);s.pop=1.15;
+}
+function aiRunner(s){
+ const p=s.runner, goal=s.goals[s.index];
+ const extra=shutterRects(s);
+ if(!s.path.length)s.path=route(p,goal,s.room,extra);
+ if(s.path.length>1&&dist(p,s.path[0])<.85)s.path.shift();
+ if(s.lock>s.cpu.runDashAt && dist(p,s.path[0])>80)dash(s);
+ return bearing(p,s.path[0]);
+}
+function aiDirector(s,dt){
+ s.aimWait-=dt;
+ const a=anchors[s.anchor],visible=clear(a,s.runner,s.room,0,shutterRects(s));
+ s.hiddenTime=visible?0:s.hiddenTime+dt;
+ if(!s.guest && s.hiddenTime>1.1 && !s.change)moveAnchor(s);
+ if(s.aimWait<=0){
+   s.aimWait=s.cpu.directorWait;
+   const target=visible?s.runner:s.goals[s.index];
+   s.aiAngle=bearing(a,target)+s.cpu.directorSway*Math.sin(s.elapsed*4);
+ }
+ return s.aiAngle;
+}
+function turn(s,target,dt,rate){
+ const home=anchors[s.anchor].home;
+ const targetOffset=clamp(diff(target-home),-PI/2,PI/2);
+ const here=diff(s.angle-home);
+ s.angle=home+here+clamp(targetOffset-here,-rate*dt,rate*dt);
+}
+function tick(s,input,dt){
+ if(s.compositionState){
+  const before=shutterView(s).shutters;
+  const snapped=!!input.snapPressed&&s.change<=0;
+  const composition=NDWC_CameraTagComposition.step(s.compositionState,{focusHeld:s.role==='runner'||!!input.focusHeld,snapPressed:snapped});
+  if(composition.lockReset)moveAnchor(s,true);
+  composition.shutters.forEach((shutter,i)=>{
+   if(before[i]&&before[i].open!==shutter.open)record(s,shutter.id+(shutter.open?' opens.':' closes.'));
+  });
+ }
+ s.time=Math.max(0,s.time-dt);s.elapsed+=dt;
+ for(const key of ['immune','recover','dash','boost','pop'])s[key]=Math.max(0,s[key]-dt);
+ const p=s.runner,bot=s.role==='director',auto=s.role==='runner';
+ let heading=bot?aiRunner(s):Math.atan2(input.y,input.x);
+ const axis=Math.hypot(input.x,input.y);
+ s.moving=bot||axis>.12||s.boost>0;
+ if(s.moving){
+  if(bot||axis>.12)s.heading=heading;
+  const speed=(bot?s.cpu.runnerSpeed:173)*(s.boost>0?2.13:1)*dt;
+  const d=bot?Math.min(dist(p,s.path[0]),speed):speed;
+  const x=p.x+Math.cos(s.heading)*d,y=p.y+Math.sin(s.heading)*d;
+  const extra=shutterRects(s);
+  if(valid(point(x,p.y),s.room,extra))p.x=x;
+  if(valid(point(p.x,y),s.room,extra))p.y=y;
+  s.steps+=d;
+ }
+ if(s.change>0){
+  s.change=Math.max(0,s.change-dt);
+  if(!s.change){s.anchor=(s.anchor+1)%3;s.angle=anchors[s.anchor].home;s.aimWait=0}
+ }else if(auto)turn(s,aiDirector(s,dt),dt,s.cpu.directorTurn);
+ else if(input.pan){
+  s.aim=null;turn(s,s.angle+input.pan*dt*2.15,dt,2.15);
+ }else if(s.aim)turn(s,bearing(anchors[s.anchor],s.aim),dt,2.15);
+ const reachedGoal=dist(p,s.goals[s.index])<=29;
+ const reachedWinningGate=!!s.compositionState&&reachedGoal&&s.index<s.goals.length-1&&
+  s.gates+1>=s.compositionState.runnerGateGoal;
+ const deadline=NDWC_CameraTagComposition.deadlinePolicy({remainingTicks:Math.round(s.time*60),
+  reachedFinalEndpoint:reachedGoal&&s.index===s.goals.length-1,reachedWinningGate,gates:s.gates,requiredGates:s.cpu.minimumGates});
+ if(deadline.suppressCapture)s.gatePriority=true;
+ const state=frame(s);
+ const focusActive=!s.compositionState||s.role==='runner'||!!input.focusHeld;
+ if(!s.gatePriority&&state==='In frame'&&focusActive&&!s.immune&&!s.recover){
+  s.lock+=dt;
+  if(s.lock>=LOCK-1e-8){
+   s.tags++;s.points-=5;s.immune=TAG_IMMUNITY;s.recover=2;s.lock=0;
+   record(s,'Tag!  Owl +10  /  Lion −5');
+   if(s.compositionState&&s.tags>=s.compositionState.directorCaptureGoal)s.terminalOutcome='owl';
+  }
+ }else{
+  if(!s.gatePriority&&s.lock>=.55&&s.breaks<3&&state!=='Moving'&&(!s.compositionState||focusActive)){
+   s.breaks++;s.points+=2;record(s,'Escape!  Lion +2');
+  }
+  s.lock=0;
+ }
+ if(reachedGoal){
+  if(s.index===s.goals.length-1){
+   s.points+=20;s.laps++;record(s,'Lap '+s.laps+'  +20');setGates(s);
+  }else{
+   s.gates++;s.points+=10;s.index++;s.path=[];record(s,'Gate '+s.index+'  +10');
+   if(s.compositionState&&s.gates>=s.compositionState.runnerGateGoal)s.terminalOutcome='runner';
+  }
+ }
+ if(s.time<1e-7)s.time=0;
+}
+function rating(s){
+ const lion=s.guest?140:s.room===rooms[0]?200:320,owl=s.guest?60:s.room===rooms[0]?90:80;
+ return {lion,owl,L:Math.round(s.points/lion*100),O:Math.round(s.tags*10/owl*100)};
+}
+function roundOutcome(s,r){
+ return NDWC_CameraTagComposition.roundOutcome({gatePriority:s.gatePriority,gates:s.gates,
+  requiredGates:s.cpu.minimumGates,role:s.role,lionPercent:r.L,owlPercent:r.O,
+  composition:s.compositionState?{terminalOutcome:s.terminalOutcome,remainingTicks:Math.round(s.time*60),
+   gates:s.gates,captures:s.tags,runnerGateGoal:s.compositionState.runnerGateGoal,
+   directorCaptureGoal:s.compositionState.directorCaptureGoal}:null});
+}
+
+
+// Original vector sprites and room scenery. The backplate is cached at a fixed resolution.
+const world=document.getElementById('world'),screen=world.getContext('2d'),back=document.createElement('canvas');
+back.width=world.width;back.height=world.height;
+let c=screen,cached='',high=false,reduced=false;
+const ink='#15152f',gold='#ffdc66',mint='#65f8eb',white='#fff9eb';
+function box(x,y,w,h,color,r=0,edge='',size=2){
+ c.beginPath();
+ if(r&&c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);
+ if(color){c.fillStyle=color;c.fill()}
+ if(edge){c.strokeStyle=edge;c.lineWidth=size;c.stroke()}
+}
+function ball(x,y,r,color,edge='',sw=2,ry=r){
+ c.beginPath();c.ellipse(x,y,r,ry,0,0,PI*2);c.fillStyle=color;c.fill();
+ if(edge){c.strokeStyle=edge;c.lineWidth=sw;c.stroke()}
+}
+function poly(pts,color,edge='',size=2){
+ c.beginPath();for(const [x,y] of pts)c.lineTo(x,y);c.closePath();
+ if(color){c.fillStyle=color;c.fill()}
+ if(edge){c.lineWidth=size;c.strokeStyle=edge;c.stroke()}
+}
+function line(x,y,u,v,color,width=2){
+ c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function words(t,x,y,col,size=16){
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.font='bold '+size+'px system-ui,sans-serif';c.fillText(t,x,y)
+}
+function fade(y,h,...colors){
+ const g=c.createLinearGradient(0,y,0,y+h);
+ colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g;
+}
+function star(x,y,r,color){
+ poly([[x,y-r],[x+r*.26,y-r*.25],[x+r,y],[x+r*.26,y+r*.25],[x,y+r],[x-r*.26,y+r*.25],[x-r,y],[x-r*.26,y-r*.25]],color)
+}
+function prop([x,y,w,h,type],studio){
+ c.save();c.translate(x,y);
+ const edge=high?white:ink;
+ box(5,9,w,h,'#100e2866',8);
+ box(0,0,w,h,'#5c3857',7,edge,3);
+ for(let i=8;i<w-15;i+=27)box(i,h-14,21,10,'#8e5460',2,ink,1);
+ box(0,0,w,h-17,studio?'#d67a64':'#91628b',7,edge,3);
+ box(5,4,w-10,h-26,studio?'#f4ac73':'#cc8b8e',4);
+ if(type==='shelf'){
+  box(9,8,w-18,h-34,ink,3);
+  const spine=['#fc817d','#ffa769','#b390ec','#47bfb8','#726fca','#e8bf73'];
+  for(let i=0;i<Math.floor((w-21)/11);i++){
+   const top=10+i*7%10;
+   box(11+i*11,top,9,h-top-28,spine[i%6],1);box(12+i*11,top+4,7,2,'#ffe7beaa')
+  }
+ }else if(type==='desk'){
+  box(10,7,62,26,'#624c77',3,ink);
+  box(14,10,54,18,'#302d60',2);
+  for(let i=0;i<3;i++){box(18+i*16,13,13,12,['#8770d8','#4fc3cd','#ea765a'][i],1);box(20+i*16,21,9,2,white)}
+  box(16,34,50,8,'#403452',2);
+  for(let i=0;i<8;i++)box(18+i*6,36,4,4,'#b0a4ba');
+  ball(w-24,20,10,white,ink);ball(w-24,20,6,'#844558');line(w-20,35,w-37,42,gold,4)
+ }else if(type==='cart'){
+  box(9,7,w-18,h-30,'#7b536c',4);
+  for(let i=0;i<3;i++)box(14+i*3,13+i*5,37,20,['#473c61','#57b1cf','#f2c782'][i],3,ink,1);
+  ball(w-29,25,14,'#393152',ink);for(let i=0;i<3;i++)ball(w-29+Math.cos(i*2.1)*7,25+Math.sin(i*2.1)*7,3,'#ad92b7')
+ }else{
+  box(10,9,w-20,h-36,'#705592',5,ink);box(15,14,w-30,h-46,'#5a4782',4);
+  star(w/2,34,13,gold);star(w/2-8,56,6,mint);star(w/2+10,52,4,white);
+ }
+ c.restore()
+}
+function background(s){
+ const studio=s.room===rooms[1];
+ c=back.getContext('2d');c.setTransform(1.5,0,0,1.5,0,0);
+ box(0,0,W,H,ink);box(9,7,W-18,535,studio?'#713e56':'#484277',16);
+ box(20,77,920,450,fade(77,450,...(studio?['#63354c','#49283f']:['#423966','#2a2b52'])),4,ink,4);
+ c.save();c.beginPath();c.rect(22,79,916,445);c.clip();
+ for(let y=80;y<530;y+=44){
+  line(22,y,940,y,'#16122e55',2);
+  for(let x=40+(y%88)*1.5;x<940;x+=158){
+   line(x,y,x,y+44,'#18162c66',2);line(x+13,y+6,x+67,y+6,'#d7b7de0d');
+  }
+ }
+ box(50,102,860,397,'',28,'#d8bae82e');box(55,107,850,387,'',24,'#d8bae81a');
+ for(let x=80;x<920;x+=80)for(let y=150;y<500;y+=78)star(x,y,4,'#fbdfed38');
+ c.restore();
+ for(const x of [64,690]){
+  box(x,6,206,63,ink,8);box(x+6,10,194,53,fade(10,53,'#514499','#ab72db','#ffaaa4'),5);
+  for(let i=0;i<16;i++){
+   const u=x+10+i*12,h=(i*13)%22+5;
+   box(u,62-h,12,h,'#534275');box(u+3,64-h,3,3,'#ffd09e')
+  }
+  ball(x+91,29,14,'#ffe6a3');ball(x+97,25,12,'#936bd1');
+  for(let i=0;i<9;i++)star(x+12+i*20,17+(i*7)%23,3,white);
+  for(let j=1;j<4;j++)box(x+j*51,8,5,57,ink);
+  box(x-3,64,212,7,'#af7491',4,ink)
+ }
+ box(327,12,306,49,ink,9,'#b998c4');words(s.room.name.toUpperCase(),480,36,white,21);
+ for(const x of [30,300,660,930]){
+  line(x,0,x,31,ink,3);ball(x,40,8,gold);poly([[x-15,38],[x-6,25],[x+6,25],[x+15,38]],'#e09865',ink)
+ }
+ for(let i=0;i<12;i++)box(35+i*76,532,57,4,'#ba91c55c',2);
+ for(const b of s.room.props)prop(b,studio);
+ c=screen;
+}
+function beam(s){
+ const a=anchors[s.anchor];if(s.change>0)return;
+ const obstacles=s.room.props.concat(shutterRects(s));
+ const theta=s.angle;
+ function sector(half,fill,stroke){
+  const points=[[a.x,a.y]],angles=[];
+  for(let i=0;i<=64;i++)angles.push(theta-half+2*half*i/64);
+  for(const [x,y,w,h] of obstacles)for(const u of [x,x+w])for(const v of [y,y+h]){
+   const angle=diff(Math.atan2(v-a.y,u-a.x)-theta);
+   for(const eps of [-.00001,.00001])if(Math.abs(angle+eps)<half)angles.push(theta+angle+eps)
+  }
+  for(const ang of angles.sort((u,v)=>u-v)){
+   const dx=Math.cos(ang),dy=Math.sin(ang);
+   const d=ray(a,dx,dy,obstacles,0,Math.min(dx>0?(938-a.x)/dx:(22-a.x)/dx,dy>0?(524-a.y)/dy:(79-a.y)/dy));
+   points.push([a.x+dx*d,a.y+dy*d])
+  }
+  poly(points,fill,stroke,high?3:1.6)
+ }
+ c.save();c.setLineDash([9,7]);sector(HALF,'#5ae4f325',high?white:'#85efeaab');c.setLineDash([]);
+ sector(CORE,s.lock?'#ff958168':high?'#49ffff69':'#52ffe942',s.lock?'#ffaca2':mint);c.restore()
+}
+function owl(a,angle){
+ c.save();c.translate(a.x,a.y);c.rotate(angle);
+ box(7,-11,26,22,'#3fa4bd',5,ink,3);box(29,-14,8,28,mint,4,ink);
+ c.restore();c.save();c.translate(a.x,a.y);
+ ball(0,0,25,ink,mint,3);
+ poly([[-19,-20],[0,-12],[19,-20],[15,11],[0,21],[-15,11]],'#9d5b44',gold,2);
+ for(const x of [-9,9]){
+  ball(x,-2,10,'#ffdb91',ink);ball(x,-2,6,ink);ball(x-1,-4,2,white)
+ }
+ poly([[-5,6],[5,6],[0,13]],gold,ink);c.restore()
+}
+function lion(s){
+ const p=s.runner,x=p.x,y=p.y,step=s.moving&&!reduced?Math.sin(s.steps/9):0;
+ c.save();c.translate(x,y);
+ ball(0,16,24,'#100e2888','',0,9);
+ if(s.immune&&s.elapsed)ball(0,0,30,'#fff9ea24',white,2);
+ for(const d of [-1,1])ball(d*8,16+d*step*4,6,'#c8773a',ink);
+ c.translate(0,-4-Math.abs(step)*2);
+ for(let i=0;i<11;i++)ball(Math.cos(i*.571)*17,Math.sin(i*.571)*16,9,'#ca5b32',ink);
+ ball(0,0,19,'#e77738');
+ for(const x of [-14,14]){ball(x,-12,6,'#ffc46b',ink);ball(x,-12,3,'#ad573c')}
+ ball(0,0,16,'#ffc35e',ink);
+ for(const d of [-1,1]){
+  ball(7*d,-2,3,ink);ball(7*d-1,-3,1,white);ball(4*d,7,6,'#ffefba')
+ }
+ poly([[-5,3],[5,3],[0,8]],ink);line(-3,11,3,11,ink);
+ c.restore();
+ if(s.lock||frame(s)==='Edge'){
+  const col=s.lock?'#ff988a':white;
+  for(const dx of [-1,1])for(const dy of [-1,1]){
+   line(x+dx*32,y+dy*32,x+dx*32,y+dy*20,col,4);line(x+dx*32,y+dy*32,x+dx*20,y+dy*32,col,4)
+  }
+  box(x-30,y-44,60,8,ink,4);box(x-29,y-43,58*s.lock/LOCK,6,col,3)
+ }
+}
+function marker(p,n,active,finish,t){
+ const x=p.x,y=p.y,r=active?28:19,s=active?gold:'#ae9cca';
+ c.save();c.translate(x,y);
+ if(active){
+  const k=reduced?0:Math.sin(t*4)*3;
+  ball(0,0,36+k,'#ffd75815',gold,2);
+  poly([[-9,-49-k],[9,-49-k],[0,-39-k]],gold)
+ }
+ poly([[0,-r],[r,0],[0,r],[-r,0]],active?gold:'#241f41',active?ink:s,3);
+ if(finish){
+  const color=active?ink:s;line(-6,-8,-6,9,color,3);poly([[-6,-9],[9,-5],[-6,1]],color)
+ }else words(n,0,0,active?ink:white,active?25:17);
+ c.restore()
+}
+function drawShutters(s,t){
+ const state=shutterView(s);if(!state)return;
+ for(const shutter of state.shutters){
+  const spec=s.compositionState.shutters.find(item=>item.id===shutter.id);
+  const [x,y,w,h]=spec.rect;
+  const warning=shutter.warning,closed=!shutter.open;
+  c.save();c.globalAlpha=closed?1:.7;
+  box(x,y,w,h,closed?(warning?'#ff9c95':'#236276'):'#18233a',4,warning?'#ffdc66':closed?mint:'#8f86ae',warning?3:2);
+  if(closed){
+   for(let yy=y+8;yy<y+h;yy+=12)line(x+3,yy,x+w-3,yy,warning?'#ffdc66':'#9af7ed',2);
+  }else{
+   c.setLineDash([5,5]);box(x,y,w,h,'','#d9d1f3',1.5);c.setLineDash([]);
+  }
+  words(shutter.open?'OPEN':'CLOSED',x+w/2,y+h/2,warning?gold:closed?white:mint,Math.min(13,w/2));
+  c.restore();
+ }
+}
+function draw(s,t){
+ const key=s.room.name+high;
+ if(key!==cached){background(s);cached=key}
+ screen.setTransform(1,0,0,1,0,0);screen.drawImage(back,0,0);screen.setTransform(1.5,0,0,1.5,0,0);
+ beam(s);
+ drawShutters(s,t);
+ if(!s.guest||s.compositionState)anchors.forEach((a,i)=>{
+  if(i===s.anchor)return;
+  const moving=s.change&&(s.anchor+1)%3===i;
+  ball(a.x,a.y,17,ink,moving?gold:mint);words(i+1,a.x,a.y,moving?gold:mint,17)
+ });
+ s.goals.forEach((p,i)=>{if(i>=s.index)marker(p,i+1,s.index===i,i===s.goals.length-1,t)});
+ owl(anchors[s.anchor],s.angle);
+ if(s.role!=='director'||frame(s)!=='Cover'&&clear(anchors[s.anchor],s.runner,s.room,0,shutterRects(s)))lion(s);
+ if(s.pop){
+  const text=s.events[s.events.length-1][1];
+  box(329,13,302,46,ink,6);words(text,480,36,gold,21)
+ }
+}
+
+// UI and local input. C1 exchanges scoped local lifecycle messages with the parent.
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{if($(id).textContent!==String(value))$(id).textContent=value};
+const show=(id,yes)=>$(id).hidden=!yes;
+const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+let wcIdentity=/*C1_LAUNCH*/null, wcHasPlayed=false;
+if (wcIdentity) {
+  const chained=wcIdentity.route==='portal-guest';
+  if(chained) {
+    $('hub').textContent='Back to Portal';
+    $('mode').querySelector('[data-value="full"]').disabled=true;
+  }
+  window.addEventListener('message', e=>{
+    const next=e.data?.launch;
+    const oldRun=parseRunId(wcIdentity.runId),newRun=parseRunId(next?.runId);
+    if(e.source===parent && e.data?.type==='ndwc:identity' &&
+        next?.entryId===wcIdentity.entryId && next.modeId===wcIdentity.modeId &&
+        next.modeVersion===wcIdentity.modeVersion && next.route===wcIdentity.route &&
+        oldRun && newRun && oldRun.nonce===newRun.nonce && newRun.counter>oldRun.counter) {
+      wcIdentity=next;
+    }
+  });
+}
+let wcAssisted=false;
+$('slow').addEventListener('change',()=>{
+  if((phase==='live'||phase==='ready')&&$('slow').checked)wcAssisted=true;
+});
+function wcStart(){
+  wcAssisted=$('slow').checked||difficulty==='approachable';
+  if(wcIdentity && wcHasPlayed)parent.postMessage({type:'ndwc:again',runId:wcIdentity.runId},'*');
+  wcHasPlayed=true;
+}
+function wcFinish(s,r){
+  if(!wcIdentity)return;
+  const result=roundOutcome(s,r);
+  const won=role==='director'?result==='owl':result==='runner';
+  parent.postMessage({type:'ndwc:finish',mode_id:'camera-tag',modeVersion:wcIdentity.modeVersion,
+    entryId:wcIdentity.entryId,runId:wcIdentity.runId,resultId:'result-'+wcIdentity.runId,
+    score:[s.points,s.tags*10],outcome:result==='draw'?'draw':won?'win':'loss',
+    assisted:wcAssisted},'*');
+}
+let role='runner',difficulty='standard',compositionMode='classic',guest=wcIdentity?wcIdentity.route==='portal-guest':location.hash!=='#full',roomIndex=0,phase='setup',round,countdown=0;
+let accumulator=0,previous=0,autoResume=false,lastCue='',lastEvent=0;
+const keys=new Set(),pans=new Map(),stick={x:0,y:0,id:null};
+let pointerFocus=false,snapPending=false;
+const embed=window.parent!==window;
+show('hub',embed);
+$('hub').onclick=()=>{
+ if(phase==='live'||phase==='ready')pause();
+ window.parent.postMessage({type:'back-to-hub',mode_id:'camera-tag',source:'camera-tag'},'*');
+};
+$('motion').checked=reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('motion').onchange=e=>reduced=e.target.checked;
+$('contrast').onchange=e=>{high=e.target.checked;document.body.classList.toggle('high',high)};
+function select(group,choice){
+ for(const b of $(group).children)b.setAttribute('aria-pressed',String(b.dataset.value===choice))
+}
+function setup(){
+ phase='setup';document.body.classList.remove('playing');release();compositionMode=$('composition').value;
+ round=createRound(role,guest,roomIndex,difficulty,compositionMode);lastEvent=0;lastCue='';
+ select('mode',guest?'guest':'full');select('role',role);
+ $('room').disabled=guest;$('room').value=guest?'0':String(roomIndex);
+ $('difficulty').value=difficulty;$('difficulty').disabled=role==='duo';
+ const required=minimumGates(difficulty);
+ set('difficulty-note',compositionMode==='shutters'?'Shutters challenge uses its own capture and gate goals; CPU level changes only CPU movement and aim.':role==='duo'?'Local 2P uses the same controls and score rules.':
+   difficulty==='approachable'?'Gentler CPU. No gate floor; higher percentage wins (0–0 is a tie).':
+   'At timeout, the Runner needs '+required+' gates to qualify; score decides after that.');
+ set('composition-note',compositionMode==='shutters'?(guest?'Guest · Runner wins at timeout or 3 gates; Owl wins at 2 captures.':'Full · Runner wins at timeout or 5 gates; Owl wins at 3 captures.')+' Shutters warn for 0.5s; hold F / Focus and Snap / K.':'Classic Camera Tag rules.');
+ set('brief',role==='runner'?'You’re Lion. Run through the gold gates, then the flag. Move with WASD or arrows. Space to dash. Dodge Owl’s beam!':role==='director'?'You’re Owl. Drag on the map or hold J / L to aim. Keep Lion in the bright beam for 1.5 seconds. Furniture blocks the shot.':'Share this screen. Lion uses WASD and Space to dash. Owl uses J / L to pan. Hold Lion in the bright beam for 1.5 seconds.'+(compositionMode==='shutters'?' Hold F / Focus to build the lock; Snap / K changes mounts.':''));
+ set('round',(guest?'WINDOW SPRINT':'CLASSIC CHASE')+(compositionMode==='shutters'?' · SHUTTERS':''));
+ set('lionName','LION · '+(role==='runner'?'YOU':role==='duo'?'P1':'CPU'));
+ set('owlName','OWL · '+(role==='director'?'YOU':role==='duo'?'P2':'CPU'));
+ for(const id of ['ready','end','live','pad','pause'])show(id,false);
+ show('setup',true);
+ const r=rating(round);
+ set('targets','Lion’s target is '+r.lion+' points and Owl’s is '+r.owl+'. Both scores can exceed 100%. '+
+   (role==='duo'?'Local 2P is decided by the higher percentage.':difficulty==='approachable'?
+    'Approachable has no gate floor; higher percentage wins, and 0–0 ties.':
+    'At timeout, Runner needs '+required+' gates to qualify; higher percentage then decides the result.')+
+   ' Finish as many laps as you can before time runs out.');
+ renderUI()
+}
+for(const id of ['mode','role'])$(id).onclick=e=>{
+ if(!e.target.dataset.value)return;
+ if(id==='mode')guest=e.target.dataset.value==='guest';else role=e.target.dataset.value;
+ setup()
+};
+$('room').onchange=e=>{roomIndex=Number(e.target.value);setup()};
+$('difficulty').onchange=e=>{difficulty=e.target.value;setup()};
+$('composition').onchange=()=>setup();
+function fitPad(){
+ const dock=matchMedia('(min-width:941px) and (min-height:621px)').matches;
+ if(dock)$('live').after($('pad'));else document.querySelector('.layout').after($('pad'));
+}
+window.addEventListener('resize',fitPad);fitPad();
+function start(){
+ wcStart();
+ setup();phase='ready';countdown=3;accumulator=0;previous=performance.now();
+ document.body.classList.add('playing');
+ for(const id of ['ready','live','pad','pause'])show(id,true);
+ show('setup',false);show('runnerPad',role!=='director');show('directorPad',role!=='runner');
+ show('anchor',!guest||compositionMode==='shutters');show('focus',compositionMode==='shutters'&&role!=='runner');
+ set('anchor',compositionMode==='shutters'?'Snap · K':'Switch');show('help',true);
+ set('roomName',round.room.name.toUpperCase());
+ set('objective',role==='runner'?'Run the gates':role==='director'?'Frame Lion':'Local chase');
+ set('instruction',(role!=='director'?'Lion • WASD or arrows to run. Space to dash. Follow gold diamonds to the flag. ':'')+(role!=='runner'?'Owl • J / L or drag to aim. Lock for 1.5s. '+(compositionMode==='shutters'?'Hold F / Focus; Snap / K switches anchor.':guest?'':'K switches anchor.'):'')+(compositionMode==='shutters'?' Runner: '+(guest?'3 gates':'5 gates')+' or survive.':role==='duo'||difficulty==='approachable'?'':' Timeout route: '+minimumGates(difficulty)+' gates.'));
+ set('event','');world.focus({preventScroll:true});window.scrollTo(0,0);renderUI();
+}
+$('start').onclick=$('retry').onclick=start;
+$('menu').onclick=setup;
+$('switch').onclick=()=>{role=role==='runner'?'director':'runner';start()};
+function finish(){
+ if(phase==='end')return;
+ phase='end';document.body.classList.remove('playing');release();
+ for(const id of ['pad','live','pause'])show(id,false);
+ show('end',true);show('switch',role!=='duo');
+ const s=round,r=rating(s),outcome=roundOutcome(s,r);
+ const title=outcome==='draw'?'Tie game':(outcome==='runner'?'Lion':'Owl')+' wins!';
+ set('winner',title);set('announcer',title);
+ const routeNote=s.compositionState?' Shutters result: '+s.gates+'/'+s.compositionState.runnerGateGoal+' gates, '+s.tags+'/'+s.compositionState.directorCaptureGoal+' captures; Runner survives timeout.':s.role==='duo'?'':s.cpu.minimumGates===0?' Approach timeout: higher percentage decides; 0–0 is a tie.':
+   s.gates>=s.cpu.minimumGates?' Timeout route met: '+s.gates+' / '+s.cpu.minimumGates+' gates.':
+   ' Timeout route missed: '+s.gates+' / '+s.cpu.minimumGates+' gates; Owl wins.';
+ set('result','Lion '+s.points+' / '+r.lion+' ('+r.L+'%) · Owl '+s.tags*10+' / '+r.owl+' ('+r.O+'%). '+(s.compositionState?'Shutters ends on its gate, capture, or survival rule.':s.role==='duo'||s.cpu.minimumGates===0?'Higher percentage wins.':'Meet the Runner gate goal, then higher percentage wins.')+' '+s.gates+' gates, '+s.laps+' laps, '+s.tags+' tags and '+s.breaks+' escapes.'+routeNote);
+ $('events').replaceChildren();
+ for(const [time,text] of s.events){
+  const li=document.createElement('li');li.textContent=clock(time)+' · '+text;$('events').append(li);
+ }
+ if(!s.events.length)set('events','No scoring events.');
+ wcFinish(s,r);
+ $('retry').focus({preventScroll:true})
+}
+function pause(){
+ if($('dialog').open)return;
+ autoResume=phase==='live'||phase==='ready';
+ if(autoResume)release();
+ set('dialogTitle',autoResume?'Paused':'How to play');set('close',autoResume?'Resume':'Got it');
+ show('quit',autoResume);$('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('help').onclick=$('pause').onclick=pause;
+$('close').onclick=()=>$('dialog').close();
+$('quit').onclick=()=>{
+  if(wcIdentity && (phase==='live'||phase==='ready'))parent.postMessage({
+    type:'ndwc:quit',entryId:wcIdentity.entryId,runId:wcIdentity.runId,
+    mode_id:wcIdentity.modeId,modeVersion:wcIdentity.modeVersion
+  },'*');
+  autoResume=false;$('dialog').close();setup();
+  $('start').focus({preventScroll:true});
+};
+$('dialog').onclose=()=>{previous=performance.now();if(autoResume)world.focus({preventScroll:true})};
+window.addEventListener('blur',()=>{release();if(phase==='live'||phase==='ready')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(phase==='live'||phase==='ready'))pause()});
+function release(){
+ keys.clear();pans.clear();stick.x=stick.y=0;stick.id=null;
+ pointerFocus=false;snapPending=false;
+ $('stick').firstElementChild.style.transform='';
+ if(round){round.aim=null;round.lock=0}
+}
+function action(key){
+ if(phase!=='live'||$('dialog').open)return;
+ if(key==='Space'&&role!=='director')dash(round);
+ if(key==='KeyK'&&role!=='runner'){
+  if(compositionMode==='shutters')snapPending=true;else moveAnchor(round)
+ }
+}
+window.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ if($('dialog').open){if(e.code==='KeyP'&&!e.repeat)$('dialog').close();return}
+ if(phase!=='live'&&phase!=='ready')return;
+ if(['KeyP','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)pause();return}
+ if(!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight','KeyJ','KeyL','KeyK','KeyF','Space'].includes(e.code))return;
+ if(e.code==='Space'&&e.target.matches('button:focus-visible,input:focus-visible'))return;
+ e.preventDefault();keys.add(e.code);if(!e.repeat)action(e.code)
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+function pointer(el,held,up){
+ el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);held(e)};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))held(e)};
+ el.onlostpointercapture=up;el.onpointercancel=up;
+}
+pointer($('stick'),e=>{
+ if(stick.id!==null&&stick.id!==e.pointerId)return;
+ stick.id=e.pointerId;const r=$('stick').getBoundingClientRect();
+ const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+ const radius=r.width*.32,m=Math.max(radius,Math.hypot(x,y));
+ stick.x=x/m;stick.y=y/m;
+ $('stick').firstElementChild.style.transform='translate('+stick.x*radius+'px,'+stick.y*radius+'px)';
+},e=>{if(stick.id===e.pointerId){stick.x=stick.y=0;stick.id=null;$('stick').firstElementChild.style.transform=''}});
+for(const [id,pan] of [['left',-1],['right',1]])pointer($(id),e=>pans.set(e.pointerId,pan),e=>pans.delete(e.pointerId));
+$('dash').onclick=()=>action('Space');$('anchor').onclick=()=>action('KeyK');
+const focusButton=$('focus');
+focusButton.addEventListener('pointerdown',e=>{if(compositionMode==='shutters'){e.preventDefault();pointerFocus=true;focusButton.setPointerCapture(e.pointerId)}});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])focusButton.addEventListener(name,()=>{pointerFocus=false});
+pointer(world,e=>{
+ if(role==='runner'||round.change||!['ready','live'].includes(phase))return;
+ const r=world.getBoundingClientRect();
+ round.aim=point((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)
+},()=>{if(round){round.aim=null;round.lock=0}});
+function input(){
+ const held=(...names)=>Number(names.some(k=>keys.has(k)));
+ return {x:stick.x+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),
+ y:stick.y+held('KeyS','ArrowDown')-held('KeyW','ArrowUp'),
+ pan:clamp(held('KeyL')-held('KeyJ')+[...pans.values()].reduce((a,b)=>a+b,0),-1,1),
+ focusHeld:pointerFocus||held('KeyF')};
+}
+function renderUI(){
+ const s=round;
+ set('clock',clock(Math.ceil(s.time)));set('lion',s.points);set('owl',s.tags*10);
+ set('next',phase==='end'?'Time up':s.index===s.goals.length-1?'⚑ Finish':'◆ Gate '+(s.index+1)+'/'+(s.goals.length-1));
+ const status=frame(s);
+ const cue=phase==='setup'?'Ready':phase==='end'?'Final score':s.change?'Switch '+Math.ceil(s.change)+'s':s.immune?'Shield '+Math.ceil(s.immune)+'s':s.lock?'Framing':status;
+ if(cue!==lastCue){
+  set('signal',cue);lastCue=cue;
+  $('signal').style.color=s.lock||cue==='Edge'?'var(--rose)':'var(--mint)';
+ }
+ $('lock').value=s.lock;
+ $('lock').setAttribute('aria-valuetext',Math.min(90,Math.floor(s.lock*60+1e-7))+' of 90 focus ticks');
+ if(phase==='ready')set('ready','Get ready · '+Math.ceil(countdown));
+ set('laps',s.gates+' / '+s.laps);set('tags',s.tags+' / '+s.breaks);set('cool',Math.ceil(s.immune)+'s / '+Math.ceil(s.recover)+'s');
+ const r=rating(s);
+ set('pace','Lion '+r.L+'% of '+r.lion+' · Owl '+r.O+'% of '+r.owl);
+ const need=s.cpu.minimumGates;
+ set('route-goal',s.compositionState?'Shutters · Runner '+s.gates+'/'+s.compositionState.runnerGateGoal+' gates · Owl '+s.tags+'/'+s.compositionState.directorCaptureGoal+' captures · Runner also wins by surviving.':s.role==='duo'?'Role scores decide this round.':need===0?'No gate floor · score decides; 0–0 ties.':
+   'Timeout route: '+s.gates+' / '+need+' gates'+(s.gates>=need?' · qualified':' · '+Math.max(0,need-s.gates)+' more to qualify'));
+ const composition=shutterView(s);
+ show('composition-status',!!composition);
+ if(composition)set('composition-status','Shutters · '+composition.status+(role==='runner'?' · CPU director holds focus.':' · hold F / Focus to build the lock.'));
+ set('dash',s.dash?' '+Math.ceil(s.dash)+'s':'Dash');
+ if(s.events.length!==lastEvent){lastEvent=s.events.length;set('event',s.events[lastEvent-1][1])}
+}
+function loop(t){
+ const dt=Math.min(.25,Math.max(0,(t-previous)/1000));previous=t;
+ if(!$('dialog').open){
+  if(phase==='ready'){
+   countdown-=dt;
+   if(countdown<=0){phase='live';show('ready',false)}
+  }else if(phase==='live'){
+   accumulator+=dt*($('slow').checked?.75:1);
+   const controls=input();
+   while(accumulator>=STEP&&round.time>0){
+    const stepInput={...controls,snapPressed:snapPending};snapPending=false;
+    tick(round,stepInput,STEP);accumulator-=STEP
+    if(round.terminalOutcome){finish();break}
+   }
+   if(!round.time&&phase!=='end')finish();
+  }
+  renderUI();draw(round,t/1000);
+ }
+ requestAnimationFrame(loop);
+}
+function observeGame(){
+ const s=round;
+ return {
+  role,difficulty,compositionMode,guest,roomIndex,phase,countdown,accumulator,wcAssisted,
+  input:{keys:[...keys].sort(),pans:[...pans.values()],stick:{x:stick.x,y:stick.y},pointerFocus,snapPending},
+  round:s?{
+   role:s.role,guest:s.guest,room:{index:s.room===rooms[1]?1:0,props:s.room.props.map(p=>[...p]),gates:s.room.gates.map(p=>[...p]),ends:s.room.ends.map(p=>[...p]),start:[...s.room.start]},
+   level:s.level,cpu:{...s.cpu},runner:{...s.runner},time:s.time,elapsed:s.elapsed,angle:s.angle,anchor:s.anchor,change:s.change,
+   lock:s.lock,immune:s.immune,recover:s.recover,dash:s.dash,boost:s.boost,heading:s.heading,steps:s.steps,moving:s.moving,
+   laps:s.laps,gates:s.gates,tags:s.tags,breaks:s.breaks,points:s.points,terminalOutcome:s.terminalOutcome||null,
+   events:s.events.map(([tick,text])=>[tick,text.toLowerCase().replace(/[^a-z0-9._:-]+/g,'-')]),pop:s.pop,
+   hiddenTime:s.hiddenTime,gatePriority:s.gatePriority,aim:s.aim?{...s.aim}:null,aimWait:s.aimWait,aiAngle:s.aiAngle,aiPan:s.aiPan,
+   goals:s.goals.map(p=>({...p})),index:s.index,path:s.path.map(p=>({...p})),compositionMode:s.compositionMode,
+   composition:s.compositionState?NDWC_CameraTagComposition.snapshot(s.compositionState):null
+  }:null
+ };
+}
+if(typeof WCGame!=='undefined')WCGame.observe(observeGame);
+setup();requestAnimationFrame(loop);
+
+
+})();
+</script></body></html>

@@ -1,0 +1,68 @@
+{
+  "fixture": "NDWC-independent-save-oracle-v1",
+  "status": "oracle-design; unrun except where paired with a result artifact",
+  "independence": "Expected semantics are fixed here before inspecting the Stage A ledger implementation. Test inputs use visible game controls. Any storage or transport fault injection is called out separately in its result.",
+  "source_basis": [
+    "../reference/design/packages/contracts/SPEC.md",
+    "../reference/design/fixtures/qualification/gate-plan-v1.json",
+    "../reference/design/fixtures/modes/G01.json through G08.json",
+    "../reference/rc1/RC1-INTERFACE.md for existing visible score/result conventions only"
+  ],
+  "standalone_save_invariants": {
+    "all_modes": [
+      "A real terminal reached through ordinary game inputs creates exactly one result for that attempt.",
+      "Saved mode, version, entry, run, result identifier, score, outcome and assist category match that attempt's visible terminal.",
+      "A first eligible unassisted standalone win adds that mode's badge once.",
+      "Reload restores the accepted result history and badge set; it does not replay session-only resultCount or increment the profile revision.",
+      "Distinct completed attempts have distinct run and result identifiers, including across tabs and after reload."
+    ],
+    "fixed_visible_score_cases": [
+      {"modeId":"portal-arcade","version":"v1","score":[1,0],"outcome":"win","assisted":false,"badge":"portal-arcade"},
+      {"modeId":"zoo-shift","version":"v1","score_rule":"positive first slot with zero second slot; equals the visible shift recap including time bonus","outcome":"win","assisted":false,"badge":"zoo-shift"},
+      {"modeId":"game-mutation","version":"v1","score":[5,0],"outcome":"win","assisted":false,"badge":"game-mutation"},
+      {"modeId":"camera-tag","version":"v1","score":[10,0],"outcome":"win","assisted":false,"badge":"camera-tag"},
+      {"modeId":"world-anarchy","version":"v1","score":[9090,0],"outcome":"win","assisted":false,"badge":"world-anarchy"},
+      {"modeId":"windowball","version":"v1","score":[5,4],"outcome":"win","assisted":false,"badge":"windowball"},
+      {"modeId":"perspective-break","version":"v1","score":[3450,0],"outcome":"win","assisted":false,"badge":"perspective-break"},
+      {"modeId":"director-cut","version":"v1","score_rule":"positive first slot with zero second slot; equals the visible timed-take score","outcome":"win","assisted":false,"badge":"director-cut"}
+    ],
+    "note": "The fixed list is one independent test vector per shipped RC1 visible route, not a demand that Stage A change game balance. A different A candidate game revision must bind its own reviewed vector before execution."
+  },
+  "same_reward_race": {
+    "actors": 2,
+    "input": "Both fresh tabs are opened before either visible Portal Arcade win. Then each tab earns a separate win using ordinary controls.",
+    "oracle": [
+      "The attempts and result identifiers are unique.",
+      "The profile contains both completed valid results after reload and exactly one portal-arcade badge.",
+      "There is no page-only downgrade, lost result, journal rollback, stale overwrite or phantom second badge."
+    ]
+  },
+  "migration": {
+    "fixture_class": "legacy R1 local profile keys, seeded before navigation",
+    "oracle": [
+      "Recognized old portal visits import only as legacy stamps, not completed wins or badges.",
+      "Recognized Windowball aggregate imports as historical match count, not individual replayable matches.",
+      "Unknown and original legacy values remain byte-for-byte unchanged.",
+      "Opening, reloading or repeating migration twice is idempotent."
+    ]
+  },
+  "save_faults": {
+    "interrupted_write": "Inject a one-shot failure at the candidate save-slot write during an actual terminal. Keep the last complete profile, make the failure visible, and allow retry/reload without duplicate result or award.",
+    "denial": "Inject storage getter/write denial before launch and during save as separate variants. Play stays usable in page scope with visible warning; no durable-write claim or phantom persisted award. Reload returns the last durable profile.",
+    "malformed_and_future": "Seed truncated, unsupported-version and unrelated records. Preserve original bytes; do not partially import or erase unrelated keys. Visible recovery path remains usable.",
+    "reset": "Use visible reset/confirmation UI after real saved wins. Confirm clears only the product profile and its owned keys; cancel changes nothing. Reset must not mutate game/legacy keys or produce a result."
+  },
+  "replay_and_delivery": {
+    "duplicates": "Same identical terminal delivered twice counts once and changes no second badge, result or durable revision. Changed conflicting duplicate is rejected without mutation.",
+    "restart": "Restart retires the old attempt and creates a fresh run. An old result delivered after restart is stale and cannot close or award the new active run.",
+    "guest": "Portal guest Camera Tag uses the guest path, returns to the original caller, creates no root badge/history durable award, and leaves the profile journal unchanged.",
+    "standalone": "Direct Camera Tag is independent of guest; a real eligible terminal appears once in history and its badge survives reload.",
+    "separation": "The natural UI cases above must use normal visible controls. Any direct postMessage replay or synthetic transport delivery is a separate test row and is never counted as gameplay."
+  },
+  "qualification_limits": [
+    "Browser automation is not human play or physical-device evidence.",
+    "Two tabs in one browser profile are not independent users or distributed clients.",
+    "Fault injection is synthetic storage behavior, not an observed browser or operating-system failure.",
+    "No live traffic, server, credential or external service is in scope."
+  ]
+}

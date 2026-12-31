@@ -1,0 +1,571 @@
+{
+  "v": 1,
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "839069343af8766e1b4de3ba14e4b3e03b980a6690e646997712c0555b0471dc",
+    "modeId": "director-cut",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "director-cut",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+    "route": "standalone",
+    "seed": 1517537418,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 7
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 676,
+        "score": [
+          420,
+          0
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy"
+  },
+  "inputs": [
+    {
+      "tick": 7,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#go"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 136,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          3
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 232,
+      "seq": 3,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 328,
+      "seq": 4,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          5
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 424,
+      "seq": 5,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 520,
+      "seq": 6,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 616,
+      "seq": 7,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          3,
+          4
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G08"
+      }
+    },
+    {
+      "tick": 676,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 420
+      }
+    },
+    {
+      "tick": 676,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 0
+      }
+    },
+    {
+      "tick": 676,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+        "outcome": "win"
+      }
+    }
+  ],
+  "results": [
+    {
+      "v": 1,
+      "modeId": "director-cut",
+      "modeVersion": "v1",
+      "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-3",
+      "runId": "r-606e91e14e22f4da7440bbcf872fa36f-4",
+      "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-4",
+      "outcome": "win",
+      "reason": "round-complete",
+      "score": [
+        420,
+        0
+      ],
+      "assist": "standard",
+      "qualifying": true,
+      "tick": 676
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "frame": 1,
+      "state": {
+        "seed": 1517537418,
+        "actionCount": 0,
+        "phase": 0,
+        "game": {
+          "monster": false,
+          "arena": 0,
+          "scene": 0,
+          "round": 1,
+          "turn": 1,
+          "phase": "idle",
+          "seq": [
+            3,
+            2,
+            5,
+            0,
+            1,
+            4
+          ],
+          "index": 0,
+          "points": 0,
+          "duo": false,
+          "step": false,
+          "time": 0,
+          "pattern": [],
+          "patternSeed": 0,
+          "total": 0,
+          "lead": 0,
+          "paused": false,
+          "records": []
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "0fe8e4d17477142989394a2c1eb9fde59929f21f240c3fe1ef0e16dc90e6b7c4",
+      "eventChecksum": "30394d36d2c2e0b6f329fea2813d017dc0e05010406b9df13f16a02afc107bba"
+    },
+    {
+      "tick": 300,
+      "frame": 1,
+      "state": {
+        "seed": 1517537418,
+        "actionCount": 3,
+        "phase": 300,
+        "game": {
+          "monster": false,
+          "arena": 0,
+          "scene": 0,
+          "round": 1,
+          "turn": 1,
+          "phase": "live",
+          "seq": [
+            3,
+            2,
+            5,
+            0,
+            1,
+            4
+          ],
+          "index": 2,
+          "points": 140,
+          "duo": false,
+          "step": false,
+          "time": 133333,
+          "pattern": [],
+          "patternSeed": 0,
+          "total": 0,
+          "lead": 0,
+          "paused": false,
+          "records": [
+            {
+              "a": 3,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            },
+            {
+              "a": 2,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            }
+          ]
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "44dee52b526e256d98e27491d1558cf0e36d65dffcd9f7c7839a7f3a53171536",
+      "eventChecksum": "30394d36d2c2e0b6f329fea2813d017dc0e05010406b9df13f16a02afc107bba"
+    },
+    {
+      "tick": 600,
+      "frame": 1,
+      "state": {
+        "seed": 1517537418,
+        "actionCount": 6,
+        "phase": 600,
+        "game": {
+          "monster": false,
+          "arena": 0,
+          "scene": 0,
+          "round": 1,
+          "turn": 1,
+          "phase": "live",
+          "seq": [
+            3,
+            2,
+            5,
+            0,
+            1,
+            4
+          ],
+          "index": 5,
+          "points": 350,
+          "duo": false,
+          "step": false,
+          "time": 333333,
+          "pattern": [],
+          "patternSeed": 0,
+          "total": 0,
+          "lead": 1,
+          "paused": false,
+          "records": [
+            {
+              "a": 3,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            },
+            {
+              "a": 2,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            },
+            {
+              "a": 5,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            },
+            {
+              "a": 0,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 1,
+              "shotBefore": true,
+              "who": 1,
+              "shot": 2,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            },
+            {
+              "a": 1,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 1,
+              "shotBefore": true,
+              "who": 1,
+              "shot": 2,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            }
+          ]
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "a57923acc5f167fe82ad1851c443eeb4aa0229e729931f9bf34bfe0453fd3fc8",
+      "eventChecksum": "30394d36d2c2e0b6f329fea2813d017dc0e05010406b9df13f16a02afc107bba"
+    },
+    {
+      "tick": 676,
+      "frame": 1,
+      "state": {
+        "seed": 1517537418,
+        "actionCount": 7,
+        "phase": 676,
+        "game": {
+          "monster": false,
+          "arena": 0,
+          "scene": 0,
+          "round": 1,
+          "turn": 1,
+          "phase": "done",
+          "seq": [
+            3,
+            2,
+            5,
+            0,
+            1,
+            4
+          ],
+          "index": 5,
+          "points": 420,
+          "duo": false,
+          "step": false,
+          "time": 1600,
+          "pattern": [],
+          "patternSeed": 0,
+          "total": 0,
+          "lead": 1,
+          "paused": false,
+          "records": [
+            {
+              "a": 3,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            },
+            {
+              "a": 2,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 0,
+              "shotAfter": false
+            },
+            {
+              "a": 5,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 0,
+              "shotBefore": false,
+              "who": 0,
+              "shot": 1,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            },
+            {
+              "a": 0,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 1,
+              "shotBefore": true,
+              "who": 1,
+              "shot": 2,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            },
+            {
+              "a": 1,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 1,
+              "shotBefore": true,
+              "who": 1,
+              "shot": 2,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            },
+            {
+              "a": 4,
+              "ok": true,
+              "msg": null,
+              "value": 70,
+              "leadBefore": 1,
+              "shotBefore": true,
+              "who": 1,
+              "shot": 2,
+              "story": null,
+              "detail": null,
+              "leadAfter": 1,
+              "shotAfter": true
+            }
+          ]
+        }
+      },
+      "eventOffset": 4,
+      "stateChecksum": "be88ef93343f1cc32fd9fda7971bf2b481a729e9524d2ef41edb19aef8dc01e3",
+      "eventChecksum": "7ceca6d16b948175af249d37d971bf34bc246b6cf1d8889af8d1abd6d7c1a4c1"
+    }
+  ],
+  "endTick": 676,
+  "checksum": "ba38de1357e15f0e8da434710dc9eba73e27cc288b1e47957d7e31812c2e6c25"
+}

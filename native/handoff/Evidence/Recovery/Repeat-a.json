@@ -1,0 +1,799 @@
+{
+	"adapter": "Apple M1 Pro (Apple7)",
+	"checks": [
+		{
+			"data": {
+
+			},
+			"label": "loaded_owl",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_owl",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_cat",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_cat",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_beetle",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_beetle",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_eagle",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_eagle",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_ganesha",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_ganesha",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_lion",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_lion",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_bear",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_bear",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_frog",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_frog",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_panda",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_panda",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_otter",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_otter",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_tiger",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_tiger",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_bat",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_bat",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_wolf",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_wolf",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_fox",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_fox",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "loaded_leopard",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "show_leopard",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "write_lost",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "fault_observed",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "write_restored",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "visible_again",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "no_steady_state_readback",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "write_source_lost",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "camera_failure_observed",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "write_source_restored",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "camera_recovered",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "camera_replaced_once",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "persistent_fault_bounded",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "no_retry_loop",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "stale_probe_cancelled",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "enlarged_output_excluded",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "return_to_room",
+			"pass": true
+		},
+		{
+			"data": {
+
+			},
+			"label": "mix_excluded",
+			"pass": true
+		}
+	],
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"passed": true,
+	"readouts": [
+		{
+			"artist": "owl",
+			"attempts": 0,
+			"label": "owl",
+			"panel": {
+				"blackout": false,
+				"dark": 69,
+				"mean": 0.262665293770429,
+				"range": 0.912215691506863,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 44,
+				"mean": 0.265745714004371,
+				"range": 0.925475298559666,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "cat",
+			"attempts": 0,
+			"label": "cat",
+			"panel": {
+				"blackout": false,
+				"dark": 52,
+				"mean": 0.350453933336434,
+				"range": 0.890721575140953,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 6,
+				"mean": 0.338776551079091,
+				"range": 0.895127849388123,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "beetle",
+			"attempts": 0,
+			"label": "beetle",
+			"panel": {
+				"blackout": false,
+				"dark": 15,
+				"mean": 0.441244709455417,
+				"range": 0.917368632376194,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 1,
+				"mean": 0.410171016408029,
+				"range": 0.928828236206993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "eagle",
+			"attempts": 0,
+			"label": "eagle",
+			"panel": {
+				"blackout": false,
+				"dark": 40,
+				"mean": 0.511141315451162,
+				"range": 0.926591376924515,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 21,
+				"mean": 0.47049728500451,
+				"range": 0.992355294573307,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "ganesha",
+			"attempts": 0,
+			"label": "ganesha",
+			"panel": {
+				"blackout": false,
+				"dark": 18,
+				"mean": 0.448660350414802,
+				"range": 0.904430593931675,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 7,
+				"mean": 0.416527017087044,
+				"range": 0.933517650922481,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "lion",
+			"attempts": 0,
+			"label": "lion",
+			"panel": {
+				"blackout": false,
+				"dark": 15,
+				"mean": 0.418967441892917,
+				"range": 0.90213412348032,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 2,
+				"mean": 0.386183774786786,
+				"range": 0.901689417624474,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "bear",
+			"attempts": 0,
+			"label": "bear",
+			"panel": {
+				"blackout": false,
+				"dark": 17,
+				"mean": 0.427589988953169,
+				"range": 0.887564712584019,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 8,
+				"mean": 0.399282538402087,
+				"range": 0.819684716530982,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "frog",
+			"attempts": 0,
+			"label": "frog",
+			"panel": {
+				"blackout": false,
+				"dark": 6,
+				"mean": 0.561156268231555,
+				"range": 0.915094122707844,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 0,
+				"mean": 0.507355897614746,
+				"range": 0.961733331874013,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "panda",
+			"attempts": 0,
+			"label": "panda",
+			"panel": {
+				"blackout": false,
+				"dark": 24,
+				"mean": 0.524429131020487,
+				"range": 0.907250985920429,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 10,
+				"mean": 0.469665859619647,
+				"range": 0.922602357554436,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "otter",
+			"attempts": 0,
+			"label": "otter",
+			"panel": {
+				"blackout": false,
+				"dark": 11,
+				"mean": 0.42050881979923,
+				"range": 0.90101255491972,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 6,
+				"mean": 0.388454454686656,
+				"range": 0.96119372780323,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 0,
+			"label": "tiger",
+			"panel": {
+				"blackout": false,
+				"dark": 20,
+				"mean": 0.47410587461708,
+				"range": 0.910873730802536,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "bat",
+			"attempts": 0,
+			"label": "bat",
+			"panel": {
+				"blackout": false,
+				"dark": 79,
+				"mean": 0.193792155970303,
+				"range": 0.903587456727028,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 22,
+				"mean": 0.220470709025334,
+				"range": 0.909063534697518,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "wolf",
+			"attempts": 0,
+			"label": "wolf",
+			"panel": {
+				"blackout": false,
+				"dark": 29,
+				"mean": 0.342832475026401,
+				"range": 0.891827457427979,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 7,
+				"mean": 0.333828479197557,
+				"range": 0.911327064108849,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "fox",
+			"attempts": 0,
+			"label": "fox",
+			"panel": {
+				"blackout": false,
+				"dark": 16,
+				"mean": 0.465832188698146,
+				"range": 0.899412554619089,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 8,
+				"mean": 0.417159920479673,
+				"range": 0.976967843979597,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "leopard",
+			"attempts": 0,
+			"label": "leopard",
+			"panel": {
+				"blackout": false,
+				"dark": 92,
+				"mean": 0.293497784623548,
+				"range": 0.880519222807884,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 28,
+				"mean": 0.288054162434566,
+				"range": 0.894797653329372,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 0,
+			"label": "lost",
+			"panel": {
+				"blackout": true,
+				"dark": 273,
+				"mean": 0.0,
+				"range": 0.0,
+				"seen": 273,
+				"signal": false
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "warming"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 1,
+			"label": "restored",
+			"panel": {
+				"blackout": false,
+				"dark": 20,
+				"mean": 0.47410587461708,
+				"range": 0.910873730802536,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "recovered"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 0,
+			"label": "source_lost",
+			"panel": {
+				"blackout": true,
+				"dark": 273,
+				"mean": 0.0,
+				"range": 0.0,
+				"seen": 273,
+				"signal": false
+			},
+			"source": {
+				"blackout": true,
+				"dark": 273,
+				"mean": 0.0,
+				"range": 0.0,
+				"seen": 273,
+				"signal": false
+			},
+			"status": "warming"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 1,
+			"label": "source_restored",
+			"panel": {
+				"blackout": false,
+				"dark": 20,
+				"mean": 0.47410587461708,
+				"range": 0.910873730802536,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "recovered"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 2,
+			"label": "forced",
+			"panel": {
+				"blackout": true,
+				"dark": 273,
+				"mean": 0.0,
+				"range": 0.0,
+				"seen": 273,
+				"signal": false
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "no-signal"
+		},
+		{
+			"artist": "tiger",
+			"attempts": 0,
+			"label": "back",
+			"panel": {
+				"blackout": false,
+				"dark": 20,
+				"mean": 0.47410587461708,
+				"range": 0.910873730802536,
+				"seen": 273,
+				"signal": true
+			},
+			"source": {
+				"blackout": false,
+				"dark": 12,
+				"mean": 0.43849314263829,
+				"range": 0.926492553400993,
+				"seen": 273,
+				"signal": true
+			},
+			"status": "ready"
+		}
+	],
+	"schema": "wc-projector/2",
+	"size": [
+		1440,
+		900
+	]
+}

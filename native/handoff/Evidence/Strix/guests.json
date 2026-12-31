@@ -1,0 +1,209 @@
+{
+	"checks": [
+		{
+			"evidence": {
+				"guests": [
+					"wolf",
+					"fox"
+				]
+			},
+			"name": "bear_device_link",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "independent_scenes",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 5882,
+				"mean_abs": 0.0398020988117746,
+				"samples": 30290
+			},
+			"name": "rendered_guest_1",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 5369,
+				"mean_abs": 0.0365579607045875,
+				"samples": 30290
+			},
+			"name": "rendered_guest_2",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "right_only",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "expanded",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "replace_left",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "keyboard_change_right",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "wave_by_key",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 3.0,
+				"lastCommand": "open:zoo-shift",
+				"mode": "zoo-shift",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 38,
+				"round": {
+					"assisted": null,
+					"mode": "zoo-shift",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "zoo-shift",
+					"mood": "curious",
+					"point": null,
+					"pose": "idle",
+					"readout": "",
+					"seed": 1836841558.0,
+					"tick": 41.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 1
+			},
+			"name": "call_to_arcade",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "switch_to_guests",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "return_to_match",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "guests_remain",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "unload_guests",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "two_on_phone",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "tap_phone_seat",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "close_phone",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"max_uv": 0.000000238418579101562,
+				"samples": 8
+			},
+			"name": "projected_mapping",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "bear",
+			"path": "bear-call.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "bear",
+			"path": "two-guests.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "bear",
+			"path": "zoo-mixed.png",
+			"primary": "game",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "bear",
+			"path": "guests-mixed.png",
+			"primary": "desk",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "panda",
+			"path": "phone.png",
+			"primary": "game",
+			"source": "preview",
+			"view": "screen"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-guest-ui/1"
+}

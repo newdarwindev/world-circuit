@@ -1,0 +1,56 @@
+{
+  "tool": "4.5.8 LTS",
+  "sources": {
+    "Beetle.jpg": "422d3882972574f24cf07d26ee02428a61ecbb167ca516f15c822e277307a41d",
+    "Frog.jpg": "026f01dd6e3ff7e9041acb39713e0304d58f3c5f4a79adf2a11a020a84e51075",
+    "Frog.png": "9d8e34c399382821151c28148dca2b89d393e58cfec5e54d8d1d410e428f0995"
+  },
+  "actors": {
+    "frog": {
+      "glb": "private/dec31/atelier/tree_frog/exports/frog.glb",
+      "master": "private/dec31/atelier/tree_frog/work/frog-hero.blend",
+      "sha256": "b86c4b9e3e86c83fbca9f81ad45c9cbcbae0f75bcdfb9b3eceea59135019db94",
+      "bytes": 3315564,
+      "nodes": 50,
+      "meshes": 13,
+      "primitives": 13,
+      "triangles": 80996,
+      "degenerate_triangles": 0,
+      "skins": 1,
+      "animations": [
+        "Take"
+      ],
+      "animated_nodes": 36,
+      "duration_seconds": 8,
+      "position_min": [
+        -0.473,
+        0,
+        -0.315
+      ],
+      "position_max": [
+        0.473,
+        1.723,
+        0.705
+      ],
+      "uv_primitives": 13,
+      "materials": [
+        "Frog \u00b7 blue wool edge",
+        "Frog \u00b7 chestnut iris",
+        "Frog \u00b7 deep navy coat",
+        "Frog \u00b7 deep pond pigment",
+        "Frog \u00b7 deep pupil",
+        "Frog \u00b7 eye glints",
+        "Frog \u00b7 golden eye white",
+        "Frog \u00b7 lime enamel",
+        "Frog \u00b7 pond green enamel",
+        "Frog \u00b7 saffron shirt",
+        "Frog \u00b7 warm brass buttons",
+        "Frog \u00b7 warm ivory",
+        "Frog \u00b7 warm open smile interior"
+      ],
+      "extensions": [
+        "KHR_materials_clearcoat"
+      ]
+    }
+  }
+}

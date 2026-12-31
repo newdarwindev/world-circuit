@@ -1,0 +1,151 @@
+{
+  "actors": {
+    "bat": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "bear": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "cat": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "eagle": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "fox": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "frog": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "ganesha": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "lion": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "owl": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "panda": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "tiger": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    },
+    "wolf": {
+      "clear_pointer": true,
+      "concern": true,
+      "decays": true,
+      "live_tracking": true,
+      "loop": true,
+      "offers": true,
+      "paused": true,
+      "pointer": true,
+      "reward": true,
+      "unbound": true
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "schema": "wc-stage-gesture/1"
+}

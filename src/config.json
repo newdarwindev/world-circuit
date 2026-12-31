@@ -1,0 +1,57 @@
+{
+  "child": [
+    "core/runtime/clock.js",
+    "core/input/controls.js",
+    "core/input/dialog.js"
+  ],
+  "child_styles": [
+    "core/input/base.css"
+  ],
+  "before": [
+    "core/runtime/schema.js",
+    "hub/recordings.js",
+    "core/input/layouts.js",
+    "hub/preferences.js",
+    "core/input/pads.js"
+  ],
+  "after": [
+    "hub/navigation.js"
+  ],
+  "styles": [
+    "hub/shell.css"
+  ],
+  "studio": [
+    "core/scene/scene.js",
+    "studio/studio.js"
+  ],
+  "depth": [
+    "core/rules/ballot.js"
+  ],
+  "art": [
+    "art/venues.js",
+    "hub/postcards.js"
+  ],
+  "art_styles": [
+    "hub/postcards.css"
+  ],
+  "presentation": [
+    "presentation/client.js"
+  ],
+  "cast": [
+    "hub/cast.js"
+  ],
+  "cast_styles": [
+    "hub/cast.css"
+  ],
+  "campaign": [
+    "core/rules/ballot.js",
+    "core/rules/tour.js",
+    "core/rules/shelf.js",
+    "hub/campaign.js",
+    "hub/passport.js"
+  ],
+  "campaign_styles": [
+    "hub/campaign.css",
+    "hub/passport.css"
+  ]
+}

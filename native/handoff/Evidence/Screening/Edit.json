@@ -1,0 +1,191 @@
+[
+  {
+    "actor": "owl",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 0
+  },
+  {
+    "actor": "owl",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 60
+  },
+  {
+    "actor": "cat",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 120
+  },
+  {
+    "actor": "cat",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 180
+  },
+  {
+    "actor": "beetle",
+    "view": "room",
+    "source_start_frame": 52,
+    "frames": 60,
+    "edit_start": 240
+  },
+  {
+    "actor": "eagle",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 300
+  },
+  {
+    "actor": "eagle",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 360
+  },
+  {
+    "actor": "ganesha",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 420
+  },
+  {
+    "actor": "ganesha",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 480
+  },
+  {
+    "actor": "lion",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 540
+  },
+  {
+    "actor": "lion",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 600
+  },
+  {
+    "actor": "bear",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 660
+  },
+  {
+    "actor": "bear",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 720
+  },
+  {
+    "actor": "frog",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 780
+  },
+  {
+    "actor": "frog",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 840
+  },
+  {
+    "actor": "panda",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 900
+  },
+  {
+    "actor": "panda",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 960
+  },
+  {
+    "actor": "otter",
+    "view": "room",
+    "source_start_frame": 52,
+    "frames": 60,
+    "edit_start": 1020
+  },
+  {
+    "actor": "tiger",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 1080
+  },
+  {
+    "actor": "tiger",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 1140
+  },
+  {
+    "actor": "bat",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 1200
+  },
+  {
+    "actor": "bat",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 1260
+  },
+  {
+    "actor": "wolf",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 1320
+  },
+  {
+    "actor": "wolf",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 1380
+  },
+  {
+    "actor": "fox",
+    "view": "room",
+    "source_start_frame": 9,
+    "frames": 60,
+    "edit_start": 1440
+  },
+  {
+    "actor": "fox",
+    "view": "portrait",
+    "source_start_frame": 47,
+    "frames": 60,
+    "edit_start": 1500
+  },
+  {
+    "actor": "leopard",
+    "view": "room",
+    "source_start_frame": 52,
+    "frames": 60,
+    "edit_start": 1560
+  }
+]

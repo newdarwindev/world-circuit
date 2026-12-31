@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>World Circuit · The viewing table</title>
+<style>
+@font-face{font-family:Studio;src:url('Session-A/type/regular.ttf')}@font-face{font-family:Studio;src:url('Session-A/type/bold.ttf');font-weight:700}
+*{box-sizing:border-box}:root{color-scheme:dark;--gold:#ffcd81;--ink:#f8f2df;--muted:#bcb6c9;--line:#494157;--mint:#8fe4ce}
+body{margin:0 auto;background:#12101a;color:var(--ink);max-width:1820px;padding:0 4vw 40px;font:16px/1.48 Studio,system-ui,sans-serif}
+header,nav,.bar,.strip,.control,.tab,.tools,.under,.caption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.under,.caption{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}header strong{font-size:14px;letter-spacing:.13em;text-transform:uppercase}
+svg.logo{width:34px;stroke:var(--gold);fill:none;stroke-width:2.4}
+h1,h2,p,figure{margin:0}h1,h2{font-weight:400;font-family:Georgia,serif;line-height:1.08;letter-spacing:-.03em}h1{font-size:clamp(34px,3.5vw,60px)}h2{font-size:28px}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
+p{color:var(--muted);max-width:83ch}small,.fine{font-size:14px;color:var(--muted)}
+button,select,.navlink{font:inherit;border:1px solid var(--line);background:#251f2f;padding:8px 14px;color:var(--ink);border-radius:8px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}button[aria-pressed=true]{background:var(--gold);color:#130e18;border-color:var(--gold);font-weight:700}
+button:hover:not(:disabled),.navlink:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.bar{padding:22px 0 14px}
+.strip{flex-wrap:nowrap;overflow:auto;gap:5px;margin:4px 0 18px;padding:5px 0}
+.strip button{padding:7px 13px;flex:auto;white-space:nowrap;font-size:15px;border-color:transparent}
+main{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.caption{margin-bottom:8px;color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.caption span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+.stage{position:relative;background:#09080e;border-radius:13px;overflow:hidden;aspect-ratio:16 / 9}
+video,img.media,.pins{display:block;width:100%;height:100%;object-fit:contain}
+.pins{position:absolute;inset:0;pointer-events:none}
+.marking .pins{cursor:crosshair;pointer-events:auto;touch-action:manipulation}
+.control{flex-wrap:nowrap;justify-content:center;padding-top:13px}
+.control input{width:100%;min-width:30px;accent-color:var(--gold)}
+.control button{white-space:nowrap}
+#frame{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--mint)}
+.under{padding:16px 0 21px}
+#context{font-size:15px}.tools{margin:10px 0}.tools button{padding:7px 12px}
+section{padding:24px 0;border-top:1px solid var(--line)}
+section h2{margin-bottom:12px}.status{color:var(--mint);font-size:15px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#angles{width:100%;max-width:810px;border-radius:12px}
+#angles[hidden]{display:none}
+#help{padding-top:7px}summary{cursor:pointer;color:var(--gold);padding-bottom:7px}
+code{color:var(--ink)}#error{color:#ffbf99}
+body.wide main{grid-template-columns:1fr}
+body.wide figure{max-width:1366px;margin:auto;width:100%}
+.solo{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.14em}
+[hidden]{display:none!important}
+@media(max-width:860px){main,.side{grid-template-columns:1fr}main{gap:13px}body{padding:0 4vw 30px}header strong{font-size:12px}.bar{padding:19px 0 6px}button,.navlink{font-size:14px}.tools{gap:7px}.caption{margin-bottom:4px}.control button{padding:8px 11px}nav{font-size:13px}}
+</style></head><body>
+<header><div class="tab"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-28 20 20)"/><circle cx="28" cy="6" r="3" fill="#ffca77"/></svg><strong>World Circuit &nbsp; / &nbsp; Owner review</strong></div>
+<nav aria-label="Reviewers"><a class="navlink" href="Session-A/Review.html">Session A</a><a class="navlink" href="Session-B/Review.html">Session B</a><a href="README.md">Instructions</a></nav></header>
+<div class="bar"><div><span class="solo">The viewing table</span><h1 id="artist">Owl</h1></div>
+<div class="tab"><button id="room" aria-pressed="true">Studio R1</button><button id="portrait" aria-pressed="false">Portrait</button><button id="wide" aria-pressed="false">Larger views</button></div></div>
+<div class="strip" role="navigation" aria-label="Performers"></div>
+<main>
+<figure><figcaption class="caption" id="refLabel">Supplied reference</figcaption><div class="stage">
+<img id="ref" class="media" alt="Reference design"><svg class="pins" viewBox="0 0 1920 1080" aria-hidden="true"></svg></div></figure>
+<figure><figcaption class="caption">Engine capture <span>1920 × 1080 &nbsp; / &nbsp; 24 fps</span></figcaption><div class="stage">
+<video id="movie" playsinline muted loop autoplay aria-label="Eight-second recorded studio take"></video><svg class="pins" viewBox="0 0 1920 1080" aria-hidden="true"></svg></div></figure>
+</main>
+<div class="control"><button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><input type="range" min="0" max="191" value="0" step="1" aria-label="Frame"><span id="frame">000 / 191</span><button id="next" aria-label="Next frame">+1</button><button id="fullscreen">Full screen</button></div>
+<div class="under"><p id="context"></p><a id="file" target="_blank" rel="noopener">Open clip</a></div><div id="error" role="alert"></div>
+<section>
+<h2>Landmark comparison</h2>
+<p>Pause on a matching front view. Mark the <strong>left and right edges of the head</strong> on the same horizontal feature line. Repeat on the other image, then select one matching landmark on both. Use the same visible anatomy and exclude ears or loose fur.</p>
+<div class="tools"><button id="start" aria-pressed="false">Place markers</button><button id="undo" disabled>Undo</button><button id="clear" disabled>Clear</button><button id="save" disabled>Save measurement</button></div>
+<p class="status" id="result" role="status">No points placed. The 3% likeness check is unverified.</p>
+<details id="help"><summary>How the offset is measured</summary><p>Each pair of edge points defines the origin, direction and width of one head. The distance between the two width-normalized landmark positions is expressed as a percentage of head width. This corrects for scale, in-plane tilt and translation. It cannot correct different poses, depth or perspective. The 3% reference applies only to agreed front landmarks. The measurement never grants approval.</p></details></section>
+<section class="side"><div><h2>Inspect the silhouette</h2><p>The sheet shows eight camera angles at two scales. Compare the hands, seat and profile. Turnarounds use the main room character. New side and rear designs require explicit human review.</p><div class="tools"><button id="toggle" aria-pressed="false">View all angles</button><a id="sheet" target="_blank" rel="noopener">Open full sheet</a></div></div><img id="angles" alt="Sixteen rendered review angles" hidden></section>
+<section><h2>Independent review</h2><p>Keep this owner page and its key private. Give each reviewer only their own session folder through an approved workflow. Their clips have independent orders and codes. The score files remain separate from these optional measurements.</p></section>
+<footer class="fine" id="rev"></footer>
+<script>
+'use strict';
+const cfg=__SESSION__,q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const m=q('#movie'),art=q('#ref'),seek=q('input'),stamp=q('#frame'),status=q('#result'),alertBox=q('#error');
+const markers=all('.pins');
+let active=cfg.choices.findIndex(x=>x.name==='owl'),mode='portrait',marking=false,pts=[],referenceOnly=false;
+const frame=()=>Math.max(0,Math.min(191,Math.floor(m.currentTime*24+.0001)));
+const label=s=>s[0].toUpperCase()+s.slice(1);
+const cast=cfg.choices.map(({name},i)=>{
+ const btn=document.createElement('button');btn.textContent=label(name);
+ btn.onclick=()=>swap(i,mode);
+ q('.strip').append(btn);return btn;
+});
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+let painting=0;
+function paintTime(){
+ if(painting){cancelAnimationFrame(painting);painting=0}
+ const f=frame();seek.value=f;stamp.textContent=String(f).padStart(3,'0')+' / 191';
+ q('#play').textContent=m.paused?'Play':'Pause';
+ if(!m.paused)painting=requestAnimationFrame(paintTime);
+}
+function clearPins(){
+ pts=[];marking=false;drawPins();
+}
+function changeFrame(n){
+ if(!m.readyState)return;
+ if(pts.length)clearPins();
+ m.pause();m.currentTime=(Math.max(0,Math.min(191,n))+.04)/24;paintTime();
+}
+function swap(i,view){
+ clearPins();active=i;
+ const item=cfg.choices[active];
+ m.autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ mode=view==='portrait'&&item.hasPortrait?'portrait':'room';
+ const look=mode==='portrait', base='Session-A/media/'+item.room;
+ alertBox.textContent='';
+ q('#artist').textContent=label(item.name);
+ q('#portrait').disabled=!item.hasPortrait;press(q('#room'),!look);press(q('#portrait'),look);
+ cast.forEach((b,j)=>press(b,i===j));
+ const strip=q('.strip');
+ strip.scrollLeft=cast[i].offsetLeft-strip.offsetLeft-(strip.clientWidth-cast[i].clientWidth)/2;
+ q('#refLabel').textContent=look&&item.hasReference?'Approved portrait · Strix collection':'Studio R1 · Composition plate';
+ art.src=look&&item.hasReference?'Owner-art/'+item.name+'.png':base+'.jpg';
+ art.alt=label(item.name)+' reference';
+ referenceOnly=look&&!item.hasReference;
+ q('#context').textContent=look?(item.hasReference?'Alternate cast performance with wardrobe, hands and moving beads.':'The portrait source is unavailable in this copy. The R1 room plate is shown for context.'):(item.hasPortrait?'Room take with live secondary camera projected on the device.':'Room take only. A separate portrait source remains unavailable.');
+ q('#sheet').href='Geometry/'+item.name+'.jpg';
+ q('#angles').src=q('#sheet').href;
+ m.pause();m.poster=look?'Portraits/'+item.name+'-poster.jpg':base+'-poster.jpg';m.src=look?'Portraits/'+item.name+'.mp4':base+'.mp4';q('#file').href=m.src;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)m.play().catch(()=>paintTime());
+ else m.autoplay=false;
+ q('#start').disabled=referenceOnly;seek.value=0;paintTime();
+}
+q('#room').onclick=()=>swap(active,'room');
+q('#portrait').onclick=()=>swap(active,'portrait');
+q('#wide').onclick=()=>press(q('#wide'),document.body.classList.toggle('wide'));
+q('#toggle').onclick=()=>{
+ const pic=q('#angles');pic.hidden=!pic.hidden;press(q('#toggle'),!pic.hidden);
+ q('#toggle').textContent=pic.hidden?'View all angles':'Hide angles';
+};
+q('#play').onclick=()=>{clearPins();if(m.paused)m.play().catch(()=>alertBox.textContent='Press Open clip to inspect the local file.');else m.pause()};
+q('#prev').onclick=()=>changeFrame(frame()-1);q('#next').onclick=()=>changeFrame(frame()+1);
+seek.oninput=()=>changeFrame(Number(seek.value));
+q('#fullscreen').onclick=async()=>{
+ try{clearPins();if(m.requestFullscreen)await m.requestFullscreen();else if(m.webkitEnterFullscreen)m.webkitEnterFullscreen();else throw Error()}
+ catch{alertBox.textContent='Use Larger views or Open clip for an enlarged image.'}
+};
+m.onplay=m.onpause=m.onseeked=paintTime;
+m.onerror=()=>alertBox.textContent='Video unavailable. Extract the complete owner kit and use a local H.264 browser.';
+art.onerror=()=>alertBox.textContent='Reference unavailable. Check the extracted folder.';
+const instructions=['Reference · select the left head edge.','Reference · select the right head edge.','Capture · select the left head edge.','Capture · select the right head edge.','Reference · pick a landmark.','Capture · pick the matching landmark.'];
+const sides=[0,0,1,1,0,1];
+function normalized(a,b,p){
+ const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
+ const x=p.x-(a.x+b.x)/2,y=p.y-(a.y+b.y)/2;
+ return [(x*dx+y*dy)/l2,(y*dx-x*dy)/l2];
+}
+function distance(){
+ const a=normalized(pts[0],pts[1],pts[4]),b=normalized(pts[2],pts[3],pts[5]);
+ return 100*Math.hypot(a[0]-b[0],a[1]-b[1]);
+}
+function drawPins(){
+ document.body.classList.toggle('marking',marking);
+ press(q('#start'),marking);
+ q('#start').textContent=marking?'Stop marking':'Place markers';
+ q('#undo').disabled=!pts.length;
+ q('#clear').disabled=!pts.length&&!marking;q('#save').disabled=pts.length!==6;
+ markers.forEach(el=>el.replaceChildren());
+ pts.forEach((p,i)=>{
+  const node=document.createElementNS('http://www.w3.org/2000/svg','g');
+  node.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  node.innerHTML='<circle r="15" fill="none" stroke="#14121a" stroke-width="8"/><circle r="15" fill="none" stroke="'+(i<4?'#ffe1a0':'#81ffe5')+'" stroke-width="5"/><circle r="3" fill="white"/>';
+  markers[sides[i]].append(node);
+ });
+ status.textContent=pts.length===6?'Measured offset '+distance().toFixed(2)+'% of head width. This manual sample is unverified.':
+    marking?instructions[pts.length]:'The 3% likeness check remains unverified.';
+}
+q('#start').onclick=()=>{
+ if(!m.readyState||!art.naturalWidth)return;
+ m.pause();marking=!marking;
+ if(marking&&pts.length===6)pts=[];
+ drawPins();
+};
+q('#undo').onclick=()=>{m.pause();pts.pop();marking=true;drawPins()};
+q('#clear').onclick=clearPins;
+markers.forEach((node,side)=>node.addEventListener('click',e=>{
+ if(!marking||side!==sides[pts.length])return;
+ const rect=node.getBoundingClientRect();
+ const p={x:(e.clientX-rect.left)/rect.width*1920,y:(e.clientY-rect.top)/rect.height*1080};
+ if((pts.length===1||pts.length===3)&&p.x-pts.at(-1).x<32){
+  status.textContent='Use a right edge to the right of your first marker.';return;
+ }
+ pts.push(p);if(pts.length===6)marking=false;drawPins();
+}));
+q('#save').onclick=()=>{
+ if(pts.length!==6)return;
+ const actor=cfg.choices[active].name;
+ const data={schema:'studio-landmark/1',actor,mode,revision:cfg.revision,frame:frame(),
+  canvas:[1920,1080],order:instructions,points:pts,offset_percent:distance(),approval:'UNKNOWN'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='Landmark-'+actor+'-'+mode+'-'+frame()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+};
+q('#rev').textContent='Private Studio review • '+cfg.revision+' • 15 room takes and 12 portraits';
+swap(active,mode);
+</script></body></html>

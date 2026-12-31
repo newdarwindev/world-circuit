@@ -1,0 +1,1526 @@
+{
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "24a38fe5f7471574266054cb6536b83f99c5a7625b1378e0831c7d8194af9920",
+    "modeId": "game-mutation",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "game-mutation",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-9",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-10",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+    "route": "standalone",
+    "seed": 3580413536,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 9
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 1108,
+        "score": [
+          5,
+          0
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy"
+  },
+  "actions": [
+    {
+      "tick": 5,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 9,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 13,
+      "seq": 3,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 16,
+      "seq": 4,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 19,
+      "seq": 5,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 49,
+      "seq": 6,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 52,
+      "seq": 7,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 56,
+      "seq": 8,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 88,
+      "seq": 9,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 91,
+      "seq": 10,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 94,
+      "seq": 11,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 124,
+      "seq": 12,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 127,
+      "seq": 13,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 157,
+      "seq": 14,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 160,
+      "seq": 15,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 163,
+      "seq": 16,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 195,
+      "seq": 17,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 197,
+      "seq": 18,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#card0"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 201,
+      "seq": 19,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 204,
+      "seq": 20,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 207,
+      "seq": 21,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 210,
+      "seq": 22,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 239,
+      "seq": 23,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 242,
+      "seq": 24,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 273,
+      "seq": 25,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 276,
+      "seq": 26,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 279,
+      "seq": 27,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 310,
+      "seq": 28,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 313,
+      "seq": 29,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 344,
+      "seq": 30,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 347,
+      "seq": 31,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 350,
+      "seq": 32,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 381,
+      "seq": 33,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 384,
+      "seq": 34,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#card0"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 387,
+      "seq": 35,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 391,
+      "seq": 36,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 394,
+      "seq": 37,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 397,
+      "seq": 38,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 427,
+      "seq": 39,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 429,
+      "seq": 40,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 466,
+      "seq": 41,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 470,
+      "seq": 42,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 473,
+      "seq": 43,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 504,
+      "seq": 44,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 507,
+      "seq": 45,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 537,
+      "seq": 46,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 540,
+      "seq": 47,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 543,
+      "seq": 48,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 574,
+      "seq": 49,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 577,
+      "seq": 50,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#card0"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 580,
+      "seq": 51,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 582,
+      "seq": 52,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 585,
+      "seq": 53,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 589,
+      "seq": 54,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 619,
+      "seq": 55,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 622,
+      "seq": 56,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 651,
+      "seq": 57,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 654,
+      "seq": 58,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 658,
+      "seq": 59,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 688,
+      "seq": 60,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 691,
+      "seq": 61,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 721,
+      "seq": 62,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 724,
+      "seq": 63,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 726,
+      "seq": 64,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 756,
+      "seq": 65,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 760,
+      "seq": 66,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#card0"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 763,
+      "seq": 67,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 766,
+      "seq": 68,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 769,
+      "seq": 69,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 772,
+      "seq": 70,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 801,
+      "seq": 71,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 804,
+      "seq": 72,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 835,
+      "seq": 73,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 838,
+      "seq": 74,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 840,
+      "seq": 75,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 870,
+      "seq": 76,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 874,
+      "seq": 77,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 904,
+      "seq": 78,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 907,
+      "seq": 79,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 910,
+      "seq": 80,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 943,
+      "seq": 81,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 949,
+      "seq": 82,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#card0"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 954,
+      "seq": 83,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          4,
+          3,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 957,
+      "seq": 84,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 964,
+      "seq": 85,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 968,
+      "seq": 86,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1000,
+      "seq": 87,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1003,
+      "seq": 88,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1033,
+      "seq": 89,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1036,
+      "seq": 90,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1039,
+      "seq": 91,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1069,
+      "seq": 92,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#left"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1072,
+      "seq": 93,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1102,
+      "seq": 94,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1105,
+      "seq": 95,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#right"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 1108,
+      "seq": 96,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#action"
+      },
+      "action": {
+        "type": "click"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G03"
+      }
+    },
+    {
+      "tick": 195,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "vote-open",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 197,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "solo-a",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 381,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "vote-open",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 384,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "solo-a",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 574,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "vote-open",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 577,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "solo-a",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 756,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "vote-open",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 760,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "solo-a",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 943,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "vote-open",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 949,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "decision",
+        "choice": "solo-a",
+        "seat": 0
+      }
+    },
+    {
+      "tick": 1108,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 5
+      }
+    },
+    {
+      "tick": 1108,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 0
+      }
+    },
+    {
+      "tick": 1108,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-10",
+        "outcome": "win"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "stateChecksum": "684730d39b6c7c06dc6df25fc43e3867f4d265b9ff850171ac66b773bd22dae2",
+      "eventChecksum": "af4f8971fb93482441ac11a24387a4ce53ee18dabb479a295dc9ae4eec948410"
+    },
+    {
+      "tick": 300,
+      "stateChecksum": "89c60e0ac191eef4ae05b27b5e7415c9e33b926f9a8cc6b09da9ab4eb548387f",
+      "eventChecksum": "7f57274b91f1a7e178bf6b5503b6b34dbb4c85a89172fe0ca429b626b66b60b1"
+    },
+    {
+      "tick": 600,
+      "stateChecksum": "22197a2e51f061bc591564543cb8d6afcad6a1918918d404c59f02d04622081e",
+      "eventChecksum": "69f72fabf0e88e707918224fea39333ee376cf557fbee78cb8826d9990bf1a33"
+    },
+    {
+      "tick": 900,
+      "stateChecksum": "9bd5912d8f97d09cbc92adf71339b7ea1e2edbe97e901fff03a68cae83bbc852",
+      "eventChecksum": "9e6bf7b8668e32347574fe841f26b287ce08ebecdd7c19eddbfbb84510daf06b"
+    },
+    {
+      "tick": 1108,
+      "stateChecksum": "a4934b810ae1e07110cb33a65b0417196434b03a37300c7bbc7b19107a764a5d",
+      "eventChecksum": "de7b7df5bcda00b7d2e7e1cbdabd1879cbc4b036f5bca3f050248541b8383f5a"
+    }
+  ],
+  "digest": "bb2c18e5a285041517b9b44eac54a7e65673488b373d2183de5b33ba38661242"
+}

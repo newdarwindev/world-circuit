@@ -1,0 +1,97 @@
+{
+  "source": "AniAgents 3D Studio R1 composition plates • internal use",
+  "archive": "Etc-Proposals-AniAgents-3D-Studio-R1-Editable.zip",
+  "method": "unaltered",
+  "plates": [
+    {
+      "actor": "bat",
+      "original": "Bat.jpg",
+      "sha256": "56c0a214e935e71fa455c6e1c73adebdca1d6f053ed4ef5cbe6a5d450131f8c1",
+      "bytes": 466886
+    },
+    {
+      "actor": "bear",
+      "original": "Bear.jpg",
+      "sha256": "fb2315773f4365f80fd6c72ae8cbafbef039a872d26537a8b45210cfa4a84cbf",
+      "bytes": 453001
+    },
+    {
+      "actor": "beetle",
+      "original": "Beetle.jpg",
+      "sha256": "422d3882972574f24cf07d26ee02428a61ecbb167ca516f15c822e277307a41d",
+      "bytes": 446591
+    },
+    {
+      "actor": "cat",
+      "original": "Cat.jpg",
+      "sha256": "bddb1b4dc9794f7757e25df2c70a7d1dc8282a2420b682cd588afae81cfb56d2",
+      "bytes": 352737
+    },
+    {
+      "actor": "eagle",
+      "original": "Eagle.jpg",
+      "sha256": "3b097f24c6141e1dcf1efef0495f0eed53a968ca0192f8dab1a173c1cf6dc662",
+      "bytes": 386514
+    },
+    {
+      "actor": "fox",
+      "original": "Fox.jpg",
+      "sha256": "91afef084330ea7629ac144608d8e2000452add5886ab6e502db2d18b028fd43",
+      "bytes": 386857
+    },
+    {
+      "actor": "frog",
+      "original": "Frog.jpg",
+      "sha256": "026f01dd6e3ff7e9041acb39713e0304d58f3c5f4a79adf2a11a020a84e51075",
+      "bytes": 380026
+    },
+    {
+      "actor": "ganesha",
+      "original": "Ganesha.jpg",
+      "sha256": "44a7251bb062f7800e5f79b7e0d0aafc7127f7e529d3c51eb75e9dbb64bae2aa",
+      "bytes": 384873
+    },
+    {
+      "actor": "leopard",
+      "original": "Leopard.jpg",
+      "sha256": "fde0bad41f00897929caa99d96825b6ba1de1316cc68c0e6a13650d6418c5ea3",
+      "bytes": 288456
+    },
+    {
+      "actor": "lion",
+      "original": "Lion.jpg",
+      "sha256": "b5216191b9b46266d914734db1d75735104bbb1f05376c0c7d43beffc3f16c43",
+      "bytes": 375316
+    },
+    {
+      "actor": "otter",
+      "original": "Otter.jpg",
+      "sha256": "c0caefaaec758ecfe7c2cb684f358557518cd78570bd87b5c686e6b59f89d721",
+      "bytes": 408834
+    },
+    {
+      "actor": "owl",
+      "original": "Owl.jpg",
+      "sha256": "987d34a7a1f14cb66200785ebcd9a25181bf9d1c2870366460c3d2737178540a",
+      "bytes": 461080
+    },
+    {
+      "actor": "panda",
+      "original": "Panda.jpg",
+      "sha256": "52e835c6c0f43543ab646e33ab86d2ae750d241c7baf8275cad38f358007e46b",
+      "bytes": 399928
+    },
+    {
+      "actor": "tiger",
+      "original": "Tiger.jpg",
+      "sha256": "11a8916c5a715d7e682e6552be6cc8508a486330d43e062b50ad62f5ca429745",
+      "bytes": 398939
+    },
+    {
+      "actor": "wolf",
+      "original": "Wolf.jpg",
+      "sha256": "862a64fc23e7deab081fa5cc28510ebdfb33232c8d176f38c6596ba232a25cc8",
+      "bytes": 392419
+    }
+  ]
+}

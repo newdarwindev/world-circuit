@@ -1,0 +1,75 @@
+{
+  "architecture_id": "G03",
+  "version": "v1",
+  "title": "Game Mutation",
+  "package_path": "games/game-mutation",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: Game-Mutation-Proposal-03.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Consume immutable G01 toy definitions. Validate one-field patches against declared ranges and geometry; compare baseline/rematches on identical map/spawn seed; record reversible patch history without writing into G01.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/asset-catalog",
+    "packages/rules",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype manifest advertises separate subgames (Parcel Pinball, Lantern Relay, Bridge Parade, Stack Garden); exact G01-linked toy patch model, noncompounding multipliers and reversible versioned rematches are not established.",
+  "open_decisions": "Confirm eligible fields by toy, replacement-on-invalid policy, empty-vote handling and undo consuming an intermission.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass M01–M04: reject multi-field atomically, preserve prior version on invalid/empty ballots, undo only latest patch, compute progress and award only a changed rematch clear; show before/after and immutable G01 values.",
+  "acceptance_gate": "Pass M01–M04: reject multi-field atomically, preserve prior version on invalid/empty ballots, undo only latest patch, compute progress and award only a changed rematch clear; show before/after and immutable G01 values.",
+  "cases": [
+    {
+      "case_id": "M01",
+      "mode_id": "G03",
+      "package_path": "games/game-mutation",
+      "seed": 105,
+      "starting_state": "Moon Pop at 100% speed and 30 s",
+      "actions": "Apply 125% speed, 25 s, then Undo.",
+      "expected_observation": "Speed stays 125%, clock returns to 30 s, G01 stays at 100% and 30 s.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "M02",
+      "mode_id": "G03",
+      "package_path": "games/game-mutation",
+      "seed": 105,
+      "starting_state": "Blink Path baseline",
+      "actions": "Offer a patch changing both length and size.",
+      "expected_observation": "Reject the whole patch and preserve the baseline version.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "M03",
+      "mode_id": "G03",
+      "package_path": "games/game-mutation",
+      "seed": 105,
+      "starting_state": "No votes cast for rematch 1",
+      "actions": "Close the ballot, then clear an unchanged rematch.",
+      "expected_observation": "Keep the previous version. No G03 badge until a changed round clears.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "M04",
+      "mode_id": "G03",
+      "package_path": "games/game-mutation",
+      "seed": 105,
+      "starting_state": "Cloud Catch at 125% speed",
+      "actions": "Select 150% speed and bank five drops.",
+      "expected_observation": "Speed equals 150% of base. One eligible clear with five of five steps.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/game-mutation",
+  "proposal_file_references": [
+    "Game-Mutation-Proposal-03.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

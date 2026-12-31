@@ -1,0 +1,308 @@
+{
+  "schema": "wc-g08-mimic-parity-v2",
+  "source": "dist/dev22/source/src/games/director-cut/index.html",
+  "rules": "g08-monster-mimic-source-derived-v2",
+  "pins": {
+    "source_sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+    "fixture_sha256": "8c139da1a19b111d6865b365768ea74e3dbd572dc36f35db6a75deae87b136a0",
+    "bot_sha256": "cd4df53d1f34fc3acfddb6167899e76b82b5ec5c1057c77293746b3eb7359b3f"
+  },
+  "fixture_id": "G08-MIMIC-PARITY-FRESH-v1",
+  "fixture_status": "expected port traces; narrow native Node VM state/text/control parity confirmed",
+  "fixture_cases": [
+    {
+      "seed": 17,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 18,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 19,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 20,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 21,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 22,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 23,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 24,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 25,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 26,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 27,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 28,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 29,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 30,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 31,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 32,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 33,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 34,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 35,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    },
+    {
+      "seed": 36,
+      "trace_steps": 41,
+      "ui_checks": 41,
+      "cue_observations": 12,
+      "response_actions": 12,
+      "response_deadlines": 12,
+      "outcome": "win",
+      "score": 1200,
+      "replay_digest_matches": true
+    }
+  ],
+  "supplemental_failures": [
+    {
+      "seed": 17,
+      "kind": "wrong-action",
+      "native_feedback_during_response": "Wanted Wave",
+      "port_feedback": "Wanted Wave",
+      "native_miss_phase_notes": "0 points banked · Seed 17",
+      "response_was_nonterminal_until_deadline": true,
+      "terminal_after_deadline": true,
+      "outcome": "loss",
+      "score": 0,
+      "bridge_finish": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "assisted": false
+      }
+    },
+    {
+      "seed": 18,
+      "kind": "too-late",
+      "native_feedback_during_response": "Too late",
+      "port_feedback": "Too late",
+      "native_miss_phase_notes": "0 points banked · Seed 18",
+      "response_was_nonterminal_until_deadline": true,
+      "terminal_after_deadline": true,
+      "outcome": "loss",
+      "score": 0,
+      "bridge_finish": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "assisted": false
+      }
+    },
+    {
+      "seed": 19,
+      "kind": "timeout",
+      "native_feedback_during_response": null,
+      "port_feedback": "Missed Grin",
+      "native_miss_phase_notes": "0 points banked · Seed 19",
+      "response_was_nonterminal_until_deadline": true,
+      "terminal_after_deadline": true,
+      "outcome": "loss",
+      "score": 0,
+      "bridge_finish": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "assisted": false
+      }
+    }
+  ],
+  "summary": {
+    "fixture_episode_count": 20,
+    "fixture_steps": 820,
+    "fixture_visible_watch_cues": 240,
+    "fixture_response_actions": 240,
+    "fixture_response_deadlines": 240,
+    "fixture_terminal_wins": 20,
+    "supplemental_failure_cases": 3,
+    "supplemental_loss_outcomes": 3
+  },
+  "limitations": [
+    "Native execution is the exact pinned inline game script in a Node VM with a stub DOM/RAF clock/WCBridge, not a browser or pixel/accessibility-tree test.",
+    "Fixture continue actions abstract source clock transitions during watch/ready; next-pattern continue is modeled by the visible Go control.",
+    "No physical timing, compositor presentation, or real keyboard dispatch is measured."
+  ]
+}

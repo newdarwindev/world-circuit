@@ -1,0 +1,20 @@
+/* Keyboard and forced-colors support across all hosted and independent games. */
+:root { color-scheme:dark; }
+html[data-wc-game] :focus-visible { outline:3px solid #ffe47b; outline-offset:3px; }
+html[data-wc-game] :is(button,select,input,canvas) { scroll-margin:8px; }
+@media (prefers-reduced-motion:reduce) {
+  html[data-wc-game] *,html[data-wc-game] *::before,html[data-wc-game] *::after {
+    scroll-behavior:auto!important; transition-duration:0s!important;
+  }
+}
+@media (forced-colors:active) {
+  html[data-wc-game] :focus-visible { outline:3px solid Highlight; }
+  html[data-wc-game] [aria-pressed=true] { border:3px solid Highlight; }
+}
+html[data-wc-film] dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: 999;
+  box-shadow: 0 0 0 150vmax rgb(3 9 24 / 55%);
+}

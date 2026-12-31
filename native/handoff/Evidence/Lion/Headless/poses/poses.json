@@ -1,0 +1,7178 @@
+{
+	"blink": {
+		"cue_fields": [],
+		"owl_lid_bones": [
+			"Lid.L",
+			"Lid.R"
+		],
+		"owl_lid_tracks": [
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			},
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			},
+			{
+				"clip": "Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.L"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			},
+			{
+				"clip": "studio/Take",
+				"path": "Take/Skeleton3D:Lid.R"
+			}
+		],
+		"reason": "No explicit blink cue field was found. Eyelid bones/tracks alone do not establish a complete blink or eye-closure event; no threshold was supplied.",
+		"status": "unknown"
+	},
+	"checks": [
+		{
+			"evidence": {
+				"artist": "owl",
+				"engine": "4.5.1-stable (official)"
+			},
+			"name": "stage_ready",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"angle_tolerance_degrees": 0.1,
+				"count": 180,
+				"position_tolerance_m": 0.001,
+				"unavailable": []
+			},
+			"name": "15_by_4_by_3_live_pose_matrix",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"frames": 192,
+				"max_weight_delta": 0.0
+			},
+			"name": "cue_weight_sampling_repeats_within_0_001",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"blink": {
+					"cue_fields": [],
+					"owl_lid_bones": [
+						"Lid.L",
+						"Lid.R"
+					],
+					"owl_lid_tracks": [
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						},
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						},
+						{
+							"clip": "Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.L"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						},
+						{
+							"clip": "studio/Take",
+							"path": "Take/Skeleton3D:Lid.R"
+						}
+					],
+					"reason": "No explicit blink cue field was found. Eyelid bones/tracks alone do not establish a complete blink or eye-closure event; no threshold was supplied.",
+					"status": "unknown"
+				}
+			},
+			"name": "blink_status_reported_without_false_pass",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"playback": {
+					"all_192_frame_digests_equal": true,
+					"angle_tolerance_degrees": 0.1,
+					"cue_cuts": [
+						[
+							0.0,
+							"A"
+						],
+						[
+							72.0,
+							"B"
+						],
+						[
+							120.0,
+							"A"
+						]
+					],
+					"loops": [
+						{
+							"cuts": {
+								"119": {
+									"camera": "B",
+									"focus_m": 0.85,
+									"lens": 70.0,
+									"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+								},
+								"120": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+								},
+								"71": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+								},
+								"72": {
+									"camera": "B",
+									"focus_m": 1.1,
+									"lens": 70.0,
+									"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+								}
+							},
+							"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+							"frames": 192,
+							"loop": 1,
+							"seek_frames": [
+								0,
+								71,
+								72,
+								73,
+								119,
+								120,
+								121,
+								191
+							]
+						},
+						{
+							"cuts": {
+								"119": {
+									"camera": "B",
+									"focus_m": 0.85,
+									"lens": 70.0,
+									"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+								},
+								"120": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+								},
+								"71": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+								},
+								"72": {
+									"camera": "B",
+									"focus_m": 1.1,
+									"lens": 70.0,
+									"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+								}
+							},
+							"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+							"frames": 192,
+							"loop": 2,
+							"seek_frames": [
+								0,
+								71,
+								72,
+								73,
+								119,
+								120,
+								121,
+								191
+							]
+						},
+						{
+							"cuts": {
+								"119": {
+									"camera": "B",
+									"focus_m": 0.85,
+									"lens": 70.0,
+									"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+								},
+								"120": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+								},
+								"71": {
+									"camera": "A",
+									"focus_m": 2.52,
+									"lens": 42.0,
+									"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+								},
+								"72": {
+									"camera": "B",
+									"focus_m": 1.1,
+									"lens": 70.0,
+									"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+								}
+							},
+							"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+							"frames": 192,
+							"loop": 3,
+							"seek_frames": [
+								0,
+								71,
+								72,
+								73,
+								119,
+								120,
+								121,
+								191
+							]
+						}
+					],
+					"max_reopen_error": {
+						"angle_degrees": 0.068528041664785,
+						"position_m": 0.0,
+						"scale": 0.0
+					},
+					"max_seek_error": {
+						"angle_degrees": 0.068528041664785,
+						"position_m": 0.0,
+						"scale": 0.0
+					},
+					"position_tolerance_m": 0.001,
+					"reopened_before_each_loop": true
+				}
+			},
+			"name": "owl_three_full_loops_seek_reopen_and_cuts",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"gaming": false,
+				"received": 0
+			},
+			"name": "no_game_or_external_bridge_started",
+			"passed": true
+		}
+	],
+	"engine": "4.5.1-stable (official)",
+	"failures": [],
+	"passed": true,
+	"playback": {
+		"all_192_frame_digests_equal": true,
+		"angle_tolerance_degrees": 0.1,
+		"cue_cuts": [
+			[
+				0.0,
+				"A"
+			],
+			[
+				72.0,
+				"B"
+			],
+			[
+				120.0,
+				"A"
+			]
+		],
+		"loops": [
+			{
+				"cuts": {
+					"119": {
+						"camera": "B",
+						"focus_m": 0.85,
+						"lens": 70.0,
+						"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+					},
+					"120": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+					},
+					"71": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+					},
+					"72": {
+						"camera": "B",
+						"focus_m": 1.1,
+						"lens": 70.0,
+						"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+					}
+				},
+				"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+				"frames": 192,
+				"loop": 1,
+				"seek_frames": [
+					0,
+					71,
+					72,
+					73,
+					119,
+					120,
+					121,
+					191
+				]
+			},
+			{
+				"cuts": {
+					"119": {
+						"camera": "B",
+						"focus_m": 0.85,
+						"lens": 70.0,
+						"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+					},
+					"120": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+					},
+					"71": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+					},
+					"72": {
+						"camera": "B",
+						"focus_m": 1.1,
+						"lens": 70.0,
+						"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+					}
+				},
+				"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+				"frames": 192,
+				"loop": 2,
+				"seek_frames": [
+					0,
+					71,
+					72,
+					73,
+					119,
+					120,
+					121,
+					191
+				]
+			},
+			{
+				"cuts": {
+					"119": {
+						"camera": "B",
+						"focus_m": 0.85,
+						"lens": 70.0,
+						"pose_digest": "b2e3bcc3c6d9e8ec8701e365a9262fceb3809a585c2c027f898335c8b9d0a982"
+					},
+					"120": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "51957a6ff74b71925e61a084a2454e42231b85308b6cfd7f54e1f0f6ff098038"
+					},
+					"71": {
+						"camera": "A",
+						"focus_m": 2.52,
+						"lens": 42.0,
+						"pose_digest": "e3ae33eea8359961eb26a0fd7ea4929657ee68c16a9c0e1438dc072e10a8f789"
+					},
+					"72": {
+						"camera": "B",
+						"focus_m": 1.1,
+						"lens": 70.0,
+						"pose_digest": "1db67ff69968ba27f3655a413080b30ae533a48aa420ffeb1f55bfbb68398023"
+					}
+				},
+				"digest": "5c32c6572693b229cfea33ad6e8bdda6aa9ebb6df3d254a3ef1aac016b5e3c9d",
+				"frames": 192,
+				"loop": 3,
+				"seek_frames": [
+					0,
+					71,
+					72,
+					73,
+					119,
+					120,
+					121,
+					191
+				]
+			}
+		],
+		"max_reopen_error": {
+			"angle_degrees": 0.068528041664785,
+			"position_m": 0.0,
+			"scale": 0.0
+		},
+		"max_seek_error": {
+			"angle_degrees": 0.068528041664785,
+			"position_m": 0.0,
+			"scale": 0.0
+		},
+		"position_tolerance_m": 0.001,
+		"reopened_before_each_loop": true
+	},
+	"pose_matrix": {
+		"actors": [
+			"owl",
+			"cat",
+			"beetle",
+			"eagle",
+			"ganesha",
+			"lion",
+			"bear",
+			"frog",
+			"panda",
+			"otter",
+			"tiger",
+			"bat",
+			"wolf",
+			"fox",
+			"leopard"
+		],
+		"cases": [
+			{
+				"actor": "owl",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "4158b85a5a9ac7d228bf85e38ebea383f3e03b383af86c2730a27e6fad0c92c6",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 0,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c68830a766022cc0df3dfb7ff2c7aaaf10988a7a518e337d9691221be934b9d7",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 15.6018339983922,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "96970d7dde6897b9712a2849495154a47b893c5f86a2a0deb46aad25b7a4eaea",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.9999703683702,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "7a91b8c61d8a16df4f21a4a622e9562ab0745cd329989aa2e5a44bd3189e76a3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.90509702083268,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000298023223876953
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "8c6633cf3bdd0184aa010261a91234c58316cc7db7bd765923bf90872e3470fc",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 14.8937329192114,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d95f9a97c8b456c85dc6260e8c6bb7998ab9ec8b2432aa10bde58fc3873f0185",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 20.572504166869,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "e8da3ad5b8b82259c55938b345498018c182f183e77bca8e92f5400f1024a443",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.1392298671943,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "418675ebc2aad5b3560ecf88a7313c21f75bc86dc1f4f65ebd09bbfb33331779",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 14.8937329192114,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "14d55ba7e77226f32c396a854640682e7809004e6fcce154ba90c2238377a0cc",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.21533864360404,
+					"moved": 10,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 10,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "7985a142580891cf2ac7cc73277c1085cbfc0a8bd0f4c632f8eb099826c092d2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 11.1779392559952,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "9a8d033bea06e6e307b4a2a217fa205966a4d179669371aad6f9e5510aed8d3f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.9999703683702,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "owl",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "87cc66bd7772bdc6dfdafb067fc62672db09c5a88dc42f9d6f98b01fc41d4ed4",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.60624155234387,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "9f0217fb1f944392a98f6ac722ff25c814bb9a00679263f06aa6867ed489642b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 2,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6ba87b462525aad038cdb94d4855e683ce85e9e06f00027feccdc18d864db6e3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6018691485653,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6e803c6466d453f83f18a3929a3c33b6ac9a4dd1bb6568ba9f43b5ab5b3eb2e1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.40406744254207,
+					"moved": 15,
+					"position": 0.0322024822235107,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 15,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "72eda5ba4abd44503f6c458a4f75f48b41080ca20e4fc7f1eac99001d5cacb5c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.74432996463235,
+					"moved": 14,
+					"position": 0.0228473152965307,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "c936dee17da6d60ead8e5ad94b1666a14f3d225626ddd0917184fdf569aa1f79",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 8,
+					"position": 0.00291438098065555,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "76479e269d2812eb9c5c8a3b5e4741b1916eeb746ba15f5a46da7c280eb02096",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 13.2770621473889,
+					"moved": 18,
+					"position": 0.016830051317811,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "49d9261bff357280626d03c1a093bfe2d4ae2aeb3bd3990d4968d13ea3b6957c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "427c39e7cba9ed7275bf2372d3cd533fd06453081063cdd64a0011838e48165f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 18,
+					"position": 0.0228473152965307,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "d4e4157624010452b20421bbc5d2bb2512382569c462d2c15edf5b15a8d27e65",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 8,
+					"position": 0.00150362763088197,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6f995838bfb927fce56f4828e59d78eb24d2d4c7e6b9fbdcadf6e38fcab296cf",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 9.31995960834342,
+					"moved": 18,
+					"position": 0.016830051317811,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c325b08ddd97609a849724a689d84e93d70efb2e2b38907d17c887d2091c1797",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "cat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f193cb01ea857b01b0036ed218728a3a2f942874518575b63f4f5bb2bf19313f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.80740323205477,
+					"moved": 18,
+					"position": 0.0228473152965307,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "51c3e192104c89f2a156d79f367bdf16202240b3efc6c30c5906c86d6da5f807",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 6,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "73828f7b4a6a846dc1a2bfeaafbd882a021496a7ca4ca1bf12c2a0e79d5eb9d9",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.6591746026669,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 7,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "645f95944e7c3183a83fee87977794b309fec331acad1a347993d348eba24b78",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.3719109644268,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "9748f5bfd451bc9759b05f21bfb6896c1ec3c4a254a40314b078e6d978d31fb0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.16802623564211,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "e6bc25457aaba1d00cc48bd7e45fc409fc134007327f2c909eb15d15533919dc",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 32,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 32,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6fa6d4116898c655d622466ff3ce4c96d6b197b5df9834dde002dcbe0ec88090",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 32,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 32,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "b6f6cb5def59b853de71947d183dac69c264b21acdd3cf6ca80575dc4199c342",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 32,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 32,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "78814e37826b4acfc5bfd6ee8b003efca29e95c370d2bb80afa6126c67f076fe",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 32,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 32,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "a7bcfaf2a47ba05d499248bdb97890ef9b6900cbb5cf7b7e78ee24f013694865",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 28.5940917715436,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "a49c82621d8e88618ec8a02cc011371afae06ca5d4e485b718513de2f88ccce9",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 27.5163135337249,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d26e4da45f16a00f8235f7e2d0b7f078ad32f0715ba4d7c6cc4b1223d7da3342",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 29.5894620694787,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 7,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "beetle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0a984bedef827f117fe74dc5ff295161384ac472f33e23b0d28f6274fca8c2e1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 28.8355970153115,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "3428d09e9e25865ea97675dee758a5dbd4ca7702f758081ef221ab43f01a7123",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "af0300c154c0e58cba9197b4e583f46931ed55d809e81ab887db748c38798dc1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 15.601885224811,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "b7fc2075e39a8a7c95d07b99bbe252cecd56e2a853b558f44c821f10be7e28a2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.9999703683702,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f13ce6e452b26ef76f227b3ed6493a45d7f914583a3e07ae7a33951673dd3cdc",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.90509702083268,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "92e6e51cb6df8ee2e11e660b34f93116507835610a989e9725afebd5b8663386",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 13.7213454623307,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f66e9f6a63c712477fa274f936e1f05b25d9bbd66950faf32272ec371d89a64a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 21.0079884906126,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000298023223876953
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "1889228ce642962e59250719cb4ba0afa3590108a52e115819c417017dda3a0b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 14.8807333616736,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "475e2ff50c3705d9f027d23266678b99dd3d8d75e5c0d560a2950bf0c17a51f3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 13.0289811389975,
+					"moved": 14,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "307cd2b9e124394abb90f39f2600ede8aa23110b91cb4e73255a38154f7c3cf2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.5207347575287,
+					"moved": 10,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 10,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "575ef51346a3ffea4a175a53a544c0f4e6b42735c16c2dfc6eddaf766c668c5f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 11.3737983455399,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "bd525eea0fed73eb7696e61dde86beb6d301bd8b858c6379a0307ca3221b40f4",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.9999703683702,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "eagle",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "a5036756a34af453dbc2e334a2fa7d78d64940f6dacbc9ec977526378d283461",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.60487209941529,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "5b157c42362e5efab50a208597ea2f77eed90560b5305e259618e9615e096be3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 4,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c3cf04ebb8166b826ccd0df1f8c5a0258f883d8b1d52e9b04321b2062f68f0ae",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.888233818244159,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 6,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "5eb91d6054f2d80853ba4942cded1a0bf21adaf00972f47773bbf7678ac49079",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.4334104008351,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 6,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "79044260bbd7f8be0a32f048288823c94d00a083707f11215a409ceb87db9d43",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.438794617613479,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 6,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "e4d13ff4fc3fadde62a40994d12eec839a9cc9eb52c8b6882a556f0f036b0acd",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.15140478783894,
+					"moved": 13,
+					"position": 0.0185301508754492,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "01a3db1eb6bd9b3a7e397b6fcfc8afc97fc6d74f6ae4f988b19d61e9150d82d2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.15140478783894,
+					"moved": 13,
+					"position": 0.0185301508754492,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "96c8fcb99c5674d5730cba778697ff70561cdbb322717c321511cd0884f9ad45",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.15140478783894,
+					"moved": 13,
+					"position": 0.0185301508754492,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "2c8d43739902c6b0aa389b9bfc4f554727397be81925aedcaa62c04acfd57671",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.15140478783894,
+					"moved": 13,
+					"position": 0.0185301508754492,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "73d5799c117da56e8080da17628574798c9f590dfdf099f83c303fd50d542648",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.63038877988367,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "5deab614f06b0fc49a72e61486cdc7cc5fd5ab61346ddaa2d94c688e3e6d5b2b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.56423018020075,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "ddb09b28a0a1de8f807a4a585f2f9f5d574e0d43e291074b81b583645f9d3870",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.54813377220456,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "ganesha",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "ff6d839aad75349ca327607e2f448ef7414f2b8f71eec36fa58557a67f476e4b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.5677291580465,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "bf22c415da4cd2dc1061433de003beca1fda5e0777391f5c9fe3caeed36efacd",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "aaf8cb1c48ce8cac4921ed4f725ed8dc3ecdd50bba7137b9cbd0a7fc7946173c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.6591267913427,
+					"moved": 12,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "bbe87051253b8d24f37c59345c18acfedee23c674c9c81b1bc65853b21a5b691",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.35786141075761,
+					"moved": 13,
+					"position": 0.0322024822235107,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "4137e3dd9e5abf14b0e2237b83595fdb97f0cede9dba14eb4ae7d848eeb997eb",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.94606813950514,
+					"moved": 12,
+					"position": 0.0228473152965307,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "d73f9fda14a0ef8dce07c1e8ac5c5383d311f32a14778bbf746fa28f14301f4c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 9,
+					"position": 0.00291438098065555,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "065a5b6f5b0871fb836c058f8d5e11c010bc40f3335db3fb6d879096b7b1decb",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 19.015366177626,
+					"moved": 19,
+					"position": 0.016830051317811,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0a3c41facc285ed82e5d1f317da3e745555e33b693c441f4854cc373e638d31c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6905794165693,
+					"moved": 20,
+					"position": 0.0322024822235107,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 20,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "36e7122d704173fdea8fa0ddafb96b9f2444126c16a9bd0525e19be0d0b9738a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 11.9123587615954,
+					"moved": 19,
+					"position": 0.0228473152965307,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "42f9f96cc5fe627a5e4f701daa7b89b1f9c4e69fa9b5927db35487258035e193",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 9,
+					"position": 0.00150362763088197,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "ed0a12d88d7b68ed54a24f9c20d1e15d3f426a24378558fb11331ef5a7a71744",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 15.0745314416362,
+					"moved": 19,
+					"position": 0.016830051317811,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "7da91016d4438d108dd6e54d441dd143bd107ef0fec5130886a04508d9201059",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.39966399049345,
+					"moved": 20,
+					"position": 0.0322024822235107,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 20,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "lion",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "68c91306e546e0f02867404c41b803487fd352e1ea483a3a56155a511ac25ba1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.0875353300132,
+					"moved": 19,
+					"position": 0.0228473152965307,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "3becfbb8aa3932aa598b4e920b15938d417dd1bb4f8c4833e37d2906ec49f13e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "8c414b5def73def364be662565d622971b7503ad6988ca47036d520c38a8c9a6",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 13,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "9699e3653afefc6f9fbe38a5fe90bbfbe6625f4b4d7f91c9c1ca9d590aeb43cb",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.59191173198258,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "1da869466f636d34d329d5a89a8a4b70688e2b3adeb04c7bb30d712eb158abab",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.51934706293479,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "b9e2e52f4fd2cd919f1c6dbd86ddf44eb6b02d4c3404ba6921d01c8695d3196b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.24422211847548,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "b85893eabfa2067ced74703a10e4ab8c2e7b679fcd299312519a62cbc384e9e0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 16,
+					"position": 0.016830051317811,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 16,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c11300e110fec7cbd0af666b6bf5c3670c4f6dec9aff801b82f3b57b5cc095f2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.21224123629804,
+					"moved": 17,
+					"position": 0.0322024822235107,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "25f8cda187f8186e34cb54ae314d4b1c284e56aa6514d26b2f6180351abf0ee6",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.15167453383295,
+					"moved": 17,
+					"position": 0.022847319021821,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "700039ebef3d536b7456db446bd49f92449f75ec968af57d24b26c9356b3b6e0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.76280821864365,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 3,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "dd499d8ddf1d3162ef0da8e18b73b40282cbb29856036914981309b2d747d209",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.3472445900129,
+					"moved": 13,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "85a3a839c686a9e42e5676e66149fc8e6c98b70cdb25c67fcffe4a52efccc316",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.99998534039447,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bear",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6cd06734db80ed38c712067c1eca08662b0aa938d7df82cdd5809c170439b2bf",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.90656243981386,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "fe86cf272804ebdb636d131b99bf67f1d04e0207b6a000c174968b209cbaad66",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 6,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "363caeaacd18e0afde7eb4a760b4ea6e242f30dca6d0870b935a42800d73ba73",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.6591746026669,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "9cd401eb0ed6cf804caff242da2bba4c3677dbb7e27b81e9dd44085cae2e1477",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.35796813246339,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6248f7f0ad809a4e1bd56c0b11a501d4d63f8be64247c0a5bb55d53457723d7b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.94620004753349,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "984949f424c102c48dadb22ae70513da7157221daa5524ceda53cfeaa63b4e88",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 28,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 28,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "827bc839200589cfc114bcd62201ffc59ad35ceffd8cc30fc19712f1a5992b9d",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 28,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 28,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f19d66fb190d01b7581182917a4b31531652459bac7c9ec094c399bbc76fd08f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 28,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 28,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "78e3dd8eaed91a07fc457cd4a88c7b070cd6db51844b43ba38a407a1fc3c65f0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 34.2945539924579,
+					"moved": 28,
+					"position": 0.0,
+					"scale": 0.000000238418579101562
+				},
+				"moved_bones_vs_neutral": 28,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "41a245bb9de8f945e7ee1c1f7a5a4df80082541326b5da5881533043b4142d8e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 28.5940917715436,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "3759a2d5807bd87a0d3274fa12b1f85c0318ee516c5b4bd0a3efa78d602a4011",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 27.5161069205025,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "069a9f7020697c96f00910964cc1a81dde8930c8897e603a94a4b29637fa734f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 29.5894074279653,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "frog",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c765ea41bce43655adc634be0a2ac025204df9a8b0430b9dbd24f2f73ee694df",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 28.8354569964335,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 6,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "6505234ac03196ce8051ba96438ae2d4fd09f5e8394151f7442fcfe409d4051b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 2,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "851b0da227248a260cc1b2914b6d77638d45217c8ae6a906d9ad237e78322e1e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "367f62eab4447ed6a8934bb74397f50160b52c902462891e6c4379c41dec5820",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.59191173198258,
+					"moved": 14,
+					"position": 0.0322024822235107,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d8b214f5a02c9e38942a35e2706a70037a5e28041a8391bc781a9d7f09793fed",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.51934706293479,
+					"moved": 15,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 15,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "9eeed66932a55ed38a8fafdf216a401668a92f33851ceaba88f207e3cc72e8bd",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.24422211847548,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "156cc19858b2e5855beb5e9547b51f1f49d0392d70a92ee309c31ce5c29ff547",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 16,
+					"position": 0.016830051317811,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 16,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "b35641cb40db1912daefc6cfffe84d475eb1ea1e486692b2f328733d51f508df",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.21224123629804,
+					"moved": 17,
+					"position": 0.0322024822235107,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "01ac578baf190c1a3cbf603b7a7d5f5d7b2f11bbf519c8c3e686e9d2424fbd75",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.15167453383295,
+					"moved": 17,
+					"position": 0.022847319021821,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "2a86eb9d81c3d8d5342973ca8c22414d1de1dfbf8874d1742f4d8c12bb20a22c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.76280821864365,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 4,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "271bcd4d9422134579ef843b122fd656ba1a0e8650be3202d00696452075bd00",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.3472445900129,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "eedf86ee63ded03bc61f564a2621351ac6302e176ebc673923ae73e805c5ecdd",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.99998534039447,
+					"moved": 14,
+					"position": 0.0322024822235107,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "panda",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "8ee5efa4ea6aa4045d7b48b7855bb4745b6a1eb7be6759d36fee077915424fb4",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.90656243981386,
+					"moved": 15,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 15,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "b286c06ed82456f725f9db56ec753e72062a8e660e754f2865593155bba17ba3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "a693fafcad9befc2815e8ea5fc637aad3d6b0853a581742954fa9a63b2455e43",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 13,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "8da774f3e2c502492b1b69475bafdc770bb68757c35e006403bcc9b3d5ec80b0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.59191173198258,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "7a20e002350ca06b8bea511a085b759c8b286119d432366b8d318970b3604230",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.51934706293479,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "cf1e93a8622a751c5276713247ab97de19fc434aa091d572bfb44c54c2826f9e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.24422211847548,
+					"moved": 8,
+					"position": 0.0,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d072fd6fed008fef4aff1483c460e37e8f9cf50a43fc688bea15429eb6333f2c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 16,
+					"position": 0.016830051317811,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 16,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f022833563e0266de78069ee1bed16ee52dc1ce62c6c5d3d33d668e17be3c200",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.21224123629804,
+					"moved": 17,
+					"position": 0.0322024822235107,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "02eba8ceb6f586e84ad89334522937dcf3d83166b8f0478a1db96613f291ff4b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.15167453383295,
+					"moved": 17,
+					"position": 0.022847319021821,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "987bd44c349443a68c42d8e2825640ca34c3dfb8d204b5f127509f3778207214",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 1.76280821864365,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 3,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "51528f91cd7c4bbbb4cc225a5306e392ea3fc943c957360b4af72fcf37658808",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.3472445900129,
+					"moved": 13,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "9941495664989b65318fa089c5534ed00b9c35db022615736b0a0980f3e616f0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.99998534039447,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "otter",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "3b1c0ad0ce60e974374947c24f16fd1a0a6d0087c789c6257fcc46f9fd3705da",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 4.90656243981386,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "6f7705d43cfd19b71ed3dd90440d0cda49cea1d87efae013d96686ddcc116c55",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "7153d6fa1de7312e6dd6336575148e3525b8141db8ffd908f241fcaa499bec30",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.6591267913427,
+					"moved": 12,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "3d5ba5e5d663b795a0c8578d7c17d8b81b2cedbb44c251bc11ebcc7fa5b54cd6",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.35786141075761,
+					"moved": 13,
+					"position": 0.0322024822235107,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0f79abad78931ead756fb5eec386a3c0429660bf5f4aa2afda60d889fd95304a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.94606813950514,
+					"moved": 12,
+					"position": 0.0228473152965307,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "3cefe10adbdf5057c25ac29c4390f026dd4b917bc7aa4146f7aa369ec6b046a0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 8,
+					"position": 0.00291438098065555,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d9e4e18388b7178a6ecc415d304c9785db2bea0906381532db338fd0edc6c60e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 19.015366177626,
+					"moved": 18,
+					"position": 0.016830051317811,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "a9d775417c0f4b0f8f8305bd41cde6d30a328c103299a2f935b94217d844bcc0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6905794165693,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0f0720e754d75eee512f914227c0a97c4b601496bd6c9152f7b26aa89d1bc735",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 11.9123587615954,
+					"moved": 18,
+					"position": 0.0228473152965307,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "dd0c36929607fa3d070dadc1d27c69ff7156fb0503d1c4a28c1dbe0be2c349d7",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 7,
+					"position": 0.00150362763088197,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 7,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "655f5b01373637d239b9224cdc1bb5911068e2848c921b7d7c369e708d3342da",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 15.0745314416362,
+					"moved": 17,
+					"position": 0.016830051317811,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "cddd646e03bc096ee29cb5fa38e2ddd8426b82f0dc198b5e9907ad161c336e1a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.39966399049345,
+					"moved": 18,
+					"position": 0.0322024822235107,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "tiger",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "3eb6ed69e7348c0a43911afdce8948a5d770b2074896432683b3ec9db5901676",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.0875353300132,
+					"moved": 17,
+					"position": 0.0228473152965307,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 17,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "1dac030e20b8edb655b7b02c6785acc47b3ab385fe95932d88b60eea4fb77ec7",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 1,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "d8acce44dffc6c345c9c83f5c3895b05607ae2851d0655fcd4b1c6132550baab",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "75ac8cdbab8e859f0f5ec9d11c4b0d7f7f5d3bead69ff779f9c27ceb20b8de4a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.18548334538702,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c3882340d6d86e952915071b1c8ecaf62c0fea565869e9db67a7f2dcbfdb1093",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.32060133370665,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "0ca2e8489fa27377d57965aae07dafa506c08d70b1020773e21584972afb9763",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.31219926377128,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f1ac7e79a5e2691bf38bb932c2e8987a513c4b7507be5daf4a20b63a1f172c4a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 9.65770904770596,
+					"moved": 21,
+					"position": 0.016830051317811,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "de6cac57d95a2bd9d6ffecd593cc341b073245950027f2328533ffa763794e93",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.3045309812994,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "dcd28f6e6589bc984e637286113e1a532c71d978bc272a16b645b2fee28ab778",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.27934272225154,
+					"moved": 21,
+					"position": 0.022847319021821,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "e1aa76bde1ff0f2e515176ca1b2c7d9e6a1dda89d67dfc63c8684ea153127489",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 3.72909161464338,
+					"moved": 9,
+					"position": 0.0,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 9,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "b26372e3b77870ce30fd40ca1495b10957f549fb3da60a7d5d398a354700a5a1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.4825523450182,
+					"moved": 21,
+					"position": 0.016830051317811,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c599ae0664bf9a838d906cfecd5f19dd9698c34cb57a445b9a5769caab6fd757",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.17260160861237,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "bat",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "052b9bc2e1cf39d4a3c3f5b02d30122d9c674a7cc43ecc8e9acdb9efeeb664b0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.3343248912965,
+					"moved": 21,
+					"position": 0.022847319021821,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "86c49ad6a84b3ac0bf2f1d6b13b77f8078ce3603012178a4c3dbab2bbccb9ff7",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 0,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "941f5afd2d024182af9914c602a15bef0513de5b9dfa9ff43930679261e18a91",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c4f9a70b09ed3b902f2b48647908c02149a35145a73b17cb64b77a31e6ec6b78",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.18561013077348,
+					"moved": 12,
+					"position": 0.0322024822235107,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "bbd7441219ebdc653bfd8bef80fb7c74fcb7201fb1b119ffd50025bdccce310a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.32060133370665,
+					"moved": 14,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "53e4800dcd5fcee72703614664956fb4d2852e43f6bea98cc0d35d4a68942927",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.71454684127391,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "05577adfbf9804c9caaae2bfd84df1d3ba0395b843d8d921c86cd851185d9b6a",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 9.04926128228924,
+					"moved": 21,
+					"position": 0.016830051317811,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "23841bddbfa25abb3ad0645e0c29b0e7a82dce844ec81188bf2cdd6681450703",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.23240546432453,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "34b31c0d93687060e657a78f80c61a1786fd0f1f6973c4ccf2b4487c9503132c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.34586193457829,
+					"moved": 21,
+					"position": 0.022847319021821,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "58a48c673f455fcb2013c3de2cbd03cea6322dda0009dae2e8c77bf4e0e30508",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 2.64914970096174,
+					"moved": 11,
+					"position": 0.0,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 11,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "3877d57738fc10acc9982c441eefcab8934348726dce5b49eccb24243aa532fe",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.5592049967523,
+					"moved": 21,
+					"position": 0.016830051317811,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "35d8ceb4ff12883b1bcbb4f2bfb46ee3afac9808c8038166e158cf30730a3e61",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 7.00081754076342,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "wolf",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0c2bda4b2b7809b9b631a1ca84a79c0beea1fb124d0969e82c0665873e0a5dc2",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.18398047483347,
+					"moved": 21,
+					"position": 0.022847319021821,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "505d1bf9ca9ca6fdcc92dc02be49c483f731a93a8d25073abb057a45fa14b3ed",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 4,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f788c6bbc28404f679525e7a658029b2b75de20bb1851c2c8b93d493b3a3bc8c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.6491312673647,
+					"moved": 16,
+					"position": 0.016830051317811,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 16,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "ea54431e25528e8115186abc690a4b913961cd5c16b61b669a47fe8e0224edc9",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.18548334538702,
+					"moved": 14,
+					"position": 0.0322024822235107,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "ce03d8f23e0d7be2b249ffde7837564c6c89aee311c343e88e353946db8b3ad0",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.32060133370665,
+					"moved": 16,
+					"position": 0.022847319021821,
+					"scale": 0.0000000596046447753906
+				},
+				"moved_bones_vs_neutral": 16,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 5,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "40ba59edc604483a868cf3d734adfbd2dcbe41ef057c6362449a06da62e9e6e7",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.0689205866866,
+					"moved": 13,
+					"position": 0.0,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 13,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "509750661081a9312bedc119fd0f3ddb3bfae8413fc679ea604487ecc6a883d1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 16.5576882368843,
+					"moved": 23,
+					"position": 0.016830051317811,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 23,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "148533abe65506d7a795aa8b27ce91e15a297847d3eeeda5108e1df5f8258deb",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.4715517005224,
+					"moved": 21,
+					"position": 0.0322024822235107,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "dd7e1c500ddc9ff895ad13d549961708a0d7239c66bc75cee4ecb9f78212c21e",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.1474572879218,
+					"moved": 23,
+					"position": 0.022847319021821,
+					"scale": 0.000739574432373047
+				},
+				"moved_bones_vs_neutral": 23,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "ee7df51d8422c06b8fbfe874fac6cf8f606c70202a6749cc842a402f23b2fb82",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.52848155619057,
+					"moved": 12,
+					"position": 0.0,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 12,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "504ab9a0c402b15b2e758bb74b149effbd8e84ffe3ce1e600574d7b2188c22a9",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 12.5592049967523,
+					"moved": 23,
+					"position": 0.016830051317811,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 23,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "05eec6ae9bce6b7590ce655db3223b801c5afa965a47c591bb0015abfa186d35",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.52848155619057,
+					"moved": 21,
+					"position": 0.0322024822235107,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 21,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "fox",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "0354cb9976efb4cc6fbad359406d7c1fe9c71fa6068425af5dc4c51de8201187",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 8.52848155619057,
+					"moved": 23,
+					"position": 0.022847319021821,
+					"scale": 0.0117905735969543
+				},
+				"moved_bones_vs_neutral": 23,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 4,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": false,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "9f0217fb1f944392a98f6ac722ff25c814bb9a00679263f06aa6867ed489642b",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"moved_bones_vs_neutral": 2,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6ba87b462525aad038cdb94d4855e683ce85e9e06f00027feccdc18d864db6e3",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6018691485653,
+					"moved": 14,
+					"position": 0.016830051317811,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6e803c6466d453f83f18a3929a3c33b6ac9a4dd1bb6568ba9f43b5ab5b3eb2e1",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.40406744254207,
+					"moved": 15,
+					"position": 0.0322024822235107,
+					"scale": 0.000000178813934326172
+				},
+				"moved_bones_vs_neutral": 15,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "idle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "72eda5ba4abd44503f6c458a4f75f48b41080ca20e4fc7f1eac99001d5cacb5c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.74432996463235,
+					"moved": 14,
+					"position": 0.0228473152965307,
+					"scale": 0.000000119209289550781
+				},
+				"moved_bones_vs_neutral": 14,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "idle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 3,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "c936dee17da6d60ead8e5ad94b1666a14f3d225626ddd0917184fdf569aa1f79",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 8,
+					"position": 0.00291438098065555,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "76479e269d2812eb9c5c8a3b5e4741b1916eeb746ba15f5a46da7c280eb02096",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 13.2770621473889,
+					"moved": 18,
+					"position": 0.016830051317811,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "49d9261bff357280626d03c1a093bfe2d4ae2aeb3bd3990d4968d13ea3b6957c",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "point",
+					"reach": 1.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "427c39e7cba9ed7275bf2372d3cd533fd06453081063cdd64a0011838e48165f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 10.6883897161028,
+					"moved": 18,
+					"position": 0.0228473152965307,
+					"scale": 0.00582873821258545
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "point",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "neutral",
+				"input_intensity": 0.0,
+				"live": {
+					"expression": "neutral",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 0.0
+				},
+				"live_transform_digest": "d4e4157624010452b20421bbc5d2bb2512382569c462d2c15edf5b15a8d27e65",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 8,
+					"position": 0.00150362763088197,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 8,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0,
+					"moved": 0,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "focus",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "focus",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "6f995838bfb927fce56f4828e59d78eb24d2d4c7e6b9fbdcadf6e38fcab296cf",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 9.31995960834342,
+					"moved": 18,
+					"position": 0.016830051317811,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "delight",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "delight",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "c325b08ddd97609a849724a689d84e93d70efb2e2b38907d17c887d2091c1797",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 5.51590496001186,
+					"moved": 19,
+					"position": 0.0322024822235107,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 19,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			},
+			{
+				"actor": "leopard",
+				"changed_expected": true,
+				"changed_ok": true,
+				"emotion": "concern",
+				"input_intensity": 1.0,
+				"live": {
+					"expression": "concern",
+					"pose": "settle",
+					"reach": 0.0,
+					"weight": 1.0
+				},
+				"live_transform_digest": "f193cb01ea857b01b0036ed218728a3a2f942874518575b63f4f5bb2bf19313f",
+				"max_delta_vs_neutral": {
+					"angle_degrees": 6.80740323205477,
+					"moved": 18,
+					"position": 0.0228473152965307,
+					"scale": 0.00300717353820801
+				},
+				"moved_bones_vs_neutral": 18,
+				"neutral_return_delta": {
+					"angle_degrees": 0.0395646811852521,
+					"moved": 2,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"neutral_return_ok": true,
+				"pose": "settle",
+				"repeat_delta": {
+					"angle_degrees": 0.0559529096807445,
+					"moved": 1,
+					"position": 0.0,
+					"scale": 0.0
+				},
+				"repeat_ok": true,
+				"weight_ok": true
+			}
+		],
+		"count": 180,
+		"expressions": [
+			"neutral",
+			"focus",
+			"delight",
+			"concern"
+		],
+		"poses": [
+			"idle",
+			"point",
+			"settle"
+		],
+		"sample_frame": 24,
+		"unavailable": []
+	},
+	"schema": "wc-pose-qualification/1",
+	"total_checks": 6
+}

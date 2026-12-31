@@ -1,0 +1,81 @@
+{
+  "schema": "wc-native-cast-round/1",
+  "source": "Deterministic local Blender 4.5.8 authoring; no external art or texture files used.",
+  "artInputs": {
+    "bear": "R1 Bear.jpg inspected; green tailored jacket and round spectacles resolve the R1/CANONICAL portrait clothing difference.",
+    "panda": "R1 Panda.jpg and Panda.png inspected; face patches retained, tan tailored jacket, thoughtful raised paw.",
+    "otter": "R1 Otter.jpg inspected; no canonical PNG portrait exists; provisional dark fur, whiskers, rust jacket and knit collar follow R1."
+  },
+  "models": {
+    "bear": {
+      "blend": "private/dec31/atelier/round/bear.blend",
+      "glb": "native/project/cast/bear.glb",
+      "bytes": 4741220,
+      "animationNames": [
+        "Take"
+      ],
+      "tracks": 69,
+      "durationSeconds": 8,
+      "meshes": 1,
+      "primitives": 18,
+      "triangles": 81100,
+      "degenerateTriangles": 0,
+      "materials": 18,
+      "nodes": 25,
+      "skins": 1,
+      "externalUris": [],
+      "imageUris": [],
+      "rigged": true,
+      "rootTransformIdentity": true,
+      "render": null
+    },
+    "panda": {
+      "blend": "private/dec31/atelier/round/panda.blend",
+      "glb": "native/project/cast/panda.glb",
+      "bytes": 4292936,
+      "animationNames": [
+        "Take"
+      ],
+      "tracks": 69,
+      "durationSeconds": 8,
+      "meshes": 1,
+      "primitives": 17,
+      "triangles": 63150,
+      "degenerateTriangles": 0,
+      "materials": 17,
+      "nodes": 25,
+      "skins": 1,
+      "externalUris": [],
+      "imageUris": [],
+      "rigged": true,
+      "rootTransformIdentity": true,
+      "render": null
+    },
+    "otter": {
+      "blend": "private/dec31/atelier/round/otter.blend",
+      "glb": "native/project/cast/otter.glb",
+      "bytes": 4237524,
+      "animationNames": [
+        "Take"
+      ],
+      "tracks": 69,
+      "durationSeconds": 8,
+      "meshes": 1,
+      "primitives": 18,
+      "triangles": 66858,
+      "degenerateTriangles": 0,
+      "materials": 18,
+      "nodes": 25,
+      "skins": 1,
+      "externalUris": [],
+      "imageUris": [],
+      "rigged": true,
+      "rootTransformIdentity": true,
+      "render": null
+    }
+  },
+  "limits": [
+    "Studio light/camera/floor used only in .blend inspection scenes and excluded from glTF exports.",
+    "Animation authored as one repeating 24 fps Take action; no engine playback or camera integration tested."
+  ]
+}

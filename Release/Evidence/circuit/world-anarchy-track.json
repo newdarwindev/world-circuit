@@ -1,0 +1,887 @@
+{
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "ad1794546cc1808232516035ce402f4efc88d9f5341f7eeb58b681cae5c52f86",
+    "modeId": "world-anarchy",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "world-anarchy",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-15",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-16",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+    "route": "standalone",
+    "seed": 1557547908,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 521
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 852,
+        "score": [
+          800,
+          0
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy"
+  },
+  "actions": [
+    {
+      "tick": 8,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#help"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 15,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#quarry-open"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 20,
+      "seq": 3,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          5,
+          2,
+          1,
+          2,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 521,
+      "seq": 4,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#quarry-start"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 521,
+      "seq": 5,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 521,
+      "seq": 6,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 538,
+      "seq": 7,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 538,
+      "seq": 8,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 556,
+      "seq": 9,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 556,
+      "seq": 10,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 573,
+      "seq": 11,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 573,
+      "seq": 12,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 590,
+      "seq": 13,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 590,
+      "seq": 14,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 608,
+      "seq": 15,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 608,
+      "seq": 16,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 625,
+      "seq": 17,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 625,
+      "seq": 18,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 642,
+      "seq": 19,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 642,
+      "seq": 20,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 660,
+      "seq": 21,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 660,
+      "seq": 22,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 677,
+      "seq": 23,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 677,
+      "seq": 24,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 694,
+      "seq": 25,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 694,
+      "seq": 26,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 711,
+      "seq": 27,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 712,
+      "seq": 28,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowRight",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "tick": 729,
+      "seq": 29,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 729,
+      "seq": 30,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 746,
+      "seq": 31,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 746,
+      "seq": 32,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 764,
+      "seq": 33,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 764,
+      "seq": 34,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 781,
+      "seq": 35,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 781,
+      "seq": 36,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "tick": 799,
+      "seq": 37,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowLeft",
+        "key": "ArrowLeft"
+      }
+    },
+    {
+      "tick": 799,
+      "seq": 38,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowLeft",
+        "key": "ArrowLeft"
+      }
+    },
+    {
+      "tick": 816,
+      "seq": 39,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowLeft",
+        "key": "ArrowLeft"
+      }
+    },
+    {
+      "tick": 816,
+      "seq": 40,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowLeft",
+        "key": "ArrowLeft"
+      }
+    },
+    {
+      "tick": 833,
+      "seq": 41,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 833,
+      "seq": 42,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 851,
+      "seq": 43,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    },
+    {
+      "tick": 851,
+      "seq": 44,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "ArrowDown",
+        "key": "ArrowDown"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G05"
+      }
+    },
+    {
+      "tick": 574,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 100
+      }
+    },
+    {
+      "tick": 678,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 100
+      }
+    },
+    {
+      "tick": 782,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 100
+      }
+    },
+    {
+      "tick": 852,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 500
+      }
+    },
+    {
+      "tick": 852,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 800
+      }
+    },
+    {
+      "tick": 852,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 0
+      }
+    },
+    {
+      "tick": 852,
+      "order": 4,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-16",
+        "outcome": "win"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "stateChecksum": "4594c144876bf5fbfca2a7e8c9b152159ce9450f5d7ff76237c493be3e2de27b",
+      "eventChecksum": "6dd57ce5e146e5f6e5ba5806d003847ead55acf3c1c153e3f1163674557ac4e9"
+    },
+    {
+      "tick": 300,
+      "stateChecksum": "b2dddb7029c3a582f8b11f4aa5ae58ade03a44e2db9db49913db914fb2ba2910",
+      "eventChecksum": "6dd57ce5e146e5f6e5ba5806d003847ead55acf3c1c153e3f1163674557ac4e9"
+    },
+    {
+      "tick": 600,
+      "stateChecksum": "8a22e4f74754f3886f9e317815603571907e57629f79d9924a5c943960663d3b",
+      "eventChecksum": "9370c8867450e4104e290f83c1611d2c2292fc774ab912a9a0ac92894e619b3e"
+    },
+    {
+      "tick": 852,
+      "stateChecksum": "09e68e4a6a5d502de180c0502602b605799ba05c7865c96a76642139fd1a9fc6",
+      "eventChecksum": "9513048b3e708e6670d52443990b7388b2c0e3fe225ade3b4668019a1102a699"
+    }
+  ],
+  "digest": "11727e474b09c0b7f773859e68c4ed4da8a88ed9884f5d9a009e7d6e81dc6da9"
+}

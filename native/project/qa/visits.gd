@@ -1,0 +1,91 @@
+extends "res://qa/switching.gd"
+## Real UI → projected in-world portrait → three-source mixing → game.
+func run() -> void:
+	out_dir=args_value("--out")
+	if not out_dir.is_absolute_path(): quit(2);return
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	stage=StageScript.new()
+	root.add_child(stage)
+	stage.testing=true
+	await settle(12)
+	var select:=await click_area("greet")
+	await settle(16)
+	check("open_live_portrait",select and stage.portrait!=null and stage.view_mode=="screen" and stage.feed_id==6)
+	if not stage.portrait: await finish();return
+	var studio=stage.portrait
+	var px0:Image=studio.get_texture().get_image()
+	var frame0:int=studio.frame_count
+	await picture("welcome")
+	var move:=InputEventMouseMotion.new()
+	move.position=stage.screen_rect.position+stage.screen_rect.size*Vector2(.90,.5)
+	Input.parse_input_event(move)
+	await settle(15)
+	check("responsive_gaze",studio.gaze.x>.25,{"target":str(studio.interest),"achieved":str(studio.gaze)})
+	await click_uv(Vector2(.45,.55))
+	await settle(17)
+	var delta:=signal_change(px0,studio.get_texture().get_image(),Rect2(.62*px0.get_width(),px0.get_height()*.37,.21*px0.get_width(),.48*px0.get_height()))
+	check("rendered_greeting",studio.reaction>=0 and studio.frame_count>frame0 and delta.changed>65,delta)
+	await picture("wave")
+	await press_release(KEY_SPACE)
+	await settle(4)
+	var paused_at:float=studio.shown_time
+	var still:Image=studio.get_texture().get_image()
+	await settle(14)
+	check("pause_still",stage.paused and studio.shown_time==paused_at and still.get_data()==studio.get_texture().get_image().get_data())
+	await press_release(KEY_SPACE)
+	await press_release(KEY_P)
+	await settle(4)
+	check("restore_room",not is_instance_valid(studio) and stage.feed_id==0 and stage.view_mode=="room" and stage.device.active==stage.surface.get_texture())
+	var open:=await click_area("source")
+	await picture("sources")
+	var choice:=await click_area("portrait")
+	await settle(18)
+	check("source_palette",open and choice and stage.portrait!=null and stage.view_mode=="room")
+	if not stage.portrait: await finish();return
+	studio=stage.portrait
+	await picture("portrait-room")
+	var tap_point:Vector2=stage.device.position_on_screen(stage.program,Vector2(.5,.5))
+	send_mouse(tap_point)
+	send_mouse(tap_point,MOUSE_BUTTON_LEFT,false)
+	await settle(10)
+	check("wave_through_glass",studio.reaction>0 and stage.device.active==studio.get_texture())
+	await press_release(KEY_F9)
+	await settle(25)
+	check("live_camera_mix",stage.board.enabled and stage.board.primary=="camera" and stage.board.pictures.camera==studio.get_texture() and stage.board.pictures.desk==stage.surface.get_texture() and stage.player.live and stage.alternate.render_target_update_mode==SubViewport.UPDATE_DISABLED)
+	await picture("mix-room")
+	await click_area("screen")
+	await picture("mix-panel")
+	await tap("game")
+	await tap("game")
+	var current:bool=await settled_game(Catalog.MODES[Catalog.SETS[stage.artist][3]])
+	check("portrait_beside_live_game",current and stage.gaming and stage.board.family=="live" and stage.board.pictures.camera==studio.get_texture() and stage.board.pictures.game==stage.game.pixels and stage.board.pictures.desk==stage.surface.get_texture(),status_summary())
+	if current:
+		await picture("portrait-live")
+		await tap("camera")
+		await settle(6)
+		check("live_switch_preserves_portrait",stage.board.primary=="camera" and stage.board.pictures.camera==studio.get_texture())
+	var stopped:=await end_game()
+	await settle(15)
+	check("close_restores_portrait",stopped and not stage.gaming and stage.portrait==studio and stage.feed_id==6 and stage.board.enabled)
+	await press_release(KEY_F9)
+	await press_release(KEY_RIGHT)
+	await settle(12)
+	check("replace_cast",stage.artist=="cat" and not is_instance_valid(studio) and stage.portrait!=null and stage.portrait.artist=="cat")
+	await picture("new-cast")
+	await press_release(KEY_RIGHT)
+	await settle(7)
+	check("respect_missing_reference",stage.artist=="beetle" and stage.portrait==null and stage.feed_id==0 and stage.device.active==stage.surface.get_texture())
+	await press_release(KEY_P)
+	check("no_fabricated_identity",stage.artist=="beetle" and stage.portrait==null and stage.feed_id==0)
+	await finish()
+
+func finish() -> void:
+	if stage.gaming: await end_game()
+	report["schema"]="wc-portrait-ui/1"
+	report["images"]=shots
+	report["passed"]=report.failures.is_empty() and report.checks.size()==14
+	var file:=FileAccess.open(out_dir.path_join("visits.json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify(report,"\t"))
+	file.close()
+	print("VISITS ",report.passed," ",report.checks.size()," ",report.failures)
+	quit(0 if report.passed else 1)

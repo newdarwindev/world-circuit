@@ -1,0 +1,293 @@
+{
+  "checks": [
+    "candidate, plan and evaluator input pins",
+    "24 routes, paired circuit seeds, 192 complete stage rows and retained failures",
+    "independent route and per-mode summary arithmetic",
+    "reported resource bounds",
+    "prior fresh-set headline comparison",
+    "source boundary checks and explicit evidence limits"
+  ],
+  "comparisonToPriorFresh": [
+    {
+      "newCompleted": 0,
+      "newMeanStops": 1.0,
+      "newStopsWon": 8,
+      "oldCompleted": 0,
+      "oldMeanStops": 1.125,
+      "oldStopsWon": 9,
+      "policy": "random"
+    },
+    {
+      "newCompleted": 0,
+      "newMeanStops": 6.75,
+      "newStopsWon": 54,
+      "oldCompleted": 2,
+      "oldMeanStops": 7,
+      "oldStopsWon": 56,
+      "policy": "scripted"
+    },
+    {
+      "newCompleted": 0,
+      "newMeanStops": 3.25,
+      "newStopsWon": 26,
+      "oldCompleted": 0,
+      "oldMeanStops": 3.5,
+      "oldStopsWon": 28,
+      "policy": "learned"
+    }
+  ],
+  "counts": {
+    "failedStages": 104,
+    "fullyTraversedRoutes": 24,
+    "routeRows": 24,
+    "stageRows": 192
+  },
+  "errors": [],
+  "notes": [
+    "Action tapes/public observation transcripts are replayed in-process but not serialized; saved evidence supports digest/replay-match checks, not independent post-run action replay.",
+    "Route seeds pair policies, but eight route seeds are not eight independent maps: G02 content is fixed; G03 P03, G04 room 1 and G07 route 107 are reused; G01 stays in one order family; G06 uses three venues selected by the suspended parent; G08 adds only eight distinct held-out permutations.",
+    "All eight full-route completion counts are zero. These are deterministic simulator studies with in-process replay, not browser/product/physical-input qualification."
+  ],
+  "pins": {
+    "../../bots/circuit/harness.js": "04b2f0832ee437dff3315a630e4ea023355474a2453946174bb35e163ecd4724",
+    "../../bots/g01-last-light/policies.js": "b9a50cd0a5e2d3deb8c3dd4bc23953158393e566651a095b1d36efd5e3eb4782",
+    "../../bots/g01-last-light/port.js": "ae2e9780cd04b887e60f364de38b21fcee16d4e09cecc3f06fe2d71cc3c84519",
+    "../../bots/g02-signal-jam/policies.js": "3c1b5a7b9c0925c046add976eadb689a0948de53774e1955b4526826569bfe91",
+    "../../bots/g02-signal-jam/port.js": "5b2357307725a974816345ed97c87f321a01b5208d3cdeccb21c18470073a0f1",
+    "../../bots/g03-parcel-pinball/policies.js": "d95264bce75e923068cb9168893bceb0a06a87cc209a992385676198a318271d",
+    "../../bots/g03-parcel-pinball/port.js": "25e46c9ac324bdebac3a5c12a66c9ad20270584162860ba6c566ba662ae91801",
+    "../../bots/g04-camera-tag/policies.js": "2f5c5380fd41f345e8410de2fd121ece67d7d6bee097d18f3450f248db1b76d5",
+    "../../bots/g04-camera-tag/port.js": "07cbd38349a4eb88cf6797d7cdf6f374676c652831c785a33424b09bc34224e3",
+    "../../bots/g05-world-anarchy/policies.js": "f26d36cf2b4306ccb5300bf43474576078e531821088567ffcdeac1264cce16c",
+    "../../bots/g05-world-anarchy/port.js": "068a6c60a72daeecec642d055b9ae811bb6c414e710cb76a9ed24182abb5fd38",
+    "../../bots/g06-windowball/policies.js": "087313a69bfed9133689c827b15c41f9bdbb5e1910cb48f1fccfd8476ca1f0c4",
+    "../../bots/g06-windowball/port.js": "0391e7e18a2678c65ced056685a8d40e02ec7dfb93e5a830676d58d50847c746",
+    "../../bots/g07-perspective-break/policies.js": "f06d49c6594ea76d1d2c91ff6872383dbe516f4daa36655ff0a8521544c3451e",
+    "../../bots/g07-perspective-break/port.js": "70a9913c285626408841387fa9770c32fcd1061870b920bc9a4fbf1a444cfa77",
+    "../../bots/g08-mimic/policies.js": "d21777839eeed23ffaca5d850bc4ead375fca8b596d54b9072fecc8794d6da6b",
+    "../../bots/g08-mimic/port.js": "cd4df53d1f34fc3acfddb6167899e76b82b5ec5c1057c77293746b3eb7359b3f",
+    "evaluate.cjs": "cda5ee6e035756120a00e74f863d67eafc0a06b1a5e8b96e94f10e219fff9690",
+    "plan.json": "ee64360b738169bdc9c39b456d049f9670d9d1bbefc395ce1273a06bd6967170"
+  },
+  "resources": {
+    "cpuSeconds": 23.1513,
+    "elapsedSeconds": 23.541439875000002,
+    "maxRssKiB": 137648
+  },
+  "status": "PASS",
+  "summary": [
+    {
+      "caps": 0,
+      "completed": 0,
+      "crossings": 17,
+      "decisions": 180384,
+      "episodes": 8,
+      "illegal": 0,
+      "meanReward": 0.125,
+      "modes": [
+        {
+          "draws": 0,
+          "meanNativeReturn": 3.0,
+          "mode": "G01",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 0.0,
+          "mode": "G02",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 3.25,
+          "mode": "G03",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": -63.375,
+          "mode": "G04",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 91.25,
+          "mode": "G05",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 2,
+          "meanNativeReturn": -0.75,
+          "mode": "G06",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 0.0,
+          "mode": "G07",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 0.125,
+          "mode": "G08",
+          "trials": 8,
+          "wins": 0
+        }
+      ],
+      "policy": "random",
+      "replays": 64,
+      "stopsWon": 8,
+      "traversed": 8
+    },
+    {
+      "caps": 0,
+      "completed": 0,
+      "crossings": 16,
+      "decisions": 82422,
+      "episodes": 8,
+      "illegal": 0,
+      "meanReward": 0.84375,
+      "modes": [
+        {
+          "draws": 0,
+          "meanNativeReturn": 3.0,
+          "mode": "G01",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 735.0,
+          "mode": "G02",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 6.0,
+          "mode": "G03",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 431.0,
+          "mode": "G04",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 3478.125,
+          "mode": "G05",
+          "trials": 8,
+          "wins": 1
+        },
+        {
+          "draws": 3,
+          "meanNativeReturn": 0.625,
+          "mode": "G06",
+          "trials": 8,
+          "wins": 5
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 3275.0,
+          "mode": "G07",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 12.0,
+          "mode": "G08",
+          "trials": 8,
+          "wins": 8
+        }
+      ],
+      "policy": "scripted",
+      "replays": 64,
+      "stopsWon": 54,
+      "traversed": 8
+    },
+    {
+      "caps": 0,
+      "completed": 0,
+      "crossings": 24,
+      "decisions": 187936,
+      "episodes": 8,
+      "illegal": 0,
+      "meanReward": 0.40625,
+      "modes": [
+        {
+          "draws": 0,
+          "meanNativeReturn": 3.0,
+          "mode": "G01",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 735.0,
+          "mode": "G02",
+          "trials": 8,
+          "wins": 8
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 0.0,
+          "mode": "G03",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": -125.0,
+          "mode": "G04",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 253.75,
+          "mode": "G05",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 6,
+          "meanNativeReturn": 0.25,
+          "mode": "G06",
+          "trials": 8,
+          "wins": 2
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 0.0,
+          "mode": "G07",
+          "trials": 8,
+          "wins": 0
+        },
+        {
+          "draws": 0,
+          "meanNativeReturn": 12.0,
+          "mode": "G08",
+          "trials": 8,
+          "wins": 8
+        }
+      ],
+      "policy": "learned",
+      "replays": 64,
+      "stopsWon": 26,
+      "traversed": 8
+    }
+  ]
+}

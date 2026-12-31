@@ -1,0 +1,395 @@
+{
+  "schema": "ndwc.scene-asset-manifest",
+  "version": "v1",
+  "classification": "planning-only; no model, texture, clip, runtime plugin, approval, or measured device result",
+  "coordinateSpace": {
+    "handedness": "right",
+    "up": "+Y",
+    "actorForward": "+Z",
+    "unit": "metre",
+    "wirePositionUnit": "integer millimetre",
+    "millimetresPerUnit": 1000,
+    "draftRoomOrigin": "floor centre",
+    "draftRoomBoundsMm": [
+      12000,
+      4000,
+      10000
+    ],
+    "draftPlacementIncrementMm": 500
+  },
+  "protocol": {
+    "source": "packages/contracts/protocol.d.ts",
+    "baseView": "View { items: SceneItem[], prompts: Id[], scores: Int[] }",
+    "sceneItem": "SceneItem { id: Id, primitive: box|disc|line|glyph, p: XY, size: XY, paint: Id }",
+    "extensionSchema": "assets/scene.schema.json",
+    "compatibility": "Extension is a sibling record keyed by game, modeVersion, frameId, localTick, observer and viewIndex. It never adds fields to View or changes simulation state. Unsupported or invalid extension means render the unchanged View.items, prompts and scores."
+  },
+  "modePins": [
+    {
+      "game": "G01",
+      "modeId": "portal-arcade",
+      "version": "v1",
+      "sceneCapability": "2d-fallback"
+    },
+    {
+      "game": "G02",
+      "modeId": "zoo-shift",
+      "version": "v1",
+      "sceneCapability": "2d-fallback"
+    },
+    {
+      "game": "G03",
+      "modeId": "game-mutation",
+      "version": "v1",
+      "sceneCapability": "2d-fallback"
+    },
+    {
+      "game": "G04",
+      "modeId": "camera-tag",
+      "version": "v1",
+      "sceneCapability": "optional-scene-view-extension"
+    },
+    {
+      "game": "G05",
+      "modeId": "world-anarchy",
+      "version": "v1",
+      "sceneCapability": "optional-scene-view-extension"
+    },
+    {
+      "game": "G06",
+      "modeId": "windowball",
+      "version": "v1",
+      "sceneCapability": "optional-scene-view-extension"
+    },
+    {
+      "game": "G07",
+      "modeId": "perspective-break",
+      "version": "v1",
+      "sceneCapability": "optional-scene-view-extension"
+    },
+    {
+      "game": "G08",
+      "modeId": "director-cut",
+      "version": "v1",
+      "sceneCapability": "optional-scene-view-extension"
+    }
+  ],
+  "primitiveAssets": [
+    {
+      "id": "core-box",
+      "revision": 1,
+      "primitive": "box",
+      "status": "fallback-only",
+      "origin": "protocol SceneItem primitive; no external media"
+    },
+    {
+      "id": "core-disc",
+      "revision": 1,
+      "primitive": "disc",
+      "status": "fallback-only",
+      "origin": "protocol SceneItem primitive; no external media"
+    },
+    {
+      "id": "core-line",
+      "revision": 1,
+      "primitive": "line",
+      "status": "fallback-only",
+      "origin": "protocol SceneItem primitive; no external media"
+    },
+    {
+      "id": "core-glyph",
+      "revision": 1,
+      "primitive": "glyph",
+      "status": "fallback-only",
+      "origin": "protocol SceneItem primitive; no external media"
+    }
+  ],
+  "originalLowCostPlan": {
+    "status": "proposal-only; no artwork or mesh created",
+    "approach": "Use the unchanged View primitives for the first room blockout. If a later owner-approved original-character study is needed, begin with a neutral courier proxy made from primitive shapes and joint pivots, then a second generic quadruped proxy only after the first action reads clearly. Do not treat proxies as species identity or canonical art.",
+    "deliverablesNow": [],
+    "fallbacks": [
+      "core-box",
+      "core-disc",
+      "core-line",
+      "core-glyph"
+    ]
+  },
+  "conceptRoster": {
+    "canonicalStatus": "HOLD_UNVERIFIED_S3",
+    "canonicalEvidence": null,
+    "holdReason": "The R1 concept frames and R3 scene parodies do not prove identity or hidden-side geometry against the canonical S3 set. The supplied source ledger says no authorized S3 copy or version was examined.",
+    "releaseEvidenceRequired": [
+      "authorized canonical source revision",
+      "owner decision for identity and unseen surfaces",
+      "rights/provenance record",
+      "approved asset revision",
+      "fallback mapping"
+    ],
+    "entries": [
+      {
+        "id": "animal-ganesha",
+        "name": "Ganesha",
+        "r1Index": 1,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-owl",
+        "name": "Owl",
+        "r1Index": 2,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-lion",
+        "name": "Lion",
+        "r1Index": 3,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-bear",
+        "name": "Bear",
+        "r1Index": 4,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-cat",
+        "name": "Cat",
+        "r1Index": 5,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-frog",
+        "name": "Frog",
+        "r1Index": 6,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-panda",
+        "name": "Panda",
+        "r1Index": 7,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-otter",
+        "name": "Otter",
+        "r1Index": 8,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-eagle",
+        "name": "Eagle",
+        "r1Index": 9,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-tiger",
+        "name": "Tiger",
+        "r1Index": 10,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-bat",
+        "name": "Bat",
+        "r1Index": 11,
+        "roomClass": "W",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-wolf",
+        "name": "Wolf",
+        "r1Index": 12,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-fox",
+        "name": "Fox",
+        "r1Index": 13,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-leopard",
+        "name": "Leopard",
+        "r1Index": 14,
+        "roomClass": "D",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      },
+      {
+        "id": "animal-beetle",
+        "name": "Beetle",
+        "r1Index": 15,
+        "roomClass": "H",
+        "r1": "concept-only",
+        "r3": "staging-only",
+        "canonical": "HOLD_UNVERIFIED_S3"
+      }
+    ]
+  },
+  "budgets": {
+    "sourceClassCapsTrianglesNearMidFar": {
+      "room-shell": [
+        20000,
+        10000,
+        4000
+      ],
+      "animal": [
+        8000,
+        4500,
+        1800
+      ],
+      "monster-module": [
+        2000,
+        900,
+        300
+      ],
+      "prop": [
+        800,
+        400,
+        96
+      ],
+      "ball": [
+        800,
+        400,
+        96
+      ],
+      "gate": [
+        1600,
+        1000,
+        240
+      ]
+    },
+    "planningProfiles": {
+      "compact": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "trianglesPerFrameMax": 90000,
+        "drawCallsPerFrameMax": 80,
+        "visibleMaterialsMax": 12,
+        "sampledTextureMiBMax": 32,
+        "textureEdgePxMax": 1024,
+        "frameP95MsMax": 33.34,
+        "frameP99MsMax": 50
+      },
+      "standard": {
+        "pixels": [
+          1920,
+          1080
+        ],
+        "trianglesPerFrameMax": 240000,
+        "drawCallsPerFrameMax": 150,
+        "visibleMaterialsMax": 20,
+        "sampledTextureMiBMax": 80,
+        "textureEdgePxMax": 2048,
+        "frameP95MsMax": 16.67,
+        "frameP99MsMax": 33.34
+      }
+    },
+    "syntheticTwoViewSampler": {
+      "perViewTriangles": 37000,
+      "perViewDrawCalls": 29,
+      "sharedOverlayTriangles": 2000,
+      "sharedOverlayDrawCalls": 4,
+      "twoViewTriangles": 76000,
+      "twoViewDrawCalls": 62,
+      "status": "planning arithmetic only; unmeasured"
+    }
+  },
+  "budgetEvidence": {
+    "studioWorkbook": "reference/portfolio/10-studio/Etc-Proposals-AniAgents-3D-Budget-R1.xlsx",
+    "editableBudgetRows": "reference/portfolio/10-studio/Etc-Proposals-AniAgents-3D-Studio-R1-Editable.zip:budget.csv",
+    "fullAssetScopeBase": {
+      "hours": 848,
+      "tokensK": 1510
+    },
+    "pilotBase": {
+      "scope": [
+        "Owl",
+        "Cat",
+        "Beetle",
+        "shared setup"
+      ],
+      "hours": 238,
+      "tokensK": 420
+    },
+    "pilotComponentsBase": {
+      "Owl": {
+        "hours": 66,
+        "tokensK": 120
+      },
+      "Cat": {
+        "hours": 34,
+        "tokensK": 60
+      },
+      "Beetle": {
+        "hours": 66,
+        "tokensK": 120
+      },
+      "sharedSetup": {
+        "hours": 72,
+        "tokensK": 120
+      }
+    },
+    "smallPrimitiveThrowEstimate": {
+      "hoursLowHigh": [
+        8,
+        16
+      ],
+      "tokensKLowHigh": [
+        10,
+        20
+      ],
+      "scope": "illustrative two room layouts and one throw; not comparable to the 15 character/room program or canonical approval"
+    },
+    "fullOfflineScopeBase": {
+      "hours": 1140,
+      "tokensK": 2040,
+      "includes": [
+        "assets",
+        "creative MCP/director UI",
+        "media"
+      ]
+    },
+    "measuredAllocation": 0
+  }
+}

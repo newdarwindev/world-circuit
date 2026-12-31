@@ -1,0 +1,678 @@
+{
+  "schema": "wc-panorama-qa/1",
+  "target_size": [
+    4096,
+    2048
+  ],
+  "pixel_tolerance": 1.0,
+  "coordinate_convention": "x=u*width-0.5, y=v*height-0.5; x wraps modulo width",
+  "grid": {
+    "path": "grid.png",
+    "markers": [
+      {
+        "id": "center_minus_z",
+        "expected_uv": [
+          0.5,
+          0.5
+        ],
+        "expected_xy": [
+          2047.5,
+          1023.5
+        ],
+        "observed_xy": [
+          2047.5,
+          1023.5
+        ],
+        "matching_pixel_count": 88,
+        "error_px": 0.0
+      },
+      {
+        "id": "east_plus_x",
+        "expected_uv": [
+          0.75,
+          0.5
+        ],
+        "expected_xy": [
+          3071.5,
+          1023.5
+        ],
+        "observed_xy": [
+          3071.5,
+          1023.5
+        ],
+        "matching_pixel_count": 88,
+        "error_px": 0.0
+      },
+      {
+        "id": "west_minus_x",
+        "expected_uv": [
+          0.25,
+          0.5
+        ],
+        "expected_xy": [
+          1023.5,
+          1023.5
+        ],
+        "observed_xy": [
+          1023.5,
+          1023.5
+        ],
+        "matching_pixel_count": 88,
+        "error_px": 0.0
+      },
+      {
+        "id": "seam_u_004",
+        "expected_uv": [
+          0.004,
+          0.5
+        ],
+        "expected_xy": [
+          15.884,
+          1023.5
+        ],
+        "observed_xy": [
+          15.886363636363637,
+          1023.5
+        ],
+        "matching_pixel_count": 88,
+        "error_px": 0.0023636363636363455
+      },
+      {
+        "id": "seam_u_996",
+        "expected_uv": [
+          0.996,
+          0.5
+        ],
+        "expected_xy": [
+          4079.116,
+          1023.5
+        ],
+        "observed_xy": [
+          4079.1136363636365,
+          1023.5
+        ],
+        "matching_pixel_count": 88,
+        "error_px": 0.0023636363634977897
+      },
+      {
+        "id": "north_near_pole",
+        "expected_uv": [
+          0.5,
+          0.006
+        ],
+        "expected_xy": [
+          2047.5,
+          11.788
+        ],
+        "observed_xy": [
+          2047.2013934247768,
+          11.552362290441977
+        ],
+        "matching_pixel_count": 4593,
+        "error_px": 0.380382724282091
+      },
+      {
+        "id": "south_near_pole",
+        "expected_uv": [
+          0.5,
+          0.994
+        ],
+        "expected_xy": [
+          2047.5,
+          2035.212
+        ],
+        "observed_xy": [
+          2047.7987366586801,
+          2035.4456545414942
+        ],
+        "matching_pixel_count": 4591,
+        "error_px": 0.37925985287163405
+      },
+      {
+        "id": "horizon_u_125",
+        "expected_uv": [
+          0.125,
+          0.5
+        ],
+        "expected_xy": [
+          511.5,
+          1023.5
+        ],
+        "observed_xy": [
+          511.5,
+          1023.5
+        ],
+        "matching_pixel_count": 92,
+        "error_px": 0.0
+      },
+      {
+        "id": "horizon_u_375",
+        "expected_uv": [
+          0.375,
+          0.5
+        ],
+        "expected_xy": [
+          1535.5,
+          1023.5
+        ],
+        "observed_xy": [
+          1535.5,
+          1023.5
+        ],
+        "matching_pixel_count": 92,
+        "error_px": 0.0
+      },
+      {
+        "id": "horizon_u_625",
+        "expected_uv": [
+          0.625,
+          0.5
+        ],
+        "expected_xy": [
+          2559.5,
+          1023.5
+        ],
+        "observed_xy": [
+          2559.5,
+          1023.5
+        ],
+        "matching_pixel_count": 92,
+        "error_px": 0.0
+      },
+      {
+        "id": "horizon_u_875",
+        "expected_uv": [
+          0.875,
+          0.5
+        ],
+        "expected_xy": [
+          3583.5,
+          1023.5
+        ],
+        "observed_xy": [
+          3583.5,
+          1023.5
+        ],
+        "matching_pixel_count": 92,
+        "error_px": 0.0
+      },
+      {
+        "id": "upper_east",
+        "expected_uv": [
+          0.75,
+          0.375
+        ],
+        "expected_xy": [
+          3071.5,
+          767.5
+        ],
+        "observed_xy": [
+          3071.5,
+          767.3829787234042
+        ],
+        "matching_pixel_count": 94,
+        "error_px": 0.11702127659577855
+      },
+      {
+        "id": "upper_west",
+        "expected_uv": [
+          0.25,
+          0.375
+        ],
+        "expected_xy": [
+          1023.5,
+          767.5
+        ],
+        "observed_xy": [
+          1023.5,
+          767.3829787234042
+        ],
+        "matching_pixel_count": 94,
+        "error_px": 0.11702127659577855
+      },
+      {
+        "id": "lower_east",
+        "expected_uv": [
+          0.75,
+          0.625
+        ],
+        "expected_xy": [
+          3071.5,
+          1279.5
+        ],
+        "observed_xy": [
+          3071.5,
+          1279.6170212765958
+        ],
+        "matching_pixel_count": 94,
+        "error_px": 0.11702127659577855
+      },
+      {
+        "id": "lower_west",
+        "expected_uv": [
+          0.25,
+          0.625
+        ],
+        "expected_xy": [
+          1023.5,
+          1279.5
+        ],
+        "observed_xy": [
+          1023.5,
+          1279.6170212765958
+        ],
+        "matching_pixel_count": 94,
+        "error_px": 0.11702127659577855
+      }
+    ],
+    "width": 4096,
+    "height": 2048,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "near_seam_wrapped_separation_px": 32.772727272727025
+  },
+  "rooms": [
+    {
+      "path": "rooms/owl.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 7266,
+      "bottom_16_rows_unique_rgb": 272,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.44970703125,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "owl"
+    },
+    {
+      "path": "rooms/cat.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 7322,
+      "bottom_16_rows_unique_rgb": 254,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.4599609375,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "cat"
+    },
+    {
+      "path": "rooms/beetle.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6031,
+      "bottom_16_rows_unique_rgb": 259,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.87451171875,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "beetle"
+    },
+    {
+      "path": "rooms/eagle.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 5310,
+      "bottom_16_rows_unique_rgb": 251,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.8653971354166667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "eagle"
+    },
+    {
+      "path": "rooms/ganesha.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 7343,
+      "bottom_16_rows_unique_rgb": 273,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.5861002604166667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "ganesha"
+    },
+    {
+      "path": "rooms/lion.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6562,
+      "bottom_16_rows_unique_rgb": 287,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.6634114583333333,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "lion"
+    },
+    {
+      "path": "rooms/bear.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6618,
+      "bottom_16_rows_unique_rgb": 254,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.6676432291666667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "bear"
+    },
+    {
+      "path": "rooms/frog.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 4726,
+      "bottom_16_rows_unique_rgb": 195,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.8570963541666667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "frog"
+    },
+    {
+      "path": "rooms/panda.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 5039,
+      "bottom_16_rows_unique_rgb": 201,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.8528645833333333,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "panda"
+    },
+    {
+      "path": "rooms/otter.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6089,
+      "bottom_16_rows_unique_rgb": 243,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.7360026041666667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "otter"
+    },
+    {
+      "path": "rooms/tiger.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6376,
+      "bottom_16_rows_unique_rgb": 281,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.7701822916666667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "tiger"
+    },
+    {
+      "path": "rooms/bat.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 7248,
+      "bottom_16_rows_unique_rgb": 264,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.43701171875,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "bat"
+    },
+    {
+      "path": "rooms/wolf.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 8153,
+      "bottom_16_rows_unique_rgb": 302,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.49853515625,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "wolf"
+    },
+    {
+      "path": "rooms/fox.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 6175,
+      "bottom_16_rows_unique_rgb": 321,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.7457682291666667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "fox"
+    },
+    {
+      "path": "rooms/leopard.png",
+      "width": 4096,
+      "height": 2048,
+      "transparent_pixels": 0,
+      "top_16_rows_nonblack_pixels": 65536,
+      "bottom_16_rows_nonblack_pixels": 65536,
+      "top_16_rows_unique_rgb": 5300,
+      "bottom_16_rows_unique_rgb": 208,
+      "black_rows_over_99_9_percent": [],
+      "black_columns_over_99_9_percent": [],
+      "longest_exact_black_run_horizontal_px": 0,
+      "longest_exact_black_run_vertical_px": 0,
+      "seam_column_abs_rgb_delta_mean": 1.3888346354166667,
+      "seam_column_abs_rgb_delta_p95": 5.0,
+      "animal": "leopard"
+    }
+  ],
+  "errors": [],
+  "cube_faces": {
+    "directory": ".",
+    "face_size": 2048,
+    "face_fov_degrees": 90.1120147705078,
+    "faces": [
+      {
+        "face": "north",
+        "path": "grid-north.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "center_minus_z",
+            "expected_xy": [
+              1023.5000000000002,
+              1023.5
+            ],
+            "observed_xy": [
+              1023.5,
+              1023.5
+            ],
+            "matching_pixel_count": 254,
+            "error_px": 2.2737367544323206e-13
+          }
+        ]
+      },
+      {
+        "face": "east",
+        "path": "grid-east.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "east_plus_x",
+            "expected_xy": [
+              1023.5,
+              1023.5
+            ],
+            "observed_xy": [
+              1023.5,
+              1023.5
+            ],
+            "matching_pixel_count": 254,
+            "error_px": 0.0
+          }
+        ]
+      },
+      {
+        "face": "south",
+        "path": "grid-south.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "seam_u_004",
+            "expected_xy": [
+              1049.1910712393708,
+              1023.5
+            ],
+            "observed_xy": [
+              1049.3412698412699,
+              1023.4404761904761
+            ],
+            "matching_pixel_count": 252,
+            "error_px": 0.16156331239694802
+          },
+          {
+            "id": "seam_u_996",
+            "expected_xy": [
+              997.8089287606296,
+              1023.5
+            ],
+            "observed_xy": [
+              997.6587301587301,
+              1023.5595238095239
+            ],
+            "matching_pixel_count": 252,
+            "error_px": 0.1615633123972651
+          }
+        ]
+      },
+      {
+        "face": "west",
+        "path": "grid-west.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "west_minus_x",
+            "expected_xy": [
+              1023.5000000000002,
+              1023.5
+            ],
+            "observed_xy": [
+              1023.5,
+              1023.5
+            ],
+            "matching_pixel_count": 254,
+            "error_px": 2.2737367544323206e-13
+          }
+        ]
+      },
+      {
+        "face": "top",
+        "path": "grid-top.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "north_near_pole",
+            "expected_xy": [
+              1023.5,
+              1042.7665281775082
+            ],
+            "observed_xy": [
+              1023.4915254237288,
+              1042.8601694915253
+            ],
+            "matching_pixel_count": 236,
+            "error_px": 0.09402400828416485
+          }
+        ]
+      },
+      {
+        "face": "bottom",
+        "path": "grid-bottom.png",
+        "width": 2048,
+        "height": 2048,
+        "markers": [
+          {
+            "id": "south_near_pole",
+            "expected_xy": [
+              1023.5,
+              1004.2334718224919
+            ],
+            "observed_xy": [
+              1023.5084745762712,
+              1004.1398305084746
+            ],
+            "matching_pixel_count": 236,
+            "error_px": 0.09402400828439131
+          }
+        ]
+      }
+    ]
+  }
+}

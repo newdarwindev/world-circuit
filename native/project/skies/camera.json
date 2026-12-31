@@ -1,0 +1,680 @@
+{
+  "adapter": "Apple M1 Pro (Apple7)",
+  "axis_order": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "top",
+    "bottom"
+  ],
+  "captures": [
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "289dc3dce0a94e761c89a1e6c593e36e699b68ce941227d5293d3f0cd60266b1"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "474d98bded898022f78bbd7ad986b84e2555d98abfcfc64d99dbb70254d9ae7e"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "e45ff449dfd45b0f006ef8af480e5289d3c2a651c6050373540ed82c9984d30c"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "a98e2ae00c573e3deb672c4b6cc597d0457000d0938aa904d79b7a73f69e8d8a"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "4ba963a36b8f3e832df20ff7f0ee86686a4edac7ba8590fa896702f3c0221407"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "eaa95e2095b4ede8bee3055f43845ed9b381fc4b06938e43074147be14365489"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "owl",
+      "jpg": "b43ee26c865a473ed03ccef59f5cabeae948e4a3cf8486d7dcdb46a9d1f6fa55",
+      "magenta_alert_pixels": 0,
+      "png": "563d8d2c0ae7d899dd8f8becb9f8275add43d42010f36f899d1f9c1836f52532",
+      "shell": "9f45a842c74bd70975fcc563e051f8d2338154a3c8e75cc262eccf3c4e1d4500",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 15,
+          "triangles": 86346
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "3aacfd4ab20417cabb8a70d5db00df84c470fe5821398cbf542ccd7ae8b98ec0"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "7d8f7461bcdd2c714cf246d1824594f22a39fd81909dda588e6358d69eb3bb67"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "f9f0286830e6b41e286816f3e62e874694fa9c47d1a0cf6c6623e0773476b856"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "975108cdf46e220d15e0286e495fe1219104087e8afb7df42f1a980bc6190767"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "6bcb388e81d03e484d168f347cf2cc9e8ec01cf3482c40a42587ed0047ceb917"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "86761bfbff4b4f4d6d8c527c28c1090febc25c19d7ea77603aa67db28d531479"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "cat",
+      "jpg": "659f3b13a2a863be64ed13bb814f733ab417ecd4f7cd8103eb5b53576467a20b",
+      "magenta_alert_pixels": 0,
+      "png": "8df69473d00c9c5b19a350e4bcdce47a767883b25fb82d1268120ecc92961157",
+      "shell": "d4df5f824bfc1cc376226db7fcdfe19fc8231fa9d11aafe248578b01bea22c2f",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 69916
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "695538940ac8022d74c38b061d6e2d0a85fcd45cac2e1e395c8352a35e36c375"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "15d7aab49077eb570ce71b13fa4363807940f00d9dabbb4573e07504f76a50b6"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "ebffa9fbaf74aad43138b5841af8a953f5ab9da2e5f9a007508a099d13572891"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "7d6948d69345a29588ab25eec19cdf1bbc71fec682bf007fa4066c32904bdbac"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "dcf2dc5ff36c3f34927b712aacc3f63bcfe2560a78a980d8f7daedb043abb0c1"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "9e19c0c726d05db19a75c681cef2181e072624c5ef6537c0ca874432b11a8f56"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "beetle",
+      "jpg": "1d68f90dbff1437577d055852a78c5a0d047d06b7e0ff937513f4dba9607e5da",
+      "magenta_alert_pixels": 0,
+      "png": "57f4a9c0193230df7f08e3b35de0ce06f3a233e0bb525310a28aa719ce2181bf",
+      "shell": "fa505b5aeaa532769161430e0d6c238543aae12e41451212d1d2dfddedc39039",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 78032
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "7ccb6786b73a5e693890dad64626e1000deb96926f1be257054eeff844279f24"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "5b25e46f3f321233291a7e16f9b6cdc64e6feb8d4b7a252bcc0125db57c1e723"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "6a9551d1907343a7ecacd158f5027c1d134db664d60c02708544bdde3e99b36e"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "f30f24ee8847ca8331ea7c5f5a97fc2125f3eb03456d8c6f45c2fd546182a97d"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "7b28bb69c1bf678d279263e330269a7a88cf133e1e8c0d8711ef53cc23dbf376"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "a0b794b8c4a6b47fa46a053764333cc74c412ac775325053798fafa0ae977d82"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "eagle",
+      "jpg": "561f5f6d90d106027f2f04b03e54289700266249a4e552c05071b985257fd10d",
+      "magenta_alert_pixels": 0,
+      "png": "57134286595dfa3cc6fa44eebac8b9a9c4a0978a35d31709e9bfafbc8031796b",
+      "shell": "7bac6a5a7427c0cf3ce173fb0e9256212139279aec88f74340171b7b46461fa3",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 15,
+          "triangles": 64458
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "c6c9eba1ad4589674a5de8a1b71236f50a8bb5dded008669e67e2be392ef43f6"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "33a8fcb8ba8dec353b7ebcc5dfd5aec0d215708c90abbb08a819cc003beb453a"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "579de39f6db0ef45574f2b25ce5feff61ad6a4735d06d6904c4eb11451df36da"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "b3e75804af75ed3bbd4a949e9c16bdd9429659e8d11abed7645f1c670088dd12"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "00bfe4c341d0b4228a3cfbd93f46748516679f6e6f8bf91acd900b49232fcc7e"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "f64a56055b2d9bf7da9562642eabd95cb9641336e29ea918a29cf41df1bd1c21"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "ganesha",
+      "jpg": "34daf9a34cf9d91d7030506b1bea8c68a4bcfe9994d48a603583cfdd32f49f23",
+      "magenta_alert_pixels": 0,
+      "png": "0856deba1f09cbfc231aff5b37dbb007d80b68bff6853f34090d9ee42e7cf9de",
+      "shell": "4eff40d2ef64c3b8bd86d9b78a87679d2fd517407a1a328cc4745c2c7247a61f",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 8,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 84448
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "490fdfc2fd25c787fc5a88d74ccca0134f101ead1da9a43b6ffb32762fb5522c"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "fced2f99a073f65b44a4f12953da2f6c94541feee8136ae872b83518ba920b63"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "ced03d5559ac5ae9f332aa7d2e33c2796761049b9c3e5f5765e8135474e78c3c"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "a4e73d088ffd268577cc98b94b9b0ae0a18c479524162588604b895c999b6c0e"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "39da93d652586493c882d7b827cbafb0a80128cbdfe402061b91bdf95635e011"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "30b37baa7a27817172461893bc36108dbf6e3cd05ecc6761989091524cc99d0c"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "lion",
+      "jpg": "24e26890ad840fe3fea14656bae7f7291e503e5d6cc5b50196cde632e88be2b4",
+      "magenta_alert_pixels": 0,
+      "png": "f95bd07909e3fa3f9a31ff0ce42e4cc6f8ec379b0d7f5cf77dc4f31d5defde5e",
+      "shell": "6475c51f5d5fd7e5173b271625b4df9a38a1ed28010d1e4284add12583b61bf1",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 15,
+          "triangles": 64346
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "d1241aa0aad87ace5436347035bf0c1ebd3f57f9b44b9fbc9b220b2e44c1b09f"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "1461da68a608d546aa053d74762f524469c8f309a71be29ad823ad4069aa7ab1"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "e57ccb34da44672d96315e174597aed6780a6cf7c32da630330ac4b08fc814d0"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "24646e6a1817f185d4e1d9afb157ec3086d778150010d25aa127a1be927d3b1e"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "e45a5dd676ef36d0659cadeaa6555b6c1454b8b196a3e2b98648944079156445"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "d1702e7ad0d4f7344a3bf691918acab13dd7b1f2d3c89f3a02caf04b5f5cc8f9"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "bear",
+      "jpg": "11173b375a59fb019e9dcf3175bd2dfe48deb58cd6a1332eb88e15ca20dbcb02",
+      "magenta_alert_pixels": 0,
+      "png": "d755aea052363739c5384d380cf25640ee4cfe803f1ce62addb3078906bfda8b",
+      "shell": "7852f6f312d5e6df32ec655e6bf08df00aa7d42f96bb87b3ca5deac9e5971513",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 12,
+          "triangles": 79524
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "65c948af48913906b6f5247ca7d96c63c8f5c99612e403dcea09609585489bb1"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "d042b0f23b91792b17c30a23a8b68d1e15e1b98f3aa598b90e6dd5fa4f53924b"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "9ba431971d1e4fdc1878c0c1eb3e3584b1da7e098b56c2cbac7d5e7eb51b4eaf"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "a3d1878514c1b3abc57461bffce300776a575c2132747fef17547dfcc120e071"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "093beeb39e7d523a0ed5d96d707902230356d1991f64e2c30ec5953f87302d61"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "f56f5418946666ddc1ab498711e4df36a92fdb1514d3c43de78ba2bdf3dcfca4"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "frog",
+      "jpg": "7913d2615a2cfb248f0f7eb3159846254552decb65db810f0ee16810320cdb33",
+      "magenta_alert_pixels": 0,
+      "png": "c44dda1c31ecec76562ca7e78861f1ebf9a8511d46eea970f0e7cc39a9127998",
+      "shell": "6354c47eaecb8b18335b10b1fae8499ed6a952296e01d4bb13c6044897004b1f",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 15,
+          "triangles": 75440
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "8c92836489ffb596686dda1540583f79805ad85adca3f7e3d4061e48319f6d1e"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "7840623bfd728fa835438fbe23c22a2c012ada36a1f4347ca62e68fae0767189"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "2af974151a777c627a7bdaaa08f8e6a00a6150153ad49af7979232bcb5c54141"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "46a3c004b078d541c0bf266df998b9f2b9d63881a203ce35344bbf926ee7e6cb"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "22661aef0be214efb1f811d960b77f1b9dc35a5e85c260fa086e51e93b52b1cb"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "6a0635a4ce5dfc73273340f68302c3cfc77617fe611e31d240a28f10df807600"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "panda",
+      "jpg": "1004e354388da3409118fbd2d3f9cb6ed6ab0a08df0b59b34f5e3d80b41b7c74",
+      "magenta_alert_pixels": 0,
+      "png": "f6c997e871b246b472cc3d61fffc20cab4956f651f2b9cc1c5d0e1679c3f45a6",
+      "shell": "8cd59d3bce38e779053eff0b02a07d344547abe8742fef689637f84663d66f73",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 78680
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "b4921eac4b26627805ac95806cd84bdcebafa1534689d33f045f5df60c536d4c"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "3443ad759dcb5de39f8ca413d8c7a97ba83d63e693d78e9b138d393e9911d124"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "ec758096d9394d7f43d2016fef61c22bf36aa971eb17141f58c2a1beb66b3295"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "bb25c4fe9b56ee6273598deba479e38e22d157741e3474df1f5b68c580c8cd07"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "f2a7e16bae5390e5723a92039c5fc7fd2775501460eae162e1c810b2b370cf15"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "2f947111c0d01d09bbafb7b1339fdecd2b60080a23bde14206da62ed6ac62818"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "otter",
+      "jpg": "0eedb1028664c9335c658e9856e76c4e8615b13ad509722a8f0b59bb80294b9e",
+      "magenta_alert_pixels": 0,
+      "png": "f3f29f97d35df77751850d13c343c4aa809fad27d1344cbb7ca54ad50b048e55",
+      "shell": "62295e71c5305cdb3d04120be7008a8d85c3198383d5f9c5d97b04a297d8f17c",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 64852
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "51e7d77ece519d9f8ce31b4a7fe917ba1a52119d1b74cdac8b0b6c029c1a43a3"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "e0cd31ed9a79c960b78fafa18ee074437f426fdbec2cacba4f84158c3dd763a6"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "7665415e09373b2c974f0e6b83e9f868d1778b8347dd342ab82aa664ab80b137"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "6f2c57afaa2b71b4a11a62a800b2a4cfb6a9b449d265378db73a30c5a7ec5a77"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "4de6ca2667714ae6000236feb7156291f2796650851c11b96c1e2b0b9a49aa1d"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "132c1d1e1dc0f9c98c82aa730d2727066852e4f9f09a731a20768f1384dffcc2"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "tiger",
+      "jpg": "0e9e022ebf4b010be81bfd2eae9c356d60ac636d6c65ebd93c81a61c66b105ec",
+      "magenta_alert_pixels": 0,
+      "png": "95248757b60e218acfd0b77945014c4bb2e51724c3f2f6df89d8bbb9bd3925fc",
+      "shell": "9fb61e09991e0ec8e5b2429abd2c8aca66ec6ef25c7cc103f09989c1592a21c2",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 13,
+          "triangles": 80936
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "556cf25204ae0752d022be7d6751e8d4bc6197c9043e30660ac5692123e16861"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "ccdcaa20463ffb218c74aacb1c4f08e1491cd77fac9e9c2f8c359167dd59fad8"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "2e17a8d305f9e2da0e89a4e7b41067670439053893e739b21444e225f72f0073"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "fb4ed93e3250d9dd3f3d18a183c9a7fee6ee001403e3c6b653f0aec62d1dac4e"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "a8bf3df9e06aa2d46a5f3fa7890af4f5ed68b8428cbd17371526675da1cf6247"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "f1a07c844c6e35ace5f72f2e8b1c059f3cc85e493634f123606881f395f66112"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "bat",
+      "jpg": "fc43f68d2e83acfaa85ea1641513adf3e7a51b3a8072c12b6322a2d03e94ff8f",
+      "magenta_alert_pixels": 0,
+      "png": "0b7ab46b2b95959871bdd073bdf67315aff8200feeef8a98ba9879408b410a2d",
+      "shell": "72faee228254986e834cfba5f21451b74bd1bb2a336d77a95e96257e7ebe7e2c",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 13,
+          "triangles": 82962
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "04d468a9df59dc0fc456353a37f21456887514fbac07d488e74849f2dacfe31c"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "b4b08ef3288a7087a782a013c55cc31b02c23706e8de23d0473c4957b65551ef"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "46adc6d8255fd2bd5f1c87901cf4afc233e44655be607c555e5b4e1306184ccc"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "d099f39dc9715e3df4a271054ce6b3f372e786c1f76fa30059bb485aab7012f8"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "9fa66d36541f79a6504c2fa978d14908ab29529f5a5346b24ef6a8d823bd0677"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "b8244db12217ceec99de674f924b7124bd2af4cdb2370b42963950390969f0ad"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "wolf",
+      "jpg": "9ff25c48133e1cff171f0e5dba220700af7b7567d2833cdc006bff53b26113f9",
+      "magenta_alert_pixels": 0,
+      "png": "4811b759c08013cb0d4858217abe81a2941747e9e1106ea0cd83b783950d7b85",
+      "shell": "bb734923111faf32efa1bbec1102e5a96f51c6fb8453edf1be4f45019981251e",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 15,
+          "triangles": 64974
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "c14f2ebeeff13245e32d5b921f063958add07451bbd69367b5697d40504a0d24"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "ea78a955ffd6cb2f6051438b239074588eddcd8225198b67336b93d3f3df6ac4"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "7168351819922d9c1ddfc437f4d9dcd87688b7f27060c46e4a737ac4e5bc4b8f"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "b96fa2278155b60c3b84b1835e24ef310f877ee5b97056425275b132fdccb489"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "e8bbc0a557e410af89d8548290c1eff0bf359ccc519ec3daa4b181e59a6a6e9c"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "1808da95751e12a7ffae34aed7e98941663e473a2a6714339b6085cdd6e76564"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "fox",
+      "jpg": "8a5206d974a1147ebacc3c8fb2b8619f0c2496bd583e65e39ab099a716ab68d9",
+      "magenta_alert_pixels": 0,
+      "png": "9c31f249da575b2022e0269ef78930a00303b40588d859359f4b2559353bd8db",
+      "shell": "8181ffb80ec3ec7b3a569b101554475bbd5b8f9815df0091ee67bf7de45c63d5",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 78680
+        }
+      }
+    },
+    {
+      "cube": [
+        {
+          "face": "north",
+          "rgb8_sha256": "dabd6e3fffdbeea414ee253f62007161397ae35a74f171f36aea3e969a94ae40"
+        },
+        {
+          "face": "east",
+          "rgb8_sha256": "61c895c35d546d83117f0dbc24bd5062187f041b28aaad890b3e6d34f86befbc"
+        },
+        {
+          "face": "south",
+          "rgb8_sha256": "43c749bcbdf02df155af95d5536d43492a5f2a3423696172c3c38bed9bde3c9a"
+        },
+        {
+          "face": "west",
+          "rgb8_sha256": "32ad1c9d4bea5d45bdadc89e898c89816f8641bc766bbf447e23a054d39c034c"
+        },
+        {
+          "face": "top",
+          "rgb8_sha256": "6a0d90d08b804ca2eec9a93a12500f089e473237d97f57226cae8bf70fa86541"
+        },
+        {
+          "face": "bottom",
+          "rgb8_sha256": "41a9df8052bc068f2e15bd8f15dc5c6652b8c65f803bfd226c7c02f9d9ddaa96"
+        }
+      ],
+      "exposure": 1.04499995708466,
+      "id": "leopard",
+      "jpg": "ac4eaf976c5b64e4352a6b200e0d961041612661bb15c7304935fa41b52fb330",
+      "magenta_alert_pixels": 0,
+      "png": "25c0d636b663c9c90c39dd41c8f84f0bc43a6e24b394cc7c93f910fadad95458",
+      "shell": "dc90253c5fb436a277d335e0f86c0bfaa6a1678fb6ccd3583a787c31d4e24da3",
+      "solid_black_pixels": 0,
+      "stats": {
+        "architecture": {
+          "materials_upgraded": 6,
+          "meshes": 1,
+          "surfaces": 14,
+          "triangles": 69916
+        }
+      }
+    }
+  ],
+  "cube_face_px": 2048,
+  "east": "+X",
+  "engine": "4.5.1-stable (official)",
+  "eye": [
+    0.0,
+    1.38999998569489,
+    2.71600008010864
+  ],
+  "forward": "-Z",
+  "fov_degrees": 90.1120147705078,
+  "guard_px": 2.0,
+  "issues": [],
+  "process_scope": "one per room",
+  "projection": "equirectangular",
+  "schema": "wc-clean-sky/1",
+  "shader": "a46e200e7dc75f9d3101bc396e29b4512794cc6b1fce2a2f1d18fa5f8f34c0f9",
+  "size": [
+    4096,
+    2048
+  ],
+  "up": "+Y",
+  "yaw": 0
+}

@@ -1,0 +1,200 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "open_live_portrait",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"achieved": "(0.746236, 0.074624)",
+				"target": "(0.8, 0.08)"
+			},
+			"name": "responsive_gaze",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 15930,
+				"mean_abs": 0.114721202047635,
+				"samples": 28950
+			},
+			"name": "rendered_greeting",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "pause_still",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "restore_room",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "source_palette",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "wave_through_glass",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "live_camera_mix",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 4.0,
+				"lastCommand": "open:camera-tag",
+				"mode": "camera-tag",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 39,
+				"round": {
+					"assisted": null,
+					"mode": "camera-tag",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "camera-tag",
+					"mood": "curious",
+					"point": [
+						0.3479,
+						0.5399
+					],
+					"pose": "think",
+					"readout": "Gates 0 · Tags 0",
+					"seed": 1603164551.0,
+					"tick": 41.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 1
+			},
+			"name": "portrait_beside_live_game",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "live_switch_preserves_portrait",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "close_restores_portrait",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "replace_cast",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "respect_missing_reference",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "no_fabricated_identity",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "owl",
+			"path": "welcome.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "wave.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "sources.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "portrait-room.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "mix-room.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "mix-panel.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "portrait-live.png",
+			"primary": "game",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "cat",
+			"path": "new-cast.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "room"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-portrait-ui/1"
+}

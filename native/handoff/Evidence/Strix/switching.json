@@ -1,0 +1,547 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "browser_camera_recording",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 70,
+				"mean_abs": 0.00145118927804809,
+				"samples": 16416
+			},
+			"name": "game_pixels_active",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 4433,
+				"mean_abs": 0.0628856175871509,
+				"samples": 16416
+			},
+			"name": "camera_pixels_active",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"tab": 1
+			},
+			"name": "physical_notebook_review_tab",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "camera_from_notebook",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "desk_lens_portrait",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "guest_wave",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "lens_panorama",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "camera_restored",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "projected_recording",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "preview_restored",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "keyboard_cycles_primary",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"frame": 20
+			},
+			"name": "tracked_notebook_tab",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "tracked_preview_selected",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 2.0,
+				"lastCommand": "open:camera-tag",
+				"mode": "camera-tag",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 40,
+				"round": {
+					"assisted": null,
+					"mode": "camera-tag",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "camera-tag",
+					"mood": "curious",
+					"point": [
+						0.3479,
+						0.5399
+					],
+					"pose": "think",
+					"readout": "Gates 0 · Tags 0",
+					"seed": 2580375214.0,
+					"tick": 40.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 1
+			},
+			"name": "live_after_recorded",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"points": [
+					[
+						0.3479,
+						0.5399
+					],
+					[
+						0.3479,
+						0.5294
+					],
+					[
+						0.3479,
+						0.5085
+					],
+					[
+						0.3479,
+						0.4981
+					],
+					[
+						0.3479,
+						0.4928
+					],
+					[
+						0.3479,
+						0.4772
+					],
+					[
+						0.3479,
+						0.4458
+					],
+					[
+						0.3479,
+						0.4302
+					],
+					[
+						0.3479,
+						0.4145
+					],
+					[
+						0.3479,
+						0.3988
+					],
+					[
+						0.3479,
+						0.3832
+					],
+					[
+						0.3479,
+						0.3675
+					],
+					[
+						0.3479,
+						0.357
+					],
+					[
+						0.3479,
+						0.3518
+					],
+					[
+						0.3479,
+						0.3361
+					],
+					[
+						0.3479,
+						0.3257
+					],
+					[
+						0.3479,
+						0.3152
+					],
+					[
+						0.3479,
+						0.3048
+					],
+					[
+						0.3479,
+						0.2839
+					],
+					[
+						0.3479,
+						0.2735
+					],
+					[
+						0.3479,
+						0.263
+					],
+					[
+						0.3479,
+						0.2526
+					],
+					[
+						0.3479,
+						0.2421
+					],
+					[
+						0.3479,
+						0.2317
+					],
+					[
+						0.3479,
+						0.2212
+					],
+					[
+						0.3479,
+						0.2108
+					]
+				],
+				"start": [
+					0.3479,
+					0.5399
+				],
+				"state": {
+					"focusId": "player",
+					"frame": 351.0,
+					"lastCommand": "key",
+					"mode": "camera-tag",
+					"offline": true,
+					"paused": false,
+					"pid_running": true,
+					"progress": "Circuit · 0 results",
+					"ready": true,
+					"received": 354,
+					"round": {
+						"assisted": null,
+						"mode": "camera-tag",
+						"outcome": null,
+						"phaseSource": "game-ui",
+						"score": null,
+						"status": "playing"
+					},
+					"scene_frame": {
+						"caption": "progress",
+						"mode": "camera-tag",
+						"mood": "focused",
+						"point": [
+							0.3479,
+							0.2108
+						],
+						"pose": "reach",
+						"readout": "Gates 0 · Tags 0",
+						"seed": 2580375214.0,
+						"tick": 410.0,
+						"version": 1.0,
+						"visit": 1.0
+					},
+					"writes": 8
+				}
+			},
+			"name": "play_through_nested_viewport",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "resume",
+				"frame": 420.0,
+				"lastCommand": "pause",
+				"mode": "camera-tag",
+				"offline": true,
+				"paused": true,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 357,
+				"round": {
+					"assisted": null,
+					"mode": "camera-tag",
+					"outcome": null,
+					"phaseSource": "game-ui",
+					"score": null,
+					"status": "paused"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "camera-tag",
+					"mood": "curious",
+					"point": [
+						0.3479,
+						0.1742
+					],
+					"pose": "think",
+					"readout": "Gates 0 · Tags 0",
+					"seed": 2580375214.0,
+					"tick": 423.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 10
+			},
+			"name": "switch_releases_and_pauses",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "same_game_during_portrait",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "no_tape_over_game",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "same_game_during_scout",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "game_isolated_from_desk",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 434.0,
+				"lastCommand": "pause",
+				"mode": "camera-tag",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 372,
+				"round": {
+					"assisted": null,
+					"mode": "camera-tag",
+					"outcome": null,
+					"phaseSource": "game-ui",
+					"score": null,
+					"status": "playing"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "camera-tag",
+					"mood": "curious",
+					"point": [
+						0.3479,
+						0.1742
+					],
+					"pose": "think",
+					"readout": "Gates 0 · Tags 0",
+					"seed": 2580375214.0,
+					"tick": 431.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 11
+			},
+			"name": "return_resumes",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "manual_pause_preserved",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "no_orphaned_source",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"frame": 28,
+				"orientation": "(810, 1410)"
+			},
+			"name": "portrait_phone_review_tab",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "movie_phone_lens",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "map_return_restores",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "map_retains_mix_lens",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "lens_teardown",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"normalized_maximum": 0.000000373719217350299,
+				"samples": 7
+			},
+			"name": "nested_pointer_error",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "owl",
+			"path": "room.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "wide-camera.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "desk-portrait.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "tracked.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "cinema"
+		},
+		{
+			"artist": "owl",
+			"path": "live-setup.png",
+			"primary": "game",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "live-input.png",
+			"primary": "game",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "camera-main.png",
+			"primary": "camera",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "camera-call.png",
+			"primary": "camera",
+			"source": "live",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "cast.png",
+			"primary": "game",
+			"source": "live",
+			"view": "cinema"
+		},
+		{
+			"artist": "fox",
+			"path": "portrait.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "cinema"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-studio-mix/1",
+	"transport": {
+		"highwater": 1148112,
+		"received_bytes": 52526817,
+		"unsent": 0,
+		"write_error": false,
+		"writes": 13
+	}
+}

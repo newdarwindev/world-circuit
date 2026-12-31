@@ -1,0 +1,29 @@
+stage,check,outcome,observation,record
+E preserved,Game-only simulator,PASS,"192 matched stop tapes over 24 held-out routes. Scripted 54/64, learned 26/64, random 8/64. No eight-win route.",Source.zip / Release/NOTES.md
+E preserved,Offline browser circuit,PASS,8 wins and 8 replay matches. Single automation driver operated both seats.,Source.zip / Release/Evidence
+F,Studio integration,PASS,"12 headless, 13 rendered, 10 interactive groups passed on Lion.",Evidence/Native-runs.csv
+F,Alternate renderer,PASS,Strix Vulkan passed 229 checks and 12 portrait renders in nine selected groups.,Evidence/Strix
+F,Strix game pipe,PASS,1200 × 720 frames. 15 counted in 973 ms including launch. No throughput claim.,Evidence/Strix/pipe.txt
+F,Portal Arcade persistence,PASS,"1–0 qualifying win, one badge. A fresh child restored the badge once.",Evidence/Lion/Rounds/passport/passport.json
+F,Windowball,PASS,"Natural 0–5 loss, coordinate tracking and texture release observed.",Evidence/Lion/Rounds/tracking/tracking.json
+F,Bridge recovery,PASS,Seven journal cases and ten live browser checks.,Evidence/Bridge
+F,Game image transport,MEASURED,"6 s Camera Tag trials during rendering. 22 fps snapshot, 57 fps screencast.",Evidence/Bridge/perf.json
+F,Rig and material validation,PASS,"Motion and skin reports, three mesh detail levels. Numerical checks only.",Evidence/Art
+F,Hand positions before correction,FAIL,Four anchors exceeded 3 mm. Replaced by the bounded regression below.,Evidence/Art/grip-before.json
+F,Hand positions after correction,PASS,768 samples over four actors. All within tolerance.,Evidence/Lion/Headless/grip/grip.json
+F,Matte and overlay checks,PASS,"144 synthetic cases, 24 crop checks, six GPU patches and two revocations on Lion.",Evidence/Lion/Rendered/overlays/overlay-qa.json
+F,Blender MCP,PASS,"Two clients, 13 tools, 59 compared calls, Blender proof at Owl frame 48.",Evidence/Blender
+F,Workshop,PASS,"17 files rebuilt, reopened and rendered. Imported triangle counts equal each frozen GLB.",Evidence/Blender/workshop.json
+F,Programmed screening,PASS,"27 takes with 192 distinct poses and 192 different sampled images each. 2,832 in-frame panel samples, zero missing. The other 48 frames were close-ups outside the panel.",Evidence/Screening/Signal.csv
+F,Offline guide,PASS,42 gallery combinations per size at 1366 × 920 and 390 × 844. All links resolved in the complete kit.,Evidence/Screening/guide.json
+F,Screening interface,PASS,27 views per size at 1440 and 390 pixels wide. Session A and B loaded 15 codes each. Synthetic check only.,Evidence/Screening/sessions.json
+F,Projected feed before correction,FAIL,Lion lost the camera source and the Tiger screen after a forced blackout.,Evidence/Recovery/Prior-failure.json
+F,Projected feed after correction,PASS,46 checks passed three times on Lion and in both integrated runs. A forced binding failure and a blocked source both recovered. Permanent failure stopped after two attempts.,Evidence/Recovery
+F,Interactive studio controls,PASS,"30 checks at each of two viewport sizes on each renderer. Desk, recorded phone, live pause and primary selection.",Evidence/Lion/Rounds/switching/mix.json
+F,Animation cues,PASS,"Synthetic loop, tracking, pause, loss and win responses on all 12 portraits.",Evidence/Art/gestures.json
+F,Inset geometry,PASS,30 full and reduced configurations. Up to 942 triangles and 6 mesh instances.,Evidence/Art/windows.json
+F,Room maps,PASS,"15 masters at 4096 × 2048, calibration and six cube faces. Fixed origin.",Evidence/Art/panorama.json
+F,Timing integrity,PASS,Both hosts completed the 5 × 120 s protocol with 10 s warmup per case.,Evidence/Timing/Default
+F,60 FPS,FAIL,Both hosts exceeded 16.667 ms in each workload.,Evidence/Timing/frames.csv
+F,Identity and silhouette,UNKNOWN,"No blind likeness sign-off, 3% claim or production art approval.",PLAYTEST.html
+F,"Physical devices, two humans, controllers and scale",UNKNOWN,Desktop layout tests and synthetic inputs cannot establish these outcomes.,NOTES.md

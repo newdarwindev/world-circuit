@@ -1,0 +1,402 @@
+{
+	"actual_drawable": [
+		1920,
+		1080
+	],
+	"actual_window": [
+		1920,
+		1080
+	],
+	"adapter": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+	"cap": 60,
+	"cases": [
+		{
+			"camera_id": "A",
+			"csv": "browser-room.csv",
+			"feed_id": 0,
+			"gpu_timestamp_matches": 0,
+			"gpu_timestamp_trace": [
+				{
+					"after_count": 2,
+					"before_count": 2,
+					"expected_name": "browser-room-0",
+					"observed_names": [],
+					"sequence": 0
+				},
+				{
+					"after_count": 3,
+					"before_count": 2,
+					"expected_name": "browser-room-1",
+					"observed_names": [
+						"vp_end_3496103378944"
+					],
+					"sequence": 1
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "browser-room-2",
+					"observed_names": [],
+					"sequence": 2
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "browser-room-3",
+					"observed_names": [],
+					"sequence": 3
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "browser-room-4",
+					"observed_names": [],
+					"sequence": 4
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "browser-room-5",
+					"observed_names": [],
+					"sequence": 5
+				}
+			],
+			"label": "Owl room with animated studio browser",
+			"name": "browser-room",
+			"portrait_source_evidence": null,
+			"requested_seconds": 120.0,
+			"sample_count": 7137,
+			"view_mode": "room",
+			"warmup_seconds": 10.0
+		},
+		{
+			"camera_id": "A",
+			"csv": "camera-two.csv",
+			"feed_id": 1,
+			"gpu_timestamp_matches": 0,
+			"gpu_timestamp_trace": [
+				{
+					"after_count": 2,
+					"before_count": 3,
+					"expected_name": "camera-two-0",
+					"observed_names": [],
+					"sequence": 0
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "camera-two-1",
+					"observed_names": [],
+					"sequence": 1
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "camera-two-2",
+					"observed_names": [],
+					"sequence": 2
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "camera-two-3",
+					"observed_names": [],
+					"sequence": 3
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "camera-two-4",
+					"observed_names": [],
+					"sequence": 4
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "camera-two-5",
+					"observed_names": [],
+					"sequence": 5
+				}
+			],
+			"label": "Owl room with secondary live camera feed",
+			"name": "camera-two",
+			"portrait_source_evidence": null,
+			"requested_seconds": 120.0,
+			"sample_count": 7138,
+			"view_mode": "room",
+			"warmup_seconds": 10.0
+		},
+		{
+			"camera_id": "A",
+			"csv": "movie.csv",
+			"feed_id": 5,
+			"gpu_timestamp_matches": 0,
+			"gpu_timestamp_trace": [
+				{
+					"after_count": 2,
+					"before_count": 3,
+					"expected_name": "movie-0",
+					"observed_names": [],
+					"sequence": 0
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "movie-1",
+					"observed_names": [],
+					"sequence": 1
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "movie-2",
+					"observed_names": [],
+					"sequence": 2
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "movie-3",
+					"observed_names": [],
+					"sequence": 3
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "movie-4",
+					"observed_names": [],
+					"sequence": 4
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "movie-5",
+					"observed_names": [],
+					"sequence": 5
+				}
+			],
+			"label": "Owl room with looping R1 recording",
+			"name": "movie",
+			"portrait_source_evidence": null,
+			"requested_seconds": 120.0,
+			"sample_count": 7141,
+			"view_mode": "room",
+			"warmup_seconds": 10.0
+		},
+		{
+			"camera_id": "A",
+			"csv": "studio-mix.csv",
+			"feed_id": 4,
+			"gpu_timestamp_matches": 0,
+			"gpu_timestamp_trace": [
+				{
+					"after_count": 2,
+					"before_count": 3,
+					"expected_name": "studio-mix-0",
+					"observed_names": [],
+					"sequence": 0
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "studio-mix-1",
+					"observed_names": [],
+					"sequence": 1
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "studio-mix-2",
+					"observed_names": [],
+					"sequence": 2
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "studio-mix-3",
+					"observed_names": [],
+					"sequence": 3
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "studio-mix-4",
+					"observed_names": [],
+					"sequence": 4
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "studio-mix-5",
+					"observed_names": [],
+					"sequence": 5
+				}
+			],
+			"label": "Studio Mix with browser, Camera 2, and local Camera Tag highlight",
+			"mix_bad_frame_count": 0,
+			"mix_source_evidence": {
+				"board_enabled": true,
+				"external_game_pid": -1,
+				"feed_id": 4,
+				"game_running": false,
+				"highlight_current_texture": true,
+				"highlight_id": "camera-tag",
+				"highlight_kind": 4,
+				"highlight_looping": true,
+				"highlight_stream_active": true,
+				"monitor_is_device_source": true,
+				"panel_count": 3,
+				"panels": {
+					"camera": {
+						"active": true,
+						"size": [
+							448,
+							252
+						]
+					},
+					"desk": {
+						"active": true,
+						"size": [
+							1024,
+							576
+						]
+					},
+					"game": {
+						"active": true,
+						"size": [
+							1280,
+							720
+						]
+					}
+				},
+				"primary": "desk",
+				"sink_update_mode": 4
+			},
+			"name": "studio-mix",
+			"portrait_source_evidence": null,
+			"requested_seconds": 120.0,
+			"restore_evidence": {
+				"board_disabled": true,
+				"camera_restored": true,
+				"device_no_longer_mix": true,
+				"feed_restored": true,
+				"panel_textures_cleared": true,
+				"sink_disabled": true,
+				"view_restored": true
+			},
+			"sample_count": 7102,
+			"view_mode": "room",
+			"warmup_seconds": 10.0
+		},
+		{
+			"camera_id": "A",
+			"csv": "portrait.csv",
+			"distinct_portrait_frame_counts": 7140,
+			"distinct_portrait_shown_times": 6901,
+			"feed_id": 6,
+			"gpu_timestamp_matches": 0,
+			"gpu_timestamp_trace": [
+				{
+					"after_count": 2,
+					"before_count": 3,
+					"expected_name": "portrait-0",
+					"observed_names": [],
+					"sequence": 0
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "portrait-1",
+					"observed_names": [],
+					"sequence": 1
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "portrait-2",
+					"observed_names": [],
+					"sequence": 2
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "portrait-3",
+					"observed_names": [],
+					"sequence": 3
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "portrait-4",
+					"observed_names": [],
+					"sequence": 4
+				},
+				{
+					"after_count": 3,
+					"before_count": 3,
+					"expected_name": "portrait-5",
+					"observed_names": [],
+					"sequence": 5
+				}
+			],
+			"label": "Owl live portrait projection embedded in the 3D room",
+			"name": "portrait",
+			"portrait_bad_frame_count": 0,
+			"portrait_source_evidence": {
+				"artist": "owl",
+				"device_texture_size": [
+					768,
+					432
+				],
+				"feed_id": 6,
+				"has_outfit": true,
+				"paused": false,
+				"portrait_active": true,
+				"portrait_frame_count_before_timing": 594,
+				"portrait_info": {
+					"joint": 3,
+					"missing": [],
+					"removed_triangles": 32994,
+					"retained_triangles": 78984,
+					"solids": 38,
+					"vista": "moon_garden"
+				},
+				"portrait_shown_time_before_timing": 0.0166666666666667,
+				"portrait_size": [
+					768,
+					432
+				],
+				"portrait_update_mode": 1,
+				"projected_to_device": true,
+				"view_mode": "room"
+			},
+			"requested_seconds": 120.0,
+			"restore_evidence": {
+				"device_no_longer_portrait": true,
+				"feed_restored": true,
+				"frame_count_before_release": 7734,
+				"portrait_feed_exited": true,
+				"portrait_reference_released": true,
+				"room_restored": true
+			},
+			"sample_count": 7140,
+			"view_mode": "room",
+			"warmup_seconds": 10.0
+		}
+	],
+	"duration_seconds_per_case": 120.0,
+	"errors": [],
+	"godot": "4.5.1-stable (official)",
+	"gpu_timestamp_api": true,
+	"main_viewport_only": true,
+	"monitor_clock_unit": "ms",
+	"renderer": "forward_plus",
+	"requested_window": [
+		1920,
+		1080
+	],
+	"schema": "wc-frame-times/1",
+	"viewport_render_api": true,
+	"vsync_mode": 1,
+	"warmup_seconds_per_case": 10.0
+}

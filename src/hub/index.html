@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AniAgents · World Circuit · {{WC_REV}}</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#70f9d6;--orange:#ff957f;--yellow:#ffe277;--line:#35435b;--dim:#aebdd2;--dark:#0b1123}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#203453,transparent 68%),#080d19;color:#f9f6ea;font:16px/1.4 Arial,sans-serif;min-height:100svh}
+main{width:min(94%,1180px);margin:auto;padding:20px 0}
+header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand,b,.mono{font:bold 13px/1.25 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{display:inline-block;transform:skew(-17deg);width:9px;height:21px;background:var(--mint);box-shadow:12px 0 #c69aff,24px 0 var(--orange);margin:0 18px 0 3px}
+button,select{font:bold 15px Arial,sans-serif;color:inherit;background:#182239;border:1px solid var(--line);border-radius:10px;padding:10px 15px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:enabled:hover,select:hover{background:#303f60;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--yellow);border-color:transparent;color:#11192c;box-shadow:0 4px #bc8447}
+button.primary:hover{background:#fff2b6;border-color:transparent}
+button.primary:active{transform:translateY(2px);box-shadow:none}
+h1,h2,p{margin:0}
+h1{font:italic 1000 clamp(32px,5vw,68px)/1 Arial,sans-serif;letter-spacing:-.06em;text-transform:uppercase}
+p,small{color:var(--dim)}
+small{font-size:13px}
+.mint{color:var(--mint)}.coral{color:var(--orange)}
+canvas{width:100%;display:block}
+[hidden]{display:none!important}
+@media(max-width:680px){main{padding:10px 0}header{padding-bottom:9px}.brand,.mono,b{font-size:11px}button,select{font-size:14px;padding:8px 10px}.tools{gap:6px}}
+@media(min-width:851px) and (max-height:820px){main:has(.panel){width:min(95%,max(810px,143svh));padding:8px 0}main:has(.panel) header{padding-bottom:6px}main:has(.panel) .title{margin:8px 0}main:has(.panel) h1{font-size:40px}main .panel{padding:8px}main .pads{margin:10px 0}}
+
+#hero{margin:22px 0;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;overflow:hidden;background:#172643;border:1px solid #374969;border-radius:22px}
+.copy{padding:30px 8px 30px 30px;z-index:1}
+h1{margin:10px 0}
+h1 span{color:var(--yellow)}
+#poster{height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.copy p{font-size:16px;color:#dce6f6;margin:14px 0 17px}
+.copy .primary{min-width:220px;font-size:17px}
+#venues{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:12px 0 24px}
+article{padding:16px;border:1px solid var(--line);border-radius:14px;background:#121d31;display:flex;flex-direction:column;gap:9px}
+article p{font-size:15px;flex:1}
+h3{margin:0;font-size:21px;letter-spacing:-.03em}
+.mark{display:grid;place-content:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);width:39px;height:39px;border-radius:10px;font-size:23px}
+article>div:first-child{display:flex;gap:12px;align-items:center}
+article b{color:var(--tone);font-size:11px}
+article.active{border-color:#85e8cb;background:linear-gradient(128deg,#163039,#111b2c)}
+article button{align-self:flex-start}
+details{font-size:14px}summary{cursor:pointer}
+#extra article{margin:12px 0 18px;border-style:dashed}
+#stamps{padding:14px 0;color:var(--dim)}#stamps span{display:inline-block;margin-right:18px;font-size:15px}
+#stamps .won{color:var(--yellow)}
+#session{display:flex;flex-direction:column;height:100dvh}#session .row{background:#0a1122;padding:3px 3%;font-size:14px}
+iframe{width:100%;flex:1;border:0}
+#transition{position:fixed;z-index:8;inset:0;display:flex;pointer-events:none;background:#091022;animation:fade .66s both}
+#transition i{width:33.34%;height:100%;background:linear-gradient(transparent,var(--t),transparent);opacity:.35}
+#transition span{position:absolute;left:0;top:50%;width:48px;height:48px;background:var(--yellow);border:5px solid #fff8ce;box-shadow:0 0 0 6px #091022;border-radius:50%;animation:roll .66s both}
+@keyframes fade{0%,100%{opacity:0}20%,80%{opacity:1}}
+@keyframes roll{0%{left:-50px}50%{top:34%}100%{left:100%}}
+@media(max-width:850px){#venues{grid-template-columns:1fr 1fr}.copy{padding:20px}#hero{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){#hero{display:flex;flex-direction:column-reverse;align-items:stretch;margin:14px 0}#poster{height:176px;mask-image:none}.copy{padding:17px}#venues{grid-template-columns:1fr}.copy .primary{width:100%}.copy p{margin:6px 0 10px}.row h2{font-size:19px}.brand{letter-spacing:0}.hideSmall{display:none}#stamps span{font-size:13px;margin-right:12px}}
+
+#worlds{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+#worlds button{font-size:14px;padding:6px 15px}
+#worlds button[aria-pressed=true]{color:#071827;background:var(--mint)}
+#venues{grid-template-columns:repeat(4,minmax(0,1fr))}
+#venues article.active{border:1px solid #34435b;background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 9%,#0e1728),#101a2b);border-top:3px solid var(--tone);gap:10px;padding:15px}
+#venues article.stamped .mark{background:var(--tone);color:#0e182a}
+#venues article button{min-width:92px;padding:8px 12px}
+#venues article .row{align-items:center}
+#venues details{color:var(--dim)}
+#venues summary{color:var(--tone);font-size:13px}
+#venues b{letter-spacing:.03em}
+#venues h3{line-height:1.14;font-size:20px}
+#venues .mark{flex-shrink:0}
+#venues .visited{color:var(--yellow);font-size:13px}
+#room{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center}
+#player{min-height:0}
+#wc-suspended{display:none!important}
+@media(max-width:580px){#wc-progress{order:4;width:100%;text-align:center}
+#session .row{gap:4px;flex-wrap:wrap}#room{min-width:40px}}
+#session .row{padding:3px 1%}
+#session button{min-height:40px}
+#session{height:100vh;height:100dvh}
+#total{text-align:right}
+@media(max-width:1020px){#venues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#venues{grid-template-columns:1fr}#worlds button{font-size:12px;padding:4px 7px;flex:1}#worlds{gap:3px}#session .row{gap:4px}#total{font-size:10px}}
+@media(max-height:510px){#session button{min-height:31px;padding:4px 10px}}
+/* One responsive control bar, clear focus and a compact offline result book. */
+:root{--focus:#fff6b3}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#venues article button:focus-visible,#worlds button:focus-visible{box-shadow:0 0 0 3px #091329}
+#venues .mark svg{width:29px;height:29px;display:block}
+#venues article.earned .visited{color:var(--yellow);font-weight:700}
+#venues article .visited{font-size:13px}
+#venues article.earned{border-color:var(--tone)}
+#circuit-record{margin:22px 0 0;line-height:1.55;border:1px solid #3b4c68;background:#101b2e;border-radius:14px}
+#circuit-record.complete{border-color:var(--yellow);box-shadow:0 0 0 2px #ffe27729}
+#circuit-record summary{font-size:16px;color:var(--mint);padding:14px 16px;font-weight:bold}
+#circuit-unlock:not([hidden]){display:block;clear:both;color:var(--yellow);font:700 14px/1.4 system-ui;margin-top:4px}
+#achievement-count{float:right;font:700 13px/1.8 monospace;color:var(--yellow)}
+#result-list{margin:0;padding:0 16px;list-style:none}
+#result-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #304663;padding:10px 0}
+#result-list li span+span{text-align:right;color:#d7eeff;font-variant-numeric:tabular-nums}
+#circuit-record p{margin:6px 16px 14px;font-size:14px;color:#bacce4}
+#profile-warning{padding:12px 0 0;color:var(--yellow);font-weight:bold}
+#wc-progress{color:#c5e5ff;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums}
+#session>.row{display:flex;align-items:center;gap:12px;min-width:0;padding:6px max(10px,1.5vw)}
+#session button{min-height:44px}
+#session #room{white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
+#player:focus-visible{outline:2px solid #70f9d67a;outline-offset:-2px}
+@media(max-width:680px){
+ #session>.row{flex-wrap:wrap;gap:4px;padding:4px 6px}
+ #session button{padding:7px 9px;font-size:13px}
+ #session #room{font-size:13px}
+ #wc-progress{font-size:12px;order:5;flex-basis:100%;text-align:center;min-height:15px}
+ #worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #worlds button{min-width:0;padding:6px 3px;font-size:12px}
+ #circuit-record summary{font-size:14px;padding:12px}
+ #achievement-count{font-size:12px}
+ #result-list li{gap:8px;align-items:center}
+}
+@media(max-height:470px) and (min-width:581px){
+ #session>.row{padding:2px 7px;gap:8px;flex-wrap:nowrap}
+ #session button{padding:4px 10px;min-height:44px}
+ #wc-progress{order:0;flex:0 1 auto;width:auto}
+}
+@media(prefers-reduced-motion:reduce){#transition{display:none!important}}
+
+/* WC_HUB_STYLE */
+</style></head>
+<body><main id="lobby">
+<header><div class="brand"><i class="logo"></i>AniAgents <span class="hideSmall"> / Arcade</span></div><div class="tools"><span class="mono mint">Offline · {{WC_REV}}</span><button id="controls">Controls</button><button id="motion">Hub motion on</button></div></header>
+<section id="hero"><div class="copy">
+<b class="mint">8 games &nbsp; / &nbsp; 3 worlds</b>
+<h1>World <span>Circuit</span></h1>
+<p>Choose a venue or take a shot in Windowball, the court that spans all three worlds.</p>
+<button class="primary" id="featured">Play Windowball →</button>
+</div><canvas id="poster" width="880" height="438" role="img" aria-label="Cat and Owl face off across three colorful Windowball courts"></canvas></section>
+<p id="notice" role="status"></p><div role="status" id="profile-warning" hidden></div><div class="row"><h2>Campus venues</h2><b class="mint" id="total"></b></div>
+<nav id="worlds" aria-label="Filter venues by world">
+<button aria-pressed="true" data-world="All">All venues</button>
+<button aria-pressed="false" data-world="Harbor">◇ Harbor</button>
+<button aria-pressed="false" data-world="Ridge">△ Ridge</button>
+<button aria-pressed="false" data-world="Mesa">○ Mesa</button>
+</nav>
+<section id="venues" aria-label="Circuit games"></section>
+<details id="circuit-record">
+  <summary><span id="achievement-count">0 / 8 badges</span>Match history<span id="circuit-unlock" hidden>Circuit frame unlocked</span></summary>
+  <p id="record-empty">Finish a standalone game to see a result here.</p>
+  <ol id="result-list" aria-label="Most recent results"></ol>
+  <p>Recent standalone results appear newest first. Win without a gameplay assist to earn a badge. Guest play and practice stay separate.</p>
+  <p id="clip-note"></p><button id="reset-profile">Reset progress…</button>
+</details>
+
+
+<header><h2>Windowball stamps</h2><small id="save"></small></header>
+<section id="stamps" aria-live="polite"></section>
+<small>Visit a venue to color its icon. Earn court stamps by finishing a match, reaching a rally of five and scoring off the Bank rail. Fictional worlds use prototype art. Switching games ends the current round.</small>
+</main>
+<div id="session" hidden><div class="row"><button id="leave">‹ Back to hub</button><b id="room"></b><span id="wc-progress" role="status"></span><button id="freeze">Pause</button><button id="restart" title="Restart this game from its opening screen">Restart ↻</button></div><iframe id="player" sandbox="allow-scripts" title="Local game"></iframe></div>
+<div id="paused" hidden><div><b id="pause-title">Game paused</b><p id="pause-copy" role="status">Your spot is safe. Resume or return to the hub.</p><p id="pause-keys" hidden></p><button class="primary" id="resume">Resume game</button> <button id="pause-exit">Back to hub</button></div></div>
+<dialog id="settings" aria-labelledby="pref-title">
+  <h2 id="pref-title">Play your way</h2>
+  <label>Keyboard layout<select id="layout"><option value="native">Original controls</option><option value="left">I J K L · alternate arrows</option><option value="alternate">E S D F · shifted movement</option></select></label>
+  <label>Watch replays<select id="speed"><option value="1">Real time</option><option value="2">2× speed</option><option value="4">4× speed</option></select></label>
+  <label><input type="checkbox" id="contrast"> Stronger contrast</label>
+  <label><input type="checkbox" id="pads"> Local gamepads</label>
+  <p>Controllers join on first use. Menu pauses play. If a controller disconnects, reconnect it and release its controls before resuming.</p>
+  <p>Games show the original keys. Pause to see your active layout. Games with a shared keyboard keep their own seat assignments.</p>
+  <details id="key-guide" hidden><summary>Keys for each game</summary><dl></dl></details>
+  <div class="row"><form method="dialog"><button>Cancel</button></form><button id="apply-settings" class="primary">Save controls</button></div>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">Reset circuit progress?</h2>
+  <p>This resets badges, scores, Windowball records and replays in every tab that shares this saved circuit. Current runs end. Visit stamps and controls stay.</p>
+  <div class="row"><form method="dialog"><button id="cancel-reset" autofocus>Keep progress</button></form><button id="confirm-reset">Reset</button></div>
+</dialog>
+<div id="transition" hidden><i style="--t:#70f9d6"></i><i style="--t:#c69aff"></i><i style="--t:#ff957f"></i><span></span></div>
+<script>
+'use strict';
+// AniAgents room kit r1. Procedural vector art, shared by court and lobby.
+function studio(c) {
+  const ink='#0b1123', cream='#fff6d8', mint='#70f9d6', gold='#ffcc63', coral='#ff957f';
+  const tones=[mint,'#d3a4ff',coral];
+  function box(x,y,w,h,col,r=0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+  function oval(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fillStyle=col;c.fill()}
+  function line(x,y,a,b,col,w=2){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+  function poly(col,...p){c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+  function ring(x,y,r,col,w=2){c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+  function label(str,x,y,size,col=cream,align='center'){c.fillStyle=col;c.textAlign=align;c.font='900 '+size+'px Arial,sans-serif';c.fillText(str,x,y)}
+  function fade(y,end,...colors){const g=c.createLinearGradient(0,y,0,end);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));return g}
+  function star(x,y,r,col){poly(col,x,y-r,x+r*.22,y-r*.22,x+r*.8,y,x+r*.22,y+r*.22,x,y+r,x-r*.22,y+r*.22,x-r*.8,y,x-r*.22,y-r*.22)}
+  function world(i){
+    const colors=[['#104b6b','#52ccb8','#144867','#10304c','#081d31'],['#36246d','#ac68cc','#53367c','#2c2054','#1a163b'],['#813552','#ffae74','#a44250','#57223c','#28172f']][i];
+    const [sky,sun,mid,edge,ground]=colors;
+    const a=tones[i];
+    c.save();c.beginPath();c.rect(0,0,400,420);c.clip();
+    box(0,0,400,248,fade(0,225,sky,sun));
+    for(let n=1;n<35;n++)star((n*173+49*i)%400,(n*n*97)%153,n%6===0?4:1.6,'#ffeede95');
+    let sx=[115,200,285][i],sy=[116,137,107][i],sr=[48,89,66][i];
+    ring(sx,sy,sr+15,'#fff5de47',1);ring(sx,sy,sr+21,'#fff5de30',1);
+    oval(sx,sy,sr,sr,fade(sy-sr,sy+sr,...[['#e0fff4',mint],['#ffdfa5','#ec72dd'],['#fff9ae','#ffcb82']][i]));
+    if(i===1){for(let j=0;j<8;j++)box(109,114+j*15,182,j+1,mid)}
+    for(let j=0;j<7;j++){let x=(j*213)%432-32,y=40+j*19;box(x,y,40+j*9,4,'#ffe9c540',3);box(x+29,y-5,33,6,'#ffe9c540',3)}
+    if(i===0){
+      for(let j=0;j<17;j++){
+        let x=j*26-15,y=178-j*49%67;
+        box(x,y,33,112,mid);box(x+8,y-10,13,10,mid);line(x+14,y,x+14,y-23,mid);
+        for(let k=0;k<4;k++)box(x+5,y+5+10*k,15,4,k%2?a:'#6bd4d095')
+      }
+      for(let x of [35,292]){
+        box(x,76,42,168,edge);box(x+8,62,25,14,edge);line(x+21,62,x+21,17,edge,4);oval(x+21,17,4,4,gold);
+        for(let j=0;j<7;j++)box(x+6,84+j*14,29,5,j%3?mid:gold)
+      }
+      for(let j=0;j<9;j++)box(j*51-10,193-j*27%40,55,90,edge);
+    }else if(i===1){
+      for(let j=0;j<7;j++){let x=j*67,y=94+j*43%79;poly(mid,x-109,239,x,y,x+131,239);poly('#744192',x-109,239,x,y,x-10,y+61,x+10,y+56,x-33,239)}
+      for(let j=0;j<6;j++){let x=j*86;poly(edge,x-95,236,x,j%3===0?119:186,x+81,235)}
+      for(let x of [118,255]){box(x,157,27,67,edge);box(x+7,137,13,25,edge);box(x+11,148,5,35,'#ffcb76')}
+      box(105,187,190,13,edge);box(105,187,190,3,a)
+    }else{
+      for(let k=0;k<2;k++)for(let j=0;j<6;j++){
+        let x=j*84-63+k*45,y=80+j*37%89+k*62;
+        poly(k?edge:mid,x-31,242,x+1,y+19,x+17,y+17,x+22,y,x+66,y,x+68,y+42,x+82,y+47,x+103,242);
+        box(x+22,y,25,4,'#ffba7782')
+      }
+      for(let x of [68,343]){box(x,138,9,89,edge,5);box(x-15,150,8,29,edge,4);box(x-15,171,18,8,edge);box(x+13,164,10,21,edge,4);box(x,179,20,8,edge)}
+    }
+    box(0,218,400,202,fade(218,420,edge,ground));
+    for(let j=0;j<11;j++)line(j*40,218,(j-5)*112+200,420,a+'38',1.6);
+    for(let y of [221,229,241,258,282,317,369,414])line(0,y,400,y,a+'43',1.6);
+    line(0,218,400,218,a+'74',3);
+    box(0,0,400,420,fade(0,420,'#060a204d','#0e0c215e','#0a0b1a16'));
+    box(0,0,400,5,a);box(0,415,400,5,a);
+    c.restore()
+  }
+  function animal(i,x,y,s=1){
+    c.save();c.translate(x,y);c.scale(s,s);
+    const fur=i?'#89512e':'#90a9bb',w=i?coral:mint;
+    for(let sign of [-1,1]){
+      c.save();c.scale(sign,1);
+      poly(ink,4,-25,34,-41,32,-3,2,-8);poly(fur,8,-21,29,-33,27,-7,6,-8);
+      poly(i?gold:'#ffb69f',15,-21,26,-28,24,-14);
+      c.restore()
+    }
+    oval(0,0,37,31,ink);oval(0,0,32,27,fur);oval(0,9,25,17,cream);
+    for(let j of [-1,1]){
+      if(i){oval(j*14,-3,15,16,gold);oval(j*14,-3,12,13,cream)}
+      oval(j*14,-3,i?7:5,i?10:7,ink);oval(j*14+2,-6,2,2,'white');
+      if(!i)for(let d of [-1,1])line(j*20,9+d*2,j*39,10+d*7,ink,2.5)
+    }
+    poly(i?'#ed762d':ink,-6,4,6,4,0,i?17:11);
+    if(!i){line(0,11,6,14,ink);line(0,11,-6,14,ink)}
+    box(-23,22,46,11,ink,5);box(-19,24,38,6,i?gold:w,3);
+    c.restore()
+  }
+  function ball(x,y,r,t){
+    c.save();c.translate(x,y);c.rotate(t);oval(0,0,r+4,r+4,ink);oval(0,0,r,r,'#ffe66e');
+    c.beginPath();c.arc(0,0,r*.69,0,Math.PI*1.3);c.lineWidth=r*.25;c.strokeStyle='#fffce1';c.stroke();
+    poly(ink,0,-r*.62,r*.44,0,0,r*.62,-r*.44,0);c.restore()
+  }
+  return {world,animal,ball,box,oval,ring,line,label,poly,star,tones,ink,cream,mint,gold,coral}
+}
+
+const [catalog,modules]=/* WC_CATALOG */;
+const $=id=>document.getElementById(id);let player=$('player');
+const symbols=['✦','▤','⇄','◎','▲','◈','◩','▸'];
+const ctx=$('poster').getContext('2d'),art=studio(ctx);
+for(let i=0;i<3;i++){
+  ctx.save();ctx.translate(294*i,0);ctx.scale(.736,1.05);art.world(i);ctx.restore();
+  if(i)art.box(294*i,0,8,438,art.ink)
+}
+art.animal(0,199,282,2.45);art.animal(1,715,157,2.45);
+for(let i=0;i<7;i++)art.oval(290+i*25,269-i*10,4+i*1.7,4+i*1.7,'#fff3a59e');
+art.ball(483,189,46,-.3);art.star(532,133,23,art.cream);art.star(426,145,12,art.cream);
+const storeName='aniagents.worldcircuit.windowball.r1';
+let current=null,from=null,pos=0,saved=true,stats={count:0,bank:false,rally:0,last:''};
+const visits=new Set(),album='ndwc.c1.visits.v1';
+for(const source of ['aniagents.circuit.visits.8',album]){
+  try{
+    const existing=JSON.parse(localStorage.getItem(source)??'[]');
+    if(!Array.isArray(existing))throw Error('Unsupported album');
+    for(const id of existing)if(typeof id==='string'&&Object.hasOwn(modules,id))visits.add(id);
+  }catch{saved=false}
+}
+function updateAlbum(){
+  for(const card of document.querySelectorAll('#venues article')){
+    const seen=visits.has(card.id);
+    card.classList.toggle('stamped',seen);
+    card.querySelector('.visited').textContent=seen?'★ Visited':''
+  }
+  $('total').textContent=(visits.size===8?'★ Explorer · ':'')+visits.size+' / 8 visited'
+}
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{const o=JSON.parse(localStorage.getItem(storeName));if(o&&Number.isInteger(o.count)&&Number.isInteger(o.rally)&&typeof o.last==='string')stats=o}catch{saved=false}
+function stamps(){
+  $('stamps').replaceChildren();
+  for(const [label,got] of [['Full time',stats.count],['Rally 5',stats.rally>=5],['Bank shot',stats.bank]]){
+    const badge=document.createElement('span');badge.className=got?'won':'';
+    badge.textContent=(got?'★ ':'☆ ')+label;$('stamps').append(badge)
+  }
+  $('save').textContent=(saved?'Local':'Session only')+' · '+stats.count+(stats.count===1?' match':' matches');
+  $('recent').textContent=stats.count?'Last score '+stats.last+' · Best rally '+stats.rally:'No results yet'
+}
+function transition(){
+  if(reduced)return;
+  const t=$('transition');t.hidden=false;t.onanimationend=e=>{if(e.target===t)t.hidden=true}
+}
+(function (root) {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const marks = {
+    'portal-arcade': [
+      { d: 'M7 27V12a9 9 0 0 1 18 0v15h-5V12a4 4 0 0 0-8 0v15z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'M15 27v-8h2v8z', fill: 'transparent', stroke: 'currentColor', width: 1.6 }
+    ],
+    'zoo-shift': [
+      { d: 'M5 8h13l4 4v12H5z M8 15h11v2H8z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'M18 8v5h5M10 12h4m-2-2v4M17 22h10m-4-3 4 3-4 3', fill: 'none', stroke: 'currentColor', width: 1.8 }
+    ],
+    'game-mutation': [
+      { d: 'M5 10h7c2 0 3 1 3 3v6c0 2 1 3 3 3h9M5 22h7c2 0 3-1 3-3v-6c0-2 1-3 3-3h9', fill: 'none', stroke: 'currentColor', width: 3 },
+      { d: 'm23 7 4 3-4 3M23 19l4 3-4 3', fill: 'none', stroke: 'currentColor', width: 2 }
+    ],
+    'camera-tag': [
+      { d: 'M8 4h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z M9 7h2v2H9z M16 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M16 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z', fill: 'currentColor', rule: 'evenodd' }
+    ],
+    'world-anarchy': [
+      { d: 'M4 24 12 8l5 9 3-5 8 12z M11 22h4l-2-4z M21 22h3l-1.5-2.5z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'M3 27h26', fill: 'none', stroke: 'currentColor', width: 2 }
+    ],
+    'windowball': [
+      { d: 'M16 3 29 16 16 29 3 16z M16 7 25 16 16 25 7 16z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'M16 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M16 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z', fill: 'currentColor', rule: 'evenodd' }
+    ],
+    'perspective-break': [
+      { d: 'M5 26 12 8h8l7 18h-6l-4-12h-2l-4 12z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'M11 22h10M9 26h14M16 5v5', fill: 'none', stroke: 'currentColor', width: 1.8 }
+    ],
+    'director-cut': [
+      { d: 'M5 8h22v18H5zM8 4h5l-3 6H5zm9 0h5l-3 6h-5z', fill: 'currentColor', rule: 'evenodd' },
+      { d: 'm14 14 7 4-7 4z', fill: 'transparent' },
+      { d: 'M7 11h2m4 0h2m4 0h2', fill: 'none', stroke: 'transparent', width: 1.4 }
+    ]
+  };
+
+  const oldMarks = {
+    'portal-arcade': '✦', 'zoo-shift': '▤', 'game-mutation': '⇄',
+    'camera-tag': '◎', 'world-anarchy': '▲', 'windowball': '◈',
+    'perspective-break': '◩', 'director-cut': '▸'
+  };
+
+  function fallback(element) {
+    try { if (element && typeof element.textContent === 'string') element.textContent = 'R1'; } catch (_) {}
+    return false;
+  }
+
+  function drawCircuitMark(element, modeId) {
+    try {
+      if (!element || element.nodeType !== 1 || !element.classList || !element.classList.contains('mark')) return fallback(element);
+      const pieces = marks[modeId];
+      if (!pieces || typeof element.ownerDocument?.createElementNS !== 'function') return fallback(element);
+      const doc = element.ownerDocument;
+      const svg = doc.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 32 32');
+      svg.setAttribute('width', '30');
+      svg.setAttribute('height', '30');
+      svg.setAttribute('fill', 'currentColor');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      for (const piece of pieces) {
+        const path = doc.createElementNS(NS, 'path');
+        path.setAttribute('d', piece.d);
+        path.setAttribute('fill', piece.fill || 'none');
+        if (piece.rule) path.setAttribute('fill-rule', piece.rule);
+        if (piece.stroke) path.setAttribute('stroke', piece.stroke);
+        if (piece.width) path.setAttribute('stroke-width', String(piece.width));
+        if (piece.stroke && piece.stroke !== 'transparent') {
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+        }
+        svg.appendChild(path);
+      }
+      element.replaceChildren(svg);
+      return true;
+    } catch (_) {
+      return fallback(element);
+    }
+  }
+
+  drawCircuitMark.fallbackFor = function (modeId) { return oldMarks[modeId] || 'R1'; };
+  root.drawCircuitMark = drawCircuitMark;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { drawCircuitMark, marks };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+const bridgedModes=["portal-arcade", "windowball", "zoo-shift", "perspective-break", "game-mutation", "world-anarchy", "director-cut"];
+/* WC_SHARED */
+/* WC_STUDIO */
+/* WC_FILE ledger.js */
+/* WC_FILE progress.js */
+/* WC_FILE host.js */
+/* WC_FILE attempts.js */
+addEventListener('message',e=>{
+  if(!current || !channel || e.source!==player.contentWindow || !e.data)return;
+  receiveFrame(e.data);
+
+});
+$('leave').onclick=exit;$('restart').onclick=restartCircuit;
+function motion(){$('motion').textContent=reduced?'Hub motion off':'Hub motion on';$('motion').setAttribute('aria-pressed',reduced)}
+$('motion').onclick=()=>{reduced=!reduced;motion()};motion();
+catalog.forEach((m,i)=>{
+  const card=document.createElement('article');
+  card.id=m.mode_id;card.className='active';card.dataset.world=m.world;
+  card.style.setProperty('--tone',art.tones[['Harbor','Ridge','Mesa'].indexOf(m.world)]||'#ffe277');
+  card.innerHTML='<div><span class="mark" aria-hidden="true"></span><div><b></b><h3></h3></div></div><p></p><details><summary></summary></details><div class="row"><button>Play →</button><small class="visited"></small></div>';
+  card.querySelector('.mark').textContent=symbols[i];
+  drawCircuitMark(card.querySelector('.mark'),m.mode_id);
+  card.querySelector('b').textContent=m.venue;
+  card.querySelector('h3').textContent=m.title;
+  card.querySelector('p').textContent=m.summary;
+  const detail=card.querySelector('details');
+  detail.querySelector('summary').textContent=m.players+' · Details';
+  detail.append((m.world==='All'?'All worlds':m.world)+' / '+m.subgames.map(g=>g.title||g).join(' · '));
+  if(m.mode_id==='windowball'){
+    const last=document.createElement('small');last.id='recent';detail.after(last);
+    $('featured').onclick=()=>enter(m,$('featured'))
+  }
+  const button=card.querySelector('button');button.setAttribute('aria-label','Play '+m.title);button.onclick=()=>enter(m,button);
+  $('venues').append(card)
+});
+for(const button of document.querySelectorAll('#worlds button')){
+  button.onclick=()=>{
+    const w=button.dataset.world;
+    for(const el of document.querySelectorAll('#worlds button'))el.setAttribute('aria-pressed',el===button);
+    for(const card of document.querySelectorAll('article'))card.hidden=w!=='All'&&card.dataset.world!=='All'&&card.dataset.world!==w
+  }
+}
+/* WC_HUB */
+updateAlbum();stamps();updateProgress();
+</script></body></html>

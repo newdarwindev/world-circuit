@@ -1,0 +1,64 @@
+{
+	"adapter": "Apple M1 Pro (Apple7)",
+	"axis_order": [
+		"north",
+		"east",
+		"south",
+		"west",
+		"top",
+		"bottom"
+	],
+	"captures": [
+		{
+			"cube": [
+				{
+					"face": "north",
+					"rgb8_sha256": "fc6112b58ab291ef6ead9e751e60fa0183295a967d8a3f83b5cd094021af6227"
+				},
+				{
+					"face": "east",
+					"rgb8_sha256": "971b770d68865d5094c79912c214fa849874e8de3365ca6f0e77c088ac4b91d9"
+				},
+				{
+					"face": "south",
+					"rgb8_sha256": "45480ec8122b3867334a80c4ab08f9fd649464ab0b08850fbaeb67ae2dbea69c"
+				},
+				{
+					"face": "west",
+					"rgb8_sha256": "ba14282c7b84c9774d203e4ef743327e37b4c6954362abf76b8a6425d76cafc9"
+				},
+				{
+					"face": "top",
+					"rgb8_sha256": "7f4f9a7a6f7ba5422ed3ed21cf384aed3a8d32f50d612b52a0a43058635e49e9"
+				},
+				{
+					"face": "bottom",
+					"rgb8_sha256": "e7bd5de8760b63dcddca5e0b43b2ef219b792f1e48b5eeed3e1e7dd020065db5"
+				}
+			],
+			"id": "grid",
+			"png": "b8605b4b9d8a3e689876329c0d8d5d8c6928c8a554a441ae67fcdad06bd13bb4"
+		}
+	],
+	"cube_face_px": 2048,
+	"east": "+X",
+	"engine": "4.5.1-stable (official)",
+	"eye": [
+		0.0,
+		1.38999998569489,
+		2.71600008010864
+	],
+	"forward": "-Z",
+	"fov_degrees": 90.1120147705078,
+	"guard_px": 2.0,
+	"issues": [],
+	"projection": "equirectangular",
+	"schema": "wc-clean-sky/1",
+	"shader": "a46e200e7dc75f9d3101bc396e29b4512794cc6b1fce2a2f1d18fa5f8f34c0f9",
+	"size": [
+		4096,
+		2048
+	],
+	"up": "+Y",
+	"yaw": 0
+}

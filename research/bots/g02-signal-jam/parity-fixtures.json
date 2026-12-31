@@ -1,0 +1,3471 @@
+{
+  "id": "SYN-G02-SIGNAL-TRACE-v1",
+  "sourceSha256": "434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652",
+  "rules": "zoo-shift-signal-jam-source-derived-v1",
+  "fixtures": [
+    {
+      "fixtureId": "g02-trace-01",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-02",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "0a79b709b599c73d3133c74d85870ef498fb759f0f2962088b5821316525f10b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9ed23e8f31cd88a3f6f2563851faa66c70a67c703f28f061446852609185813a",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "0804809dd6a80d2a8cac94269bf310dfcde37c4c29c5f4b432c9593a8bebad14",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "30eaf6bc1a506fe4d3c36033980d7cdc35be27b13daefd54997911ae909c6702",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "447032fe94d6e06949b59207bb6c8cb8d5353df6f79002d46eae3d182e4f6bc0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "dc99fd25a6c3f51a7a69a7ade17cbef1484d06351dbb09ea1e48553cb65d6b45",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "c740ba0007411e7a8ea5e8a6b3ec070f52b0f85e5b98cc1b8ea4b9dee21969b9",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "fe3164951b447da5c4583cdeb0b6c059848764d6684a585c52a5e8e6ab2eff1d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "02a988138103caf0dae48ce0f926e5999f20e8f7df8280ea27d3401315c8938d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "827475c525118fdf4c02ccff9410bd94a5617661bc1ac3273ce50dba61ddc829",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "2ed2e7fba7c249b923b903cd986cd82815b81d16d5189508ad5c0e74144f67ed",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "68c8d522c735a85ce1e487975a5a63f3aac55145f0f457414ae524e20aeb3c0e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "c4682c9bfcadbe7e0d172e6caa0a1988554e78d5143dd2566dce3f9b20d30a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "b4d198eeb75917f51e1796628b41cdc316bfd243ead7d6d5dee664f77da819a1",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "5bdb64d7dc58539dfb74999a5db0825c1b9786de48b0c416c69433b96a56b384",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "d75af33e3d30d81a1ede571a63e61cedf88502be8272e209068701673283efde",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 5.283333333333317
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 5.283333333333317
+      },
+      "replayDigest": "3181138912a2267a30389272b6f1e4196bc861bcc7480f4a2b83f7f40cb61b29"
+    },
+    {
+      "fixtureId": "g02-trace-03",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-04",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "cda8796ea01dcaf2af62ae5b4accc2747f6be1abf095a8d6dbbaf8d17fe038e5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "c1b5495d7e55409f35e1573ac1a91f97a02cc7650fa4a6b2fda2b81d22204b2d",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9ed23e8f31cd88a3f6f2563851faa66c70a67c703f28f061446852609185813a",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "0b891d6879ff57eeefb1b57b8c4bcc6b2a8631ab133c3519912515f17de3e8bb",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "2c678280360afea6752e250a7049b274ee2a1782b62f796dc07982b711e014e6",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "7c16b81e268b2a7e9a3b5608e17c60e64e1f9f19d665c60444a7820f294ca0eb",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "35633ce0d51c073631034bcc626d153c65905eb792d645fffd92185326e91f78",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "053873d8d02dfa4121187f3c711ab2f2e184fbd56f6b2b94d00327bb32fb2f1b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "520b935400b74638a41da38a28f53ab1e237e0445401fa3182d88ac361084fc5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "3bfe726b4f8ac55d5643163ab64909c1c4089f652a61c86e0c23a96e9addb490",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "0d2a0ab73ed893765baa0629a20bd1029cb00c3386f230538cf5484714b265fb",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4c13580f9e299836cb1cc568e7285cf95577370e73f9032f86a647ee4e31b0fc",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "e39871e193c70bd96d590a8950109e4d661124fcaeba6a0073bbea3f086089dd",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "bf2130b87fb4e7faef1c5ce5521c9c83892932691ba1d1591adb61785b84ad59",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "1f95bb9ba1dc1d3a3c310cb133790df7ca7fc47058c3221fcb6a5fe274ef6101",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "f30b6ca7f116fb5a14dfb462c5c25f038a28cafae2d481a89d11ac8c2dd37bf3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "271f2b0747de412b41d345e8e9260fe4fae4e7cfe5530d744bd7b2fd20479abe",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "3acf980d61325e2522a92c39389d5a7959a6e9c50aa1a721e97392a728cdd9d2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "3cdc44599d55af6762951700d602d429f20ec5d71f0b9943ae321d88aa776c52",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "a23b6c610d311fac72d6a5c9a1a8b54cb2c507972e0d7ec736162636d88431ef",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9ff6d09338aaa4e0e7a9d26268bc419d8448f9dd0c591afca14aa1fe580777c8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "c60240dd43a379080ca5c7120ce1d621f73e1a942e7991e746070acf5782f785",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "5b41dc1b128db48e07581a68fcc8a14aae8fc83276cfc452f17a25d4c7ef41ca",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "1f6a952259f181e049342e0961ca8701fc2019ee9cb8e698eba7da1cccef0ded",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.3999999999999773
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.3999999999999773
+      },
+      "replayDigest": "14443a6567ef78d19aa66702376b97384ef2f3252202258d8b0bf7def0ca2234"
+    },
+    {
+      "fixtureId": "g02-trace-05",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-06",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "d9141f6c94debb7b378061563cadc63890a13ef6b8c82509b007e34842e48ac0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "1a1f6e5d707e0f3f91fab449910fc8c5401e8d748dd082a23629564ffbb9c882",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "ca1666e684574265047661edabbfa8543c6ee9adc4bbe94dd4d461298f089fb3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "4c1a42fd47105a9bd2872ad2d242c21425fec69494eda8bf6832ed6f541bd922",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "19d7b4fb06d83ba0345ebca71677a227d415ce500257811f2d093f64478af6c5",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "eecfb89c6c988a93c62f214563c0b2f963cc07db0842f76d97bec274d3c530cf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "9c066588f413cd17d3797daa223a26485fd2ea56307866046022b02d27a2914e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "7743b57ee6ea273abde6ee72ecc936249c1729ac437353e7e4ecb6ce9765c908",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "94514876c69111473558d73aac4077c7f28718cafbde89e9ad15a48237beabc9",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a42a528695f40a44bf0f80722e0b9e4be7b3f879b0b828f9fc14fab1d5e46c5c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "fd62942b832682d451bc07024af3b8103ce5b8e200526c1d374f917552a469ec",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "3ccc398e6f9dbdee2991ab0bbe45db34ddc5aef0119ea064a0fbe035c0133f2d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "bf2130b87fb4e7faef1c5ce5521c9c83892932691ba1d1591adb61785b84ad59",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "1f95bb9ba1dc1d3a3c310cb133790df7ca7fc47058c3221fcb6a5fe274ef6101",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "f30b6ca7f116fb5a14dfb462c5c25f038a28cafae2d481a89d11ac8c2dd37bf3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "271f2b0747de412b41d345e8e9260fe4fae4e7cfe5530d744bd7b2fd20479abe",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "3acf980d61325e2522a92c39389d5a7959a6e9c50aa1a721e97392a728cdd9d2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "3cdc44599d55af6762951700d602d429f20ec5d71f0b9943ae321d88aa776c52",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a23b6c610d311fac72d6a5c9a1a8b54cb2c507972e0d7ec736162636d88431ef",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9ff6d09338aaa4e0e7a9d26268bc419d8448f9dd0c591afca14aa1fe580777c8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "c60240dd43a379080ca5c7120ce1d621f73e1a942e7991e746070acf5782f785",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "042448a070141f9a90714f5eeceb5e03833ba33e495d2fcc01648e3d9ae39761",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "533091e1a32a5f8cd3854b1be4498182635ea42cf14717dfc9d184a37885634e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "731336516d3f6ca5eaf0d4bd3fff8cd24a2153a1130df040540c0dd19ee1edbb",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "80cf4b8c7e72136257b7f9167a4c19b13b4a848e66db807e1b14e2c8bae8a335",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "deaf1d7a076fb7422d4d6f1b8fb74aca5bb3e22bf73b9cf3945e044a465c72d8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "7c9383aa09e7807e9a025b2dc2c206466e94c51b168d59de15b5f30ae888241b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "0c3326a7417e367a28e0ff22a88f15fd33a7a48759a20f741ce8b2c314044420",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.483333333333306
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.483333333333306
+      },
+      "replayDigest": "ab7f03566ba8761c70b3fd683f4635e3d3e54224293f47de3ceee83a8a00bd14"
+    },
+    {
+      "fixtureId": "g02-trace-07",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-08",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "d9141f6c94debb7b378061563cadc63890a13ef6b8c82509b007e34842e48ac0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "15fa6aa41e5056cdd667ccb1ec71692ce627d410d3f7e34a6e5966e746d78e97",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "0804809dd6a80d2a8cac94269bf310dfcde37c4c29c5f4b432c9593a8bebad14",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "17bc74d8c115fbc29f91a8a9b8d4da1bde456574131eb71b6ff7e411dfd80fe3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "19d7b4fb06d83ba0345ebca71677a227d415ce500257811f2d093f64478af6c5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "eecfb89c6c988a93c62f214563c0b2f963cc07db0842f76d97bec274d3c530cf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "9c066588f413cd17d3797daa223a26485fd2ea56307866046022b02d27a2914e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "7743b57ee6ea273abde6ee72ecc936249c1729ac437353e7e4ecb6ce9765c908",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "94514876c69111473558d73aac4077c7f28718cafbde89e9ad15a48237beabc9",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "5eeef3e5e63c61f19d3441435d70a9a664760c33299a0bdf1662f97956bd2e40",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "fa18f81690253c3a47abcb56db53aee900ed7be09edefe6c166a6046f9b3ae94",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "27b5c9d47ed2c58ab6da89899bd3e4ddde1b11ee3883a7532944627de2079f35",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9701027aa944a82d52275333c139bc41485f5ab0cdf32d6eb2c6722c40dd1b40",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "cbee8f9ffc4ac3bf9b0b8cf9f670099c969833a7a5125c651178d2645e955ff7",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "21f4328187e35085f4a74338682baadc74d797ca369c8a387afa972335a232b6",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f2634087b94f750f2c6b3e1a1eadcb2cb8808e5b6b189b074e502c9883576375",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "51cc521a00d78abfd9eb1097be4d1c7c5ba9bc3a5f2eacc4e676ef2e0c6f5c14",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "4283f181886a8359cb995b224d47dcf0fa908b42ab31807ae92bb29a7f8647d5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "347cf308e11e0b31674682094bb4923a913c284d24495f67363531d534b8aa1e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "84ff87ad5c997b922b5bcd13f751715d03dc870fed91cde5186b8fd8715dd26f",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "ad1d34b6ef800de94e26a61cce84787cb9ac214f3431b17d8381d24d75fecfd7",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bd1f39e7a78f68e42418f4b426856afce5e32b9bc3429fc4957a2053f29f06a4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "131ddd53916962d20c1b9fb5d5e61c38b7144b505db72b618a49e4df580b6262",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "bcf4543830c6b724b0c685b4f0d68baeba45b13d55df5598532d29450d5f8904",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "2591ca0e229bd866eb5f144c5b14a942d9c42785365a0dde3426595986c66e67",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "959e37f4fd4dea85531bc6c74d08a7b1e954e67e89974b1b37ed289582c49ccc",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "2e6810c3286b6dea1bde67eb5d50103a6db1f143e53d9780928a94db6a5a4c42",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "f2cc51c8d20964bb6c7fe074fbb84230d32d7d2e1c5c2f5c303944c4c9a81b84",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "1a1691d5a92f773014f70f88f4ae66f446ebbcee008d00d7d9694d6d0da07b70",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "7da86304ac8d1e9bbf03b68f5c0a4bc7c85efe8ef178751c783175346fe4890c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "faf855f85d4978689561a9368cbb11110ecb82a444b47ba5bcf39601029d641f",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 11.533333333333303
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 11.533333333333303
+      },
+      "replayDigest": "50be2c8ace201bfb386577e2e84fd412a1381addc9387c5462c09a9adf9d5ee7"
+    },
+    {
+      "fixtureId": "g02-trace-09",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-10",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "d9141f6c94debb7b378061563cadc63890a13ef6b8c82509b007e34842e48ac0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "15fa6aa41e5056cdd667ccb1ec71692ce627d410d3f7e34a6e5966e746d78e97",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "c9d736339a93bfad6bfd8a5cf6e52c7548fb3475a6232c8574624aecef13d727",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "d6b3ecfe6a2626f272fc5579bfeec9ee906df9796205c5090dd0395bd8ed481a",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "86d5716754930324d1d7f5db9cb5fc74f73ea6c437c983bde78d5b988d2beda5",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "de5972b853d0904c9ee89b6fd486e363941c8f295316dac5b0b52cc642b38969",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "2b54e91da77b5a58bf157133c11edb121680299eb6f814ad11e9ca550ce682d6",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6509222e6f2ea716093a5604f9722efbf6c837c616ec4b9e9d0d467167fbc846",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "b52c4d61725da47acda462948a3debfdf4770afc81dd083993700a76eaf4e930",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "827475c525118fdf4c02ccff9410bd94a5617661bc1ac3273ce50dba61ddc829",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "2ed2e7fba7c249b923b903cd986cd82815b81d16d5189508ad5c0e74144f67ed",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "68c8d522c735a85ce1e487975a5a63f3aac55145f0f457414ae524e20aeb3c0e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "c4682c9bfcadbe7e0d172e6caa0a1988554e78d5143dd2566dce3f9b20d30a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b4d198eeb75917f51e1796628b41cdc316bfd243ead7d6d5dee664f77da819a1",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "420104c556ecdafaaaa85b7a5e23c409d5648146fd269403d89fce2e7fece05e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "921558ced255ae26c55813190bc381ecb4c59bff1566251fe714d9561e2c4487",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "4bc1cd10a673353a1b0eea636a7cd331c3691fe65f55a0093ba7e3db10e517ef",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 5.299999999999983
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 5.299999999999983
+      },
+      "replayDigest": "a79efb836dceb7a3acb5494953ba175177aac171e39afaae4372b1d1c06c4d16"
+    },
+    {
+      "fixtureId": "g02-trace-11",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-12",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "0a79b709b599c73d3133c74d85870ef498fb759f0f2962088b5821316525f10b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8a08d57d3011981181cb472f66a72c350c9ad6ffb14f4e824b1ab6bd427bef93",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0804809dd6a80d2a8cac94269bf310dfcde37c4c29c5f4b432c9593a8bebad14",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "17bc74d8c115fbc29f91a8a9b8d4da1bde456574131eb71b6ff7e411dfd80fe3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "19d7b4fb06d83ba0345ebca71677a227d415ce500257811f2d093f64478af6c5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "eecfb89c6c988a93c62f214563c0b2f963cc07db0842f76d97bec274d3c530cf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9c066588f413cd17d3797daa223a26485fd2ea56307866046022b02d27a2914e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "7743b57ee6ea273abde6ee72ecc936249c1729ac437353e7e4ecb6ce9765c908",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "94514876c69111473558d73aac4077c7f28718cafbde89e9ad15a48237beabc9",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a42a528695f40a44bf0f80722e0b9e4be7b3f879b0b828f9fc14fab1d5e46c5c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "fd62942b832682d451bc07024af3b8103ce5b8e200526c1d374f917552a469ec",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "03bc12e67c528dd35063158c8904deb31100a3cc99137204ada1799bc92c79a8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "08776a7acaf1c0a5e214fa728878b7b30d7f96c861c2309c2dfa00cc7c95888f",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "1f95bb9ba1dc1d3a3c310cb133790df7ca7fc47058c3221fcb6a5fe274ef6101",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "f30b6ca7f116fb5a14dfb462c5c25f038a28cafae2d481a89d11ac8c2dd37bf3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "e0bd27b169e39d46cfc958d33caa9a74c8221bd347903a93760cd00e08913beb",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "1ca3ec879b640ac2b447087cb442444f08087d723ef0586fbab7ed196edaf52b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "1307b25a085e85b8ee0642f26a08b63ab813e4c0df0c2f5aebaabdf0e08cc65d",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.3166666666666487
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.3166666666666487
+      },
+      "replayDigest": "2b8c33acaaf7206b162cf28e2963b3be49496fdc37c2159c7974f0a82a889b74"
+    },
+    {
+      "fixtureId": "g02-trace-13",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-14",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "cda8796ea01dcaf2af62ae5b4accc2747f6be1abf095a8d6dbbaf8d17fe038e5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "f021b0380ec78c7738ab3733c0252ee50c7d8346a117b2379038a932d7c65064",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9ed23e8f31cd88a3f6f2563851faa66c70a67c703f28f061446852609185813a",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "0804809dd6a80d2a8cac94269bf310dfcde37c4c29c5f4b432c9593a8bebad14",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "30eaf6bc1a506fe4d3c36033980d7cdc35be27b13daefd54997911ae909c6702",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "44270210e4a2d70748e088ff337161adb3ae577ae58ae55161ecf18c1dcad027",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "35633ce0d51c073631034bcc626d153c65905eb792d645fffd92185326e91f78",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "053873d8d02dfa4121187f3c711ab2f2e184fbd56f6b2b94d00327bb32fb2f1b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "520b935400b74638a41da38a28f53ab1e237e0445401fa3182d88ac361084fc5",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "3bfe726b4f8ac55d5643163ab64909c1c4089f652a61c86e0c23a96e9addb490",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "a5aa05920622a7346913d475b52c7cc4a06baf32f07f3174088b65f4c86f1b75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "a0ecb2f57d50c4d3dafb9ab2ec6b4a45f19e7175b25440ba02d1b990cd937e47",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "8ebad3daf00597d84a25d92a7257892a64da54d024353ade88180db5b8118a75",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.2166666666666544
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.2166666666666544
+      },
+      "replayDigest": "c2ed623da32b4e4f5c1258c3d2b33328c336d2cca9c8d23c08c67b9aee522d1b"
+    },
+    {
+      "fixtureId": "g02-trace-15",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-16",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "d9141f6c94debb7b378061563cadc63890a13ef6b8c82509b007e34842e48ac0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "1a1f6e5d707e0f3f91fab449910fc8c5401e8d748dd082a23629564ffbb9c882",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "93650916209b3bc0d733b357c366fbf52c29592173b1cf7c1c98f7e01a554b06",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "17bc74d8c115fbc29f91a8a9b8d4da1bde456574131eb71b6ff7e411dfd80fe3",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "3ba4c9e1112477e8fec03dcc877c6bf16f4304f6050eb6cfd448bb0fcb01645e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "35633ce0d51c073631034bcc626d153c65905eb792d645fffd92185326e91f78",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "053873d8d02dfa4121187f3c711ab2f2e184fbd56f6b2b94d00327bb32fb2f1b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "7eca872eeadfe288cba85aa02eaa697f93e7c37d47d4626c8632230da6815160",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "26040dda2416b9e9a2a6434fe2e2de6eb82e58bb569e542f54ff90cea19ba7f2",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.166666666666657
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.166666666666657
+      },
+      "replayDigest": "5a860593778fd525114bb723c3b9bfdb4707458006c1e4f544b1fdb8e85c506d"
+    },
+    {
+      "fixtureId": "g02-trace-17",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-18",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "0a79b709b599c73d3133c74d85870ef498fb759f0f2962088b5821316525f10b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "9ed23e8f31cd88a3f6f2563851faa66c70a67c703f28f061446852609185813a",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0804809dd6a80d2a8cac94269bf310dfcde37c4c29c5f4b432c9593a8bebad14",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "30eaf6bc1a506fe4d3c36033980d7cdc35be27b13daefd54997911ae909c6702",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "7c16b81e268b2a7e9a3b5608e17c60e64e1f9f19d665c60444a7820f294ca0eb",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "35633ce0d51c073631034bcc626d153c65905eb792d645fffd92185326e91f78",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "053873d8d02dfa4121187f3c711ab2f2e184fbd56f6b2b94d00327bb32fb2f1b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "7eca872eeadfe288cba85aa02eaa697f93e7c37d47d4626c8632230da6815160",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8acf3ace931c823cbc90c4930cf73f7169a686d26887227594df4c1137bb6f43",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9d245381675a1d4fe19d6c1813b73ba71ba0465561e684377d31f149504e2868",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "acd10bbe8f09c1e150e4ed9e15f254d91190e72cddc7ddeb5843cf1fbd29fa97",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "16d819dbf043339ac522934b46da57c96532c4cd67535b5a4fcc60064acae655",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bb2acc6b8f40622e63837349b42bad794a2918fca82d21850e62e1ec94c8d6cd",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "0e7a4c6062149a6c3868e405848ca5e6e19f4ec02218d323559d294adfc65ce8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "42380c45a15b4f65c825ab9750b3b7ce1a34271ab81d9159e000b61e9cb31913",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "1f95a9daf4024306b442081843b2a90ded0fc5a94b5c5ae2e0ef003208b8e5d7",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "a56ae0612bf911475f44052c70a7ff96953eb89d96ea33077151ed7b6bc9bba3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9c8c43edd2c8291d9a4af3a38c997a6842382d5d30a6bbc89ea53bc6652679cf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "208836f11aefcea4095db7b7156839490e825963faf42c29dc8f57b2e25fb82b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "cf1d9196f0ce52fe66da892ba04c2624d174f1ff6566f98cc1935d9d46e558a8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "1ee6be0149495b9903e29858cff0a2171bbb90949a782dc4b47940819491beba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "8a735461d973967c467adc8e33de095df6812699e8e7d8b575b78829e9374e6b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "8af9a1e7b7115b87b6ccc5f57c6634dcdb626d7b59b301bfd1ffe274c69b4954",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "d3c06f249155597e5fa1069a7eceb88d049d27443f9a136a1d89c62dde18e11b",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "c8c9e2fab24109331ca214a7ff0e5330444342e6dde89065d0ac9258d2952429",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "dd206fbaa37d80b5759ee151f12c0c793ae295b33d3363ab5cc6adaf566458e6",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "ad35b2102d88cad8cd3256b4265e6df9eafeeed161534f7feafbee26eeb0cd33",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "96e6c14f98840561137a0122c9c6bb0500731e309f18e5c009a13e91214cfc2c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "5c33b4a7fd9f008597c44f1f62db85285795e3387d18d8522f47553c9649fb8c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "949e40fb4346de26c5f0a783c1aa8c13d4f80d7d6920c22b63b6989b3f1d090e",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 11.516666666666637
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 11.516666666666637
+      },
+      "replayDigest": "a08c56d59e174e502a15865afaa831c03244da935d246c3e8b21f352d91fda1a"
+    },
+    {
+      "fixtureId": "g02-trace-19",
+      "sourceSeed": 104,
+      "policy": "visible_memory_script",
+      "transitions": [
+        {
+          "action": "switch",
+          "stateSha256": "2cf571a87a358549c842054c480a30425677f6db7af885f9967550f0d21c164c",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "9a75d91c9f72b9f1bd90951a0b810053ae1b1c7977e47a287135a9cca0ea406d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "b3167e0ba62151ebe021dc048e1bfc2ddb78d59582d7442ee6fbe6e28ace7d75",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "b02064b7f3ddd6df24917f2d3ae0fb7c6e1e7fde22f2658fb0e9dee4da528638",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 1
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "85b7b944d410e8f42f2b7fd198c34705176f62257168bb7bde0dac2b032ae1bf",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "98d0ea02445ff6f5c8c0b0bc98e869e170c8b10c12d42eb18ec72bedf8e01cf2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "6ac6c685939a794a0caa21de1f9f63d3612964986a0b7f7af27e7321911bd8b4",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "bc27cf40c191d186ddf726cabe76d43af8e1119f15f84a43971cd1c8f4713076",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 2
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "f3040f76203d4aa90e22a2aeae5a5397a424c95ec4f9b5e4e4fb3a4d23607007",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "4726a9e55c52121a9f3706f8dba16e876e90a2af748e081fa8d600ce9c65e650",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "13a62b746b7ee1e744872dd03eb7d3931509949dc88564e628cb35ea3262e236",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "db62375d0ad51d646fb300c591d2f92c4188249aaa3103075e3b456902a99823",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a5dd20e584075e589e13e51296ff9db2213aa1eb7d7cb28637c248bea2809c18",
+          "reward": 125,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 3
+            }
+          ]
+        },
+        {
+          "action": "switch",
+          "stateSha256": "744f0a060bfe214efd6fcafac01059d3f5cd72e0a66689cadcd8ccd7fab5c3ba",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "0eb42d2b13848cc4f5788eded1b3588f8c004dad52ae41a9fadb509984b03a29",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "8b6cc96e2d4c5d537adae5252ac22560828a179e9bf8725694a7431a0370ffd3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "a05886b9521a970cac31eaed540cf8ac4d3085a42251c385bdd083ddcd0862df",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "76206cac760e861bc8677226f966d484c41b5aef99c9283dbf8c61287d7918e7",
+          "reward": 360,
+          "events": [
+            {
+              "type": "signal_decoded",
+              "signals": 4
+            },
+            {
+              "type": "finished",
+              "outcome": "win",
+              "score": [
+                735,
+                0
+              ],
+              "errors": 0,
+              "signals": 4,
+              "bonus": 235,
+              "reason": "All four signals decoded.",
+              "elapsedSeconds": 0.2833333333333172
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "win",
+        "score": [
+          735,
+          0
+        ],
+        "errors": 0,
+        "signals": 4,
+        "bonus": 235,
+        "reason": "All four signals decoded.",
+        "elapsedSeconds": 0.2833333333333172
+      },
+      "replayDigest": "4d3b7136b5c7b7cfa7336bae2f9154d4346a065ddd73875cbe56178dac29e03c"
+    },
+    {
+      "fixtureId": "g02-trace-20",
+      "sourceSeed": 104,
+      "policy": "uniform_legal",
+      "transitions": [
+        {
+          "action": "room_0",
+          "stateSha256": "41e7f4bee5a2a13f02df71c77a00f19ef8fc6132b114f97f1dfce34b3dee7588",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "06da249edb5f2c6a2aa61f2b9e7ee7b7667d9ddee5d2a632789e54817b7dbe16",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "d9141f6c94debb7b378061563cadc63890a13ef6b8c82509b007e34842e48ac0",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "1a1f6e5d707e0f3f91fab449910fc8c5401e8d748dd082a23629564ffbb9c882",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "ca1666e684574265047661edabbfa8543c6ee9adc4bbe94dd4d461298f089fb3",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "deadd3ba8c1e053dbd43b02899115f5721a0bd65c6d68f00b930c1de4a820510",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "d1a4bb5b0144bc36e5875b746ac53c431ddb69c1dc8c0bc59dc536910bc0cb14",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "d848c40e7376d2e153c7b66ecd053f7bc7f8961e691e34ec43342f18237383ff",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "beb05fae4ac6350157fd80dcecb86d8024aa137e61d53bbd6be701e6fbca77e9",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "01dc81a70fffa755df8c4980cbe1a0565f2bddaa5b8d24dcb82b75a17fdce103",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "596a2ed6e04c82aae9afefe0e30e6e957cbf726c2e83cd62b8ffd669500c9416",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "037ea863c31460bdcdbde9934c397a1c647b29270d125c1647ceed668905e024",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "36461d9805975d4125ef2ae01d2e1d10252b506913a39ea6d7689362aa11773d",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "03bc12e67c528dd35063158c8904deb31100a3cc99137204ada1799bc92c79a8",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 1
+            }
+          ]
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "96e74879c6b6f0ae0628b5506e63d248ba0b587ee5bbc46432916b771b139dfa",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "385473ef195c3d3d02788f5e20671b4d59280f03a14ef3ee0342018ba10488b6",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "f30b6ca7f116fb5a14dfb462c5c25f038a28cafae2d481a89d11ac8c2dd37bf3",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 2
+            }
+          ]
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "271f2b0747de412b41d345e8e9260fe4fae4e7cfe5530d744bd7b2fd20479abe",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "3acf980d61325e2522a92c39389d5a7959a6e9c50aa1a721e97392a728cdd9d2",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_2",
+          "stateSha256": "3cdc44599d55af6762951700d602d429f20ec5d71f0b9943ae321d88aa776c52",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "a23b6c610d311fac72d6a5c9a1a8b54cb2c507972e0d7ec736162636d88431ef",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "9ff6d09338aaa4e0e7a9d26268bc419d8448f9dd0c591afca14aa1fe580777c8",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "c60240dd43a379080ca5c7120ce1d621f73e1a942e7991e746070acf5782f785",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_0",
+          "stateSha256": "042448a070141f9a90714f5eeceb5e03833ba33e495d2fcc01648e3d9ae39761",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_1",
+          "stateSha256": "533091e1a32a5f8cd3854b1be4498182635ea42cf14717dfc9d184a37885634e",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "switch",
+          "stateSha256": "d2201d1d6452f3b38f91d022187d8181e300769584c6e4cffee9d68f3a8ed142",
+          "reward": 0,
+          "events": []
+        },
+        {
+          "action": "room_3",
+          "stateSha256": "7f26b519b484925707d394aae1ac4f5e6851dbe162c649f06fd053066bd6489f",
+          "reward": 0,
+          "events": [
+            {
+              "type": "signal_miss",
+              "errors": 3
+            },
+            {
+              "type": "finished",
+              "outcome": "loss",
+              "score": [
+                0,
+                0
+              ],
+              "errors": 3,
+              "signals": 0,
+              "bonus": 0,
+              "reason": "Three missed signals. Try calling the shapes out loud.",
+              "elapsedSeconds": 3.4333333333333087
+            }
+          ]
+        }
+      ],
+      "terminalResult": {
+        "outcome": "loss",
+        "score": [
+          0,
+          0
+        ],
+        "errors": 3,
+        "signals": 0,
+        "bonus": 0,
+        "reason": "Three missed signals. Try calling the shapes out loud.",
+        "elapsedSeconds": 3.4333333333333087
+      },
+      "replayDigest": "d1dc3a16119115eb92c9ecbf3e521b2c0c091e87d73b95c4c135a4dbdc76c116"
+    }
+  ]
+}

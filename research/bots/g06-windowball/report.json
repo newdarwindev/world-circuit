@@ -1,0 +1,185 @@
+{
+  "id": "SYN-G06-WINDOWBALL-POLICY-v1",
+  "status": "native-reducer policy comparison; independent QA pending",
+  "mode": {
+    "modeId": "G06",
+    "sourcePath": "src/games/windowball/index.html",
+    "sourceSha256": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124",
+    "route": "side-rally",
+    "cpu": true,
+    "venues": {
+      "train": [
+        "canopy",
+        "desk",
+        "mirror",
+        "lantern"
+      ],
+      "test": [
+        "cinder",
+        "aperture",
+        "fold",
+        "echo"
+      ]
+    },
+    "target": "first valid goal, timeout at 1,800 ticks"
+  },
+  "interface": {
+    "reset": "WindowballEpisode({seed,venueId,route:\"side-rally\",cpu:true})",
+    "observation": "native ball/paddles/score/venue/focus and action mask; hidden reducer state is not passed to policies",
+    "actions": "start or {p0:-1|0|1,power0:boolean,focus:0|1}; p1 remains native CPU-controlled",
+    "reward": "native seat-0 score delta minus seat-1 score delta; training adds public paddle-to-intercept shaping and a public seat-0 touch bonus",
+    "terminal": "native first-to-one side-rally win/loss/draw or 1,800-tick timeout"
+  },
+  "split": {
+    "trainVenues": [
+      "canopy",
+      "desk",
+      "mirror",
+      "lantern"
+    ],
+    "testVenues": [
+      "cinder",
+      "aperture",
+      "fold",
+      "echo"
+    ],
+    "trainingEpisodes": 100,
+    "evaluationEpisodesPerPolicy": 20,
+    "seedRanges": {
+      "train": [
+        31000,
+        31099
+      ],
+      "test": [
+        91000,
+        91019
+      ]
+    },
+    "independence": "held-out venue IDs are disjoint; eval seeds and policy seeds are disjoint from training"
+  },
+  "experiment": {
+    "policies": [
+      "track_ball_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "metrics": {
+      "track_ball_script": {
+        "episodes": 20,
+        "wins": 15,
+        "losses": 0,
+        "draws": 5,
+        "winRate": 0.75,
+        "wilson95": [
+          0.5312949900419365,
+          0.888139947210597
+        ],
+        "meanScore0": 0.75,
+        "bootstrap95MeanScore0": [
+          0.55,
+          0.9
+        ],
+        "meanScore1": 0,
+        "meanTicks": 1519.75,
+        "meanSeat0Touches": 4.25,
+        "illegalActions": 0
+      },
+      "uniform_legal": {
+        "episodes": 20,
+        "wins": 0,
+        "losses": 14,
+        "draws": 6,
+        "winRate": 0,
+        "wilson95": [
+          0,
+          0.16113012549493322
+        ],
+        "meanScore0": 0,
+        "bootstrap95MeanScore0": [
+          0,
+          0
+        ],
+        "meanScore1": 0.7,
+        "meanTicks": 1180,
+        "meanSeat0Touches": 0.4,
+        "illegalActions": 0
+      },
+      "tabular_q": {
+        "episodes": 20,
+        "wins": 10,
+        "losses": 0,
+        "draws": 10,
+        "winRate": 0.5,
+        "wilson95": [
+          0.2992949144298199,
+          0.7007050855701801
+        ],
+        "meanScore0": 0.5,
+        "bootstrap95MeanScore0": [
+          0.3,
+          0.7
+        ],
+        "meanScore1": 0,
+        "meanTicks": 1533.25,
+        "meanSeat0Touches": 4.25,
+        "illegalActions": 0
+      }
+    },
+    "learner": {
+      "algorithm": "three-action contextual bandit / one-step tabular Q",
+      "state": "public initial approach flag and score; venue ID omitted",
+      "actions": [
+        "contact offset -35",
+        "contact offset 0",
+        "contact offset +45"
+      ],
+      "episodes": 100,
+      "alpha": 0.2,
+      "epsilon": "linear .28 to .04",
+      "reward": "terminal native outcome: win +1, draw 0, loss -1"
+    },
+    "failureCount": 35,
+    "heldOutFailureFile": "held-out-failures.csv"
+  },
+  "resources": {
+    "cpuSeconds": 5.949382,
+    "trainingEpisodes": 100,
+    "trainingNativeTicks": 173656,
+    "evaluationRecords": 60,
+    "evaluationNativeTicks": 84660
+  },
+  "sourceParity": {
+    "status": "LOCAL_NATIVE_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "fixture": "parity-fixtures.json",
+    "traceCount": 20,
+    "limit": "Local tests verify wrapper-to-reducer transition traces; separate browser/integration replay remains unrun."
+  },
+  "limitations": [
+    "The authored CPU is the opponent; this is not multiplayer policy evaluation.",
+    "Held-out evaluation covers four disjoint venue IDs and a one-point side-rally route, not the six-minute standalone route.",
+    "The learned policy has a compact state abstraction and shaping; held-out results are not proof of broad transfer.",
+    "No browser, bridge, general 60 Hz, or circuit qualification is claimed."
+  ],
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "a8c634e771c7c1991a16420c0621c4c08db325ac214d8c3862184cbf375064bc",
+      "bytes": 11485
+    },
+    "training-curve.csv": {
+      "sha256": "027bca513c35c1596e35d8f9d0b1cf38a82c0e4ec80331652d009ca81b9a9758",
+      "bytes": 655
+    },
+    "evaluation.csv": {
+      "sha256": "07f8076dd9f68d851d5c763495a35854b85ab24d52e5069872b4210b47605eb1",
+      "bytes": 7543
+    },
+    "held-out-failures.csv": {
+      "sha256": "bd50bc21cf56085ccd1e5f79663a3e9c4964ed9b8e2a4ec9b253bb7dd75a3219",
+      "bytes": 3880
+    },
+    "q-tables.json": {
+      "sha256": "a9793d2d38b25fe4f9534ea1a1ee9673f697ffdb47fe0cd0b0dde537778e075a",
+      "bytes": 247
+    }
+  }
+}

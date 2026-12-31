@@ -1,0 +1,143 @@
+{
+  "originals": [
+    {
+      "name": "Gaming-3D-Studio-R1.zip",
+      "sha256": "5f909bf92d1c5b4399eca88057e308243be8a901acb3d6f29eed4098d9f83b2b",
+      "bytes": 12322275,
+      "entries": 6
+    },
+    {
+      "name": "Gaming-Proposals-and-Playable-Builds.zip",
+      "sha256": "6f7b7bca48084ea88d0aa3e69237f576f646e1c15e4f9acc0ef2db0520648a1c",
+      "bytes": 9546005,
+      "entries": 78
+    },
+    {
+      "name": "Hermes-Chromium-ML-Owner-Review-Proposals.zip",
+      "sha256": "ea87acc114aae4134465c63fa1323323d29f6bcee4e526636bc78cb60aa033d7",
+      "bytes": 1078284,
+      "entries": 14
+    }
+  ],
+  "kit": {
+    "name": "World-Circuit-C1-RC1-Sources.zip",
+    "sha256": "ccda6a8ac3bde62102421c1ef25965424751dd235285e01d905ba66dac8d4198",
+    "bytes": 23516758,
+    "entries": 599
+  },
+  "portfolio": [
+    {
+      "name": "01-portal-arcade/Etc-Proposals-Unverified-Gameplay-R1.pdf",
+      "sha256": "0c6eb73945738acb7a9458bb9556fa067dd57171dddbadcb5e951ffad8bd8650"
+    },
+    {
+      "name": "02-zoo-shift/Zoo-Shift-Game-Design.md",
+      "sha256": "bf650a8f282e2f159cd8214ce0dc750e9c8201d2aec1edbd2542658664ab0fd8"
+    },
+    {
+      "name": "03-mutation/Game-Mutation-Proposal-03.pdf",
+      "sha256": "296a4010d3efbabed35bdd56d5f6f0708ce89591819afa983aa2a853aeb25ef3"
+    },
+    {
+      "name": "04-camera-tag/ND-GAME04-Camera-Tag-R1.md",
+      "sha256": "a4dd726230f6068c28a4e47e5442eaf6c447faebca78a3f796ca49550032dd56"
+    },
+    {
+      "name": "04-camera-tag/ND-GAME04-Camera-Tag-R1.pdf",
+      "sha256": "225f5807eb8c158e8b343a77631f2aa038eac6c0ddb8fdaeec8645fefa961ad6"
+    },
+    {
+      "name": "05-floor-is-lava/Floor-Is-Lava-World-Anarchy-R1.pdf",
+      "sha256": "0b66686f67f033f0a13d64ccc84b490f102c5f2dfb6c706be18464ee9f6cd3c2"
+    },
+    {
+      "name": "06-windowball/AniAgents-World-Circuit-Proposal-06.pdf",
+      "sha256": "ff229a37e1c9f3d89632f733a77650ad4d59467f70afa2be92a8f4011642667b"
+    },
+    {
+      "name": "07-perspective-break/ND-GAME12-Perspective-Break-R1.md",
+      "sha256": "1c4dbcdcde0cd27fd87823cf974f32e68ff4c7f5cdd46f1c89f2593914ba256d"
+    },
+    {
+      "name": "07-perspective-break/ND-GAME12-Perspective-Break-R1.pdf",
+      "sha256": "9957982f1aa511cd44e71c9fbaf736207eb6568f3b42a63e4a1a87dad6a7260f"
+    },
+    {
+      "name": "08-director-cut/Director-Cut-Owner-Review.pdf",
+      "sha256": "cf4af6b2a23caa4ec1422c6e3cec0788c0581f620202b58769663d196ec9dc18"
+    },
+    {
+      "name": "09-rl/AniAgents-World-Circuit-RL-Review.pdf",
+      "sha256": "04fb9c5fafbb4d3814164eafd95f925022c2a5851b8c177e4d43143c7a53b7bb"
+    },
+    {
+      "name": "10-studio/Etc-Proposals-AniAgents-3D-Budget-R1.xlsx",
+      "sha256": "65a3c1740e6f19b2af89b65cc5abc0efbfff0ba62f31ab53c9ab13ea5c4ab8bf"
+    },
+    {
+      "name": "10-studio/Etc-Proposals-AniAgents-3D-Studio-R1-Editable.zip",
+      "sha256": "e5513007b9d062c839b9aaa76b9a84644e137a76756110b659501f253d1047e8"
+    },
+    {
+      "name": "10-studio/Etc-Proposals-AniAgents-3D-Studio-R1-Sources.csv",
+      "sha256": "d6c4b46dd2af6f1d1c900c7db18168c8e60945c211a5d991a444813f58077080"
+    },
+    {
+      "name": "10-studio/Etc-Proposals-AniAgents-3D-Studio-R1.pdf",
+      "sha256": "29bce0a6b419b2985f44650e106d53cd5127f069c50344c9f3d99138c464625f"
+    },
+    {
+      "name": "11-general-notice/ND-WC01-General-Work-Notice-R1.pdf",
+      "sha256": "f70f183486bf00c0edec63df08f063b5222762075a6b62bb3f3ddfca47fd2d62"
+    },
+    {
+      "name": "12-astra-max-architecture/NDWC-Architecture-Review.md",
+      "sha256": "aa3e3afc73ef4db36f6f7d067c0fa1eaf0ea8cc65a3593eb3c9d9ebf92059203"
+    },
+    {
+      "name": "12-astra-max-architecture/NDWC-Architecture-Review.pdf",
+      "sha256": "a0e323a45ae3f4d453d316ca84ddf28a513e6531d3547cbf4100975d17af91d0"
+    },
+    {
+      "name": "12-astra-max-architecture/NDWC-Protocol-Examples.zip",
+      "sha256": "cd736882b26a27b024d98b7f204ba405fc49ca5f2e42781a126f1e2b99365feb"
+    },
+    {
+      "name": "13-astra-max-gameplay/ND-WC01-Gameplay-Fixtures.csv",
+      "sha256": "890df012f16fae5f56e1a47ba0ca741d55f04356d1a723659f61667b147fd9c2"
+    },
+    {
+      "name": "13-astra-max-gameplay/ND-WC01-Gameplay-Review.docx",
+      "sha256": "8cf87c5d1dbb6f5ae46cc832be6b62b32b0971a809ac03fb43ccf2c0a630e26c"
+    },
+    {
+      "name": "13-astra-max-gameplay/ND-WC01-Gameplay-Review.pdf",
+      "sha256": "77eeff453775be7cb57dd02968bdba79fc25489235c45b1cbbd21ec88f8649b4"
+    },
+    {
+      "name": "14-astra-max-3d/NDWC-3D-Examples.json",
+      "sha256": "d1f87b6d1328923757267ae69e2cbc3dee6c86abb6355e5632288a5a7cc770bc"
+    },
+    {
+      "name": "14-astra-max-3d/New-Darwin-World-Circuit-3D-Design.docx",
+      "sha256": "1a2d5d7a64b575535bccb16a40520a5d23cb58bd90f9cb10640fda2a6190251f"
+    },
+    {
+      "name": "14-astra-max-3d/New-Darwin-World-Circuit-3D-Design.pdf",
+      "sha256": "2c2794ac1229095b14549e2215b7deeaa298a2098fdfde4e8da5b7f54a927346"
+    },
+    {
+      "name": "15-astra-max-qa-rl/NDWC-Offline-Qualification-Kit.zip",
+      "sha256": "9badd8f23e437d9e7f14f29819a1656a81ceb1ad3c25a58960a278d00f46f23b"
+    },
+    {
+      "name": "15-astra-max-qa-rl/NDWC-Qualification-Review.docx",
+      "sha256": "52819714a2b618f82066dd28a45eaf7bccb4db7f28c6c27c7011c6a763bd7e04"
+    },
+    {
+      "name": "15-astra-max-qa-rl/NDWC-Qualification-Review.pdf",
+      "sha256": "aac1c7c87bad390f200ccf03e51143bbf2d0fac1f0fbd6af25419c32dcb5d5bc"
+    }
+  ],
+  "baseline": "bd9d88f80e7887140dfd1120360af22e6064547528fc0c64e5db0b445b5a51ec"
+}

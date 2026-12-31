@@ -1,0 +1,74 @@
+{
+  "architecture_id": "G02",
+  "version": "v1",
+  "title": "Zoo Shift",
+  "package_path": "games/zoo-shift",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Implement four activities over one room/parcel ledger: pipeline handoffs/deadlines, distinct part collection, private local signal visibility, and same-tick duel resolution with a one-use rival delay. Preserve IDs and activity-specific retry boundaries.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/scene",
+    "packages/asset-catalog",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype lists the four activities, but its manifest controls and prose do not establish the review’s exact parcel ledger, activity timers, desk visibility, two-seat same-tick resolution or specified retry/award rules.",
+  "open_decisions": "Confirm solo helper/opponent scripts, 120-tick shelf return and whether “map reader” visibility is represented by the shared view service.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass Z01–Z04 for one-time delivery, lower-seat simultaneous claim, private runner view and single-use delay; log parcel transitions, visibility, time and terminal reason.",
+  "acceptance_gate": "Pass Z01–Z04 for one-time delivery, lower-seat simultaneous claim, private runner view and single-use delay; log parcel transitions, visibility, time and terminal reason.",
+  "cases": [
+    {
+      "case_id": "Z01",
+      "mode_id": "G02",
+      "package_path": "games/zoo-shift",
+      "seed": 104,
+      "starting_state": "Pipeline round 3, 14 total delivered",
+      "actions": "Deposit the last parcel one tick before expiry, then repeat its ID.",
+      "expected_observation": "15 total deliveries, one activity win and no duplicate credit.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "Z02",
+      "mode_id": "G02",
+      "package_path": "games/zoo-shift",
+      "seed": 104,
+      "starting_state": "Desk Raid, seats 1 and 2 at part B",
+      "actions": "Both claim the part on the same tick. Drop it outside the board.",
+      "expected_observation": "Seat 1 holds it initially. Exactly one B returns to the shelf after 120 ticks.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "Z03",
+      "mode_id": "G02",
+      "package_path": "games/zoo-shift",
+      "seed": 104,
+      "starting_state": "Signal Jam, 20 s left, first symbol is a triangle",
+      "actions": "Confirm a square, then repeat at the correct triangle.",
+      "expected_observation": "Penalty is 3 s once. One match counts. The runner receives no global map.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "Z04",
+      "mode_id": "G02",
+      "package_path": "games/zoo-shift",
+      "seed": 104,
+      "starting_state": "Duel, both teams need the same last card",
+      "actions": "Finish together, retry, and attempt to spend one team’s delay twice.",
+      "expected_observation": "Draw first. Only one 120-tick delay in the retry.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/zoo-shift",
+  "proposal_file_references": [
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

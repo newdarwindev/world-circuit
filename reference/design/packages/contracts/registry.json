@@ -1,0 +1,100 @@
+[
+  {
+    "game": "G01",
+    "modeId": "portal-arcade",
+    "modeVersion": "v1",
+    "source": "games/portal-arcade",
+    "defaultVenue": "canopy",
+    "qaId": "M01",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  },
+  {
+    "game": "G02",
+    "modeId": "zoo-shift",
+    "modeVersion": "v1",
+    "source": "games/zoo-shift",
+    "defaultVenue": "desk",
+    "qaId": "M02",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  },
+  {
+    "game": "G03",
+    "modeId": "game-mutation",
+    "modeVersion": "v1",
+    "source": "games/game-mutation",
+    "defaultVenue": "mirror",
+    "qaId": "M03",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  },
+  {
+    "game": "G04",
+    "modeId": "camera-tag",
+    "modeVersion": "v1",
+    "source": "games/camera-tag",
+    "defaultVenue": "lantern",
+    "qaId": "M04",
+    "routes": [
+      "standalone",
+      "practice",
+      "portal-guest"
+    ]
+  },
+  {
+    "game": "G05",
+    "modeId": "world-anarchy",
+    "modeVersion": "v1",
+    "source": "games/world-anarchy",
+    "defaultVenue": "cinder",
+    "qaId": "M05",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  },
+  {
+    "game": "G06",
+    "modeId": "windowball",
+    "modeVersion": "v1",
+    "source": "games/windowball",
+    "defaultVenue": "aperture",
+    "qaId": "M06",
+    "routes": [
+      "standalone",
+      "practice",
+      "side-rally"
+    ]
+  },
+  {
+    "game": "G07",
+    "modeId": "perspective-break",
+    "modeVersion": "v1",
+    "source": "games/perspective-break",
+    "defaultVenue": "fold",
+    "qaId": "M07",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  },
+  {
+    "game": "G08",
+    "modeId": "director-cut",
+    "modeVersion": "v1",
+    "source": "games/directors-cut",
+    "defaultVenue": "echo",
+    "qaId": "M08",
+    "routes": [
+      "standalone",
+      "practice"
+    ]
+  }
+]

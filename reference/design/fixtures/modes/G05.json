@@ -1,0 +1,75 @@
+{
+  "architecture_id": "G05",
+  "version": "v1",
+  "title": "Floor Is Lava World Anarchy",
+  "package_path": "games/world-anarchy",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: Floor-Is-Lava-World-Anarchy-R1.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Generate/validate bounded 9x9 recipes with a permanent safe route; apply ballots only at scheduled boundaries after warning; reserve route tiles; model hearts, beacon respawn, temporary bridges and deterministic hazard rejection.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/rules",
+    "packages/scene",
+    "packages/asset-catalog",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype manifest describes rising lava and four different subgames; exact crowd ballot deadlines, warning timing, safe path constraint, bridge lifetime and hazard-pair atomic validation remain unverified.",
+  "open_decisions": "Confirm fallback order after four invalid layouts, no-vote slot behavior and whether generated layout is preserved on invalid vote.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass L01–L04: fixed-quarry fallback trace, exact ballot lock/warning/effect ticks, bridge expiry and one recovery, atomic rejection preserving safe route; archive candidate and accepted layout data.",
+  "acceptance_gate": "Pass L01–L04: fixed-quarry fallback trace, exact ballot lock/warning/effect ticks, bridge expiry and one recovery, atomic rejection preserving safe route; archive candidate and accepted layout data.",
+  "cases": [
+    {
+      "case_id": "L01",
+      "mode_id": "G05",
+      "package_path": "games/world-anarchy",
+      "seed": 107,
+      "starting_state": "Root seed 107 with four invalid layouts",
+      "actions": "Open a world ballot with no viable path.",
+      "expected_observation": "Use the fixed quarry. Record fallback. Start and all three beacons connect to the exit.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "L02",
+      "mode_id": "G05",
+      "package_path": "games/world-anarchy",
+      "seed": 107,
+      "starting_state": "Monster vote opens at 12 s",
+      "actions": "Choose yak at 19 s and wait to 22 s.",
+      "expected_observation": "Winner locks at 20 s. Warning through tick 1319. The yak appears on tick 1320.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "L03",
+      "mode_id": "G05",
+      "package_path": "games/world-anarchy",
+      "seed": 107,
+      "starting_state": "One bridge placed on tick 0",
+      "actions": "At tick 360, remain on its tile over lava.",
+      "expected_observation": "Bridge expires. Lose one heart and respawn once. Two seconds of immunity.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "L04",
+      "mode_id": "G05",
+      "package_path": "games/world-anarchy",
+      "seed": 107,
+      "starting_state": "A selected hazard would cut the last safe route",
+      "actions": "Apply the change at the scheduled boundary.",
+      "expected_observation": "Reject the pair together. Preserve both tiles and the previous layout.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/world-anarchy",
+  "proposal_file_references": [
+    "Floor-Is-Lava-World-Anarchy-R1.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

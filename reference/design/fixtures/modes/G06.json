@@ -1,0 +1,84 @@
+{
+  "architecture_id": "G06",
+  "version": "v1",
+  "title": "Windowball",
+  "package_path": "games/windowball",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Maintain a single ball ID/history across eight read-only venue adapters. Resolve earliest crossing then gate ID; normalize edge position, transform/clamp velocity, block repeat crossing 12 ticks, arm goal only after crossing, and restore host after side rally.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/scene",
+    "packages/asset-catalog",
+    "packages/rules",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated manifest reports three courts, first to five or lead at 90 seconds, while review specifies eight venue snapshots, first to three, 120+30 seconds, single-ball transfers, and host-safe side rally. Exact adapter effects and fixtures remain proposed/unrun.",
+  "open_decisions": "Resolve product decision between current prototype scoring/venue set and review’s eight-court rules; pin all venue adapter transforms, tie-break order and side-rally exit behavior before implementation.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass W01–W05: same ID/one transfer and quarter turn, 12-tick block, all eight cyclic venues and re-serve, missing adapter reflection without child/score, draw at 9000 ticks; preserve one event history.",
+  "acceptance_gate": "Pass W01–W05: same ID/one transfer and quarter turn, 12-tick block, all eight cyclic venues and re-serve, missing adapter reflection without child/score, draw at 9000 ticks; preserve one event history.",
+  "cases": [
+    {
+      "case_id": "W01",
+      "mode_id": "G06",
+      "package_path": "games/windowball",
+      "seed": 108,
+      "starting_state": "Ball 7 at a quarter-turn lens, velocity (6, 2)",
+      "actions": "Report the same crossing twice in tick 50.",
+      "expected_observation": "One transfer of ball 7 with (-2, 6). No score or ownership change.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "W02",
+      "mode_id": "G06",
+      "package_path": "games/windowball",
+      "seed": 108,
+      "starting_state": "Ball 7 crossed at tick 50",
+      "actions": "Attempt crossings on ticks 51, 61 and 62.",
+      "expected_observation": "First two blocked. Tick 62 may transfer once.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "W03",
+      "mode_id": "G06",
+      "package_path": "games/windowball",
+      "seed": 108,
+      "starting_state": "Eight venue snapshots in table order",
+      "actions": "Start at Canopy, take the next venue eight times, then score.",
+      "expected_observation": "One ID visits all eight and returns to Canopy. Exactly one goal and an unarmed re-serve.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "W04",
+      "mode_id": "G06",
+      "package_path": "games/windowball",
+      "seed": 108,
+      "starting_state": "No armed goal and the chosen destination is missing",
+      "actions": "Shoot at that lens, then the goal.",
+      "expected_observation": "Ball reflects twice. No score, lost ball or repeated child.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "W05",
+      "mode_id": "G06",
+      "package_path": "games/windowball",
+      "seed": 108,
+      "starting_state": "Match tied at 120 seconds",
+      "actions": "Advance a further 30 seconds with no goal.",
+      "expected_observation": "Draw at 9000 elapsed ticks. No badge.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/windowball",
+  "proposal_file_references": [
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

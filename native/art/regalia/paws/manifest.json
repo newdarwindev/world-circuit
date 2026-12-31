@@ -1,0 +1,275 @@
+{
+  "schema": "regalia-paws/1",
+  "authoring": "Blender 4.5.8 offline; custom swept sleeve/hand meshes; separate left/right GLBs; no body or external assets.",
+  "contact": {
+    "beadCenterBlender": [
+      -0.438,
+      -0.408,
+      1.345
+    ],
+    "fingerRadius": 0.031,
+    "screenRightHandTargetMaxZ": 1.4,
+    "shoulderCenters": {
+      "left": [
+        -0.32,
+        0,
+        0.923
+      ],
+      "right": [
+        0.32,
+        0,
+        0.923
+      ]
+    },
+    "elbowCenters": {
+      "left": [
+        -0.47,
+        -0.108,
+        0.62
+      ],
+      "right": [
+        0.47,
+        -0.108,
+        0.62
+      ]
+    },
+    "wristCenters": {
+      "left": [
+        -0.536,
+        -0.256,
+        1.054
+      ],
+      "right": [
+        0.536,
+        -0.256,
+        1.054
+      ]
+    }
+  },
+  "models": {
+    "portrait-left": {
+      "path": "private/dec31/atelier/regalia/paws/left.glb",
+      "bytes": 419540,
+      "boundsBlender": {
+        "min": [
+          -0.6586790084838867,
+          -0.44399020075798035,
+          0.48010823130607605
+        ],
+        "max": [
+          -0.1945665180683136,
+          0.12391341477632523,
+          1.366320013999939
+        ]
+      },
+      "triangles": 17876,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "portrait-right": {
+      "path": "private/dec31/atelier/regalia/paws/right.glb",
+      "bytes": 432140,
+      "boundsBlender": {
+        "min": [
+          0.1945665180683136,
+          -0.4152122139930725,
+          0.48010823130607605
+        ],
+        "max": [
+          0.6586790084838867,
+          0.12391341477632523,
+          1.4002747535705566
+        ]
+      },
+      "triangles": 18364,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "frog-left": {
+      "path": "private/dec31/atelier/regalia/paws/frog-left.glb",
+      "bytes": 419532,
+      "boundsBlender": {
+        "min": [
+          -0.6586790084838867,
+          -0.44399020075798035,
+          0.48010823130607605
+        ],
+        "max": [
+          -0.1945665180683136,
+          0.12391341477632523,
+          1.366320013999939
+        ]
+      },
+      "triangles": 17876,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "frog-right": {
+      "path": "private/dec31/atelier/regalia/paws/frog-right.glb",
+      "bytes": 472760,
+      "boundsBlender": {
+        "min": [
+          0.1945665180683136,
+          -0.4152122139930725,
+          0.48010823130607605
+        ],
+        "max": [
+          0.6586790084838867,
+          0.12391341477632523,
+          1.402999997138977
+        ]
+      },
+      "triangles": 19852,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "elephant-left": {
+      "path": "private/dec31/atelier/regalia/paws/elephant-left.glb",
+      "bytes": 484616,
+      "boundsBlender": {
+        "min": [
+          -0.6586790084838867,
+          -0.44893893599510193,
+          0.48010823130607605
+        ],
+        "max": [
+          -0.1945665180683136,
+          0.12391341477632523,
+          1.368243932723999
+        ]
+      },
+      "triangles": 20480,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "elephant-right": {
+      "path": "private/dec31/atelier/regalia/paws/elephant-right.glb",
+      "bytes": 432136,
+      "boundsBlender": {
+        "min": [
+          0.1945665180683136,
+          -0.4152122139930725,
+          0.48010823130607605
+        ],
+        "max": [
+          0.6586790084838867,
+          0.12391341477632523,
+          1.4002747535705566
+        ]
+      },
+      "triangles": 18364,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    }
+  },
+  "proofs": [
+    "private/dec31/atelier/regalia/paws/pair-proof.png",
+    "private/dec31/atelier/regalia/paws/frog-proof.png",
+    "private/dec31/atelier/regalia/paws/elephant-proof.png",
+    "private/dec31/atelier/regalia/paws/pair-proof-angled.png",
+    "private/dec31/atelier/regalia/paws/frog-proof-angled.png",
+    "private/dec31/atelier/regalia/paws/elephant-proof-angled.png"
+  ]
+}

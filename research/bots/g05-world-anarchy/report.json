@@ -1,0 +1,144 @@
+{
+  "id": "SYN-G05-WORLD-ANARCHY-v1",
+  "status": "source-derived simulator; independent source parity pending",
+  "mode": {
+    "modeId": "G05",
+    "sourcePath": "src/games/world-anarchy/index.html",
+    "sourceSha256": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317",
+    "route": "unassisted 4-room course",
+    "sourceRules": "native fresh/openRoom/vote/action/step with seeded LCG course and per-room 36-second timer"
+  },
+  "interface": {
+    "reset": "WorldAnarchyEpisode({seed,rules,assist:false})",
+    "step": "start, next_room, vote_0/1, or control+one native 60 Hz step",
+    "observe": "public position, platform map, score, hearts, bridges, ballot totals/options, and mode; secret future ballot sequence omitted",
+    "reward": "native score delta and heart delta"
+  },
+  "split": {
+    "trainingSeeds": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "heldOutSeeds": [
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "pattern": "seeded course/platform layouts; seeds are disjoint"
+  },
+  "experiment": {
+    "trainingRuns": 5,
+    "episodesPerRun": 40,
+    "heldOutRecords": 75,
+    "policies": [
+      "edge_jump_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "room, platform, distance-to-edge band, airborne flag, hearts",
+      "actions": [
+        "idle",
+        "right",
+        "left",
+        "jump-right",
+        "dash-right",
+        "jump-dash-right"
+      ],
+      "alpha": 0.15,
+      "gamma": 0.98,
+      "epsilon": "linear from .5 to .05 through 80% of training",
+      "reward": "native score delta"
+    },
+    "metrics": {
+      "edge_jump_script": {
+        "episodes": 25,
+        "wins": 5,
+        "winRate": 0.2,
+        "meanScore": 2280,
+        "meanRoomsCleared": 1.6,
+        "meanFrames": 1700
+      },
+      "uniform_legal": {
+        "episodes": 25,
+        "wins": 0,
+        "winRate": 0,
+        "meanScore": 76,
+        "meanRoomsCleared": 0.32,
+        "meanFrames": 428.16
+      },
+      "tabular_q": {
+        "episodes": 25,
+        "wins": 0,
+        "winRate": 0,
+        "meanScore": 77.8,
+        "meanRoomsCleared": 0.8,
+        "meanFrames": 1762
+      }
+    },
+    "sampleEfficiency": {
+      "firstWinEpisodeByRun": {
+        "0": null,
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null
+      }
+    },
+    "heldOutFailureCount": 70
+  },
+  "resources": {
+    "cpuSeconds": 7.292013,
+    "trainingEpisodes": 200,
+    "evaluationRecords": 75
+  },
+  "sourceParity": {
+    "status": "LOCAL_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "scope": "Bounded local Node tests pass against the packaged src/games tree. Independent native QA replay is pending where stated in the sourceParity record.",
+    "limit": "The packaged source includes a menu-focus-only UI delta from the pinned gameplay digest; the reducer region and 20 per-tick fixtures are unchanged."
+  },
+  "limitations": [
+    "The wrapper calls the native course/physics functions but hand-wraps lifecycle actions and public observations.",
+    "The script follows visible platform edges; Q state and observation exclude hidden future vote draws.",
+    "Only four-room unassisted course mode is included; optional Quarry challenge is a separate native surface.",
+    "No app/browser input, product integration, full-circuit performance, or general 60 Hz claim is made."
+  ],
+  "sourcePins": {
+    "src/games/world-anarchy/index.html": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317",
+    "research/bots/g05-world-anarchy/port.js": "068a6c60a72daeecec642d055b9ae811bb6c414e710cb76a9ed24182abb5fd38",
+    "research/bots/g05-world-anarchy/policies.js": "f26d36cf2b4306ccb5300bf43474576078e531821088567ffcdeac1264cce16c",
+    "research/bots/g05-world-anarchy/study.js": "419d6dbe8f8f6ccf5526a1005b80d3c0d56cf90b4ef60e459534a7f22aea1278"
+  },
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "56f6d9ce55a5173d4c600501eaadc080bedc56b67364df8ee78be953596d7fa2",
+      "bytes": 22224
+    },
+    "training-curve.csv": {
+      "sha256": "541003ff9a258df4f5fe6bbb448faf4409786181e52665194f789e692ba0fb31",
+      "bytes": 548
+    },
+    "evaluation.csv": {
+      "sha256": "de2000a1e2737d304e72b3e06108734e42e15786275d8eac2b89bd37b7471a0f",
+      "bytes": 8692
+    },
+    "held-out-failures.csv": {
+      "sha256": "f2e1ab3a81143ad3cb2052d8ccba54f12a51d3053c6b5f95979c24eb7d61edd6",
+      "bytes": 7519
+    },
+    "q-tables.json": {
+      "sha256": "198b486c6fb026a61147a638bf59dc3683377870d384ff8eae4fda4a4352cbf1",
+      "bytes": 58475
+    },
+    "parity-fixtures.json": {
+      "sha256": "5cc22f6345f229444ce95c09f8274dc4ca1c4162cba80733c95deb2368f8c44d",
+      "bytes": 1791179
+    }
+  },
+  "sourceSha256": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317"
+}

@@ -1,0 +1,219 @@
+{
+	"angles_degrees": [
+		0,
+		45,
+		90,
+		135,
+		180,
+		225,
+		270,
+		315
+	],
+	"engine": "4.5.1-stable (official)",
+	"entries": [
+		{
+			"actor": "owl",
+			"actor_sha256": "5094abf154289277a5b7e7ee4ba72628da924f92a9928c667d44208e342cb09a",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "1a9782e56f06ebaad3d1f8c7c70eaf319bdacdea8343409c0aef1674b74dcefd",
+			"sheet": "owl.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "cat",
+			"actor_sha256": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "a7017428c5b0cdb1a82127e9b6ce7661be3ee2b0ce4a93e389fdf0699bf52fd2",
+			"sheet": "cat.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "beetle",
+			"actor_sha256": "3e76074c74de3eccee895537d02ea5409ac0d98fba278259053b287e2d1b7c19",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "a1b043c54ceb47685f21a2847f522393dbb324823285ec2a83b0008d77a0d07a",
+			"sheet": "beetle.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "eagle",
+			"actor_sha256": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "2132334b9a2d51dc48c86acbd595afc44c338e378a52fd320cf74a35f8f4308d",
+			"sheet": "eagle.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "ganesha",
+			"actor_sha256": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "828ba3eeaeb208114f8f796b3f7aa84f9730c54b568eff79fe082d5916fee030",
+			"sheet": "ganesha.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "lion",
+			"actor_sha256": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "5eca61027985d2a4d0522ec89241f419f6334d0a7cba0bc1e35c31e17df13054",
+			"sheet": "lion.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "bear",
+			"actor_sha256": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "360585e717b323638f7f3c2f1f60a14855444acbc98a29657c20c95af6843222",
+			"sheet": "bear.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "frog",
+			"actor_sha256": "26d1981b84d6c8e152072a419479d2c15db7cc70c258f7d142a59e9aac4f2234",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "2729e0059dcc7d4b956b94296f8980927d9931cb89dd7fd1694c0221cb836e9f",
+			"sheet": "frog.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "panda",
+			"actor_sha256": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "293b8651f28216b4ad27fdaf090659975d4ffbc73b6981d04bf10ae11607e64a",
+			"sheet": "panda.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "otter",
+			"actor_sha256": "57f6c6334335907138ecb1c67f5f3074cae97d04f5273d05f68222a43915cb4e",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "fafa9e20214cad210bc8693421184d9e3f0190b2dca42f25054f7d763cc14196",
+			"sheet": "otter.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "tiger",
+			"actor_sha256": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "46090fff68a826119616962312b0b2c55687931d78792ff70448268820e25fca",
+			"sheet": "tiger.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "bat",
+			"actor_sha256": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "79cc443ac409c9ef6ff0a6563158750664be7de8f7faf77e4677d33872cdcdec",
+			"sheet": "bat.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "wolf",
+			"actor_sha256": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "36b7fbb83d174d6854d33b37c1baea682dd1d7516d36dcfce93c6009cf00c0d9",
+			"sheet": "wolf.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "fox",
+			"actor_sha256": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "8d6ec679aedbb44f3067b1221b66950d928235d8c883bbcc2048aaf18a0aee7e",
+			"sheet": "fox.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		},
+		{
+			"actor": "leopard",
+			"actor_sha256": "4f417cda6b1bb703ac7d532869939ff55bfbfa02854c4599d27f97cddad6cb19",
+			"detail": 0,
+			"distinct": 16,
+			"rendered": 16,
+			"sha256": "7cabccc5d4ba758b791b50c032e8b8bf7ab910fecb250900a79e30d79773ed13",
+			"sheet": "leopard.jpg",
+			"sheet_size": [
+				1568,
+				1568
+			]
+		}
+	],
+	"errors": [],
+	"frames_per_sheet": 16,
+	"front_landmarks": "UNKNOWN",
+	"gpu": "Apple M1 Pro (Apple7)",
+	"identity_signoff": "UNKNOWN",
+	"kind": "recorded geometry evidence only",
+	"renderer": "forward_plus",
+	"sampling": "Rows 1–2 use 2.34 m vertical coverage, rows 3–4 use 1.22 m. Orthographic. Identical pose.",
+	"schema": "wc-silhouette-angles/1"
+}

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "tests": [
+    "save parser and merge",
+    "approved terminal message sanitizer",
+    "focus restore",
+    "save restart",
+    "parallel instance merge",
+    "malformed save preservation",
+    "partial save recovery",
+    "same-count storage checkpoint",
+    "stale reset conflict",
+    "stale lock recovery"
+  ]
+}

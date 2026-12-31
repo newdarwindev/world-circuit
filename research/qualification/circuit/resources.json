@@ -1,0 +1,1351 @@
+{
+  "cpuSeconds": 23.1513,
+  "elapsedSeconds": 23.541439875000002,
+  "maxRssKiB": 137648,
+  "costs": [
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 5.344109000000742,
+      "decisions": 5581
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.12587300000001278,
+      "decisions": 37
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.07195699999988392,
+      "decisions": 39
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 1.8322310000026505,
+      "decisions": 1800
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.41457099999922775,
+      "decisions": 950
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.4554509999995844,
+      "decisions": 350
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.5907449999925802,
+      "decisions": 13501
+    },
+    {
+      "trial": 0,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.27425000000005184,
+      "decisions": 5
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 362.4013489999943,
+      "decisions": 5581
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.12875099999996564,
+      "decisions": 3
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.03720800000019153,
+      "decisions": 18
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.040215000002035595,
+      "decisions": 169
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 1.0394060000010086,
+      "decisions": 1757
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 4.091015999999399,
+      "decisions": 4738
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.14754500000117332,
+      "decisions": 475
+    },
+    {
+      "trial": 0,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.15983400000004622,
+      "decisions": 29
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 336.05794500000275,
+      "decisions": 5581
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.1469569999999294,
+      "decisions": 3
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.09008200000107536,
+      "decisions": 18
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.7572059999997691,
+      "decisions": 1800
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.38404499999614927,
+      "decisions": 1801
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 1.6697129999902245,
+      "decisions": 2161
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 16.783687000005557,
+      "decisions": 13501
+    },
+    {
+      "trial": 0,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.155707000001712,
+      "decisions": 29
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.868780000012521,
+      "decisions": 5581
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.03495799999882365,
+      "decisions": 42
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.02158099999951446,
+      "decisions": 27
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7901399999877867,
+      "decisions": 1800
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.12971200000356475,
+      "decisions": 457
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.18538400000034017,
+      "decisions": 950
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.0535490000474965,
+      "decisions": 13501
+    },
+    {
+      "trial": 1,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.013165999999728228,
+      "decisions": 5
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 308.32022700001835,
+      "decisions": 5581
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.01333399999930407,
+      "decisions": 3
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.012458999997761566,
+      "decisions": 18
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.014503000001241162,
+      "decisions": 169
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 3.218891999938023,
+      "decisions": 5292
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.41308799998751056,
+      "decisions": 1801
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.07054000000152882,
+      "decisions": 475
+    },
+    {
+      "trial": 1,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.009246000001439825,
+      "decisions": 29
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 393.4927389999848,
+      "decisions": 5581
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.02737600000000384,
+      "decisions": 3
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.01629299999876821,
+      "decisions": 18
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.6470200000030673,
+      "decisions": 1800
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 0.284921000004033,
+      "decisions": 303
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.31953099998827383,
+      "decisions": 1801
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 15.679251999915323,
+      "decisions": 13501
+    },
+    {
+      "trial": 1,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.02079099999900791,
+      "decisions": 29
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.8046909999784475,
+      "decisions": 5581
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.022126000000753265,
+      "decisions": 12
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.014250000003812602,
+      "decisions": 18
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7657880000188015,
+      "decisions": 1800
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.12719700000525336,
+      "decisions": 444
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 0.9387209999795232,
+      "decisions": 13501
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.3156069999995452,
+      "decisions": 1801
+    },
+    {
+      "trial": 2,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.014126000000032946,
+      "decisions": 5
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 311.2423099999951,
+      "decisions": 5581
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.01600000000144064,
+      "decisions": 3
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.008665000003020396,
+      "decisions": 18
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.018460999988747062,
+      "decisions": 169
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 0.3752959999928862,
+      "decisions": 615
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.07370700002320518,
+      "decisions": 475
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.1055060000217054,
+      "decisions": 768
+    },
+    {
+      "trial": 2,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.010378999992099125,
+      "decisions": 29
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 319.9488899999924,
+      "decisions": 5581
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.02250099999764643,
+      "decisions": 3
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.014373999993040343,
+      "decisions": 18
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.5639429999610002,
+      "decisions": 1800
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 1.2276890000412095,
+      "decisions": 2161
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 13.752821999973094,
+      "decisions": 13501
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.2009590000125172,
+      "decisions": 1022
+    },
+    {
+      "trial": 2,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.020289000003685942,
+      "decisions": 29
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.700762000042232,
+      "decisions": 5581
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.11449800000082178,
+      "decisions": 40
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.033459999998740386,
+      "decisions": 37
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7989489999727084,
+      "decisions": 1800
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.15343200002098456,
+      "decisions": 950
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.1760019999837823,
+      "decisions": 491
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.526777999890328,
+      "decisions": 13501
+    },
+    {
+      "trial": 3,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.01562499999818101,
+      "decisions": 5
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 332.6363920001131,
+      "decisions": 5581
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.02091600000130711,
+      "decisions": 3
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.008584999997765408,
+      "decisions": 18
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.019464999984847964,
+      "decisions": 169
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.2998239999760699,
+      "decisions": 1757
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 1.3513039999670582,
+      "decisions": 3336
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.04175099996973586,
+      "decisions": 475
+    },
+    {
+      "trial": 3,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.014999999993960955,
+      "decisions": 29
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 343.46025500001815,
+      "decisions": 5581
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.034582999998747255,
+      "decisions": 3
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.017832999999882304,
+      "decisions": 18
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.6832760000761482,
+      "decisions": 1800
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.38567299998976523,
+      "decisions": 1801
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 0.17462899999372894,
+      "decisions": 256
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 13.05840199996237,
+      "decisions": 13501
+    },
+    {
+      "trial": 3,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.04733500000475033,
+      "decisions": 29
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.890805000073669,
+      "decisions": 5581
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.038003000008757226,
+      "decisions": 30
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.03062500000487489,
+      "decisions": 36
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7759699999533041,
+      "decisions": 1800
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.10945000001265726,
+      "decisions": 440
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.12557800000467978,
+      "decisions": 912
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.6377420000444545,
+      "decisions": 13501
+    },
+    {
+      "trial": 4,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.022374999998646672,
+      "decisions": 6
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 321.76473499994245,
+      "decisions": 5581
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.015668000000005122,
+      "decisions": 3
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.027373000000807224,
+      "decisions": 18
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.015959999998813146,
+      "decisions": 169
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 0.6463779999867256,
+      "decisions": 1214
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.30210000001170556,
+      "decisions": 1801
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.0390149999930145,
+      "decisions": 475
+    },
+    {
+      "trial": 4,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.007835000002160086,
+      "decisions": 29
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 299.64473800003725,
+      "decisions": 5581
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.01566599999932805,
+      "decisions": 3
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.016124000008858275,
+      "decisions": 18
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 1.5555069999918487,
+      "decisions": 1800
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 1.216089000021384,
+      "decisions": 2161
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.3319559999763442,
+      "decisions": 1801
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 13.358110000019224,
+      "decisions": 13501
+    },
+    {
+      "trial": 4,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.018746999998256797,
+      "decisions": 29
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.413928999905693,
+      "decisions": 5581
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.012373999998089857,
+      "decisions": 6
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.00866699999642151,
+      "decisions": 10
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7396450000105688,
+      "decisions": 1800
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.12438299999121227,
+      "decisions": 543
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 0.9889920001041901,
+      "decisions": 13501
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.11005999997723848,
+      "decisions": 912
+    },
+    {
+      "trial": 5,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.011833000000478933,
+      "decisions": 5
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 285.00842300016666,
+      "decisions": 5581
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.007498999999370426,
+      "decisions": 3
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.008164999999280553,
+      "decisions": 18
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.012796999984857393,
+      "decisions": 169
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 1.8499529998443904,
+      "decisions": 3330
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.04709399999046582,
+      "decisions": 475
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.2716390000132378,
+      "decisions": 768
+    },
+    {
+      "trial": 5,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.010832999992999248,
+      "decisions": 29
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 334.54227200019886,
+      "decisions": 5581
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.019082999999227468,
+      "decisions": 3
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.015292000000044936,
+      "decisions": 18
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.7723739999455574,
+      "decisions": 1800
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 0.22158300001683529,
+      "decisions": 211
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 13.705134000007092,
+      "decisions": 13501
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.20199800006230362,
+      "decisions": 1022
+    },
+    {
+      "trial": 5,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.09962600000289967,
+      "decisions": 29
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.734349999878759,
+      "decisions": 5581
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.024459999996906845,
+      "decisions": 24
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.02270900000075926,
+      "decisions": 32
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.7337019999504264,
+      "decisions": 1800
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.25016000008690753,
+      "decisions": 1801
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.12517299999308307,
+      "decisions": 401
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.1124369999379269,
+      "decisions": 13501
+    },
+    {
+      "trial": 6,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.013665999995282618,
+      "decisions": 5
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 299.8617689999992,
+      "decisions": 5581
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.010000999998737825,
+      "decisions": 3
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.012210999993840232,
+      "decisions": 18
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.01491999997961102,
+      "decisions": 169
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.267751000032149,
+      "decisions": 1757
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 0.3077979999980016,
+      "decisions": 765
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.04583800002001226,
+      "decisions": 475
+    },
+    {
+      "trial": 6,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.009041000004799571,
+      "decisions": 29
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 305.4522350000407,
+      "decisions": 5581
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.029833000004146015,
+      "decisions": 3
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.03387500000462751,
+      "decisions": 18
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.6973090000101365,
+      "decisions": 1800
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.3223760000219045,
+      "decisions": 1801
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 0.14395900005547446,
+      "decisions": 211
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 13.053410999880725,
+      "decisions": 13501
+    },
+    {
+      "trial": 6,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.03287599999384838,
+      "decisions": 29
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G04",
+      "milliseconds": 4.6404599999659695,
+      "decisions": 5581
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G01",
+      "milliseconds": 0.06591699999989942,
+      "decisions": 62
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G02",
+      "milliseconds": 0.028628999989450676,
+      "decisions": 29
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G03",
+      "milliseconds": 0.8109720000029483,
+      "decisions": 1800
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G05",
+      "milliseconds": 0.15057899998646462,
+      "decisions": 454
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G06",
+      "milliseconds": 0.15162700000291807,
+      "decisions": 950
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G07",
+      "milliseconds": 1.3948239997480414,
+      "decisions": 13501
+    },
+    {
+      "trial": 7,
+      "kind": "random",
+      "mode": "G08",
+      "milliseconds": 0.020208999994792975,
+      "decisions": 5
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G04",
+      "milliseconds": 334.70148499992865,
+      "decisions": 5581
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G01",
+      "milliseconds": 0.011459000001195818,
+      "decisions": 3
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G02",
+      "milliseconds": 0.01241400000435533,
+      "decisions": 18
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G03",
+      "milliseconds": 0.048125999986950774,
+      "decisions": 169
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G05",
+      "milliseconds": 0.3076730000466341,
+      "decisions": 722
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G06",
+      "milliseconds": 0.36250800002380856,
+      "decisions": 1801
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G07",
+      "milliseconds": 0.07082999998965533,
+      "decisions": 475
+    },
+    {
+      "trial": 7,
+      "kind": "scripted",
+      "mode": "G08",
+      "milliseconds": 0.021622999989631353,
+      "decisions": 29
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G04",
+      "milliseconds": 327.1440499999371,
+      "decisions": 5581
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G01",
+      "milliseconds": 0.03012500000113505,
+      "decisions": 3
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G02",
+      "milliseconds": 0.01966799999718205,
+      "decisions": 18
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G03",
+      "milliseconds": 0.6108030000468716,
+      "decisions": 1800
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G05",
+      "milliseconds": 0.1412440000276547,
+      "decisions": 166
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G06",
+      "milliseconds": 0.4111209999609855,
+      "decisions": 1801
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G07",
+      "milliseconds": 15.11540899969259,
+      "decisions": 13501
+    },
+    {
+      "trial": 7,
+      "kind": "learned",
+      "mode": "G08",
+      "milliseconds": 0.021622000003844732,
+      "decisions": 29
+    }
+  ]
+}

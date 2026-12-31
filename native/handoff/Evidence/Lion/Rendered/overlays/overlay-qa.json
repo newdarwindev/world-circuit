@@ -1,0 +1,4969 @@
+{
+	"adapter": "Apple M1 Pro (Apple7)",
+	"cases": [
+		{
+			"aspect_ratios": [
+				"landscape-16x9",
+				"landscape-4x3",
+				"portrait-9x16"
+			],
+			"checks": 144,
+			"expected_checks": 144,
+			"name": "source_aspect_opacity_state_matrix",
+			"opacities": [
+				0.0,
+				0.5,
+				1.0
+			],
+			"result": "pass",
+			"scope": "preview",
+			"source_ids": [
+				"mock-card",
+				"studio-browser",
+				"camera-two",
+				"recorded-r1"
+			],
+			"states": [
+				"current",
+				"recorded",
+				"stale",
+				"disconnected"
+			]
+		},
+		{
+			"aspect_ratios": [
+				"landscape-16x9",
+				"landscape-4x3",
+				"portrait-9x16"
+			],
+			"checks": 24,
+			"fit_modes": [
+				"contain",
+				"cover"
+			],
+			"max_sample_error_source_pixels": 1.0,
+			"name": "crop_precision",
+			"result": "pass",
+			"samples_per_case": 4
+		},
+		{
+			"name": "independent_preview_output_and_revoke",
+			"output_revoke_clears": true,
+			"preview_revoke_clears": true,
+			"result": "pass"
+		},
+		{
+			"name": "age_expiry_recorded_disconnect_and_unknown",
+			"result": "pass",
+			"threshold_seconds": 5.0
+		}
+	],
+	"crop_samples": [
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.995412826538086
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.995412826538086
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.995412826538086
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.995412826538086
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0473923683166504,
+				0.0
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0473923683166504,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.950274586677551,
+				0.0
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.950274586677551,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0473923683166504,
+				0.995867788791656
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0473923683166504,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-16x9",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.950274586677551,
+				0.995867788791656
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.950274586677551,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.996894419193268,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.996894419193268,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.995867788791656
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.996894419193268,
+				0.995867788791656
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.996894419193268,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.0857339203357697
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.0857339203357697
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.0857339203357697
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.0857339203357697
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.910842418670654
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.910842418670654
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "landscape-4x3",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.910842418670654
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.910842418670654
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.992647051811218,
+				0.0
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.992647051811218,
+				0.0
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.995867788791656
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.992647051811218,
+				0.995867788791656
+			],
+			"fit": "contain",
+			"pass": true,
+			"sample_uv": [
+				0.992647051811218,
+				0.995867788791656
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 0,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.325231492519379
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.325231492519379
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 1,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.325231492519379
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.325231492519379
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 2,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.0,
+				0.673324167728424
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.0,
+				0.673324167728424
+			],
+			"tolerance_px": 1.0
+		},
+		{
+			"aspect": "portrait-9x16",
+			"corner_index": 3,
+			"error_source_pixels": [
+				0.0,
+				0.0
+			],
+			"expected_uv": [
+				0.997422695159912,
+				0.673324167728424
+			],
+			"fit": "cover",
+			"pass": true,
+			"sample_uv": [
+				0.997422695159912,
+				0.673324167728424
+			],
+			"tolerance_px": 1.0
+		}
+	],
+	"failures": [],
+	"fixture": "synthetic-linear-alpha-r2",
+	"godot": "4.5.1-stable (official)",
+	"gpu_patches": [
+		{
+			"absolute_error": [
+				0.000392153859138489,
+				0.000784307718276978,
+				0.00078427791595459
+			],
+			"effective_alpha": 0.0,
+			"expected_display_srgb": [
+				0.180000007152557,
+				0.360000014305115,
+				0.639999985694885,
+				1.0
+			],
+			"name": "opacity_0",
+			"opacity": 0.0,
+			"pass": true,
+			"pixel": [
+				85,
+				80
+			],
+			"premultiplied": false,
+			"raw_readback": [
+				0.180392161011696,
+				0.360784322023392,
+				0.639215707778931,
+				1.0
+			],
+			"source_alpha": 1.0,
+			"tolerance": 0.00392156862745098
+		},
+		{
+			"absolute_error": [
+				0.00024724006652832,
+				0.000821292400360107,
+				0.00143957138061523
+			],
+			"effective_alpha": 0.5,
+			"expected_display_srgb": [
+				0.612011969089508,
+				0.396899729967117,
+				0.479870945215225,
+				1.0
+			],
+			"name": "opacity_50",
+			"opacity": 0.5,
+			"pass": true,
+			"pixel": [
+				256,
+				80
+			],
+			"premultiplied": false,
+			"raw_readback": [
+				0.61176472902298,
+				0.396078437566757,
+				0.47843137383461,
+				1.0
+			],
+			"source_alpha": 1.0,
+			"tolerance": 0.00392156862745098
+		},
+		{
+			"absolute_error": [
+				0.000244855880737305,
+				0.00209417939186096,
+				0.00117379426956177
+			],
+			"effective_alpha": 0.75,
+			"expected_display_srgb": [
+				0.725735068321228,
+				0.413858890533447,
+				0.365879684686661,
+				1.0
+			],
+			"name": "opacity_75",
+			"opacity": 0.75,
+			"pass": true,
+			"pixel": [
+				426,
+				80
+			],
+			"premultiplied": false,
+			"raw_readback": [
+				0.725490212440491,
+				0.411764711141586,
+				0.364705890417099,
+				1.0
+			],
+			"source_alpha": 1.0,
+			"tolerance": 0.00392156862745098
+		},
+		{
+			"absolute_error": [
+				0.000392138957977295,
+				0.00254902243614197,
+				0.00137254595756531
+			],
+			"effective_alpha": 1.0,
+			"expected_display_srgb": [
+				0.819999992847443,
+				0.430000007152557,
+				0.170000001788139,
+				1.0
+			],
+			"name": "opacity_100",
+			"opacity": 1.0,
+			"pass": true,
+			"pixel": [
+				85,
+				240
+			],
+			"premultiplied": false,
+			"raw_readback": [
+				0.819607853889465,
+				0.427450984716415,
+				0.168627455830574,
+				1.0
+			],
+			"source_alpha": 1.0,
+			"tolerance": 0.00392156862745098
+		},
+		{
+			"absolute_error": [
+				0.00024724006652832,
+				0.000821292400360107,
+				0.00143957138061523
+			],
+			"effective_alpha": 0.5,
+			"expected_display_srgb": [
+				0.612011969089508,
+				0.396899729967117,
+				0.479870945215225,
+				1.0
+			],
+			"name": "premultiplied_alpha_50",
+			"opacity": 1.0,
+			"pass": true,
+			"pixel": [
+				256,
+				240
+			],
+			"premultiplied": true,
+			"raw_readback": [
+				0.61176472902298,
+				0.396078437566757,
+				0.47843137383461,
+				1.0
+			],
+			"source_alpha": 0.5,
+			"tolerance": 0.00392156862745098
+		},
+		{
+			"absolute_error": [
+				0.000392153859138489,
+				0.000784307718276978,
+				0.00078427791595459
+			],
+			"effective_alpha": 0.0,
+			"expected_display_srgb": [
+				0.180000007152557,
+				0.360000014305115,
+				0.639999985694885,
+				1.0
+			],
+			"name": "transparent_source_alpha_0",
+			"opacity": 1.0,
+			"pass": true,
+			"pixel": [
+				426,
+				240
+			],
+			"premultiplied": false,
+			"raw_readback": [
+				0.180392161011696,
+				0.360784322023392,
+				0.639215707778931,
+				1.0
+			],
+			"source_alpha": 0.0,
+			"tolerance": 0.00392156862745098
+		}
+	],
+	"matrix_rows": [
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				0.0,
+				0.0,
+				0.0,
+				0.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				0.0,
+				0.0,
+				0.0,
+				0.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				0.0,
+				0.0,
+				0.0,
+				0.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				0.0,
+				0.0,
+				0.0,
+				0.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "mock-card",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "studio-browser",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "camera-two",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-16x9",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				160,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.2000122070312,
+				44.8000030517578,
+				409.599975585938,
+				230.399993896484
+			],
+			"crop_rect": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "landscape-4x3",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				120,
+				90
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "off",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "off",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.0833333432674408,
+				1.0,
+				0.833333313465118
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 0.5,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 0.5,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "current",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "current",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "current",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "recorded",
+			"alpha": 1.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "recorded",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "recorded",
+			"texture_bound": true,
+			"visible": true
+		},
+		{
+			"actual_state": "stale",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "stale",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "stale",
+			"texture_bound": false,
+			"visible": false
+		},
+		{
+			"actual_state": "disconnected",
+			"alpha": 0.0,
+			"aspect": "portrait-9x16",
+			"content_rect": [
+				51.1999969482422,
+				32.0,
+				409.600006103516,
+				256.0
+			],
+			"crop_rect": [
+				0.0,
+				0.32421875,
+				1.0,
+				0.3515625
+			],
+			"dimensions": [
+				90,
+				160
+			],
+			"expected_state": "disconnected",
+			"opacity": 1.0,
+			"pass": true,
+			"scope": "preview",
+			"source_id": "recorded-r1",
+			"state": "disconnected",
+			"texture_bound": false,
+			"visible": false
+		}
+	],
+	"renderer": "forward_plus",
+	"revocation": {
+		"changed_pixels_max": 0,
+		"checks": [
+			{
+				"center_after_srgb": [
+					0.180392161011696,
+					0.360784322023392,
+					0.639215707778931,
+					1.0
+				],
+				"center_background_srgb": [
+					0.180392161011696,
+					0.360784322023392,
+					0.639215707778931,
+					1.0
+				],
+				"center_before_srgb": [
+					0.95686274766922,
+					0.0784313753247261,
+					0.717647075653076,
+					1.0
+				],
+				"changed_pixels_after_revoke": 0,
+				"hidden_after_revoke": true,
+				"pass": true,
+				"pixel_tolerance": 0.00392156862745098,
+				"scope": "preview",
+				"sequence": [
+					"grant",
+					"source-frame-readback",
+					"revoke",
+					"next-frame-readback"
+				],
+				"source_id": "studio-browser",
+				"source_visible_delta": 0.776470586657524,
+				"texture_detached": true,
+				"total_pixels": 163840
+			},
+			{
+				"center_after_srgb": [
+					0.180392161011696,
+					0.360784322023392,
+					0.639215707778931,
+					1.0
+				],
+				"center_background_srgb": [
+					0.180392161011696,
+					0.360784322023392,
+					0.639215707778931,
+					1.0
+				],
+				"center_before_srgb": [
+					0.95686274766922,
+					0.0784313753247261,
+					0.717647075653076,
+					1.0
+				],
+				"changed_pixels_after_revoke": 0,
+				"hidden_after_revoke": true,
+				"pass": true,
+				"pixel_tolerance": 0.00392156862745098,
+				"scope": "output",
+				"sequence": [
+					"grant",
+					"source-frame-readback",
+					"revoke",
+					"next-frame-readback"
+				],
+				"source_id": "camera-two",
+				"source_visible_delta": 0.776470586657524,
+				"texture_detached": true,
+				"total_pixels": 163840
+			}
+		],
+		"expected_scopes": [
+			"preview",
+			"output"
+		],
+		"pass": true
+	},
+	"schema": "wc-overlay-qa/2",
+	"success": true,
+	"window": [
+		512,
+		320
+	]
+}

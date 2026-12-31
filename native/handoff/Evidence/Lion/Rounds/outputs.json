@@ -1,0 +1,203 @@
+{
+  "engine_sha256": "0d214c6c85e47e7060ac13b035b404ce4dda653992503914963e149a45cd0dca",
+  "group": "rounds",
+  "passed": true,
+  "project_sha256": "ad11fd66a254e02ec5d31a791dc8ae64d5422a6a345ca35f54dfce7973aec705",
+  "results": {
+    "compact": {
+      "elapsed_s": 24.018,
+      "exit": 0,
+      "outputs": {
+        "camera-call.png": "cd0e6729be9ba166bd02d3174bd8a1ff98d837cb02e62d35bbd0bc001841a732",
+        "camera-main.png": "f036253f1e8ccc4a2ab01a655b7142e470eedf72915b1f142c4c5c4be693aacd",
+        "cast.png": "4943b64fb3cdf4f95acec1d5db7b242d2c26024e3b56729015655f20f2c2ab52",
+        "desk-portrait.png": "92dc4aec0a768bdef198c183ad7e7b42678df4fe18d49f5a937a774fe23f3883",
+        "engine.log": "54b7882eae616ed272e5a514c9ec06ce3282f3804089a5436ac6f4ea26b5458d",
+        "live-input.png": "65d4b25d55ebf050a2927db40042db9949f0d97db872b9dc52d30d6d4d490384",
+        "live-setup.png": "02dfb5ad0dde3b9371f9b13f24d504eea1baddff2fef9202f59da6c5a631e73b",
+        "mix.json": "fe3fc6986f012fa1244ba004127ccb31e9bcc1bc273163d4958a5f3241910d5e",
+        "portrait.png": "c9e1f61196eff1a1e88e9bb1fcb18d4bfdc979b362a62a1db15ed9f0fd0cf969",
+        "room.png": "9f3bd9a05bdd518476d5334a07ca6c6d9a01a2afb43981fd5710dd954187cc0b",
+        "tracked.png": "55cd785ab1689abbcf9144c13aa98d811d25ebe908ed9aaa4c6f6ab58bd9fe2b",
+        "wide-camera.png": "75cd36f0c274271ad00be91ad7c1a5237754b0bc1bfaef43a3569a953dfa45f0"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "guests": {
+      "elapsed_s": 9.214,
+      "exit": 0,
+      "outputs": {
+        "bear-call.png": "e6f7029c976b538b066432085fa217472b86846231b7d5e89170d9fcc5c1c0c7",
+        "engine.log": "9ea4406c041ab42265559fa1e3ec03b85a5f0fca2a6df7e8f98bd51a18bd8583",
+        "guests-mixed.png": "e9569d1768ed62d6f54c8409061535281db2fda2dd8c9d3925d48b8e6407bd67",
+        "guests.json": "2aa930813b184eab05715b453e69b19fdeb1fb5a1034e2758b927163d9550b21",
+        "phone.png": "acce39556ea8ddc17f4bcd43fde6be05d62b37278e264b2e39132c6042a9b9fd",
+        "two-guests.png": "e899e26632fb824eac8ee4aede9d79498559b82b3321522ef5fde477b4178c28",
+        "zoo-mixed.png": "7c728918d5613279b05d835536fe438831bffad85478b44d78d918779c015ce6"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "map": {
+      "elapsed_s": 16.457,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "6964a1bfd9a0c0e3e73648fe459b9fb307d30172f725bd55f14ecd9889cf2f46",
+        "live.png": "2a63e929c6193a44201e755ef3eb7a608e74f38ac3fe95481e20ca005add2bce",
+        "map.json": "7c18dce7c8c099e491c5bf3219cd071294f96958012c56cf0007bc227d3582f4",
+        "place-1.png": "21bcbd8bafeb9e04ad57b5809887ac67a8a74cb322c51bf4a665bde914e2c161",
+        "place-2.png": "616c434eb2643b801ea3cc4d8622026c8961dc785b0ef5fa19676e8537d1b58b",
+        "place-3.png": "ffeba9e83493a45009bdf65ce51993574138f10ed63de97cb09831f7935d14b1",
+        "place-4.png": "66a26a787058e46b6840ee690d71594ebd22d52b5dfd05227ab10af719fddc44",
+        "place-5.png": "a30ca981c3356f48ecbd1f67bc40971905b100d1a47e4649a946950ec6739c46",
+        "place-6.png": "eefa618f09ca0dc1c9d54d1f51d4c536266034657e2535dad8ca73703aab0c3b",
+        "place-7.png": "05e934f1e192d2784dd1f3eb76000f20db4916ed4e4ea6314351a3fa784b5e4e",
+        "place-8.png": "12d6be3cc386ff7582106a0dae510ee66489ac09a9cc70d7b08c707717527de1",
+        "rotate.png": "61f144c0d073d534b3289522d86210d71a16ed2000460a6c293b6a5e09195bb0"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "observer": {
+      "elapsed_s": 5.755,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "f2c8e99b7218d030ed201b01bf3bca071661b3fb509aa70b19e836b6dab8d2c3",
+        "observer.json": "55e76a67c035589357c0682a3aa6c24c3f47e03bff99596e6cd70a1001624ac5"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "passport": {
+      "elapsed_s": 23.334,
+      "exit": 0,
+      "outputs": {
+        "admitted-frame.png": "5dc1093e6d6b1a13176945fe1b3551f7161ee2e283d4fc69aa3cdc74040061ac",
+        "admitted.png": "92b1befcf7ee87682ecc981c8a13158ca8cef45f31935ed50fc4953c57fd29e7",
+        "engine.log": "53c6e194b5b465df7442b8223dc0e4b2015e5ac8e2043de4221eb9449d8066c1",
+        "first-frame.png": "b7dc268e84b26f04dd2dd1da7cdfccffd647be917141e807fb69d325d9f39b0c",
+        "first.png": "d2a07b402517b632557b101ac39f128f7da0876cb888697b58fd2946c0a77a21",
+        "hop-2-frame.png": "7670b7dcc5e6cd8a56c3e2c073f63346e9a8e1cf659108972a33a4952bde6720",
+        "hop-2.png": "4dd8c9cc34484ec158dc5f37d8ea0f4b23f5d233e50f32abb7396bd12a6e791e",
+        "hop-4-frame.png": "b9e2465660cad9c3e266900d899ce4e1726204f1378d450c7374ad02f69855cb",
+        "hop-4.png": "3929a5f5aca7836bc32010d6ef470d956dd943b6cb33ab8228ebac3ace66b178",
+        "passport.json": "32634fc50dc313b5f909158ac1aa80abaed596d72e61d198c5681d70b033d64d",
+        "passport.png": "8ee1d1cd07539d383b84fa614add2b436b4c8eb91bf800e0c11b1ac766674284",
+        "reopened-frame.png": "adf186273187844fb913e0d902e335c8877efca8a6b19ed12eebb14083f402c3",
+        "reopened.png": "455ac8c2cec05ef2a9ebfa619749ebaa5c5c28118202d84a843047650ffc29bd",
+        "result-frame.png": "0a9c52dc62faca2ca91b82446152bad8ee59f0f6189cfdaf7b5d4098e3717a45",
+        "result.png": "7a5b2cedac10502e704a59854d81fb517f2bfbd719c73cde133e79b28d417b9a",
+        "start-frame.png": "56a2f9d8478e6e2ed1d3f9769f9f64119cff9cd1199d679216217fec52f94bd2",
+        "start.png": "d7e6595899aaa80b6f788f70624e2504cb2388d6d1c24e314c5bef1d37bcbda4",
+        "voted-frame.png": "fa7ddd723530c2593f2605608c7a174e57c888dd4f9320016608aa4033bc2215",
+        "voted.png": "dd74bb9a4fc0afa7ccdf9ea9c969bb1b6dced67188fc364cc7dc0846df47d10a"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "phones": {
+      "elapsed_s": 8.296,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "9ad6bbdb72dfb792e187ca8ba1264bc994f301dc4cc5fa82fad79c7a4853f94b",
+        "fox-program.png": "d777f64d942d3e7475486614625e19919fda6b0f8816770848937943915de6e2",
+        "frog-program.png": "d908e4e7b6362937f78cdb8bd6439a6f9b9cacd85fcde5f3d6cf704a1be3b8bb",
+        "otter-game.png": "b7511ec3b3defc9fceb7d588012d96bb7d6bd190caae15e8f38b6651f67835a8",
+        "otter-program.png": "a4a1221c7bfe786eb07c8fc14ce0b573ce39a61c9b86217e5ea283b160d67fa1",
+        "panda-program.png": "d965e02cd7cb7e3499bff3792520e8228cf885e1aec5d281bc7d576dbaced9e9",
+        "phones.json": "81dfd63d389e3478c591ed5f6f554ea88bbefb11082c3a978635e0ba6a0a945a"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "playback": {
+      "elapsed_s": 59.787,
+      "exit": 0,
+      "outputs": {
+        "camera-tag-after-click.png": "3e1bab5c5e3b4a5dc87a1d308d031499469c5ba1de36eb66a2f897f4752cb48a",
+        "camera-tag-after-key.png": "ce618f546ca1b4a36980267abfd2496f448b0074e00b326707c0033d007358d9",
+        "camera-tag-after-scroll.png": "355aa7c9dcf05caffabae124d438ed08be5d4ca38d33c9856f48e1dcedef733f",
+        "camera-tag-before-input.png": "9d4c16f37778909b7657ca5addf3e78244ca99a20afa1eb65735d6b340598b01",
+        "camera-tag-setup.png": "9d4c16f37778909b7657ca5addf3e78244ca99a20afa1eb65735d6b340598b01",
+        "camera-tag-started.png": "30a9df4812b5718408b0084666ea906d2f57a9bdb9cc3f7641753d9713bdf47a",
+        "engine.log": "6bce437814ed8b010aab9fb28ad2cb2e685d47ff7c006298b4e1f963b3263f6d",
+        "mode-camera-tag.png": "9d4c16f37778909b7657ca5addf3e78244ca99a20afa1eb65735d6b340598b01",
+        "mode-director-cut.png": "8be7beb065027f084d0832c18bb8f2c2e906d1cf09b7c4d62ae7bae971585070",
+        "mode-game-mutation.png": "0f06821323b3c9a28f74781e3a8cf6782a6a6b3ca51cbb83d9668a6396fb347c",
+        "mode-perspective-break.png": "e151708e9bac843a94d3fd3bf013b02bd6c7e118f5287a195ff8114bf4a36afd",
+        "mode-portal-arcade.png": "f0559fca1e615bfd992e3bcba0d29349f677c97fd4c0f06d0b4ee7061796a3a8",
+        "mode-windowball.png": "e76e63183b07a1c8965f5eecc139c00f063ca051824f7b96b263a4cc53ca0ad4",
+        "mode-world-anarchy.png": "4a738b589b3538c1bcaebdf44edf4eddb4c747b1d58c459e44904304513af564",
+        "mode-zoo-shift.png": "6fcaed6bbbb8a62d430ccab44fdaca18016ad0c07caea2fe78f21ceb0d9a3c34",
+        "playback.json": "b306c5aea41402b425be0bebbd68d29b57b0d236408bac564bd798c26be66370"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "switching": {
+      "elapsed_s": 24.641,
+      "exit": 0,
+      "outputs": {
+        "camera-call.png": "d106b15c11ccc3ef6465aa291e89f42ff1bed4edaeebe823d5edd0d9f7dbf97c",
+        "camera-main.png": "818a2a907f3ad5b715df105b712f8886389f3ebf432c6f155996e035bfc219cf",
+        "cast.png": "9f0614a8ebc5c1598ee5e030b17ab9ac588bfdc2221d59f4eae9a9efa08fc643",
+        "desk-portrait.png": "c1725835ae3dcd2838455429e4e180e95faf465b5efe1c8b1c00a14b6ad5b84c",
+        "engine.log": "54b7882eae616ed272e5a514c9ec06ce3282f3804089a5436ac6f4ea26b5458d",
+        "live-input.png": "99ba0db80fac5566a70bfc4afe12459825a962fa2f679642f6e54cd8954e7a0b",
+        "live-setup.png": "75c96cef044bfb614dafa3ccb7ece20a42bd2240ad835ca38ae20be0157fc440",
+        "mix.json": "08ab283a0de35a0b83fc4bf2a235dc3026f6fd5ec2d53b0dba89db71cb2ae6d4",
+        "portrait.png": "d44c22162c744bf82c05659695feb8ee5e59b33de25c73cb3f009a488d49af9f",
+        "room.png": "0e611679b0f06b8a502c54b945257eefdde3ed6d6a8accb212ecd58bc4eb0628",
+        "tracked.png": "5cfe3d9494734f3f041a5d5c098b84c126d9852f21583ab4642d1a7a2e49a47d",
+        "wide-camera.png": "09c6d28e91b562af9b0622e7691cf1da8ae5bb3434b9d44ea50d133cddea2c70"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "tracking": {
+      "elapsed_s": 42.615,
+      "exit": 0,
+      "outputs": {
+        "active.png": "dc00f97280e864c02e02fb79be0e02c76232351ffcd58af6652cbf53f8fe2dac",
+        "engine.log": "ea30368666690a9a0e75cd5c07f9c8487bd3295554eb428b746e92cf9f50ff4c",
+        "ready.png": "1c75d557e2c0bb9bd961b2770470053e0801db37e9012fba1ce4ab5c8fcd9e37",
+        "terminal.png": "efee1b34a537b1fcacdd1609fcc5c77c3f8284b011bf7903d0a31fc855e88cfc",
+        "tracking.json": "46b3ed7e12f27d4babec9d698203c66e25ff1aeba51deb581fdf60c80de0a1ff"
+      },
+      "passed": true,
+      "problems": []
+    },
+    "visits": {
+      "elapsed_s": 10.521,
+      "exit": 0,
+      "outputs": {
+        "engine.log": "42ed6040cb6a723c143b6c9f9410770b0b67d8effdea2432c33ec7c43fc03139",
+        "mix-panel.png": "ea18e6853eb62e30195bc7bb15157389e7e43851c2bb3bafc744259c05800356",
+        "mix-room.png": "38878ff2705ea6a1adc1cb5331a3429fc5f4008162f04ec076182897dc30e13b",
+        "new-cast.png": "e497c5af7ef2b019a0474149df9837abc059478a9c5fcf735fb4dbc2a23db9ca",
+        "portrait-live.png": "64260d04875e956192206165fa495371c298c4b43c2b8635edbf420be4223bb2",
+        "portrait-room.png": "df5ceb88757b5e5842888b39bddc531fb6c755af349a303a11840ea7da4705a0",
+        "sources.png": "2f9b495ec411a7055a6ed994f057a3a308c9ac386644285074ab21aa51a7e9d5",
+        "visits.json": "4a32d83ecd0c6d32f01d1ca1cf9a00dc581a336e31e6f2c39427d35e07ca0748",
+        "wave.png": "b3ba73c394417b01a824dda5de423f45ab5c8c5211e7c93518dec72004de421b",
+        "welcome.png": "22d99eb72c4cb66ebdd5a2a01f731224b91011b0519445e311b16965ca5d5aab"
+      },
+      "passed": true,
+      "problems": []
+    }
+  },
+  "schema": "wc-qualify/1",
+  "selected": [
+    "map",
+    "visits",
+    "guests",
+    "phones",
+    "switching",
+    "compact",
+    "passport",
+    "tracking",
+    "playback",
+    "observer"
+  ]
+}

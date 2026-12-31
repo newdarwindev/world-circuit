@@ -1,0 +1,2444 @@
+{
+  "entries": {
+    "owl": {
+      "builder_sha256": "7bcc79084d3ade8dc028e84f3919e38f16bed60ed860baf6d945402fc03c1f05",
+      "lods": {
+        "lod1": {
+          "animations": [
+            {
+              "channels": 63,
+              "duration_seconds": 8,
+              "name": "Take",
+              "target_channels": [
+                "Bill::rotation",
+                "Bill::scale",
+                "Bill::translation",
+                "Brow.L::rotation",
+                "Brow.L::scale",
+                "Brow.L::translation",
+                "Brow.R::rotation",
+                "Brow.R::scale",
+                "Brow.R::translation",
+                "Eye.L::rotation",
+                "Eye.L::scale",
+                "Eye.L::translation",
+                "Eye.R::rotation",
+                "Eye.R::scale",
+                "Eye.R::translation",
+                "Foot.L::rotation",
+                "Foot.L::scale",
+                "Foot.L::translation",
+                "Foot.R::rotation",
+                "Foot.R::scale",
+                "Foot.R::translation",
+                "Head::rotation",
+                "Head::scale",
+                "Head::translation",
+                "Hip.L::rotation",
+                "Hip.L::scale",
+                "Hip.L::translation",
+                "Hip.R::rotation",
+                "Hip.R::scale",
+                "Hip.R::translation",
+                "Lid.L::rotation",
+                "Lid.L::scale",
+                "Lid.L::translation",
+                "Lid.R::rotation",
+                "Lid.R::scale",
+                "Lid.R::translation",
+                "Neck::rotation",
+                "Neck::scale",
+                "Neck::translation",
+                "Root::rotation",
+                "Root::scale",
+                "Root::translation",
+                "Torso::rotation",
+                "Torso::scale",
+                "Torso::translation",
+                "Wing.L::rotation",
+                "Wing.L::scale",
+                "Wing.L::translation",
+                "Wing.R::rotation",
+                "Wing.R::scale",
+                "Wing.R::translation",
+                "WingTip.L::rotation",
+                "WingTip.L::scale",
+                "WingTip.L::translation",
+                "WingTip.R::rotation",
+                "WingTip.R::scale",
+                "WingTip.R::translation",
+                "Wrist.L::rotation",
+                "Wrist.L::scale",
+                "Wrist.L::translation",
+                "Wrist.R::rotation",
+                "Wrist.R::scale",
+                "Wrist.R::translation"
+              ]
+            }
+          ],
+          "collapse_vertex_ratio": 0.5,
+          "degenerate_faces_removed": 0,
+          "geometry": {
+            "degenerate_triangles": 0,
+            "morph_targets": 0,
+            "primitives": 37,
+            "triangles": 55989,
+            "uv_primitives": 37,
+            "vertices": 49589,
+            "weight_sum_max": 1.0,
+            "weight_sum_min": 1.0,
+            "weight_sum_outside_0_001": 0,
+            "weight_vertices": 49589
+          },
+          "material_names": [
+            "Owl / almond",
+            "Owl / amber",
+            "Owl / bark",
+            "Owl / barley",
+            "Owl / bill",
+            "Owl / black",
+            "Owl / brocade",
+            "Owl / bronze",
+            "Owl / butter",
+            "Owl / cinereous",
+            "Owl / cinnamon",
+            "Owl / coffee",
+            "Owl / cork",
+            "Owl / cream",
+            "Owl / down",
+            "Owl / glint",
+            "Owl / gold",
+            "Owl / golden",
+            "Owl / hazel",
+            "Owl / honey",
+            "Owl / indigo",
+            "Owl / ink",
+            "Owl / lichen",
+            "Owl / mallow",
+            "Owl / nutmeg",
+            "Owl / peacock",
+            "Owl / pocket",
+            "Owl / pupil",
+            "Owl / rind",
+            "Owl / russet",
+            "Owl / sable",
+            "Owl / stitch",
+            "Owl / tweed",
+            "Owl / vest",
+            "Owl / walnut",
+            "Owl / warmdown",
+            "Owl / wheat"
+          ],
+          "materials": 37,
+          "meshes": [
+            {
+              "material_names": [
+                "Owl / almond",
+                "Owl / amber",
+                "Owl / bark",
+                "Owl / barley",
+                "Owl / bill",
+                "Owl / black",
+                "Owl / brocade",
+                "Owl / bronze",
+                "Owl / butter",
+                "Owl / cinereous",
+                "Owl / cinnamon",
+                "Owl / coffee",
+                "Owl / cork",
+                "Owl / cream",
+                "Owl / down",
+                "Owl / glint",
+                "Owl / gold",
+                "Owl / golden",
+                "Owl / hazel",
+                "Owl / honey",
+                "Owl / indigo",
+                "Owl / ink",
+                "Owl / lichen",
+                "Owl / mallow",
+                "Owl / nutmeg",
+                "Owl / peacock",
+                "Owl / pocket",
+                "Owl / pupil",
+                "Owl / rind",
+                "Owl / russet",
+                "Owl / sable",
+                "Owl / stitch",
+                "Owl / tweed",
+                "Owl / vest",
+                "Owl / walnut",
+                "Owl / warmdown",
+                "Owl / wheat"
+              ],
+              "name": "Owl couture",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 0,
+                  "morph_targets": 0,
+                  "triangles": 216,
+                  "vertices": 432
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 1,
+                  "morph_targets": 0,
+                  "triangles": 1071,
+                  "vertices": 1294
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 2,
+                  "morph_targets": 0,
+                  "triangles": 2720,
+                  "vertices": 2703
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 3,
+                  "morph_targets": 0,
+                  "triangles": 4160,
+                  "vertices": 3905
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 4,
+                  "morph_targets": 0,
+                  "triangles": 2446,
+                  "vertices": 2468
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 5,
+                  "morph_targets": 0,
+                  "triangles": 2694,
+                  "vertices": 2464
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 6,
+                  "morph_targets": 0,
+                  "triangles": 1004,
+                  "vertices": 644
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 7,
+                  "morph_targets": 0,
+                  "triangles": 2214,
+                  "vertices": 1243
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 8,
+                  "morph_targets": 0,
+                  "triangles": 338,
+                  "vertices": 203
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 9,
+                  "morph_targets": 0,
+                  "triangles": 1104,
+                  "vertices": 1152
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 10,
+                  "morph_targets": 0,
+                  "triangles": 480,
+                  "vertices": 273
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 11,
+                  "morph_targets": 0,
+                  "triangles": 440,
+                  "vertices": 250
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 12,
+                  "morph_targets": 0,
+                  "triangles": 429,
+                  "vertices": 427
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 13,
+                  "morph_targets": 0,
+                  "triangles": 2376,
+                  "vertices": 1998
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 14,
+                  "morph_targets": 0,
+                  "triangles": 4488,
+                  "vertices": 3947
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 15,
+                  "morph_targets": 0,
+                  "triangles": 1092,
+                  "vertices": 873
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 16,
+                  "morph_targets": 0,
+                  "triangles": 232,
+                  "vertices": 168
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 17,
+                  "morph_targets": 0,
+                  "triangles": 2891,
+                  "vertices": 2495
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 18,
+                  "morph_targets": 0,
+                  "triangles": 676,
+                  "vertices": 648
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 19,
+                  "morph_targets": 0,
+                  "triangles": 1842,
+                  "vertices": 1691
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 20,
+                  "morph_targets": 0,
+                  "triangles": 128,
+                  "vertices": 188
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 21,
+                  "morph_targets": 0,
+                  "triangles": 180,
+                  "vertices": 212
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 22,
+                  "morph_targets": 0,
+                  "triangles": 934,
+                  "vertices": 789
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 23,
+                  "morph_targets": 0,
+                  "triangles": 1700,
+                  "vertices": 1326
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 24,
+                  "morph_targets": 0,
+                  "triangles": 350,
+                  "vertices": 381
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 25,
+                  "morph_targets": 0,
+                  "triangles": 110,
+                  "vertices": 82
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 26,
+                  "morph_targets": 0,
+                  "triangles": 194,
+                  "vertices": 239
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 27,
+                  "morph_targets": 0,
+                  "triangles": 66,
+                  "vertices": 94
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 28,
+                  "morph_targets": 0,
+                  "triangles": 60,
+                  "vertices": 88
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 29,
+                  "morph_targets": 0,
+                  "triangles": 356,
+                  "vertices": 222
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 30,
+                  "morph_targets": 0,
+                  "triangles": 74,
+                  "vertices": 79
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 31,
+                  "morph_targets": 0,
+                  "triangles": 3090,
+                  "vertices": 2840
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 32,
+                  "morph_targets": 0,
+                  "triangles": 2232,
+                  "vertices": 2069
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 33,
+                  "morph_targets": 0,
+                  "triangles": 3591,
+                  "vertices": 3386
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 34,
+                  "morph_targets": 0,
+                  "triangles": 3565,
+                  "vertices": 2882
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 35,
+                  "morph_targets": 0,
+                  "triangles": 1334,
+                  "vertices": 1182
+                },
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 36,
+                  "morph_targets": 0,
+                  "triangles": 5112,
+                  "vertices": 4252
+                }
+              ]
+            }
+          ],
+          "node_count": 23,
+          "ratio_to_lod0": 0.5,
+          "sha256": "f2b8b8f158745b403a37b95613d5ba384f7e9b25fc5c2d6607b20039c7301f23",
+          "skins": [
+            {
+              "joints": 21,
+              "name": "Take"
+            }
+          ],
+          "target_error": 0.0,
+          "target_ratio": 0.5
+        },
+        "lod2": {
+          "animations": [
+            {
+              "channels": 63,
+              "duration_seconds": 8,
+              "name": "Take",
+              "target_channels": [
+                "Bill::rotation",
+                "Bill::scale",
+                "Bill::translation",
+                "Brow.L::rotation",
+                "Brow.L::scale",
+                "Brow.L::translation",
+                "Brow.R::rotation",
+                "Brow.R::scale",
+                "Brow.R::translation",
+                "Eye.L::rotation",
+                "Eye.L::scale",
+                "Eye.L::translation",
+                "Eye.R::rotation",
+                "Eye.R::scale",
+                "Eye.R::translation",
+                "Foot.L::rotation",
+                "Foot.L::scale",
+                "Foot.L::translation",
+                "Foot.R::rotation",
+                "Foot.R::scale",
+                "Foot.R::translation",
+                "Head::rotation",
+                "Head::scale",
+                "Head::translation",
+                "Hip.L::rotation",
+                "Hip.L::scale",
+                "Hip.L::translation",
+                "Hip.R::rotation",
+                "Hip.R::scale",
+                "Hip.R::translation",
+                "Lid.L::rotation",
+                "Lid.L::scale",
+                "Lid.L::translation",
+                "Lid.R::rotation",
+                "Lid.R::scale",
+                "Lid.R::translation",
+                "Neck::rotation",
+                "Neck::scale",
+                "Neck::translation",
+                "Root::rotation",
+                "Root::scale",
+                "Root::translation",
+                "Torso::rotation",
+                "Torso::scale",
+                "Torso::translation",
+                "Wing.L::rotation",
+                "Wing.L::scale",
+                "Wing.L::translation",
+                "Wing.R::rotation",
+                "Wing.R::scale",
+                "Wing.R::translation",
+                "WingTip.L::rotation",
+                "WingTip.L::scale",
+                "WingTip.L::translation",
+                "WingTip.R::rotation",
+                "WingTip.R::scale",
+                "WingTip.R::translation",
+                "Wrist.L::rotation",
+                "Wrist.L::scale",
+                "Wrist.L::translation",
+                "Wrist.R::rotation",
+                "Wrist.R::scale",
+                "Wrist.R::translation"
+              ]
+            }
+          ],
+          "collapse_vertex_ratio": 0.25,
+          "degenerate_faces_removed": 0,
+          "geometry": {
+            "degenerate_triangles": 0,
+            "morph_targets": 0,
+            "primitives": 37,
+            "triangles": 27950,
+            "uv_primitives": 37,
+            "vertices": 29678,
+            "weight_sum_max": 1.0,
+            "weight_sum_min": 1.0,
+            "weight_sum_outside_0_001": 0,
+            "weight_vertices": 29678
+          },
+          "material_names": [
+            "Owl / almond",
+            "Owl / amber",
+            "Owl / bark",
+            "Owl / barley",
+            "Owl / bill",
+            "Owl / black",
+            "Owl / brocade",
+            "Owl / bronze",
+            "Owl / butter",
+            "Owl / cinereous",
+            "Owl / cinnamon",
+            "Owl / coffee",
+            "Owl / cork",
+            "Owl / cream",
+            "Owl / down",
+            "Owl / glint",
+            "Owl / gold",
+            "Owl / golden",
+            "Owl / hazel",
+            "Owl / honey",
+            "Owl / indigo",
+            "Owl / ink",
+            "Owl / lichen",
+            "Owl / mallow",
+            "Owl / nutmeg",
+            "Owl / peacock",
+            "Owl / pocket",
+            "Owl / pupil",
+            "Owl / rind",
+            "Owl / russet",
+            "Owl / sable",
+            "Owl / stitch",
+            "Owl / tweed",
+            "Owl / vest",
+            "Owl / walnut",
+            "Owl / warmdown",
+            "Owl / wheat"
+          ],
+          "materials": 37,
+          "meshes": [
+            {
+              "material_names": [
+                "Owl / barley"
+              ],
+              "name": "Owl couture",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 0,
+                  "morph_targets": 0,
+                  "triangles": 2610,
+                  "vertices": 2593
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / walnut"
+              ],
+              "name": "Owl couture.001",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 1,
+                  "morph_targets": 0,
+                  "triangles": 54,
+                  "vertices": 114
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / bark"
+              ],
+              "name": "Owl couture.002",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 2,
+                  "morph_targets": 0,
+                  "triangles": 370,
+                  "vertices": 538
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / nutmeg"
+              ],
+              "name": "Owl couture.003",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 3,
+                  "morph_targets": 0,
+                  "triangles": 1102,
+                  "vertices": 1449
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / hazel"
+              ],
+              "name": "Owl couture.004",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 4,
+                  "morph_targets": 0,
+                  "triangles": 1814,
+                  "vertices": 2159
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / wheat"
+              ],
+              "name": "Owl couture.005",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 5,
+                  "morph_targets": 0,
+                  "triangles": 1207,
+                  "vertices": 1535
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / almond"
+              ],
+              "name": "Owl couture.006",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 6,
+                  "morph_targets": 0,
+                  "triangles": 1718,
+                  "vertices": 1804
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / ink"
+              ],
+              "name": "Owl couture.007",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 7,
+                  "morph_targets": 0,
+                  "triangles": 346,
+                  "vertices": 253
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / indigo"
+              ],
+              "name": "Owl couture.008",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 8,
+                  "morph_targets": 0,
+                  "triangles": 654,
+                  "vertices": 445
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / pocket"
+              ],
+              "name": "Owl couture.009",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 9,
+                  "morph_targets": 0,
+                  "triangles": 84,
+                  "vertices": 85
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / brocade"
+              ],
+              "name": "Owl couture.010",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 10,
+                  "morph_targets": 0,
+                  "triangles": 506,
+                  "vertices": 624
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / vest"
+              ],
+              "name": "Owl couture.011",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 11,
+                  "morph_targets": 0,
+                  "triangles": 132,
+                  "vertices": 91
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / tweed"
+              ],
+              "name": "Owl couture.012",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 12,
+                  "morph_targets": 0,
+                  "triangles": 132,
+                  "vertices": 87
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / russet"
+              ],
+              "name": "Owl couture.013",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 13,
+                  "morph_targets": 0,
+                  "triangles": 193,
+                  "vertices": 253
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / cream"
+              ],
+              "name": "Owl couture.014",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 14,
+                  "morph_targets": 0,
+                  "triangles": 1588,
+                  "vertices": 1525
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / warmdown"
+              ],
+              "name": "Owl couture.015",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 15,
+                  "morph_targets": 0,
+                  "triangles": 2468,
+                  "vertices": 2587
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / sable"
+              ],
+              "name": "Owl couture.016",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 16,
+                  "morph_targets": 0,
+                  "triangles": 982,
+                  "vertices": 809
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / black"
+              ],
+              "name": "Owl couture.017",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 17,
+                  "morph_targets": 0,
+                  "triangles": 228,
+                  "vertices": 165
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / coffee"
+              ],
+              "name": "Owl couture.018",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 18,
+                  "morph_targets": 0,
+                  "triangles": 2182,
+                  "vertices": 2045
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / down"
+              ],
+              "name": "Owl couture.019",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 19,
+                  "morph_targets": 0,
+                  "triangles": 252,
+                  "vertices": 329
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / cinnamon"
+              ],
+              "name": "Owl couture.020",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 20,
+                  "morph_targets": 0,
+                  "triangles": 815,
+                  "vertices": 949
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / golden"
+              ],
+              "name": "Owl couture.021",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 21,
+                  "morph_targets": 0,
+                  "triangles": 56,
+                  "vertices": 112
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / rind"
+              ],
+              "name": "Owl couture.022",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 22,
+                  "morph_targets": 0,
+                  "triangles": 92,
+                  "vertices": 120
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / bronze"
+              ],
+              "name": "Owl couture.023",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 23,
+                  "morph_targets": 0,
+                  "triangles": 464,
+                  "vertices": 518
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / gold"
+              ],
+              "name": "Owl couture.024",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 24,
+                  "morph_targets": 0,
+                  "triangles": 836,
+                  "vertices": 766
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / stitch"
+              ],
+              "name": "Owl couture.025",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 25,
+                  "morph_targets": 0,
+                  "triangles": 176,
+                  "vertices": 228
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / bill"
+              ],
+              "name": "Owl couture.026",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 26,
+                  "morph_targets": 0,
+                  "triangles": 68,
+                  "vertices": 50
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / honey"
+              ],
+              "name": "Owl couture.027",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 27,
+                  "morph_targets": 0,
+                  "triangles": 106,
+                  "vertices": 149
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / butter"
+              ],
+              "name": "Owl couture.028",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 28,
+                  "morph_targets": 0,
+                  "triangles": 28,
+                  "vertices": 56
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / amber"
+              ],
+              "name": "Owl couture.029",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 29,
+                  "morph_targets": 0,
+                  "triangles": 28,
+                  "vertices": 56
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / pupil"
+              ],
+              "name": "Owl couture.030",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 30,
+                  "morph_targets": 0,
+                  "triangles": 684,
+                  "vertices": 406
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / glint"
+              ],
+              "name": "Owl couture.031",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 31,
+                  "morph_targets": 0,
+                  "triangles": 200,
+                  "vertices": 153
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / peacock"
+              ],
+              "name": "Owl couture.032",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 32,
+                  "morph_targets": 0,
+                  "triangles": 1160,
+                  "vertices": 1412
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / lichen"
+              ],
+              "name": "Owl couture.033",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 33,
+                  "morph_targets": 0,
+                  "triangles": 854,
+                  "vertices": 1047
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / mallow"
+              ],
+              "name": "Owl couture.034",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 34,
+                  "morph_targets": 0,
+                  "triangles": 1659,
+                  "vertices": 1978
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / cork"
+              ],
+              "name": "Owl couture.035",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 35,
+                  "morph_targets": 0,
+                  "triangles": 1626,
+                  "vertices": 1627
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Owl / cinereous"
+              ],
+              "name": "Owl couture.036",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 36,
+                  "morph_targets": 0,
+                  "triangles": 476,
+                  "vertices": 561
+                }
+              ]
+            }
+          ],
+          "node_count": 59,
+          "ratio_to_lod0": 0.24960260051081462,
+          "sha256": "4917192b925fd3f3866e47de84a0f1ffa552d4bd8dbf30c46b75bd851d8a05ad",
+          "skins": [
+            {
+              "joints": 21,
+              "name": "Take"
+            }
+          ],
+          "target_error": -0.0003973994891853794,
+          "target_ratio": 0.25
+        }
+      },
+      "source": {
+        "animations": [
+          {
+            "channels": 63,
+            "duration_seconds": 8,
+            "name": "Take",
+            "target_channels": [
+              "Bill::rotation",
+              "Bill::scale",
+              "Bill::translation",
+              "Brow.L::rotation",
+              "Brow.L::scale",
+              "Brow.L::translation",
+              "Brow.R::rotation",
+              "Brow.R::scale",
+              "Brow.R::translation",
+              "Eye.L::rotation",
+              "Eye.L::scale",
+              "Eye.L::translation",
+              "Eye.R::rotation",
+              "Eye.R::scale",
+              "Eye.R::translation",
+              "Foot.L::rotation",
+              "Foot.L::scale",
+              "Foot.L::translation",
+              "Foot.R::rotation",
+              "Foot.R::scale",
+              "Foot.R::translation",
+              "Head::rotation",
+              "Head::scale",
+              "Head::translation",
+              "Hip.L::rotation",
+              "Hip.L::scale",
+              "Hip.L::translation",
+              "Hip.R::rotation",
+              "Hip.R::scale",
+              "Hip.R::translation",
+              "Lid.L::rotation",
+              "Lid.L::scale",
+              "Lid.L::translation",
+              "Lid.R::rotation",
+              "Lid.R::scale",
+              "Lid.R::translation",
+              "Neck::rotation",
+              "Neck::scale",
+              "Neck::translation",
+              "Root::rotation",
+              "Root::scale",
+              "Root::translation",
+              "Torso::rotation",
+              "Torso::scale",
+              "Torso::translation",
+              "Wing.L::rotation",
+              "Wing.L::scale",
+              "Wing.L::translation",
+              "Wing.R::rotation",
+              "Wing.R::scale",
+              "Wing.R::translation",
+              "WingTip.L::rotation",
+              "WingTip.L::scale",
+              "WingTip.L::translation",
+              "WingTip.R::rotation",
+              "WingTip.R::scale",
+              "WingTip.R::translation",
+              "Wrist.L::rotation",
+              "Wrist.L::scale",
+              "Wrist.L::translation",
+              "Wrist.R::rotation",
+              "Wrist.R::scale",
+              "Wrist.R::translation"
+            ]
+          }
+        ],
+        "geometry": {
+          "degenerate_triangles": 0,
+          "morph_targets": 0,
+          "primitives": 37,
+          "triangles": 111978,
+          "uv_primitives": 37,
+          "vertices": 62817,
+          "weight_sum_max": 1.0,
+          "weight_sum_min": 1.0,
+          "weight_sum_outside_0_001": 0,
+          "weight_vertices": 62817
+        },
+        "material_names": [
+          "Owl / almond",
+          "Owl / amber",
+          "Owl / bark",
+          "Owl / barley",
+          "Owl / bill",
+          "Owl / black",
+          "Owl / brocade",
+          "Owl / bronze",
+          "Owl / butter",
+          "Owl / cinereous",
+          "Owl / cinnamon",
+          "Owl / coffee",
+          "Owl / cork",
+          "Owl / cream",
+          "Owl / down",
+          "Owl / glint",
+          "Owl / gold",
+          "Owl / golden",
+          "Owl / hazel",
+          "Owl / honey",
+          "Owl / indigo",
+          "Owl / ink",
+          "Owl / lichen",
+          "Owl / mallow",
+          "Owl / nutmeg",
+          "Owl / peacock",
+          "Owl / pocket",
+          "Owl / pupil",
+          "Owl / rind",
+          "Owl / russet",
+          "Owl / sable",
+          "Owl / stitch",
+          "Owl / tweed",
+          "Owl / vest",
+          "Owl / walnut",
+          "Owl / warmdown",
+          "Owl / wheat"
+        ],
+        "materials": 37,
+        "meshes": [
+          {
+            "material_names": [
+              "Owl / almond",
+              "Owl / amber",
+              "Owl / bark",
+              "Owl / barley",
+              "Owl / bill",
+              "Owl / black",
+              "Owl / brocade",
+              "Owl / bronze",
+              "Owl / butter",
+              "Owl / cinereous",
+              "Owl / cinnamon",
+              "Owl / coffee",
+              "Owl / cork",
+              "Owl / cream",
+              "Owl / down",
+              "Owl / glint",
+              "Owl / gold",
+              "Owl / golden",
+              "Owl / hazel",
+              "Owl / honey",
+              "Owl / indigo",
+              "Owl / ink",
+              "Owl / lichen",
+              "Owl / mallow",
+              "Owl / nutmeg",
+              "Owl / peacock",
+              "Owl / pocket",
+              "Owl / pupil",
+              "Owl / rind",
+              "Owl / russet",
+              "Owl / sable",
+              "Owl / stitch",
+              "Owl / tweed",
+              "Owl / vest",
+              "Owl / walnut",
+              "Owl / warmdown",
+              "Owl / wheat"
+            ],
+            "name": "Owl couture",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 0,
+                "morph_targets": 0,
+                "triangles": 216,
+                "vertices": 324
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 1,
+                "morph_targets": 0,
+                "triangles": 1482,
+                "vertices": 1166
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 2,
+                "morph_targets": 0,
+                "triangles": 4410,
+                "vertices": 2705
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 3,
+                "morph_targets": 0,
+                "triangles": 7268,
+                "vertices": 4178
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 4,
+                "morph_targets": 0,
+                "triangles": 4834,
+                "vertices": 2754
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 5,
+                "morph_targets": 0,
+                "triangles": 6876,
+                "vertices": 3672
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 6,
+                "morph_targets": 0,
+                "triangles": 1416,
+                "vertices": 732
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 7,
+                "morph_targets": 0,
+                "triangles": 2618,
+                "vertices": 1321
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 8,
+                "morph_targets": 0,
+                "triangles": 338,
+                "vertices": 177
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 9,
+                "morph_targets": 0,
+                "triangles": 2028,
+                "vertices": 1092
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 10,
+                "morph_targets": 0,
+                "triangles": 528,
+                "vertices": 266
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 11,
+                "morph_targets": 0,
+                "triangles": 528,
+                "vertices": 266
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 12,
+                "morph_targets": 0,
+                "triangles": 774,
+                "vertices": 486
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 13,
+                "morph_targets": 0,
+                "triangles": 6356,
+                "vertices": 3350
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 14,
+                "morph_targets": 0,
+                "triangles": 9872,
+                "vertices": 5284
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 15,
+                "morph_targets": 0,
+                "triangles": 3932,
+                "vertices": 2028
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 16,
+                "morph_targets": 0,
+                "triangles": 916,
+                "vertices": 462
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 17,
+                "morph_targets": 0,
+                "triangles": 8728,
+                "vertices": 5023
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 18,
+                "morph_targets": 0,
+                "triangles": 1008,
+                "vertices": 560
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 19,
+                "morph_targets": 0,
+                "triangles": 3266,
+                "vertices": 1985
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 20,
+                "morph_targets": 0,
+                "triangles": 224,
+                "vertices": 272
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 21,
+                "morph_targets": 0,
+                "triangles": 368,
+                "vertices": 366
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 22,
+                "morph_targets": 0,
+                "triangles": 1860,
+                "vertices": 950
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 23,
+                "morph_targets": 0,
+                "triangles": 3348,
+                "vertices": 1704
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 24,
+                "morph_targets": 0,
+                "triangles": 768,
+                "vertices": 422
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 25,
+                "morph_targets": 0,
+                "triangles": 276,
+                "vertices": 140
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 26,
+                "morph_targets": 0,
+                "triangles": 424,
+                "vertices": 362
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 27,
+                "morph_targets": 0,
+                "triangles": 112,
+                "vertices": 140
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 28,
+                "morph_targets": 0,
+                "triangles": 112,
+                "vertices": 140
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 29,
+                "morph_targets": 0,
+                "triangles": 2736,
+                "vertices": 1372
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 30,
+                "morph_targets": 0,
+                "triangles": 800,
+                "vertices": 408
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 31,
+                "morph_targets": 0,
+                "triangles": 4644,
+                "vertices": 2618
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 32,
+                "morph_targets": 0,
+                "triangles": 3420,
+                "vertices": 1922
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 33,
+                "morph_targets": 0,
+                "triangles": 6636,
+                "vertices": 3814
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 34,
+                "morph_targets": 0,
+                "triangles": 6508,
+                "vertices": 3598
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 35,
+                "morph_targets": 0,
+                "triangles": 1908,
+                "vertices": 1088
+              },
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 36,
+                "morph_targets": 0,
+                "triangles": 10440,
+                "vertices": 5670
+              }
+            ]
+          }
+        ],
+        "node_count": 23,
+        "skins": [
+          {
+            "joints": 21,
+            "name": "Take"
+          }
+        ]
+      },
+      "source_sha256": "410186d6092312e2d59aa57e48691b9ca6fe9dd7d41a6e76e315cf3e2a850172",
+      "targets": {
+        "1": 0.5,
+        "2": 0.25
+      }
+    }
+  },
+  "schema": "world-circuit-lod-report-v1"
+}

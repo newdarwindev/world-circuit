@@ -1,0 +1,329 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "circuit_selected",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "portal-arcade",
+				"index": 0,
+				"mechanism": "Leap",
+				"mode": "portal-arcade",
+				"moving": true,
+				"playing": true,
+				"sample": 15,
+				"triangles": 40808
+			},
+			"name": "mounted_portal-arcade",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "zoo-shift",
+				"index": 1,
+				"mechanism": "Parcel",
+				"mode": "zoo-shift",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 31072
+			},
+			"name": "mounted_zoo-shift",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "game-mutation",
+				"index": 2,
+				"mechanism": "Rule1",
+				"mode": "game-mutation",
+				"moving": true,
+				"playing": true,
+				"sample": 15,
+				"triangles": 25424
+			},
+			"name": "mounted_game-mutation",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "camera-tag",
+				"index": 3,
+				"mechanism": "Lens",
+				"mode": "camera-tag",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 34867
+			},
+			"name": "mounted_camera-tag",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "world-anarchy",
+				"index": 4,
+				"mechanism": "Flame",
+				"mode": "world-anarchy",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 43956
+			},
+			"name": "mounted_world-anarchy",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "windowball",
+				"index": 5,
+				"mechanism": "Ball",
+				"mode": "windowball",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 44248
+			},
+			"name": "mounted_windowball",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "perspective-break",
+				"index": 6,
+				"mechanism": "Compass",
+				"mode": "perspective-break",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 30340
+			},
+			"name": "mounted_perspective-break",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"dimensions": "(1410, 896)",
+				"film": "director-cut",
+				"index": 7,
+				"mechanism": "Mimic",
+				"mode": "director-cut",
+				"moving": true,
+				"playing": true,
+				"sample": 14,
+				"triangles": 38856
+			},
+			"name": "mounted_director-cut",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"hold": 19
+			},
+			"name": "freeze_preview",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "reduced_motion",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"twist": 0.676289337158203
+			},
+			"name": "drag_model",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "home_resets",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "keyboard_wrap",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "right_returns",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "media_released",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "logo_reenters",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 6.0,
+				"lastCommand": "open:camera-tag",
+				"mode": "camera-tag",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 37,
+				"round": {
+					"assisted": null,
+					"mode": "camera-tag",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "camera-tag",
+					"mood": "curious",
+					"point": [
+						0.3479,
+						0.5399
+					],
+					"pose": "think",
+					"readout": "Gates 0 · Tags 0",
+					"seed": 3643368678.0,
+					"tick": 39.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 1
+			},
+			"name": "shared_session",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "back_to_stop",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"interaction": [],
+	"modes": [],
+	"places": [
+		{
+			"dimensions": "(1410, 896)",
+			"film": "portal-arcade",
+			"index": 0,
+			"mechanism": "Leap",
+			"mode": "portal-arcade",
+			"moving": true,
+			"playing": true,
+			"sample": 15,
+			"triangles": 40808
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "zoo-shift",
+			"index": 1,
+			"mechanism": "Parcel",
+			"mode": "zoo-shift",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 31072
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "game-mutation",
+			"index": 2,
+			"mechanism": "Rule1",
+			"mode": "game-mutation",
+			"moving": true,
+			"playing": true,
+			"sample": 15,
+			"triangles": 25424
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "camera-tag",
+			"index": 3,
+			"mechanism": "Lens",
+			"mode": "camera-tag",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 34867
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "world-anarchy",
+			"index": 4,
+			"mechanism": "Flame",
+			"mode": "world-anarchy",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 43956
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "windowball",
+			"index": 5,
+			"mechanism": "Ball",
+			"mode": "windowball",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 44248
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "perspective-break",
+			"index": 6,
+			"mechanism": "Compass",
+			"mode": "perspective-break",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 30340
+		},
+		{
+			"dimensions": "(1410, 896)",
+			"film": "director-cut",
+			"index": 7,
+			"mechanism": "Mimic",
+			"mode": "director-cut",
+			"moving": true,
+			"playing": true,
+			"sample": 14,
+			"triangles": 38856
+		}
+	],
+	"release_engine": "4.5.1-stable (official)",
+	"schema": "wc-studio-playback-qa/1",
+	"success": true
+}

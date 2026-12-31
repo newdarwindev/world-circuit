@@ -1,0 +1,91 @@
+{
+  "view": {
+    "items": [
+      {
+        "id": "ball-main",
+        "primitive": "disc",
+        "p": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "x": 12,
+          "y": 12
+        },
+        "paint": "ball"
+      }
+    ],
+    "prompts": [
+      "throw"
+    ],
+    "scores": [
+      0,
+      0
+    ]
+  },
+  "extension": {
+    "schema": "ndwc.scene-view-extension",
+    "version": "v1",
+    "game": "G06",
+    "modeVersion": "v1",
+    "frameId": 1,
+    "localTick": 119,
+    "observer": 0,
+    "viewIndex": 0,
+    "viewport": {
+      "canvasPx": [
+        1280,
+        720
+      ],
+      "rectMillionths": [
+        0,
+        0,
+        1000000,
+        1000000
+      ]
+    },
+    "coordinateSpace": {
+      "handedness": "right",
+      "up": "+Y",
+      "unit": "metre",
+      "millimetresPerUnit": 1000,
+      "actorForward": "+Z"
+    },
+    "camera": {
+      "id": "cam-safe",
+      "targetId": "ball-main",
+      "rangeMm": 4000,
+      "fovDeg": 50,
+      "pitchDeg": 0,
+      "safeAnchor": "cam-safe"
+    },
+    "entities": [
+      {
+        "id": "ball-main",
+        "asset": {
+          "id": "core-disc",
+          "revision": 1
+        },
+        "positionMm": [
+          0,
+          1000,
+          0
+        ],
+        "yawMilliDeg": 0
+      }
+    ],
+    "itemBindings": [
+      {
+        "itemId": "ball-main",
+        "asset": {
+          "id": "core-disc",
+          "revision": 1
+        },
+        "fallback": "base-view-item"
+      }
+    ],
+    "cueIds": [
+      "throw"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "walnut": {
+    "bytes": 742356,
+    "sha256": "5417f7298f2f7956c56a6f3dfd20932a92a34b5e99a017220263915400a99ada"
+  },
+  "twill": {
+    "bytes": 714861,
+    "sha256": "c164bdd2577663fadb475a7e39d4be66734a3a7e6521f1bc5ff11a6d98d997d9"
+  },
+  "guard": {
+    "bytes": 747888,
+    "sha256": "5f2f6cee70937e753e0ea5ce471331cfcead544982aebf04ebdbfcc966d814ca"
+  },
+  "down": {
+    "bytes": 695585,
+    "sha256": "39004d2f79b8311b9d05c4f62c954152e3d4e8c9135e6426ea70fed77980ca7c"
+  },
+  "leather": {
+    "bytes": 746613,
+    "sha256": "8a176f2fd90a94d1d73ff50becd4e07dfe3d88eec4095fca38cd1984e5f920a2"
+  },
+  "brass": {
+    "bytes": 744356,
+    "sha256": "6cb2c7b2819c30d727ef9fa8ae5c2642bd0425984ad5a92dbc316035b653a17f"
+  }
+}

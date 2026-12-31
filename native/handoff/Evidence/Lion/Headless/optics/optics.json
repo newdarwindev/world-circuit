@@ -1,0 +1,43 @@
+{
+	"actors": [
+		"owl",
+		"cat",
+		"beetle",
+		"eagle",
+		"ganesha",
+		"lion",
+		"bear",
+		"frog",
+		"panda",
+		"otter",
+		"tiger",
+		"bat",
+		"wolf",
+		"fox",
+		"leopard"
+	],
+	"checks": {
+		"director_frames": 192,
+		"focal_length": 222,
+		"focus": 192,
+		"near_clip": 222,
+		"panel_margin": 30,
+		"room_views": 30
+	},
+	"director_frames": 192,
+	"director_take": "owl-review-r01",
+	"failures": [],
+	"godot": "4.5.1-stable (official)",
+	"renderer": "forward_plus",
+	"resolution": [
+		824,
+		534
+	],
+	"schema": "wc-optics-qa/1",
+	"thresholds": {
+		"focal_tolerance_deg": 0.001,
+		"focus_error_m_max": 0.01,
+		"near_clip_m": 0.036,
+		"panel_margin_fraction_min": 0.05
+	}
+}

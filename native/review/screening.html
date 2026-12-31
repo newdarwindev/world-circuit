@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>World Circuit · Private screening</title>
+<style>
+@font-face{font-family:Studio;src:url('type/regular.ttf')}@font-face{font-family:Studio;src:url('type/bold.ttf');font-weight:bold}
+*{box-sizing:border-box}
+:root{--fg:#f6f2e5;--muted:#bab6c6;--line:#413b50;--bg:#14121e;--raised:#231f2f;--gold:#ffca71;--mint:#93e4cb;color-scheme:dark}
+body{margin:auto;background:var(--bg);color:var(--fg);font:16px/1.4 Studio,system-ui,sans-serif;max-width:1800px;padding:0 3.6vw}
+header,nav,.row,.summary,.slots,.buttons,.top,footer{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+header,.row,.top,footer,.summary{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+nav{font-size:14px}
+h1,h2,p,figure{margin:0}h1,h2{font-weight:400;font-family:Georgia,serif;line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(26px,2.6vw,48px)}h2{font-size:28px}
+p{color:var(--muted)}
+button,select,.file{border:1px solid #5c536b;background:var(--raised);color:var(--fg);font:inherit;border-radius:8px;padding:9px 14px;cursor:pointer}
+button:disabled{cursor:default;opacity:.42}button:hover:not(:disabled),.file:hover{border-color:var(--gold)}
+button[aria-pressed=true],button[aria-current=true],button.gold{background:var(--gold);border-color:var(--gold);color:#181324;font-weight:bold}
+button:focus-visible,textarea:focus,select:focus,.file:focus-within{outline:3px solid var(--mint);outline-offset:3px}
+.brand{font-weight:bold;font-size:14px;letter-spacing:.12em;display:flex;align-items:center;gap:11px}
+.brand svg{width:34px;stroke:var(--gold);fill:none;stroke-width:2.4}
+.top{padding:24px 0 20px}
+.slots{gap:5px}
+.slots button{font:14px/1 Studio,system-ui,sans-serif;min-width:33px;padding:10px 6px;border-color:transparent;font-variant-numeric:tabular-nums}
+.slots button.done:not([aria-current=true]){color:var(--mint);border-color:#467266}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(368px,1fr);gap:clamp(18px,2.7vw,44px);padding-bottom:26px}
+video,img{display:block;max-width:100%;background:#070611}
+video{aspect-ratio:16/9;width:100%;border-radius:12px}img{width:100%;border-radius:9px}
+#stage{min-width:0}#stage .row{margin:12px 0}
+#compare.pinned video,#compare.pinned img{display:inline-block;width:49.35%;vertical-align:top;object-fit:contain;aspect-ratio:16/9}
+#compare.pinned img{margin-left:1.3%}
+*[hidden]{display:none!important}
+small,summary,figcaption,.fine{font-size:14px;line-height:1.48;color:var(--muted)}
+.summary{padding-bottom:11px;border-bottom:1px solid var(--line);margin:0 0 8px}
+.summary small,.mint{color:var(--mint)}
+.name{font-size:16px;font-weight:bold;line-height:1.2}
+.rubric{min-width:0}
+.rubric .row{flex-wrap:nowrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.rubric .row small{display:block;margin-top:2px;font-size:13px;line-height:1.2}
+.rubric .ratings{display:flex;gap:5px}
+.ratings button{width:35px;height:38px;padding:0}
+textarea{width:100%;height:76px;padding:10px;resize:vertical;margin-top:7px;font:15px/1.35 Studio,system-ui,sans-serif;background:#191621;color:var(--fg);border-radius:8px;border:1px solid var(--line)}
+#finish{margin-left:auto}
+footer{padding:18px 0 25px;border-top:1px solid var(--line)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--gold)}
+details p{font-size:15px;max-width:66ch;margin-top:10px}
+.file input{position:absolute;width:1px;opacity:0}
+#error{color:#ffbea4;padding-top:8px}
+.number{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1110px){.ratings button{width:30px}main{gap:18px;grid-template-columns:minmax(0,1fr) 357px}.rubric .ratings{gap:4px}}
+@media(max-width:850px){main{display:block}.top,.summary{padding-top:18px}aside{padding-top:14px}body{padding:0 4vw}.slots{flex-wrap:nowrap;width:100%;overflow-x:auto;gap:4px;padding:4px 0}.top{gap:14px;padding-bottom:10px}.row button{font-size:14px}.brand{font-size:13px}.rubric .row{padding:12px 0}#finish{margin:0}header nav{gap:8px}#compare.pinned video,#compare.pinned img{display:block;width:100%;margin:0 0 10px}}
+@media(max-width:365px){.ratings button{width:26px}.name{font-size:14px}.rubric .row small{font-size:12px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-28 20 20)"/><circle cx="28" cy="6" r="3" fill="#ffca77"/></svg>WORLD CIRCUIT &nbsp; / &nbsp; PRIVATE</div>
+<nav aria-label="Review file"><button id="draft">Save draft</button><label class="file">Open draft<input id="importer" type="file" accept="application/json,.json"></label><button id="finish" class="gold" disabled>Export scores</button></nav></header>
+<div class="top"><h1 id="title">The screening room</h1><div class="slots" role="navigation" aria-label="Select a clip"></div></div>
+<main>
+<section id="stage" aria-label="Visual comparison">
+<figure><div id="compare"><video controls muted playsinline preload="auto" aria-label="Silent eight-second take"></video><img alt="Supplied reference for this take" hidden></div>
+<div class="row"><div class="buttons"><button id="pin" aria-pressed="false">Show reference</button><button id="repeat" aria-pressed="false">Loop</button></div>
+<div class="buttons"><button id="prev" aria-label="Previous frame">−1</button><span class="number" id="counter">000 / 191</span><button id="next" aria-label="Next frame">+1</button></div></div>
+<figcaption>8 seconds &nbsp; · &nbsp; 24 fps &nbsp; · &nbsp; 1080p &nbsp; · &nbsp; Silent &nbsp; · &nbsp; Use −1 and +1 to pause and step through the take.</figcaption></figure>
+<details><summary>Review instructions</summary>
+<p>Watch each clip, then compare it with its supplied reference. Use the same criteria on all fifteen. Score the animation and scene independently of your preference for the species. If you see a specific defect, add the frame number and what happened.</p>
+<p>Work independently. Keep your draft private. This page stores changes locally when storage is available. Export the completed JSON file for the owner. The page never transmits your scores.</p>
+<p>Use Save draft if you need to stop. Open draft accepts files from this session and replaces your current answers after confirmation.</p></details>
+<p id="error" role="alert"></p></section>
+<aside aria-label="Scoring form">
+<div class="summary"><h2 id="take">Clip 01</h2><small id="progress" role="status">0 of 15 scored</small></div>
+<p class="fine">Rate from 1 (poor) to 5 (excellent). Select a score again to clear it. Leave a rating blank if you cannot judge it.</p>
+<div class="rubric"></div>
+<label for="note" style="display:block;margin-top:14px">Notes <small>optional</small></label>
+<textarea id="note" maxlength="1800" placeholder="Frame number and observation"></textarea>
+<div class="row"><button id="back">Previous</button><button id="advance" class="gold">Next clip</button></div>
+</aside></main>
+<footer><small id="status" aria-live="polite">Private session</small><small id="revision"></small></footer>
+<script>
+'use strict';
+const config=__SESSION__;
+const q=selector=>document.querySelector(selector);
+const {revision,session,codes}=config;
+const dimensions=[
+ ['likeness','Likeness','Match to the supplied art'],
+ ['emotion','Emotional clarity','Readability of the expression'],
+ ['gesture','Gesture','Clarity of the action'],
+ ['room','Room stability','No unintended slips or flicker'],
+ ['composition','Composition','Framing, focus and balance']
+];
+const video=q('video'),image=q('img'),error=q('#error'),note=q('#note');
+let current=0,items=codes.map(code=>({code,note:''})),pending=false;
+const storageKey='wc-review-'+revision+'-'+session+'-'+codes[0];
+const numbered=n=>String(n+1).padStart(2,'0');
+const complete=item=>dimensions.every(([k])=>Number.isInteger(item[k])&&item[k]>=1&&item[k]<=5);
+function make(tag,text,parent,cls){
+ const el=document.createElement(tag);el.textContent=text;
+ if(cls)el.className=cls;parent.append(el);return el;
+}
+function file(final){
+ return {schema:final?'studio-scores/1':'studio-draft/1',session,revision,scores:items};
+}
+function parse(raw){
+ const obj=JSON.parse(raw);
+ if(obj.schema!=='studio-draft/1'||obj.revision!==revision||obj.session!==session||
+     !Array.isArray(obj.scores)||obj.scores.length!==codes.length)throw Error('Use a draft from this session.');
+ return obj.scores.map((item,i)=>{
+  if(!item||item.code!==codes[i]||typeof item.note!=='string'||item.note.length>1800)throw Error('The draft does not match these clips.');
+  const safe={code:item.code,note:item.note};
+  for(const [key] of dimensions)if(key in item){
+   if(!Number.isInteger(item[key])||item[key]<1||item[key]>5)throw Error('Invalid draft rating.');
+   safe[key]=item[key];
+  }
+  return safe;
+ });
+}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(file(false)));pending=false;q('#status').textContent='Saved on this browser.'}
+ catch{pending=true;q('#status').textContent='Local storage unavailable. Use Save draft before closing.'}
+}
+try{const prior=localStorage.getItem(storageKey);if(prior)items=parse(prior)}catch{q('#status').textContent='Local draft unavailable. Use Save draft before closing.'}
+window.addEventListener('beforeunload',e=>{if(pending){e.preventDefault();e.returnValue=true}});
+const tiles=codes.map((_,i)=>{
+ const el=make('button',numbered(i),q('.slots'));
+ el.onclick=()=>select(i);return el;
+});
+const ratingButtons=[];
+for(const [key,title,description] of dimensions){
+ const row=make('div','',q('.rubric'),'row');
+ const lead=make('div','',row);make('span',title,lead,'name');make('small',description,lead);
+ const choices=make('div','',row,'ratings');choices.setAttribute('role','group');choices.setAttribute('aria-label',title);
+ for(let n=1;n<=5;n++){
+  const b=make('button',n,choices);b.setAttribute('aria-label',title+' '+n);
+  b.onclick=()=>{
+   if(items[current][key]===n)delete items[current][key];else items[current][key]=n;
+   save();paint();
+  };
+  ratingButtons.push({b,key,n});
+ }
+}
+function paint(){
+ for(const {b,key,n} of ratingButtons)b.setAttribute('aria-pressed',String(items[current][key]===n));
+ tiles.forEach((el,i)=>{
+  el.classList.toggle('done',complete(items[i]));el.setAttribute('aria-current',String(current===i));
+  el.setAttribute('aria-label','Clip '+numbered(i)+(complete(items[i])?' scored':' incomplete'));
+ });
+ const count=items.filter(complete).length;
+ q('#finish').disabled=count!==items.length;
+ q('#progress').textContent=count+' of '+items.length+' scored';
+ q('#advance').textContent=current===items.length-1?'Next incomplete':'Next clip';
+ q('#advance').disabled=current===items.length-1&&count===items.length;
+}
+function select(index){
+ if(index<0||index>=items.length)return;
+ current=index;video.pause();error.textContent='';
+ const path='media/'+codes[index];
+ video.poster=path+'-poster.jpg';video.src=path+'.mp4';image.src=path+'.jpg';note.value=items[index].note;
+ q('#back').disabled=current===0;q('#take').textContent='Clip '+numbered(index);paint();
+ const choice=tiles[index], strip=q('.slots');
+ strip.scrollLeft=choice.offsetLeft-strip.offsetLeft-(strip.clientWidth-choice.clientWidth)/2;
+ q('#counter').textContent='000 / 191';
+}
+function frame(){return Math.max(0,Math.min(191,Math.floor(video.currentTime*24+.0001)))}
+function update(){q('#counter').textContent=String(frame()).padStart(3,'0')+' / 191'}
+function step(n){
+ if(video.readyState<1)return;
+ video.pause();video.currentTime=(Math.max(0,Math.min(191,frame()+n))+.04)/24;update();
+}
+function exportSheet(final){
+ if(final&&!items.every(complete))return;
+ const blob=new Blob([JSON.stringify(file(final),null,2)+'\n'],{type:'application/json'});
+ const link=make('a','',document.body);link.href=URL.createObjectURL(blob);
+ link.download='Studio-'+session+'-'+(final?'scores':'draft')+'.json';
+ link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ pending=false;q('#status').textContent='Download requested. Keep your JSON file private.';
+}
+q('#draft').onclick=()=>exportSheet(false);
+q('#finish').onclick=()=>exportSheet(true);
+q('#importer').onchange=async ev=>{
+ const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{
+  if(f.size>1048576)throw Error('This file is too large to be a draft.');
+  const data=parse(await f.text());
+  if(!confirm('Replace this session’s current scores and notes with your draft?'))return;
+  items=data;const i=items.findIndex(x=>!complete(x));
+  select(Math.max(0,i));save();
+ }catch(e){error.textContent=e instanceof SyntaxError?'This is not a readable draft.':e.message}
+};
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);
+q('#pin').onclick=e=>{
+ image.hidden=!image.hidden;q('#compare').classList.toggle('pinned',!image.hidden);
+ e.currentTarget.setAttribute('aria-pressed',String(!image.hidden));
+ e.currentTarget.textContent=image.hidden?'Show reference':'Hide reference';
+};
+q('#repeat').onclick=e=>{video.loop=!video.loop;e.currentTarget.setAttribute('aria-pressed',String(video.loop))};
+q('#back').onclick=()=>select(current-1);
+q('#advance').onclick=()=>select(current===items.length-1?items.findIndex(x=>!complete(x)):current+1);
+note.oninput=()=>{items[current].note=note.value;save()};
+video.ontimeupdate=video.onseeked=update;
+video.onplay=()=>{const loop=()=>{update();if(!video.paused)requestAnimationFrame(loop)};loop()};
+video.onerror=()=>{error.textContent='Unable to play this local clip. Extract the complete review folder and use a browser that supports H.264.'};
+image.onerror=()=>{error.textContent='Reference missing. Extract the complete review folder.'};
+q('#revision').textContent='Session '+session+'   ·   '+revision.slice(0,12);
+select(Math.max(0,items.findIndex(item=>!complete(item))));
+</script></body></html>

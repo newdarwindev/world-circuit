@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Circuit Lab · World Circuit</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 62" aria-hidden="true" width="49" height="49" fill="none">
+      <path d="M8 33 30 10h21l5 11-26 29H13L8 39Z" stroke="#83eed4" stroke-width="6"/>
+      <path d="M20 37 38 19h9L27 40Z" fill="#c5f290"/>
+      <circle cx="14" cy="27" r="6" fill="#ffbd74" stroke="#0c1d2f" stroke-width="2"/>
+    </svg>
+    <div><div class="eyebrow">World Circuit &nbsp; / &nbsp; Stage E</div><h1>Circuit Lab</h1></div>
+  </div>
+  <span class="stamp">Offline simulations</span>
+</header>
+<nav aria-label="Study">
+  <button data-tab="routes" aria-pressed="true">Circuit</button>
+  <button data-tab="games" aria-pressed="false">Game studies</button>
+  <button data-tab="mimic" aria-pressed="false">Mimic trial</button>
+  <button data-tab="notes" aria-pressed="false">Method</button>
+</nav>
+<main>
+  <section id="routes" aria-labelledby="routes-heading">
+    <div class="split">
+      <div><h2 id="routes-heading">Who cleared the circuit?</h2><p id="verdict"></p></div>
+      <label>Route <select id="seed"><option value="all">All eight seeds</option></select></label>
+    </div>
+    <div class="stats" id="bars"></div>
+    <div class="grid">
+      <div>
+        <div class="tableLabel"><h3>Stops won</h3><span id="subtitle">Choose a game to inspect</span></div>
+        <div class="card rows" id="matrix"></div>
+      </div>
+      <div id="detail" class="card detail"></div>
+    </div>
+    <div class="receipt" id="receipt"></div>
+  </section>
+  <section id="games" aria-labelledby="game-heading" hidden>
+    <div class="split">
+      <div><h2 id="game-heading">Individual game studies</h2><p>Each study uses its own rules, training budget and reward.</p></div>
+      <label>Task <select id="game"></select></label>
+    </div>
+    <div id="analysis"></div>
+  </section>
+  <section id="mimic" aria-labelledby="mimic-heading" hidden>
+    <h2 id="mimic-heading">A perfect tie in Monster Mimic</h2>
+    <p>Five independent training runs. Three strategies face the same 1,000 tests each.</p>
+    <div id="mimicReport"></div>
+  </section>
+  <section id="notes" aria-labelledby="method" hidden>
+    <h2 id="method">Reading the results</h2>
+    <div class="grid notes">
+      <article class="card">
+        <h3>Three strategies</h3>
+        <p><b>Scripted</b> uses a different hand-written strategy for each task. <b>Learned</b> uses frozen specialists with different training budgets. <b>Random</b> chooses legal controls.</p>
+        <h3>One point per win</h3>
+        <p>We score a circuit by the fraction of stops won. All eight must be wins to clear it. Draws earn zero. Game-specific points and rewards stay in their own units.</p>
+        <h3>What the simulator sees</h3>
+        <p>Each player receives a public observation and the allowed game actions. The game rules end a stop. The run also has a fixed safety limit. The player never touches a real device, app or save.</p>
+        <h3>What repeats</h3>
+        <p>Each circuit seed is new. Some maps, rooms and cards repeat. The simulation suspends a parent snapshot during guest visits. Separate browser tests check real navigation and play.</p>
+      </article>
+      <article class="card">
+        <h3>Earlier studies</h3>
+        <p>The previous eight-route ensemble cleared two circuits with scripts and none with learned or random play. A shorter study used a different route. Neither set contributes to this screen’s circuit totals.</p>
+        <h3>Parcel Sprint · toy baseline</h3>
+        <p>The supplied courier proposal reported 4,762 shortest-route wins, 4,673 learned wins and zero random wins in 5,000 trials each. That experiment is separate from all eight games.</p>
+        <h3>Replay the evidence</h3>
+        <p>Extract Source.zip and run the following from its root with Node.js to replay every saved decision.</p>
+        <code>node research/qualification/circuit/tapes.cjs --check</code>
+        <p class="label" id="study-id"></p><code id="digest"></code>
+      </article>
+    </div>
+  </section>
+</main>
+<div role="status" id="announce" class="sr"></div>
+<footer>World Circuit &nbsp; / &nbsp; Game-only research &nbsp; · &nbsp; Read-only data &nbsp; · &nbsp; No network required</footer>
+<script type="application/json" id="data"><!--DATA--></script>
+<script><!--ART--></script>
+<script><!--VIEW--></script>
+</body>
+</html>

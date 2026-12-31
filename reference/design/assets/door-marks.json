@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "scope": "Original path data only, no media files, runtime import or gameplay significance.",
+  "units": "24 by 24 integer grid. Join consecutive points, round line caps. Text label always present. SHA-256 is over compact UTF-8 JSON of points.",
+  "entries": [
+    {
+      "game": "G01",
+      "venue": "canopy",
+      "asset": {
+        "id": "portal-ring",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#portal-ring",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "233f7a9a3d63363a7f13a7768b728e4db474597f08b57eca0c40df2a6438c28c",
+        "fallback": "core-disc"
+      },
+      "label": "Portal",
+      "concept": "A doorway drawn through a broken ring",
+      "paint": "indigo",
+      "stroke": 2,
+      "points": [
+        [
+          5,
+          4
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "game": "G02",
+      "venue": "desk",
+      "asset": {
+        "id": "parcel-route",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#parcel-route",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "0c6da71954af0863508454f5b4b06fe14d17181766bfb13c73aaa1f1bddb4ec7",
+        "fallback": "core-box"
+      },
+      "label": "Shift",
+      "concept": "A parcel with a bent delivery route",
+      "paint": "mint",
+      "stroke": 2,
+      "points": [
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          16,
+          22
+        ]
+      ]
+    },
+    {
+      "game": "G03",
+      "venue": "mirror",
+      "asset": {
+        "id": "rule-fork",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#rule-fork",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "afd0a761f21efe38e25c76f0cadcd90570e983fbc2c4fe2b192f6d4618c17458",
+        "fallback": "core-line"
+      },
+      "label": "Change",
+      "concept": "A single branch switching tracks",
+      "paint": "gold",
+      "stroke": 2,
+      "points": [
+        [
+          3,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          21,
+          19
+        ]
+      ]
+    },
+    {
+      "game": "G04",
+      "venue": "lantern",
+      "asset": {
+        "id": "sight-bracket",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#sight-bracket",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "0bfa397ae42e1c9e7d073fc4aad1e6e7cfe3bae32f1e405e7396ac84d31ef02b",
+        "fallback": "core-line"
+      },
+      "label": "Focus",
+      "concept": "An open bracket and centered tile",
+      "paint": "teal",
+      "stroke": 2,
+      "points": [
+        [
+          9,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          12
+        ]
+      ]
+    },
+    {
+      "game": "G05",
+      "venue": "cinder",
+      "asset": {
+        "id": "stepping-stones",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#stepping-stones",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "09cc5d86c484e1b656a38ff3d898ab60d0cb9005b4bacbc5c8da4350275765ff",
+        "fallback": "core-box"
+      },
+      "label": "Climb",
+      "concept": "Three offset safe ledges over heat",
+      "paint": "coral",
+      "stroke": 2,
+      "points": [
+        [
+          2,
+          18
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          22,
+          6
+        ]
+      ]
+    },
+    {
+      "game": "G06",
+      "venue": "aperture",
+      "asset": {
+        "id": "court-lens",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#court-lens",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "55b9a367049db65e5ed0798a271d6bf09681aa92fed66ac1108c405ae4a2cbd4",
+        "fallback": "core-disc"
+      },
+      "label": "Pass",
+      "concept": "A ball passing between two gates",
+      "paint": "cyan",
+      "stroke": 2,
+      "points": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "game": "G07",
+      "venue": "fold",
+      "asset": {
+        "id": "folded-path",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#folded-path",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "b783fa89ace882c59ad4fda85a5bd42ee3498c5fcca4f8f08874c52663816189",
+        "fallback": "core-line"
+      },
+      "label": "Align",
+      "concept": "Two stair segments aligning at the fold",
+      "paint": "blue",
+      "stroke": 2,
+      "points": [
+        [
+          3,
+          18
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          21,
+          18
+        ],
+        [
+          15,
+          18
+        ]
+      ]
+    },
+    {
+      "game": "G08",
+      "venue": "echo",
+      "asset": {
+        "id": "pose-beats",
+        "revision": 1,
+        "author": "ndwc-preparation",
+        "source": "assets/door-marks.json#pose-beats",
+        "rights": "Original geometric proposal for owner review. Release approval pending.",
+        "approval": "hold",
+        "sha256": "94edabc7640db9e59d5df38c342f0e1395592265bb99ba7b3a59ae65afadb9ac",
+        "fallback": "core-glyph"
+      },
+      "label": "Mimic",
+      "concept": "Three cue heights joined on a beat line",
+      "paint": "plum",
+      "stroke": 2,
+      "points": [
+        [
+          2,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ]
+    }
+  ]
+}

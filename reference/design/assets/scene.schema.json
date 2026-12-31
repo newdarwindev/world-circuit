@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ndwc.scene-view-extension.v1",
+  "title": "NDWC scene view extension v1",
+  "description": "Optional, serializable presentation data paired with the unchanged protocol.d.ts View. The base View remains authoritative and is always a complete 2D fallback.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "game",
+    "modeVersion",
+    "frameId",
+    "localTick",
+    "observer",
+    "viewIndex",
+    "viewport",
+    "coordinateSpace",
+    "camera",
+    "entities",
+    "itemBindings"
+  ],
+  "properties": {
+    "schema": { "const": "ndwc.scene-view-extension" },
+    "version": { "const": "v1" },
+    "game": { "enum": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08"] },
+    "modeVersion": { "const": "v1" },
+    "frameId": { "$ref": "#/$defs/uint" },
+    "localTick": { "$ref": "#/$defs/uint" },
+    "observer": { "type": "integer", "minimum": 0, "maximum": 15 },
+    "viewIndex": { "type": "integer", "minimum": 0, "maximum": 1 },
+    "viewport": {
+      "description": "Normalized top-left view rectangle in millionths plus its logical canvas size. Split boundaries are rounded once, halves up, by the adapter.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canvasPx", "rectMillionths"],
+      "properties": {
+        "canvasPx": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 8192 }
+        },
+        "rectMillionths": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+          "description": "x, y, width, height; rectangle excludes right and bottom edge. Cross-field partition checks are acceptance tests."
+        }
+      }
+    },
+    "coordinateSpace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "up", "unit", "millimetresPerUnit", "actorForward"],
+      "properties": {
+        "handedness": { "const": "right" },
+        "up": { "const": "+Y" },
+        "unit": { "const": "metre" },
+        "millimetresPerUnit": { "const": 1000 },
+        "actorForward": { "const": "+Z" }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "targetId", "rangeMm", "fovDeg", "pitchDeg", "safeAnchor"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "targetId": { "$ref": "#/$defs/id" },
+        "rangeMm": { "type": "integer", "minimum": 2000, "maximum": 12000 },
+        "fovDeg": { "type": "integer", "minimum": 35, "maximum": 75 },
+        "pitchDeg": { "type": "integer", "minimum": -65, "maximum": 30 },
+        "safeAnchor": { "$ref": "#/$defs/id" },
+        "reducedMotion": { "type": "boolean", "default": false }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity" },
+      "maxItems": 64
+    },
+    "itemBindings": {
+      "description": "Optional links from existing View.items IDs to catalog assets. Missing or rejected bindings keep the original SceneItem visible.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/itemBinding" },
+      "maxItems": 64
+    },
+    "cueIds": {
+      "description": "References to existing View.prompts IDs. Text, score and semantics remain owned by the base View and UI.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "maxItems": 6
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$" },
+    "uint": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "mm3": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Signed integer millimetres in right-handed world coordinates. Divide by 1000 at the renderer boundary; no fractional JSON numbers are used."
+    },
+    "assetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "#/$defs/uint" }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "asset", "positionMm", "yawMilliDeg"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "asset": { "$ref": "#/$defs/assetRef" },
+        "positionMm": { "$ref": "#/$defs/mm3" },
+        "yawMilliDeg": { "type": "integer", "minimum": -360000, "maximum": 360000 },
+        "clipId": { "$ref": "#/$defs/id" },
+        "clipStartTick": { "$ref": "#/$defs/uint" },
+        "anchorId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "itemBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["itemId", "asset", "fallback"],
+      "properties": {
+        "itemId": { "$ref": "#/$defs/id" },
+        "asset": { "$ref": "#/$defs/assetRef" },
+        "fallback": { "enum": ["base-view-item", "box", "disc", "line", "glyph"] }
+      }
+    }
+  }
+}

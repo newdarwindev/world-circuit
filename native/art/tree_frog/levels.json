@@ -1,0 +1,1379 @@
+{
+  "entries": {
+    "frog": {
+      "builder_sha256": "7bcc79084d3ade8dc028e84f3919e38f16bed60ed860baf6d945402fc03c1f05",
+      "lods": {
+        "lod1": {
+          "animations": [
+            {
+              "channels": 108,
+              "duration_seconds": 8,
+              "name": "Take",
+              "target_channels": [
+                "armLow.L::rotation",
+                "armLow.L::scale",
+                "armLow.L::translation",
+                "armLow.R::rotation",
+                "armLow.R::scale",
+                "armLow.R::translation",
+                "armUp.L::rotation",
+                "armUp.L::scale",
+                "armUp.L::translation",
+                "armUp.R::rotation",
+                "armUp.R::scale",
+                "armUp.R::translation",
+                "finger1.L::rotation",
+                "finger1.L::scale",
+                "finger1.L::translation",
+                "finger1.R::rotation",
+                "finger1.R::scale",
+                "finger1.R::translation",
+                "finger1Tip.L::rotation",
+                "finger1Tip.L::scale",
+                "finger1Tip.L::translation",
+                "finger1Tip.R::rotation",
+                "finger1Tip.R::scale",
+                "finger1Tip.R::translation",
+                "finger2.L::rotation",
+                "finger2.L::scale",
+                "finger2.L::translation",
+                "finger2.R::rotation",
+                "finger2.R::scale",
+                "finger2.R::translation",
+                "finger2Tip.L::rotation",
+                "finger2Tip.L::scale",
+                "finger2Tip.L::translation",
+                "finger2Tip.R::rotation",
+                "finger2Tip.R::scale",
+                "finger2Tip.R::translation",
+                "finger3.L::rotation",
+                "finger3.L::scale",
+                "finger3.L::translation",
+                "finger3.R::rotation",
+                "finger3.R::scale",
+                "finger3.R::translation",
+                "finger3Tip.L::rotation",
+                "finger3Tip.L::scale",
+                "finger3Tip.L::translation",
+                "finger3Tip.R::rotation",
+                "finger3Tip.R::scale",
+                "finger3Tip.R::translation",
+                "finger4.L::rotation",
+                "finger4.L::scale",
+                "finger4.L::translation",
+                "finger4.R::rotation",
+                "finger4.R::scale",
+                "finger4.R::translation",
+                "finger4Tip.L::rotation",
+                "finger4Tip.L::scale",
+                "finger4Tip.L::translation",
+                "finger4Tip.R::rotation",
+                "finger4Tip.R::scale",
+                "finger4Tip.R::translation",
+                "foot.L::rotation",
+                "foot.L::scale",
+                "foot.L::translation",
+                "foot.R::rotation",
+                "foot.R::scale",
+                "foot.R::translation",
+                "hand.L::rotation",
+                "hand.L::scale",
+                "hand.L::translation",
+                "hand.R::rotation",
+                "hand.R::scale",
+                "hand.R::translation",
+                "head::rotation",
+                "head::scale",
+                "head::translation",
+                "legLow.L::rotation",
+                "legLow.L::scale",
+                "legLow.L::translation",
+                "legLow.R::rotation",
+                "legLow.R::scale",
+                "legLow.R::translation",
+                "legUp.L::rotation",
+                "legUp.L::scale",
+                "legUp.L::translation",
+                "legUp.R::rotation",
+                "legUp.R::scale",
+                "legUp.R::translation",
+                "lid.L::rotation",
+                "lid.L::scale",
+                "lid.L::translation",
+                "lid.R::rotation",
+                "lid.R::scale",
+                "lid.R::translation",
+                "pelvis::rotation",
+                "pelvis::scale",
+                "pelvis::translation",
+                "root::rotation",
+                "root::scale",
+                "root::translation",
+                "thumb.L::rotation",
+                "thumb.L::scale",
+                "thumb.L::translation",
+                "thumb.R::rotation",
+                "thumb.R::scale",
+                "thumb.R::translation",
+                "torso::rotation",
+                "torso::scale",
+                "torso::translation"
+              ]
+            }
+          ],
+          "collapse_vertex_ratio": 0.5,
+          "degenerate_faces_removed": 0,
+          "geometry": {
+            "degenerate_triangles": 0,
+            "morph_targets": 0,
+            "primitives": 13,
+            "triangles": 40542,
+            "uv_primitives": 13,
+            "vertices": 30424,
+            "weight_sum_max": 1.0,
+            "weight_sum_min": 1.0,
+            "weight_sum_outside_0_001": 0,
+            "weight_vertices": 30424
+          },
+          "material_names": [
+            "Frog \u00b7 blue wool edge",
+            "Frog \u00b7 chestnut iris",
+            "Frog \u00b7 deep navy coat",
+            "Frog \u00b7 deep pond pigment",
+            "Frog \u00b7 deep pupil",
+            "Frog \u00b7 eye glints",
+            "Frog \u00b7 golden eye white",
+            "Frog \u00b7 lime enamel",
+            "Frog \u00b7 pond green enamel",
+            "Frog \u00b7 saffron shirt",
+            "Frog \u00b7 warm brass buttons",
+            "Frog \u00b7 warm ivory",
+            "Frog \u00b7 warm open smile interior"
+          ],
+          "materials": 13,
+          "meshes": [
+            {
+              "material_names": [
+                "Frog \u00b7 blue wool edge"
+              ],
+              "name": "left tailored lapel \u00b7 cut cloth",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 0,
+                  "morph_targets": 0,
+                  "triangles": 2279,
+                  "vertices": 1824
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 chestnut iris"
+              ],
+              "name": "Sphere.085",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 1,
+                  "morph_targets": 0,
+                  "triangles": 1344,
+                  "vertices": 940
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep navy coat"
+              ],
+              "name": "Sphere",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 2,
+                  "morph_targets": 0,
+                  "triangles": 4367,
+                  "vertices": 3222
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep pond pigment"
+              ],
+              "name": "Sphere.067",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 3,
+                  "morph_targets": 0,
+                  "triangles": 672,
+                  "vertices": 676
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep pupil"
+              ],
+              "name": "Sphere.086",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 4,
+                  "morph_targets": 0,
+                  "triangles": 1344,
+                  "vertices": 948
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 eye glints"
+              ],
+              "name": "Sphere.087",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 5,
+                  "morph_targets": 0,
+                  "triangles": 648,
+                  "vertices": 584
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 golden eye white"
+              ],
+              "name": "Sphere.082",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 6,
+                  "morph_targets": 0,
+                  "triangles": 3656,
+                  "vertices": 2452
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 lime enamel"
+              ],
+              "name": "upper curved smile lip",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 7,
+                  "morph_targets": 0,
+                  "triangles": 14272,
+                  "vertices": 11004
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 pond green enamel"
+              ],
+              "name": "Sphere.001",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 8,
+                  "morph_targets": 0,
+                  "triangles": 8112,
+                  "vertices": 5498
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 saffron shirt"
+              ],
+              "name": "Inset shirt placket",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 9,
+                  "morph_targets": 0,
+                  "triangles": 52,
+                  "vertices": 110
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm brass buttons"
+              ],
+              "name": "center shirt piping",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 10,
+                  "morph_targets": 0,
+                  "triangles": 3216,
+                  "vertices": 2652
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm ivory"
+              ],
+              "name": "Unified cream throat skin mesh",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 11,
+                  "morph_targets": 0,
+                  "triangles": 540,
+                  "vertices": 472
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm open smile interior"
+              ],
+              "name": "Continuous smile cavity surface",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 12,
+                  "morph_targets": 0,
+                  "triangles": 40,
+                  "vertices": 42
+                }
+              ]
+            }
+          ],
+          "node_count": 50,
+          "ratio_to_lod0": 0.500543236703047,
+          "sha256": "4ca5014b3f9f53438a816fac8f01ccf14868066ed9e09c91e3343a7e6ca25299",
+          "skins": [
+            {
+              "joints": 36,
+              "name": "Frog Rig"
+            }
+          ],
+          "target_error": 0.000543236703047012,
+          "target_ratio": 0.5
+        },
+        "lod2": {
+          "animations": [
+            {
+              "channels": 108,
+              "duration_seconds": 8,
+              "name": "Take",
+              "target_channels": [
+                "armLow.L::rotation",
+                "armLow.L::scale",
+                "armLow.L::translation",
+                "armLow.R::rotation",
+                "armLow.R::scale",
+                "armLow.R::translation",
+                "armUp.L::rotation",
+                "armUp.L::scale",
+                "armUp.L::translation",
+                "armUp.R::rotation",
+                "armUp.R::scale",
+                "armUp.R::translation",
+                "finger1.L::rotation",
+                "finger1.L::scale",
+                "finger1.L::translation",
+                "finger1.R::rotation",
+                "finger1.R::scale",
+                "finger1.R::translation",
+                "finger1Tip.L::rotation",
+                "finger1Tip.L::scale",
+                "finger1Tip.L::translation",
+                "finger1Tip.R::rotation",
+                "finger1Tip.R::scale",
+                "finger1Tip.R::translation",
+                "finger2.L::rotation",
+                "finger2.L::scale",
+                "finger2.L::translation",
+                "finger2.R::rotation",
+                "finger2.R::scale",
+                "finger2.R::translation",
+                "finger2Tip.L::rotation",
+                "finger2Tip.L::scale",
+                "finger2Tip.L::translation",
+                "finger2Tip.R::rotation",
+                "finger2Tip.R::scale",
+                "finger2Tip.R::translation",
+                "finger3.L::rotation",
+                "finger3.L::scale",
+                "finger3.L::translation",
+                "finger3.R::rotation",
+                "finger3.R::scale",
+                "finger3.R::translation",
+                "finger3Tip.L::rotation",
+                "finger3Tip.L::scale",
+                "finger3Tip.L::translation",
+                "finger3Tip.R::rotation",
+                "finger3Tip.R::scale",
+                "finger3Tip.R::translation",
+                "finger4.L::rotation",
+                "finger4.L::scale",
+                "finger4.L::translation",
+                "finger4.R::rotation",
+                "finger4.R::scale",
+                "finger4.R::translation",
+                "finger4Tip.L::rotation",
+                "finger4Tip.L::scale",
+                "finger4Tip.L::translation",
+                "finger4Tip.R::rotation",
+                "finger4Tip.R::scale",
+                "finger4Tip.R::translation",
+                "foot.L::rotation",
+                "foot.L::scale",
+                "foot.L::translation",
+                "foot.R::rotation",
+                "foot.R::scale",
+                "foot.R::translation",
+                "hand.L::rotation",
+                "hand.L::scale",
+                "hand.L::translation",
+                "hand.R::rotation",
+                "hand.R::scale",
+                "hand.R::translation",
+                "head::rotation",
+                "head::scale",
+                "head::translation",
+                "legLow.L::rotation",
+                "legLow.L::scale",
+                "legLow.L::translation",
+                "legLow.R::rotation",
+                "legLow.R::scale",
+                "legLow.R::translation",
+                "legUp.L::rotation",
+                "legUp.L::scale",
+                "legUp.L::translation",
+                "legUp.R::rotation",
+                "legUp.R::scale",
+                "legUp.R::translation",
+                "lid.L::rotation",
+                "lid.L::scale",
+                "lid.L::translation",
+                "lid.R::rotation",
+                "lid.R::scale",
+                "lid.R::translation",
+                "pelvis::rotation",
+                "pelvis::scale",
+                "pelvis::translation",
+                "root::rotation",
+                "root::scale",
+                "root::translation",
+                "thumb.L::rotation",
+                "thumb.L::scale",
+                "thumb.L::translation",
+                "thumb.R::rotation",
+                "thumb.R::scale",
+                "thumb.R::translation",
+                "torso::rotation",
+                "torso::scale",
+                "torso::translation"
+              ]
+            }
+          ],
+          "collapse_vertex_ratio": 0.25,
+          "degenerate_faces_removed": 0,
+          "geometry": {
+            "degenerate_triangles": 0,
+            "morph_targets": 0,
+            "primitives": 13,
+            "triangles": 20315,
+            "uv_primitives": 13,
+            "vertices": 18362,
+            "weight_sum_max": 1.0,
+            "weight_sum_min": 1.0,
+            "weight_sum_outside_0_001": 0,
+            "weight_vertices": 18362
+          },
+          "material_names": [
+            "Frog \u00b7 blue wool edge",
+            "Frog \u00b7 chestnut iris",
+            "Frog \u00b7 deep navy coat",
+            "Frog \u00b7 deep pond pigment",
+            "Frog \u00b7 deep pupil",
+            "Frog \u00b7 eye glints",
+            "Frog \u00b7 golden eye white",
+            "Frog \u00b7 lime enamel",
+            "Frog \u00b7 pond green enamel",
+            "Frog \u00b7 saffron shirt",
+            "Frog \u00b7 warm brass buttons",
+            "Frog \u00b7 warm ivory",
+            "Frog \u00b7 warm open smile interior"
+          ],
+          "materials": 13,
+          "meshes": [
+            {
+              "material_names": [
+                "Frog \u00b7 blue wool edge"
+              ],
+              "name": "left tailored lapel \u00b7 cut cloth",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 0,
+                  "morph_targets": 0,
+                  "triangles": 1140,
+                  "vertices": 1123
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 chestnut iris"
+              ],
+              "name": "Sphere.085",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 1,
+                  "morph_targets": 0,
+                  "triangles": 672,
+                  "vertices": 560
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep navy coat"
+              ],
+              "name": "Sphere",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 2,
+                  "morph_targets": 0,
+                  "triangles": 2183,
+                  "vertices": 1888
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep pond pigment"
+              ],
+              "name": "Sphere.067",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 3,
+                  "morph_targets": 0,
+                  "triangles": 336,
+                  "vertices": 418
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 deep pupil"
+              ],
+              "name": "Sphere.086",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 4,
+                  "morph_targets": 0,
+                  "triangles": 672,
+                  "vertices": 568
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 eye glints"
+              ],
+              "name": "Sphere.087",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 5,
+                  "morph_targets": 0,
+                  "triangles": 324,
+                  "vertices": 344
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 golden eye white"
+              ],
+              "name": "Sphere.082",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 6,
+                  "morph_targets": 0,
+                  "triangles": 1828,
+                  "vertices": 1422
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 lime enamel"
+              ],
+              "name": "upper curved smile lip",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 7,
+                  "morph_targets": 0,
+                  "triangles": 7136,
+                  "vertices": 6721
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 pond green enamel"
+              ],
+              "name": "Sphere.001",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 8,
+                  "morph_targets": 0,
+                  "triangles": 4055,
+                  "vertices": 3251
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 saffron shirt"
+              ],
+              "name": "Inset shirt placket",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 9,
+                  "morph_targets": 0,
+                  "triangles": 52,
+                  "vertices": 110
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm brass buttons"
+              ],
+              "name": "center shirt piping",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 10,
+                  "morph_targets": 0,
+                  "triangles": 1608,
+                  "vertices": 1615
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm ivory"
+              ],
+              "name": "Unified cream throat skin mesh",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 11,
+                  "morph_targets": 0,
+                  "triangles": 269,
+                  "vertices": 300
+                }
+              ]
+            },
+            {
+              "material_names": [
+                "Frog \u00b7 warm open smile interior"
+              ],
+              "name": "Continuous smile cavity surface",
+              "primitives": [
+                {
+                  "attributes": [
+                    "JOINTS_0",
+                    "NORMAL",
+                    "POSITION",
+                    "TANGENT",
+                    "TEXCOORD_0",
+                    "WEIGHTS_0"
+                  ],
+                  "degenerate_triangles": 0,
+                  "material": 12,
+                  "morph_targets": 0,
+                  "triangles": 40,
+                  "vertices": 42
+                }
+              ]
+            }
+          ],
+          "node_count": 50,
+          "ratio_to_lod0": 0.2508148550545706,
+          "sha256": "3da9610b5653abfa457bc2d5987d35ac3086b13aa4992f52326522c483e5db35",
+          "skins": [
+            {
+              "joints": 36,
+              "name": "Frog Rig"
+            }
+          ],
+          "target_error": 0.0008148550545705735,
+          "target_ratio": 0.25
+        }
+      },
+      "source": {
+        "animations": [
+          {
+            "channels": 108,
+            "duration_seconds": 8,
+            "name": "Take",
+            "target_channels": [
+              "armLow.L::rotation",
+              "armLow.L::scale",
+              "armLow.L::translation",
+              "armLow.R::rotation",
+              "armLow.R::scale",
+              "armLow.R::translation",
+              "armUp.L::rotation",
+              "armUp.L::scale",
+              "armUp.L::translation",
+              "armUp.R::rotation",
+              "armUp.R::scale",
+              "armUp.R::translation",
+              "finger1.L::rotation",
+              "finger1.L::scale",
+              "finger1.L::translation",
+              "finger1.R::rotation",
+              "finger1.R::scale",
+              "finger1.R::translation",
+              "finger1Tip.L::rotation",
+              "finger1Tip.L::scale",
+              "finger1Tip.L::translation",
+              "finger1Tip.R::rotation",
+              "finger1Tip.R::scale",
+              "finger1Tip.R::translation",
+              "finger2.L::rotation",
+              "finger2.L::scale",
+              "finger2.L::translation",
+              "finger2.R::rotation",
+              "finger2.R::scale",
+              "finger2.R::translation",
+              "finger2Tip.L::rotation",
+              "finger2Tip.L::scale",
+              "finger2Tip.L::translation",
+              "finger2Tip.R::rotation",
+              "finger2Tip.R::scale",
+              "finger2Tip.R::translation",
+              "finger3.L::rotation",
+              "finger3.L::scale",
+              "finger3.L::translation",
+              "finger3.R::rotation",
+              "finger3.R::scale",
+              "finger3.R::translation",
+              "finger3Tip.L::rotation",
+              "finger3Tip.L::scale",
+              "finger3Tip.L::translation",
+              "finger3Tip.R::rotation",
+              "finger3Tip.R::scale",
+              "finger3Tip.R::translation",
+              "finger4.L::rotation",
+              "finger4.L::scale",
+              "finger4.L::translation",
+              "finger4.R::rotation",
+              "finger4.R::scale",
+              "finger4.R::translation",
+              "finger4Tip.L::rotation",
+              "finger4Tip.L::scale",
+              "finger4Tip.L::translation",
+              "finger4Tip.R::rotation",
+              "finger4Tip.R::scale",
+              "finger4Tip.R::translation",
+              "foot.L::rotation",
+              "foot.L::scale",
+              "foot.L::translation",
+              "foot.R::rotation",
+              "foot.R::scale",
+              "foot.R::translation",
+              "hand.L::rotation",
+              "hand.L::scale",
+              "hand.L::translation",
+              "hand.R::rotation",
+              "hand.R::scale",
+              "hand.R::translation",
+              "head::rotation",
+              "head::scale",
+              "head::translation",
+              "legLow.L::rotation",
+              "legLow.L::scale",
+              "legLow.L::translation",
+              "legLow.R::rotation",
+              "legLow.R::scale",
+              "legLow.R::translation",
+              "legUp.L::rotation",
+              "legUp.L::scale",
+              "legUp.L::translation",
+              "legUp.R::rotation",
+              "legUp.R::scale",
+              "legUp.R::translation",
+              "lid.L::rotation",
+              "lid.L::scale",
+              "lid.L::translation",
+              "lid.R::rotation",
+              "lid.R::scale",
+              "lid.R::translation",
+              "pelvis::rotation",
+              "pelvis::scale",
+              "pelvis::translation",
+              "root::rotation",
+              "root::scale",
+              "root::translation",
+              "thumb.L::rotation",
+              "thumb.L::scale",
+              "thumb.L::translation",
+              "thumb.R::rotation",
+              "thumb.R::scale",
+              "thumb.R::translation",
+              "torso::rotation",
+              "torso::scale",
+              "torso::translation"
+            ]
+          }
+        ],
+        "geometry": {
+          "degenerate_triangles": 0,
+          "morph_targets": 0,
+          "primitives": 13,
+          "triangles": 80996,
+          "uv_primitives": 13,
+          "vertices": 51768,
+          "weight_sum_max": 1.0,
+          "weight_sum_min": 1.0,
+          "weight_sum_outside_0_001": 0,
+          "weight_vertices": 51768
+        },
+        "material_names": [
+          "Frog \u00b7 blue wool edge",
+          "Frog \u00b7 chestnut iris",
+          "Frog \u00b7 deep navy coat",
+          "Frog \u00b7 deep pond pigment",
+          "Frog \u00b7 deep pupil",
+          "Frog \u00b7 eye glints",
+          "Frog \u00b7 golden eye white",
+          "Frog \u00b7 lime enamel",
+          "Frog \u00b7 pond green enamel",
+          "Frog \u00b7 saffron shirt",
+          "Frog \u00b7 warm brass buttons",
+          "Frog \u00b7 warm ivory",
+          "Frog \u00b7 warm open smile interior"
+        ],
+        "materials": 13,
+        "meshes": [
+          {
+            "material_names": [
+              "Frog \u00b7 blue wool edge"
+            ],
+            "name": "left tailored lapel \u00b7 cut cloth",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 0,
+                "morph_targets": 0,
+                "triangles": 4560,
+                "vertices": 3036
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 chestnut iris"
+            ],
+            "name": "Sphere.085",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 1,
+                "morph_targets": 0,
+                "triangles": 2688,
+                "vertices": 1644
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 deep navy coat"
+            ],
+            "name": "Sphere",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 2,
+                "morph_targets": 0,
+                "triangles": 8736,
+                "vertices": 5548
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 deep pond pigment"
+            ],
+            "name": "Sphere.067",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 3,
+                "morph_targets": 0,
+                "triangles": 1344,
+                "vertices": 1048
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 deep pupil"
+            ],
+            "name": "Sphere.086",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 4,
+                "morph_targets": 0,
+                "triangles": 2688,
+                "vertices": 1644
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 eye glints"
+            ],
+            "name": "Sphere.087",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 5,
+                "morph_targets": 0,
+                "triangles": 1296,
+                "vertices": 928
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 golden eye white"
+            ],
+            "name": "Sphere.082",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 6,
+                "morph_targets": 0,
+                "triangles": 7312,
+                "vertices": 4320
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 lime enamel"
+            ],
+            "name": "upper curved smile lip",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 7,
+                "morph_targets": 0,
+                "triangles": 28544,
+                "vertices": 18742
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 pond green enamel"
+            ],
+            "name": "Sphere.001",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 8,
+                "morph_targets": 0,
+                "triangles": 16224,
+                "vertices": 9598
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 saffron shirt"
+            ],
+            "name": "Inset shirt placket",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 9,
+                "morph_targets": 0,
+                "triangles": 52,
+                "vertices": 104
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 warm brass buttons"
+            ],
+            "name": "center shirt piping",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 10,
+                "morph_targets": 0,
+                "triangles": 6432,
+                "vertices": 4354
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 warm ivory"
+            ],
+            "name": "Unified cream throat skin mesh",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 11,
+                "morph_targets": 0,
+                "triangles": 1080,
+                "vertices": 760
+              }
+            ]
+          },
+          {
+            "material_names": [
+              "Frog \u00b7 warm open smile interior"
+            ],
+            "name": "Continuous smile cavity surface",
+            "primitives": [
+              {
+                "attributes": [
+                  "JOINTS_0",
+                  "NORMAL",
+                  "POSITION",
+                  "TEXCOORD_0",
+                  "WEIGHTS_0"
+                ],
+                "degenerate_triangles": 0,
+                "material": 12,
+                "morph_targets": 0,
+                "triangles": 40,
+                "vertices": 42
+              }
+            ]
+          }
+        ],
+        "node_count": 50,
+        "skins": [
+          {
+            "joints": 36,
+            "name": "Frog Rig"
+          }
+        ]
+      },
+      "source_sha256": "b86c4b9e3e86c83fbca9f81ad45c9cbcbae0f75bcdfb9b3eceea59135019db94",
+      "targets": {
+        "1": 0.5,
+        "2": 0.25
+      }
+    }
+  },
+  "schema": "world-circuit-lod-report-v1"
+}

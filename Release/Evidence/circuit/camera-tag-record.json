@@ -1,0 +1,4042 @@
+{
+  "v": 1,
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "4a0eca6514bcafa415a29cdc0e2c7cd7c9b6aa445fccbbced8bdc58fb2e6ed55",
+    "modeId": "camera-tag",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "camera-tag",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+    "route": "standalone",
+    "seed": 1390542087,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 0
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 5589,
+        "score": [
+          10,
+          0
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy"
+  },
+  "inputs": [
+    {
+      "tick": 7,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          11,
+          2
+        ]
+      },
+      "action": {
+        "type": "keydown",
+        "code": "Enter",
+        "key": "Enter"
+      }
+    },
+    {
+      "tick": 7,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          11,
+          2
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 7,
+      "seq": 3,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          11,
+          2
+        ]
+      },
+      "action": {
+        "type": "keyup",
+        "code": "Enter",
+        "key": "Enter"
+      }
+    },
+    {
+      "tick": 9,
+      "seq": 4,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#start"
+      },
+      "action": {
+        "type": "keydown",
+        "code": "Enter",
+        "key": "Enter"
+      }
+    },
+    {
+      "tick": 9,
+      "seq": 5,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#start"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 9,
+      "seq": 6,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keyup",
+        "code": "Enter",
+        "key": "Enter"
+      }
+    },
+    {
+      "tick": 12,
+      "seq": 7,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keydown",
+        "code": "KeyW",
+        "key": "w"
+      }
+    },
+    {
+      "tick": 12,
+      "seq": 8,
+      "frame": 1,
+      "seat": 1,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keydown",
+        "code": "KeyJ",
+        "key": "j"
+      }
+    },
+    {
+      "tick": 250,
+      "seq": 9,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keyup",
+        "code": "KeyW",
+        "key": "w"
+      }
+    },
+    {
+      "tick": 250,
+      "seq": 10,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keydown",
+        "code": "KeyD",
+        "key": "d"
+      }
+    },
+    {
+      "tick": 327,
+      "seq": 11,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keyup",
+        "code": "KeyD",
+        "key": "d"
+      }
+    },
+    {
+      "tick": 327,
+      "seq": 12,
+      "frame": 1,
+      "seat": 1,
+      "target": {
+        "kind": "selector",
+        "selector": "#world"
+      },
+      "action": {
+        "type": "keyup",
+        "code": "KeyJ",
+        "key": "j"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G04"
+      }
+    },
+    {
+      "tick": 5589,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 10
+      }
+    },
+    {
+      "tick": 5589,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 0
+      }
+    },
+    {
+      "tick": 5589,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+        "outcome": "win"
+      }
+    }
+  ],
+  "results": [
+    {
+      "v": 1,
+      "modeId": "camera-tag",
+      "modeVersion": "v1",
+      "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-13",
+      "runId": "r-606e91e14e22f4da7440bbcf872fa36f-14",
+      "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-14",
+      "outcome": "win",
+      "reason": "round-complete",
+      "score": [
+        10,
+        0
+      ],
+      "assist": "standard",
+      "qualifying": true,
+      "tick": 5589
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 0,
+        "phase": 0,
+        "game": {
+          "role": "runner",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "setup",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "runner",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 334,
+              "y": 298
+            },
+            "time": 90,
+            "elapsed": 0,
+            "angle": -1320,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 3,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": -680,
+            "steps": 0,
+            "moving": false,
+            "laps": 0,
+            "gates": 0,
+            "tags": 0,
+            "breaks": 0,
+            "points": 0,
+            "terminalOutcome": null,
+            "events": [],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 0,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "9d64dd19479b5339ab24f75a47b747573548636666d6c95c35061aa9b93c85b5",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 300,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 10,
+        "phase": 300,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 17,
+          "wcAssisted": false,
+          "input": {
+            "keys": [
+              "KeyD",
+              "KeyJ"
+            ],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 475283,
+              "y": 122117
+            },
+            "time": 88167,
+            "elapsed": 1833,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 1167,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 317167,
+            "moving": true,
+            "laps": 0,
+            "gates": 0,
+            "tags": 0,
+            "breaks": 0,
+            "points": 0,
+            "terminalOutcome": null,
+            "events": [],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 0,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "5bd727b676184281eab1278e43c484bad6c0fd55e1eba360e70bcff3e982438c",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 600,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 600,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 17,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 83167,
+            "elapsed": 6833,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "9720e382d18eac5019ad87ecfa71ccdd887cb3705d0aaac718583ee5079fc255",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 900,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 900,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 78150,
+            "elapsed": 11850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "43fa260021490f50d57b3c585f7a43af22eb641442b5ecdc1610087bea931528",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 1200,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 1200,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 17,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 73167,
+            "elapsed": 16833,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "4d1562c4fc743ade25b37d8d9678bbd448421375761bc610960bc5dfb52dd35d",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 1500,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 1500,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 17,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 68167,
+            "elapsed": 21833,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "86aa120f2a29315ffb1337352f07f65da198c8f29957565718df384b7d2070dc",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 1800,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 1800,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 63150,
+            "elapsed": 26850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "7d800c4e38b15bca63b843e6fe6042052c909b1f3e6f2985261788ba8a389948",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 2100,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 2100,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 58150,
+            "elapsed": 31850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "c6cb5ab640e564d5d0487eeff0d1bc553d90b410f594738fc91629cae6dd7aee",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 2400,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 2400,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 53150,
+            "elapsed": 36850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "6be9291c70465060d9933437b87715a97667823d8fbbe41e3a6c9b61baf132a5",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 2700,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 2700,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 48150,
+            "elapsed": 41850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "eec25bbf40eaf2c2d6fa452e24e75718061e9fb2ae590d16ca60960ee9b4b333",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 3000,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 3000,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 43150,
+            "elapsed": 46850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "138fda61af4394ad1190058a33fee05f4dbaeec9575ee069ff9866896d40a6d3",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 3300,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 3300,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 38150,
+            "elapsed": 51850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "dcee9fa1f1f9ffcaf81e9487462df3806d3faa54b93e7f31ea26844de806b3ee",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 3600,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 3600,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 33150,
+            "elapsed": 56850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "a1a56a2969988d2936191f11b14165c3eb7498fc8898bc14f1a688ce63373231",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 3900,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 3900,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 28150,
+            "elapsed": 61850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "7d9f3ed0e85ff2e5b6dfb9c1176053c1686cf84c549a2f801e01c6784370e9bf",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 4200,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 4200,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 23150,
+            "elapsed": 66850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "6abb5dc64b89e6547623d13a538a6621a1bc94d9b46b3c58bfc419c1170180d4",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 4500,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 4500,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 18150,
+            "elapsed": 71850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "f72785f63c7f3dd2bb080e1a08767d799e6cd5473579871a147f129a976f43fa",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 4800,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 4800,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 13150,
+            "elapsed": 76850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "0ac20ac10566dfc19dd878ee229e8038163830cb645661592da2c82ccb0b71c9",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 5100,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 5100,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 8150,
+            "elapsed": 81850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "b1475bc166d97686c5813066b3503ab4550c5a2d1ff0d801c48591d09c7823c8",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 5400,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 5400,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "live",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 3150,
+            "elapsed": 86850,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "2fe0ab4fd52d04e9bd17fb4c353ad06d38e906af525475ee11b966defa0e8bd0",
+      "eventChecksum": "da491cdd2205818e81d5d1e01ab404e36742f6807b1c08389939b797bc451ee5"
+    },
+    {
+      "tick": 5589,
+      "frame": 1,
+      "state": {
+        "seed": 1390542087,
+        "actionCount": 12,
+        "phase": 5589,
+        "game": {
+          "role": "duo",
+          "difficulty": "standard",
+          "compositionMode": "classic",
+          "guest": false,
+          "roomIndex": 0,
+          "phase": "end",
+          "countdown": 0,
+          "accumulator": 0,
+          "wcAssisted": false,
+          "input": {
+            "keys": [],
+            "pans": [],
+            "stick": {
+              "x": 0,
+              "y": 0
+            },
+            "pointerFocus": false,
+            "snapPending": false
+          },
+          "round": {
+            "role": "duo",
+            "guest": false,
+            "room": {
+              "index": 0,
+              "props": [
+                [
+                  140,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  654,
+                  164,
+                  166,
+                  64,
+                  "shelf"
+                ],
+                [
+                  364,
+                  268,
+                  114,
+                  65,
+                  "desk"
+                ],
+                [
+                  554,
+                  347,
+                  110,
+                  68,
+                  "cart"
+                ],
+                [
+                  137,
+                  365,
+                  132,
+                  64,
+                  "cart"
+                ],
+                [
+                  787,
+                  326,
+                  67,
+                  99,
+                  "panel"
+                ]
+              ],
+              "gates": [
+                [
+                  530,
+                  132
+                ],
+                [
+                  888,
+                  465
+                ],
+                [
+                  82,
+                  288
+                ],
+                [
+                  750,
+                  276
+                ]
+              ],
+              "ends": [
+                [
+                  321,
+                  476
+                ],
+                [
+                  656,
+                  479
+                ]
+              ],
+              "start": [
+                334,
+                298
+              ]
+            },
+            "level": "standard",
+            "cpu": {
+              "runnerSpeed": 128,
+              "runDashAt": 380,
+              "directorTurn": 1360,
+              "directorWait": 360,
+              "directorSway": 190,
+              "minimumGates": 2
+            },
+            "runner": {
+              "x": 553133,
+              "y": 122117
+            },
+            "time": 0,
+            "elapsed": 90000,
+            "angle": -3142,
+            "anchor": 0,
+            "change": 0,
+            "lock": 0,
+            "immune": 0,
+            "recover": 0,
+            "dash": 0,
+            "boost": 0,
+            "heading": 0,
+            "steps": 395017,
+            "moving": false,
+            "laps": 0,
+            "gates": 1,
+            "tags": 0,
+            "breaks": 0,
+            "points": 10,
+            "terminalOutcome": null,
+            "events": [
+              [
+                1,
+                "gate-1-10"
+              ]
+            ],
+            "pop": 0,
+            "hiddenTime": 0,
+            "gatePriority": false,
+            "aim": null,
+            "aimWait": 0,
+            "aiAngle": -1320,
+            "aiPan": 0,
+            "goals": [
+              {
+                "x": 530,
+                "y": 132
+              },
+              {
+                "x": 888,
+                "y": 465
+              },
+              {
+                "x": 82,
+                "y": 288
+              },
+              {
+                "x": 750,
+                "y": 276
+              },
+              {
+                "x": 321,
+                "y": 476
+              }
+            ],
+            "index": 1,
+            "path": [],
+            "compositionMode": "classic",
+            "composition": null
+          }
+        }
+      },
+      "eventOffset": 4,
+      "stateChecksum": "8a968c16b0622e1007d7aaa4bd87ae464964807b0dd4387b3f10f7199d542805",
+      "eventChecksum": "546a6bd084b1670548a0ad6ffaecec9eae664f8550a32b14a3a14e5b9b4d1a9d"
+    }
+  ],
+  "endTick": 5589,
+  "checksum": "1076ccdbfe129237c13b845d7df626345b7db102c3a163d535f9229528164859"
+}

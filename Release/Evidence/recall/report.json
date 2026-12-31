@@ -1,0 +1,344 @@
+{
+  "id": "WC-G08-STAGE-E-QUALIFICATION-v1",
+  "status": "complete; bounded simulator qualification",
+  "scope": {
+    "game": "G08 Monster Mimic",
+    "variant": "ordinary unassisted 12-move timed match",
+    "source": "pinned game adapter only",
+    "excluded": [
+      "Step assist",
+      "Beat Take",
+      "other Director Cut scenes",
+      "other games",
+      "browser/device qualification"
+    ],
+    "observation": "watch phase exposes incremental public cue; recall exposes no current cue, seed, or future pattern",
+    "taskFamilies": {
+      "allPermutations": 120,
+      "train": 72,
+      "development": 24,
+      "heldOut": 24,
+      "testEpisodesPerTrainingSeed": 200,
+      "repeatPolicy": "200 distinct simulator reset seeds per training seed; each episode is paired across all policies; only 24 full-permutation content families exist, sampled 8 or 9 times each"
+    }
+  },
+  "parity": {
+    "reportPath": "tests/integration/mimic-parity/report-v2.json",
+    "reportSha256": "b45fe99cd1614c61ecd7b036b56f28d53b9dc531895c2dc174b3b73a29ef504c",
+    "fixtureSha256": "8c139da1a19b111d6865b365768ea74e3dbd572dc36f35db6a75deae87b136a0",
+    "sourceSha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+    "verifiedEpisodes": 20,
+    "fixtureSteps": 820,
+    "supplementalFailureCases": 3,
+    "nativeResult": "PASS_NARROW_NATIVE_VM",
+    "actionTransitionParity": "PASS: integration recheck matched 820 steps; three loss boundary cases also matched"
+  },
+  "protocol": {
+    "trainingSeeds": 5,
+    "trainingEpisodesPerSeed": 400,
+    "policies": [
+      "memory_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "trainSplitSeed": 2901,
+    "trainPatternFamilies": 72,
+    "developmentPatternFamilies": 24,
+    "heldOutPatternFamilies": 24,
+    "trainingEpisodes": "Each run uses the pinned 72-family train split and public observation/legal mask. Tabular Q: alpha=.2, gamma=.95, epsilon linearly .8 to .05 over first 80% of 400 episodes; policy frozen before held-out evaluation.",
+    "baselines": "memory_script stores only cues seen in watch and returns the memorized cue; uniform_legal samples the exact exposed legalActions list.",
+    "timing": "all actions centered in source response windows; latency is local policy.act wall time, not game or input latency",
+    "timeout": "simulated timeout count is zero when policy action is accepted; no artificial external wall-clock deadline",
+    "pairing": "identical episode reset seed for all three policies within each run; distinct reset seeds within each run",
+    "replay": "adapter replay digest recorded for each row; all seeded policy/episode outcomes rechecked deterministically by tests"
+  },
+  "results": {
+    "summary": {
+      "memory_script": {
+        "episodes": 1000,
+        "wins": 1000,
+        "clearRate": 1,
+        "meanOfficialScore": 1200,
+        "meanReturn": 12,
+        "meanActions": 12,
+        "timeouts": 0,
+        "illegalActions": 0,
+        "actionCount": 12000,
+        "latencyNs": {
+          "observations": 12000,
+          "median": 42,
+          "p95": 84,
+          "max": 20125
+        }
+      },
+      "uniform_legal": {
+        "episodes": 1000,
+        "wins": 0,
+        "clearRate": 0,
+        "meanOfficialScore": 22.7,
+        "meanReturn": 0.227,
+        "meanActions": 1.227,
+        "timeouts": 0,
+        "illegalActions": 0,
+        "actionCount": 1227,
+        "latencyNs": {
+          "observations": 1227,
+          "median": 417,
+          "p95": 1541,
+          "max": 20959
+        }
+      },
+      "tabular_q": {
+        "episodes": 1000,
+        "wins": 1000,
+        "clearRate": 1,
+        "meanOfficialScore": 1200,
+        "meanReturn": 12,
+        "meanActions": 12,
+        "timeouts": 0,
+        "illegalActions": 0,
+        "actionCount": 12000,
+        "latencyNs": {
+          "observations": 12000,
+          "median": 334,
+          "p95": 500,
+          "max": 64875
+        }
+      }
+    },
+    "perTrainingSeed": [
+      {
+        "memory_script": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        },
+        "uniform_legal": {
+          "episodes": 200,
+          "wins": 0,
+          "clearRate": 0,
+          "meanReturn": 0.375,
+          "meanActions": 1.375
+        },
+        "tabular_q": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        }
+      },
+      {
+        "memory_script": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        },
+        "uniform_legal": {
+          "episodes": 200,
+          "wins": 0,
+          "clearRate": 0,
+          "meanReturn": 0.26,
+          "meanActions": 1.26
+        },
+        "tabular_q": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        }
+      },
+      {
+        "memory_script": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        },
+        "uniform_legal": {
+          "episodes": 200,
+          "wins": 0,
+          "clearRate": 0,
+          "meanReturn": 0.145,
+          "meanActions": 1.145
+        },
+        "tabular_q": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        }
+      },
+      {
+        "memory_script": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        },
+        "uniform_legal": {
+          "episodes": 200,
+          "wins": 0,
+          "clearRate": 0,
+          "meanReturn": 0.155,
+          "meanActions": 1.155
+        },
+        "tabular_q": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        }
+      },
+      {
+        "memory_script": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        },
+        "uniform_legal": {
+          "episodes": 200,
+          "wins": 0,
+          "clearRate": 0,
+          "meanReturn": 0.2,
+          "meanActions": 1.2
+        },
+        "tabular_q": {
+          "episodes": 200,
+          "wins": 200,
+          "clearRate": 1,
+          "meanReturn": 12,
+          "meanActions": 12
+        }
+      }
+    ],
+    "pairedHierarchicalBootstrap": {
+      "uniform_legal": {
+        "clearRateDifferenceVsMemory": {
+          "observedDifference": -1,
+          "lower95": -1,
+          "upper95": -1,
+          "bootstrapReplicates": 10000,
+          "hierarchy": "resample 5 training-seed groups, then 200 paired test episodes within each selected group"
+        },
+        "returnDifferenceVsMemory": {
+          "observedDifference": -11.773,
+          "lower95": -11.847,
+          "upper95": -11.686,
+          "bootstrapReplicates": 10000,
+          "hierarchy": "resample 5 training-seed groups, then 200 paired test episodes within each selected group"
+        }
+      },
+      "tabular_q": {
+        "clearRateDifferenceVsMemory": {
+          "observedDifference": 0,
+          "lower95": 0,
+          "upper95": 0,
+          "bootstrapReplicates": 10000,
+          "hierarchy": "resample 5 training-seed groups, then 200 paired test episodes within each selected group"
+        },
+        "returnDifferenceVsMemory": {
+          "observedDifference": 0,
+          "lower95": 0,
+          "upper95": 0,
+          "bootstrapReplicates": 10000,
+          "hierarchy": "resample 5 training-seed groups, then 200 paired test episodes within each selected group"
+        }
+      }
+    },
+    "development": {
+      "checkpoints": 8,
+      "episodesPerCheckpointPerSeed": 24,
+      "totalEpisodes": 960,
+      "firstFullClearEpisodeBySeed": {
+        "0": 50,
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50
+      }
+    }
+  },
+  "learningBudget": {
+    "trainEpisodesPerSeed": 400,
+    "trainingActions": 10053,
+    "trainActionsPerSeed": {
+      "0": 2006,
+      "1": 1866,
+      "2": 2003,
+      "3": 2079,
+      "4": 2099
+    },
+    "heldOutEpisodesPerSeed": 200,
+    "heldOutActionDecisions": 25227,
+    "qUpdates": 10053,
+    "qUpdatesDuringHeldOut": 0,
+    "developmentCheckpointsAtEpisodes": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400
+    ]
+  },
+  "resources": {
+    "wallSeconds": 2.086111625,
+    "cpuSeconds": 2.157542,
+    "heapDeltaBytes": 43500384,
+    "heapUsedBytes": 48837904,
+    "episodes": {
+      "training": 2000,
+      "development": 960,
+      "heldOut": 3000
+    },
+    "bootstrapReplicatesPerContrastAndMetric": 10000,
+    "deterministicHeldOutReplayChecks": 3000,
+    "deterministicHeldOutReplayChecksPassed": true
+  },
+  "limitations": [
+    "20 native VM parity traces are successful ordinary matches; the three supplemental native failures cover wrong, late, and absent response boundaries.",
+    "Repeated seed realizations do not add content diversity: held-out data cover 24 of 120 full permutation families.",
+    "The memory script directly recalls public demonstration cues and is a strong task-specific baseline; Q receives the same visible cue-memory feature.",
+    "Center-window timing is deterministic; wall-clock policy latency does not represent physical input, rendering, or hardware latency.",
+    "No claims apply to other G08 scenes, assisted modes, any other game, or a browser/device build."
+  ],
+  "inputs": {
+    "sourceSha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+    "adapterSha256": "cd4df53d1f34fc3acfddb6167899e76b82b5ec5c1057c77293746b3eb7359b3f",
+    "policiesSha256": "d21777839eeed23ffaca5d850bc4ead375fca8b596d54b9072fecc8794d6da6b",
+    "priorParitySha256": "b45fe99cd1614c61ecd7b036b56f28d53b9dc531895c2dc174b3b73a29ef504c",
+    "fixtureSha256": "8c139da1a19b111d6865b365768ea74e3dbd572dc36f35db6a75deae87b136a0"
+  },
+  "artifacts": {
+    "training.csv": {
+      "sha256": "e8ed7bd02434ae67cc692e1729f9556e36d1617e7ab92c0a4ad14beab009686e",
+      "bytes": 217443
+    },
+    "development.csv": {
+      "sha256": "2a6ed86bce72047b32620afde70fbc6c237519caeac16f2c31e95b3a2cdde969",
+      "bytes": 599
+    },
+    "evaluation.csv": {
+      "sha256": "c2ae89d925f508350705f8b9594d4649e5913e80863cac97bc2ea531f86f5e65",
+      "bytes": 533376
+    },
+    "q-tables.json": {
+      "sha256": "052a0baef9e380867474f9f832a9d5ee836ccaf165a165a9a142d5994decdcab",
+      "bytes": 5120
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "SYN-WC-STAGE-B-SOURCE-MANIFEST-v3",
+  "tree": "src/games/*/index.html",
+  "sourceSnapshot": "releases/D-RC5/World-Circuit.html (dev25)",
+  "productSha256": "37d31518f550594b52932af833c44313955a21691c2dfc2f455ac3f5deff8346",
+  "games": {
+    "g01-last-light": {
+      "path": "src/games/portal-arcade/index.html",
+      "sha256": "8356a7b512742b7b7debaa7ec0c2dab77b150f35b57abfe29527de8333ce626c"
+    },
+    "g02-signal-jam": {
+      "path": "src/games/zoo-shift/index.html",
+      "sha256": "434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652"
+    },
+    "g03-parcel-pinball": {
+      "path": "src/games/game-mutation/index.html",
+      "sha256": "2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157"
+    },
+    "g04-camera-tag": {
+      "path": "src/games/camera-tag/index.html",
+      "sha256": "0bdf9ac7abb4eb219b8c60ba90fcfdbbed35c56afe34794382a548923446dfdd"
+    },
+    "g05-world-anarchy": {
+      "path": "src/games/world-anarchy/index.html",
+      "sha256": "6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317",
+      "extractedGameplayRegion": "const rooms=[ through // All art is drawn",
+      "extractedGameplaySha256": "3797d68efa6ab2ba657a30a7e1e04cde84d56588a18b68114f5a163371a376a7",
+      "priorFullFileSha256": "786b635fe208cbb9cbe0ff5b2a85aa8a7a53fdc2dd0dc4af49f795a334cc285c"
+    },
+    "g06-windowball": {
+      "path": "src/games/windowball/index.html",
+      "sha256": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124"
+    },
+    "g07-perspective-break": {
+      "path": "src/games/perspective-break/index.html",
+      "sha256": "0e941df370cd037de6b3b51b999c80435644554a41eb3c2dcccdd96766bdacca"
+    },
+    "g08-mimic": {
+      "path": "src/games/director-cut/index.html",
+      "sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5"
+    }
+  },
+  "releaseReference": {
+    "label": "Verified sealed RC5 / dev25",
+    "path": "releases/D-RC5/World-Circuit.html",
+    "sha256": "37d31518f550594b52932af833c44313955a21691c2dfc2f455ac3f5deff8346",
+    "verification": "SHA-256 checked against the sealed D-RC5 artifact supplied for Stage E"
+  }
+}

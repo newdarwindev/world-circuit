@@ -1,0 +1,20 @@
+{
+  "owl": {
+    "bytes": 3038748,
+    "sha256": "5094abf154289277a5b7e7ee4ba72628da924f92a9928c667d44208e342cb09a",
+    "joints": 21,
+    "triangles": 80052,
+    "seconds": 8,
+    "materials": 30,
+    "meshes": 1
+  },
+  "eagle": {
+    "bytes": 2905272,
+    "sha256": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+    "joints": 21,
+    "triangles": 80760,
+    "seconds": 8,
+    "materials": 27,
+    "meshes": 1
+  }
+}

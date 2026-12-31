@@ -1,0 +1,125 @@
+{
+  "checks": [
+    "artifact sizes and SHA-256 pins",
+    "eight mode source pins against packaged src/games files",
+    "learned artifact pins and frozen all-run ensemble wiring",
+    "complete raw CSV row counts and failed-row retention",
+    "recomputed route/policy summaries and all-stop completion",
+    "native stage terminal/result and circuit-to-stage reconciliation"
+  ],
+  "counts": {
+    "circuits": 60,
+    "failedCircuits": 49,
+    "stages": 300
+  },
+  "errors": [],
+  "findings": [],
+  "status": "PASS",
+  "summary": [
+    {
+      "complete": 0,
+      "completionRate": 0,
+      "episodes": 8,
+      "failureCounts": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 8,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "meanStops": 1.125,
+      "policy": "random",
+      "route": "full-eight-stop",
+      "wilson95High": 0.3244156195108769,
+      "wilson95Low": 0
+    },
+    {
+      "complete": 2,
+      "completionRate": 0.25,
+      "episodes": 8,
+      "failureCounts": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 6,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "meanStops": 7,
+      "policy": "scripted",
+      "route": "full-eight-stop",
+      "wilson95High": 0.5907301208974108,
+      "wilson95Low": 0.07147768885802763
+    },
+    {
+      "complete": 0,
+      "completionRate": 0,
+      "episodes": 8,
+      "failureCounts": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 8,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "meanStops": 3.5,
+      "policy": "learned",
+      "route": "full-eight-stop",
+      "wilson95High": 0.3244156195108769,
+      "wilson95Low": 0
+    },
+    {
+      "complete": 0,
+      "completionRate": 0,
+      "episodes": 12,
+      "failureCounts": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      },
+      "meanStops": 0,
+      "policy": "random",
+      "route": "heldout-three-stop",
+      "wilson95High": 0.2425007574992425,
+      "wilson95Low": 0
+    },
+    {
+      "complete": 9,
+      "completionRate": 0.75,
+      "episodes": 12,
+      "failureCounts": {
+        "g04-camera-tag": 0,
+        "g06-windowball": 3,
+        "g07-perspective-break": 0
+      },
+      "meanStops": 2.75,
+      "policy": "scripted",
+      "route": "heldout-three-stop",
+      "wilson95High": 0.9110599603710386,
+      "wilson95Low": 0.46768966087934005
+    },
+    {
+      "complete": 0,
+      "completionRate": 0,
+      "episodes": 12,
+      "failureCounts": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      },
+      "meanStops": 0.5,
+      "policy": "learned",
+      "route": "heldout-three-stop",
+      "wilson95High": 0.2425007574992425,
+      "wilson95Low": 0
+    }
+  ]
+}

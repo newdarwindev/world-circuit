@@ -1,0 +1,20 @@
+{
+  "schema": "take/1",
+  "id": "owl-review-r01",
+  "fps": [24, 1],
+  "frames": [0, 192],
+  "seed": 17,
+  "room": "owl-study-v1",
+  "actor": "owl",
+  "motion": [[0, 48, "idle"], [48, 120, "point"], [120, 192, "settle"]],
+  "expression": [[0, "neutral", 0], [48, "focus", 0.75], [144, "neutral", 0]],
+  "blendFrames": 8,
+  "cameras": {
+    "A": {"mm": 42, "aim": "eyes", "path": "locked"},
+    "B": {"mm": 70, "aim": "card", "path": "desk-slide-v1", "focusM": [1.1, 0.85], "fStop": 4}
+  },
+  "cuts": [[0, "A"], [72, "B"], [120, "A"]],
+  "views": [["program", 0, 0, 1, 1, 1, 0], ["mock-card", 0.65, 0.06, 0.3, 0.3, 0.75, 1]],
+  "insetFrames": [72, 120],
+  "fit": "contain"
+}

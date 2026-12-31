@@ -1,0 +1,46 @@
+/* A short ticket beside the free-play door. The vote order follows the poll. */
+#tour{color:var(--mint);border-color:#4b8c92}
+#tour.in-tour{background:var(--mint);color:#10283c}
+#hero .illustrated-actions{display:grid;grid-template-columns:1.15fr 1fr;max-width:460px;gap:10px}
+#hero .illustrated-actions button{padding:10px 7px;min-height:44px;min-width:0}
+#hero .illustrated-actions :is(#how,#cast-open){background:#16263c;color:#c3d7f5;font-size:14px}
+#tour-board{width:min(96vw,590px);max-height:94svh;padding:clamp(15px,3vw,25px);background:radial-gradient(ellipse at 94% 0,#284d63,transparent 62%),#121d31}
+#tour-board button{min-height:44px}
+#tour-board button:focus-visible,#tour-shelf summary:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+#tour-title{font-size:clamp(25px,4vw,35px);letter-spacing:-.035em;margin:2px 0 14px;outline:0}
+.tour-top,.tour-actions,.tour-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour-actions{justify-content:flex-start;margin:17px 0 8px;flex-wrap:wrap}
+.tour-actions .primary{flex-grow:1}
+#tour-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 15px}
+#tour-stamps>span{display:flex;align-items:center;gap:9px;padding:10px;background:#0f172b;color:var(--dim);border:1px dashed #577390;border-radius:13px;font-size:14px;line-height:1.2}
+#tour-stamps b{background:#263956;color:#cbddf7;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:14px;flex-shrink:0}
+#tour-stamps .bright{background:#173945;border:1px solid #4d8e89;color:var(--mint)}
+#tour-stamps .bright b{background:var(--yellow);color:#332315}
+#tour-board p{margin:9px 0}
+#tour-board small,#tour-board .tour-keys,.rally-hint,#tour-meta{font-size:14px;color:var(--dim);line-height:1.35}
+.tour-tip{padding:14px;background:#1c2d47;border-radius:12px}
+#tour-count{color:var(--yellow);min-width:4ch;white-space:nowrap}
+#tour-time{width:100%;accent-color:var(--mint);height:11px}
+#tour-ballot .tour-row{padding:3px 0;border-top:1px solid var(--line);gap:5px}
+#tour-ballot .tour-row>span{margin-right:auto;font-size:15px;font-weight:bold}
+#tour-ballot button{width:66px;flex-shrink:0;padding:7px}
+#tour-ballot .cursor{border-color:var(--yellow)}
+#tour-board button[aria-pressed=true]{background:var(--mint);color:#0d1c2c}
+#tour-board button[aria-pressed=true][data-seat="1"]{background:#d2acff}
+#tour-board .tour-end{color:var(--dim);background:transparent;border:0;padding-left:1px;font-size:14px}
+#tour-shelf:not(:empty){border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+#tour-shelf summary{padding:11px 0;cursor:pointer}
+#tour-shelf ol{margin:5px 0;padding:10px 8px 12px 34px;background:#22334b;border-radius:15px}
+#tour-shelf li{line-height:2.1}
+#tour-shelf li button{margin:3px 8px;font-size:14px}
+#tour-meta{margin-top:9px;font-size:13px}
+#pause-rally{color:var(--mint)}
+#paused .rally-hint{margin:9px 0 0}
+@media(max-width:520px){
+  #tour-stamps>span{flex-direction:column;text-align:center;font-size:13px;padding:7px;gap:4px}
+  #tour-stamps b{width:24px;height:24px}
+  #tour-board .tour-keys,#tour-ballot .tour-row>span{font-size:13px}
+  #tour-ballot .tour-row>span small{display:block;font-weight:normal;font-size:12px}
+  #tour-ballot button{width:51px;padding-inline:3px}
+}
+@media(max-height:650px){#tour-board{max-height:98svh}#tour-board:has(#tour-ballot) #tour-stamps{display:none}}

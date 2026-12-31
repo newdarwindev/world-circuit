@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wc-overlay-qa/2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "fixture", "godot", "renderer", "adapter", "window", "cases", "matrix_rows", "crop_samples", "gpu_patches", "revocation", "failures", "success"],
+  "properties": {
+    "schema": {"const": "wc-overlay-qa/2"},
+    "fixture": {"const": "synthetic-linear-alpha-r2"},
+    "godot": {"type": "string", "minLength": 1},
+    "renderer": {"type": "string", "minLength": 1},
+    "adapter": {"type": "string", "minLength": 1},
+    "window": {"$ref": "#/$defs/vec2i"},
+    "success": {"type": "boolean"},
+    "failures": {"type": "array", "items": {"type": "string"}},
+    "cases": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["name", "result"],
+        "properties": {
+          "name": {"enum": ["source_aspect_opacity_state_matrix", "crop_precision", "independent_preview_output_and_revoke", "age_expiry_recorded_disconnect_and_unknown"]},
+          "result": {"enum": ["pass", "fail"]}
+        }
+      }
+    },
+    "matrix_rows": {
+      "type": "array",
+      "minItems": 144,
+      "maxItems": 144,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "aspect", "dimensions", "opacity", "state", "scope", "expected_state", "actual_state", "visible", "texture_bound", "alpha", "content_rect", "crop_rect", "pass"],
+        "properties": {
+          "source_id": {"enum": ["mock-card", "studio-browser", "camera-two", "recorded-r1"]},
+          "aspect": {"enum": ["landscape-16x9", "landscape-4x3", "portrait-9x16"]},
+          "dimensions": {"$ref": "#/$defs/vec2i"},
+          "opacity": {"enum": [0.0, 0.5, 1.0]},
+          "state": {"enum": ["current", "recorded", "stale", "disconnected"]},
+          "scope": {"const": "preview"},
+          "expected_state": {"enum": ["off", "current", "recorded", "stale", "disconnected"]},
+          "actual_state": {"enum": ["off", "current", "recorded", "stale", "disconnected", "revoked", "unavailable"]},
+          "visible": {"type": "boolean"},
+          "texture_bound": {"type": "boolean"},
+          "alpha": {"type": "number", "minimum": 0, "maximum": 1},
+          "content_rect": {"$ref": "#/$defs/rect"},
+          "crop_rect": {"$ref": "#/$defs/rect"},
+          "pass": {"type": "boolean"}
+        }
+      }
+    },
+    "crop_samples": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": ["aspect", "fit", "corner_index", "sample_uv", "expected_uv", "error_source_pixels", "tolerance_px", "pass"],
+        "properties": {
+          "aspect": {"enum": ["landscape-16x9", "landscape-4x3", "portrait-9x16"]},
+          "fit": {"enum": ["contain", "cover"]},
+          "corner_index": {"type": "integer", "minimum": 0, "maximum": 3},
+          "sample_uv": {"$ref": "#/$defs/vec2"},
+          "expected_uv": {"$ref": "#/$defs/vec2"},
+          "error_source_pixels": {"$ref": "#/$defs/vec2"},
+          "tolerance_px": {"const": 1.0},
+          "pass": {"type": "boolean"}
+        }
+      }
+    },
+    "gpu_patches": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["name", "opacity", "source_alpha", "premultiplied", "effective_alpha", "pixel", "expected_display_srgb", "raw_readback", "absolute_error", "tolerance", "pass"],
+        "properties": {
+          "name": {"enum": ["opacity_0", "opacity_50", "opacity_75", "opacity_100", "premultiplied_alpha_50", "transparent_source_alpha_0"]},
+          "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+          "source_alpha": {"type": "number", "minimum": 0, "maximum": 1},
+          "premultiplied": {"type": "boolean"},
+          "effective_alpha": {"type": "number", "minimum": 0, "maximum": 1},
+          "pixel": {"$ref": "#/$defs/vec2i"},
+          "expected_display_srgb": {"$ref": "#/$defs/vec4"},
+          "raw_readback": {"$ref": "#/$defs/vec4"},
+          "absolute_error": {"$ref": "#/$defs/vec3"},
+          "tolerance": {"const": 0.00392156862745098},
+          "pass": {"type": "boolean"}
+        }
+      }
+    },
+    "revocation": {
+      "type": "object",
+      "required": ["checks", "expected_scopes", "changed_pixels_max", "pass"],
+      "properties": {
+        "expected_scopes": {"const": ["preview", "output"]},
+        "changed_pixels_max": {"const": 0},
+        "pass": {"type": "boolean"},
+        "checks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["scope", "source_id", "sequence", "pixel_tolerance", "center_before_srgb", "center_background_srgb", "center_after_srgb", "source_visible_delta", "changed_pixels_after_revoke", "total_pixels", "texture_detached", "hidden_after_revoke", "pass"],
+            "properties": {
+              "scope": {"enum": ["preview", "output"]},
+              "source_id": {"enum": ["studio-browser", "camera-two"]},
+              "sequence": {"const": ["grant", "source-frame-readback", "revoke", "next-frame-readback"]},
+              "pixel_tolerance": {"const": 0.00392156862745098},
+              "center_before_srgb": {"$ref": "#/$defs/vec4"},
+              "center_background_srgb": {"$ref": "#/$defs/vec4"},
+              "center_after_srgb": {"$ref": "#/$defs/vec4"},
+              "source_visible_delta": {"type": "number", "minimum": 0},
+              "changed_pixels_after_revoke": {"const": 0},
+              "total_pixels": {"type": "integer", "minimum": 1},
+              "texture_detached": {"const": true},
+              "hidden_after_revoke": {"const": true},
+              "pass": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec2": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "vec3": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 3, "maxItems": 3},
+    "vec4": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4},
+    "vec2i": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2},
+    "rect": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4}
+  }
+}

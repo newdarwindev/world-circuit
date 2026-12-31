@@ -1,0 +1,406 @@
+{
+  "schema": "wc-miniatures2/1",
+  "view": "(0,-4,2.2) toward (0,0,.56)",
+  "audit": {
+    "world-anarchy": {
+      "bytes": 1180636,
+      "triangles": 43956,
+      "materials": 9,
+      "meshes": 2,
+      "primitives": 10,
+      "nodes": 2,
+      "nodeNames": [
+        "Island_world_anarchy",
+        "Flame"
+      ],
+      "nodeTransforms": [
+        {
+          "name": "Island_world_anarchy",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Flame",
+          "translation": [
+            -0.30000001192092896,
+            1.059999942779541,
+            -0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "movingNodes": {
+        "Flame": {
+          "name": "Flame",
+          "translation": [
+            -0.30000001192092896,
+            1.059999942779541,
+            -0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "rootAndAxesIdentity": true,
+      "positionBounds": {
+        "min": [
+          -1.0,
+          -0.15000000596046448,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.440345287322998,
+          1.0
+        ]
+      },
+      "height": 1.5903452932834625,
+      "horizontalRadius": 1.0000000159055504,
+      "externalUris": [],
+      "imageUris": []
+    },
+    "windowball": {
+      "bytes": 1151392,
+      "triangles": 44248,
+      "materials": 8,
+      "meshes": 2,
+      "primitives": 10,
+      "nodes": 2,
+      "nodeNames": [
+        "Island_windowball",
+        "Ball"
+      ],
+      "nodeTransforms": [
+        {
+          "name": "Island_windowball",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Ball",
+          "translation": [
+            0.05999999865889549,
+            0.699999988079071,
+            0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "movingNodes": {
+        "Ball": {
+          "name": "Ball",
+          "translation": [
+            0.05999999865889549,
+            0.699999988079071,
+            0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "rootAndAxesIdentity": true,
+      "positionBounds": {
+        "min": [
+          -1.0,
+          -0.15000000596046448,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.246399998664856,
+          1.0
+        ]
+      },
+      "height": 1.3964000046253204,
+      "horizontalRadius": 1.0000000159055504,
+      "externalUris": [],
+      "imageUris": []
+    },
+    "perspective-break": {
+      "bytes": 817240,
+      "triangles": 30340,
+      "materials": 9,
+      "meshes": 2,
+      "primitives": 11,
+      "nodes": 2,
+      "nodeNames": [
+        "Island_perspective_break",
+        "Compass"
+      ],
+      "nodeTransforms": [
+        {
+          "name": "Island_perspective_break",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Compass",
+          "translation": [
+            -0.019999999552965164,
+            0.9300000071525574,
+            0.05000000074505806
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "movingNodes": {
+        "Compass": {
+          "name": "Compass",
+          "translation": [
+            -0.019999999552965164,
+            0.9300000071525574,
+            0.05000000074505806
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "rootAndAxesIdentity": true,
+      "positionBounds": {
+        "min": [
+          -1.0,
+          -0.15000000596046448,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.2841999530792236,
+          1.0
+        ]
+      },
+      "height": 1.434199959039688,
+      "horizontalRadius": 1.0000000159055504,
+      "externalUris": [],
+      "imageUris": []
+    },
+    "director-cut": {
+      "bytes": 1029112,
+      "triangles": 38856,
+      "materials": 10,
+      "meshes": 3,
+      "primitives": 14,
+      "nodes": 3,
+      "nodeNames": [
+        "Island_director_cut",
+        "Mimic",
+        "Strings"
+      ],
+      "nodeTransforms": [
+        {
+          "name": "Island_director_cut",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Mimic",
+          "translation": [
+            0.029999999329447746,
+            0.699999988079071,
+            0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Strings",
+          "translation": [
+            0.029999999329447746,
+            1.309999942779541,
+            0.12999999523162842
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "movingNodes": {
+        "Mimic": {
+          "name": "Mimic",
+          "translation": [
+            0.029999999329447746,
+            0.699999988079071,
+            0.11999999731779099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Strings": {
+          "name": "Strings",
+          "translation": [
+            0.029999999329447746,
+            1.309999942779541,
+            0.12999999523162842
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "rootAndAxesIdentity": true,
+      "positionBounds": {
+        "min": [
+          -1.0,
+          -0.15000000596046448,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.406999945640564,
+          1.0
+        ]
+      },
+      "height": 1.5569999516010284,
+      "horizontalRadius": 1.0000000159055504,
+      "externalUris": [],
+      "imageUris": []
+    }
+  },
+  "notes": "Four original joined 3D miniatures, GLB PBR materials only, preview cameras/lights excluded."
+}

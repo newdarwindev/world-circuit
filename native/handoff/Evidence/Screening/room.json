@@ -1,0 +1,257 @@
+[
+  {
+    "artist": "owl",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "cf1f29d0bc19142933ea3aa6e90615b50c1491320f37a7970c1993c485b5ecb1",
+    "capture_sha256": "8f530814b7f74bd1c106e92925a89ee599678951a6e0fa331882c8a5bc498eda",
+    "bytes": 19500987,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "5094abf154289277a5b7e7ee4ba72628da924f92a9928c667d44208e342cb09a",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "cat",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "7c7903efe3a0835a761bff98475d3f034fc507f509716cf905cfc5a5a32d5930",
+    "capture_sha256": "69e3291250c8e14195523e0b05184cdb1e6548b4babc7dcf59d1d44e3f06de62",
+    "bytes": 18266322,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "beetle",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "a7b01f4e31380d9dffa4de65907d5ed4c9d9e06b1c708de0b96b19ff15126956",
+    "capture_sha256": "e827e4eeca1f9d085645a0a71fcea38037e494277652bfbda1faba924d6a9974",
+    "bytes": 14162519,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "3e76074c74de3eccee895537d02ea5409ac0d98fba278259053b287e2d1b7c19",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "eagle",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "91aca80ca1b1ec1512ae31d68c523855b7851f2ff9ce55c68f7f77de2a69e783",
+    "capture_sha256": "e0c791ff0ec2277232f272de92b47054e917b6e751880233dccf51abdf93b344",
+    "bytes": 20191936,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "ganesha",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "356eb072d8af5d54c2f5e7b9fc435bac179e4b3b22a8962c14dba6fbf162ddaa",
+    "capture_sha256": "96dbf561f3d79ec6d2df5dc0dc3538cfe971a0b861fdafb4c3eb8bbb058b7184",
+    "bytes": 14459562,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "lion",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "f32dcd052c5902b8a9eb083d85aa09b25d9f3e99f398eaac92cda55459f902fe",
+    "capture_sha256": "9c863d1e8b3c4b99330742944a3433cd54b14176702bfd8ff7125be7a9b3db35",
+    "bytes": 21249937,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "bear",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "7269caa563d6cf356e03e8b206aec7cbd8c237aa438078cac3ae43ea902af889",
+    "capture_sha256": "c0d132cd451820c699ed282f2cdddb2b3a76ae2db19bf63b7de13f6f1ae221de",
+    "bytes": 15584737,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "frog",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "1ca75811090f8148b8de5708c90aa3149070ccf1a909de35d0d23c1bbc90a7b1",
+    "capture_sha256": "f01d4c34e009c2ba6737384c5303505004c905091790d4ba777aebbc9a6eaf31",
+    "bytes": 10800974,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "26d1981b84d6c8e152072a419479d2c15db7cc70c258f7d142a59e9aac4f2234",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "panda",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "9ed44ae6a852019226501784e1c62669fe3f156df96e8fd475aad770f466177d",
+    "capture_sha256": "a9ff4f9996fa78c658550d252e8b6bed27b071e1e0c61e8d263af91252c5d1fa",
+    "bytes": 13381482,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "otter",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "9f34126e224a2fa5e9401fe08fdcf44fbc2e39f326b2210db670c48e41bd1bd4",
+    "capture_sha256": "9cbb2d30f0ccb4edff3e1ddb338f499f9b8956f2bb5cffae4ffd499b54edacf1",
+    "bytes": 12938930,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "57f6c6334335907138ecb1c67f5f3074cae97d04f5273d05f68222a43915cb4e",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "tiger",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "d3b5c598a5881c721bef9cca3ebe9947dd932219886b6356e4c526e67ae1217b",
+    "capture_sha256": "23892cd391ab276324d8c896269f61781b5fd173ef774cae398049882551a8f5",
+    "bytes": 18967923,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "bat",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "26eb8028d98693d7be28cd760b604026253e530fd097ef78cf1d293946b39580",
+    "capture_sha256": "c7efb8da58097847c556a65bd353ceca836a1697afa4d5b4baf9090d4662f79e",
+    "bytes": 14682833,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "wolf",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "61ea0043c4809a4077b6d6b848b4ad4d0f5e3f8da121a5083437307d27442411",
+    "capture_sha256": "3147e7b2d4fef504ba3cbb170a83c8e20424ea08f9b3f0e89377f2eb385d3de5",
+    "bytes": 18017390,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "fox",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "e9dadd45cb9ff972cec3c402ad8e30abeb271852bd2fa99c862ca847bea7ab75",
+    "capture_sha256": "89105026db1a1a6420bdb999af56393dfd31da500f814e6050c6e7b9fda1107f",
+    "bytes": 17323848,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+    "distinct_poses": 192
+  },
+  {
+    "artist": "leopard",
+    "kind": "room",
+    "frames": 192,
+    "audio": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "sha256": "e6e965e7bcb0b2d88614fc7f501008d6447fcb32812b1ad0be83288082699008",
+    "capture_sha256": "66230dbf9a5a7ce7955adc5b892ddc8fac93ef21909ac48cf6b467996a023003",
+    "bytes": 18722333,
+    "distinct_luminance_samples": 192,
+    "rig_sha256": "4f417cda6b1bb703ac7d532869939ff55bfbfa02854c4599d27f97cddad6cb19",
+    "distinct_poses": 192
+  }
+]

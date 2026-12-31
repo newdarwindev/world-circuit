@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Zoo Shift • The Night Crew | AniAgents</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#161632;--gold:#ffcd57;--cream:#fff4d6;--mint:#69e1c5;--edge:#51537e;--accent:var(--gold)}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#2c2c57 0,transparent 80%),#101027;color:var(--cream);font:600 16px/1.4 "Trebuchet MS",Arial,sans-serif;min-height:100vh}
+button{font:inherit;font-weight:800;color:inherit;background:#30315b;border:2px solid #585a89;border-radius:13px;cursor:pointer;padding:9px 14px;min-height:44px;touch-action:manipulation;box-shadow:0 3px 0 #090923;transition:transform .12s,filter .12s}
+button[disabled]{opacity:.58;cursor:default}
+button:active:enabled{transform:translateY(2px);box-shadow:none}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--gold);color:var(--ink);border-color:#ffdf91}
+[hidden]{display:none!important}
+svg{width:100%;display:block}
+@media(hover:hover){button:hover:enabled{filter:brightness(1.13);transform:translateY(-2px)}}
+main,header{width:min(1080px,94%);margin:auto}
+header,nav,.line,.heading,.row,.hud,.brand,.tile,.copy small,.race>div,h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{min-height:82px;flex-wrap:wrap;padding:14px 0}
+nav{flex-wrap:wrap}
+.brand,.eyebrow,.tag,.line span,.copy small,.hud,footer,#label{font:800 12px/1.4 monospace;letter-spacing:1.2px}
+.brand{font:900 15px Arial,sans-serif;letter-spacing:1.7px}
+.brand span{display:grid;place-items:center;background:var(--gold);color:var(--ink);width:33px;height:33px;border-radius:10px;font-size:25px;transform:rotate(-9deg)}
+.brand i{color:#787ba4}
+nav button{font-size:14px}
+.poster{position:relative;border:3px solid #8383bc;border-radius:26px;overflow:hidden;isolation:isolate;aspect-ratio:3.6;background:#48448d;box-shadow:0 7px #090923}
+#sky,#cast,.mast{position:absolute}
+#sky{inset:0;z-index:-1}
+#sky svg{height:100%;width:100%;object-fit:cover}
+#sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#292657aa,transparent 74%)}
+#cast{bottom:-2%;right:3%;width:43%;filter:drop-shadow(0 6px 0 #11113255)}
+.mast{left:5%;top:50%;transform:translateY(-50%);text-shadow:0 2px #141430}
+.tag{color:var(--gold);font-size:clamp(12px,1.5vw,17px);letter-spacing:3px}
+h1{margin:6px 0 12px -3px;font:italic 1000 min(8.6vw,99px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.075em;color:var(--cream);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink)}
+em{color:var(--gold)}
+.mast p{margin:0;font-size:clamp(14px,2vw,21px);color:#fffaed}
+h2,h3{margin:0;font-weight:900;line-height:1.12;letter-spacing:-.035em}
+h2{font-size:clamp(23px,3vw,34px);outline:none}
+.line{margin:30px 0 18px}
+.line span,footer,#guide{color:#c2c3df}
+#fullShift{width:100%;padding:14px;margin-bottom:14px;font-size:18px;background:var(--gold);color:var(--ink);border:3px solid #fff0bd;box-shadow:0 5px 0 #a5664b}#shiftProgress{display:none;padding:9px 12px;margin-bottom:9px;border-radius:12px;background:#28284e;color:var(--mint);font-weight:800;text-align:center}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#cards button{display:flex;flex-direction:column;padding:0;text-align:left;overflow:hidden;border:2px solid #55567d;background:#272749;border-radius:20px;box-shadow:0 6px 0 #09091f}
+.tile{width:100%;align-items:flex-start;color:var(--ink);background:radial-gradient(circle,#ffffff2e 2px,transparent 2px) 0 0/12px 12px,var(--c);padding:12px}
+.tile span,.tile b{font:900 15px monospace}
+.tile b{font-size:20px}
+.tile svg{width:43%;filter:drop-shadow(0 5px #15153033)}
+.copy{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1;width:100%}
+.copy strong{font-size:clamp(17px,1.85vw,21px);line-height:1.13;letter-spacing:-.045em}
+.copy>span{font-size:15px;color:#d3d4e8;font-weight:500}
+.copy small{font-size:11px;color:var(--c);margin-top:auto;padding-top:10px;letter-spacing:.4px;flex-wrap:wrap;gap:3px}
+.copy small b{color:var(--cream)}
+footer{text-align:center;font-size:11px;letter-spacing:.45px;padding:25px 0}
+dialog{color:var(--cream);background:#242448;border:2px solid #797ab1;border-radius:23px;width:min(450px,94%);padding:26px;text-align:center;box-shadow:0 14px 0 #09091c;max-height:94dvh}
+dialog::backdrop{background:#09091dd9;}
+#art{margin:0 auto 15px;width:84px;border-radius:22px;padding:9px;background:var(--accent);transform:rotate(-6deg)}
+.eyebrow,#label{color:var(--accent);margin-bottom:6px}
+#brief{font-weight:500;color:#e5e5f4}
+#actions{display:grid;gap:10px}
+#game{max-width:800px;margin:auto;text-align:center}
+.heading{text-align:left}
+.hud{gap:clamp(12px,4vw,38px);text-align:center;font-size:11px;color:#cbcae3}
+.hud strong{display:block;font:900 24px/1.15 monospace;color:var(--cream);letter-spacing:0}
+.timer{background:#383762;height:7px;margin:12px 0;border-radius:6px;overflow:hidden}
+#bar{width:100%;height:100%;background:var(--accent);transform-origin:left}
+#objective{font-weight:800;margin:12px 0;color:var(--accent);font-size:clamp(15px,2vw,20px)}
+#notice{min-height:1.5em;margin:12px auto 5px;color:var(--mint)}
+.error{color:#ffacbc!important}
+#guide{font-size:14px;font-weight:500}
+#arena{margin:auto}
+.row{margin-top:12px}
+.row button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px}
+.row svg{width:32px}
+#floor,.choices,.pads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#floor{position:relative;height:clamp(245px,42vh,390px)}
+#floor button,.choices button{background:linear-gradient(45deg,#ffffff20 25%,transparent 25%,transparent 75%,#ffffff1e 75%) 0 0/28px 28px,var(--c);color:var(--ink);position:relative;border:4px solid #161632;box-shadow:inset 0 -9px #16163222;overflow:hidden}
+#floor button span{position:absolute;top:6px;left:12px}
+#floor button svg{position:absolute;right:4%;top:19%;width:24%;max-height:62%}
+#floor button b{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font:900 14px monospace;white-space:nowrap}
+#floor .pick,#floor .drop{border-color:var(--cream);outline:2px solid var(--gold)}
+#floor .spotlight{outline:5px solid #fef5a0;filter:brightness(1.18)}
+#floor .midway{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:112px;height:70px;padding:6px;background:#fff4d6;color:#161632;border:4px solid #161632;border-radius:12px;font-weight:900;box-shadow:0 0 0 5px #69e1c599}
+#shiftStatus{margin:0 0 12px;color:#d3d4e8;font-size:13px;text-align:center}
+#floor .pick b,#floor .drop b{padding:5px 8px;background:var(--ink);color:var(--gold);border-radius:8px}
+#floor .drop b{color:var(--mint)}
+#runner{width:clamp(48px,9vh,80px);position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 2px #19183166)}
+#runner b{position:absolute;bottom:10%;right:-20%;width:53%}
+#team button{padding:5px}
+.station,.radio,.receiver,.race{background:#28284e;border:2px solid var(--edge);padding:15px;border-radius:18px}
+.raid-shared{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center;gap:8px;background:#28284e;border:2px solid var(--edge);padding:10px 14px;margin-bottom:10px;border-radius:14px}.raid-shared span{grid-column:1/-1;color:var(--mint);font-weight:800}.raid-shared button{padding:8px}
+h3{justify-content:center;font-size:21px}
+h3 svg,.race svg{width:48px}
+.station>div{margin:12px 0}
+.station s{color:var(--mint)}
+.pads button{display:grid;justify-items:center;padding:6px}
+.pads svg{width:clamp(26px,6vh,60px)}
+.pads small{font-size:13px;color:#c6cdfc}
+.fit,.wide{width:100%}
+#lock,.wide{margin-top:12px}
+.radio,.receiver{min-height:270px;display:grid;align-content:center;gap:16px}
+.wave,.code{display:flex;align-items:center;justify-content:center;gap:6px}
+.wave i{background:var(--mint);width:1.2%;border-radius:5px}
+.code>div{background:var(--gold);color:var(--ink);border-radius:12px;padding:9px;width:min(22%,110px)}
+.code b,.choices b{display:block;font-size:clamp(22px,3vw,30px)}
+.local-symbol{display:inline-flex;align-items:center;gap:12px;min-width:170px;justify-content:center;margin:12px;padding:14px 20px;border:3px solid var(--edge);border-radius:14px;background:#393963;color:var(--cream);font-size:20px}.local-symbol b{font-size:34px;color:var(--mint)}
+.signal.faded .code{opacity:.12;filter:blur(4px);transition:opacity .15s,filter .15s}
+.choices button{min-height:85px}
+.race>div{margin:5px 0}
+.race span{width:95px;text-align:left}
+.track{flex:1;height:14px;background:var(--ink);border-radius:8px;overflow:hidden}
+.track div{background:var(--mint);height:100%}
+#track1{background:#ffa9bd}
+#belt{position:relative;height:72px;border-radius:12px;background:repeating-linear-gradient(110deg,#393963 0 15px,#33335b 15px 30px);margin:18px 0;border:3px solid var(--edge)}
+#zone{width:26%;height:100%;position:absolute;background:repeating-linear-gradient(45deg,#52b8a5 0 10px,#85ebc4 10px 20px);border:3px solid white}
+#zone2{width:26%;height:100%;position:absolute;border:3px dashed #ff91ac;background:#ff91ac33;pointer-events:none}
+#cursor{position:absolute;top:50%;transform:translate(-50%,-50%);width:clamp(32px,7%,56px)}
+#cursor2{position:absolute;top:50%;transform:translate(-50%,-50%);width:clamp(27px,6%,48px);filter:hue-rotate(240deg);z-index:2}
+#cursor:after{content:"";position:absolute;left:50%;top:-7px;height:calc(100% + 14px);border-left:3px solid var(--ink)}
+#belt.inside{outline:3px solid var(--mint)}
+#belt.inside2{box-shadow:0 0 0 3px #ff91ac}
+@media(max-width:820px){
+#cards{grid-template-columns:repeat(2,1fr)}
+.tile svg{width:75px}.copy{padding:12px}.copy strong{font-size:20px}
+}
+@media(max-width:620px){
+body{font-size:14px}
+.raid-shared{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.raid-shared span{font-size:12px}
+main,header{width:94%}
+header{min-height:62px;padding:9px 0;gap:6px}
+.brand{font-size:12px;gap:6px;letter-spacing:.8px}
+.brand span{width:25px;height:25px;font-size:20px}
+nav{gap:6px}nav button{padding:7px;font-size:12px}
+.poster{aspect-ratio:1.84;border-radius:18px}
+#sky svg{width:190%;transform:translateX(-34%)}
+#cast{width:67%;bottom:-4%;right:16%}
+.mast{left:0;top:6%;width:100%;text-align:center;transform:none}
+.mast p{display:none}
+.tag{font-size:10px}
+h1{font-size:12vw;-webkit-text-stroke-width:4px;margin:1px;text-shadow:0 4px var(--ink)}
+.line{margin:22px 0 12px}.line span{font-size:9px;letter-spacing:0}
+#cards{gap:12px}.tile{padding:7px}.tile svg{width:48%}
+.copy{padding:10px;gap:6px}.copy strong{font-size:17px}.copy>span{font-size:13px}.copy small{font-size:10px;padding-top:4px}
+.heading{gap:6px}.heading h2{font-size:20px}.eyebrow{font-size:10px;letter-spacing:.4px}.hud strong{font-size:19px}.hud{font-size:10px}
+#floor,.pads,.choices,.twins,.row{gap:7px}
+#floor button b{font-size:11px}#floor button span{left:7px;font-size:13px}
+#floor{height:clamp(250px,39vh,340px)}
+#runner{width:49px}
+#team svg{width:23px}.row button{padding:6px;font-size:13px;gap:3px}
+.station,.radio,.receiver,.race{padding:8px}
+h3{font-size:16px;gap:4px}h3 svg,.race svg{width:34px}
+.pads button{padding:5px 1px;font-size:13px}.pads small{font-size:10px}.station>div{font-size:13px;margin:8px 0}
+.fit{padding:6px}.race>div{gap:5px}.race span{width:76px}
+.choices button{padding:6px}.code>div{padding:6px}
+dialog{padding:18px}#guide{font-size:13px}
+}
+@media(max-height:600px) and (orientation:landscape){
+header{min-height:48px;padding:3px 0}#game{max-width:680px}
+.eyebrow,footer,#art{display:none}.heading h2{font-size:20px}
+.hud strong{font-size:17px}.timer,#objective,.row,#notice,.wide{margin:5px 0}
+#floor{height:196px;gap:5px}#runner{width:37px}#floor button b{font-size:11px}
+.station,.race,.receiver,.radio{padding:5px}.pads svg{display:none}.station>div{margin:4px 0}.pads{gap:4px}
+#team svg,h3 svg,.race svg{width:24px}.choices button{min-height:52px;padding:2px}.choices b{font-size:16px}
+#belt{height:44px;margin:8px 0}.radio,.receiver{min-height:185px;gap:5px}.radio p{margin:0}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+@media(max-width:535px){
+body:has(#hub:not([hidden])):has(#game:not([hidden])) .brand{display:none}
+body:has(#hub:not([hidden])) nav{margin-left:auto}
+#floor #room3 span{left:23px}
+}
+@media(max-width:350px){
+.brand{font-size:10px;gap:3px}
+.duel .choices button{min-height:64px}
+.pads small{font-size:9px}
+}
+@media(max-height:460px) and (orientation:landscape){
+header{padding:2px 0;min-height:40px}
+nav button{min-height:36px;padding:5px 9px}
+#floor{height:clamp(155px,47vh,215px)}
+#floor button span{font-size:13px;top:3px}
+#floor .pick b,#floor .drop b{padding:2px 6px;bottom:2px}
+#team,.pipeline .row:last-child{width:49%;display:inline-flex;gap:4px;vertical-align:top}
+#team button,.pipeline .row button{padding:3px;font-size:13px}
+#team svg{width:17px}
+#objective{font-size:14px}
+#arena.duel{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}
+.duel #belt{grid-row:2;grid-column:1/-1;margin:0;height:48px}
+.duel .wide{grid-column:1/-1;margin:0}
+.pads button{padding:2px}
+.station>div{margin:2px 0}
+#lock{margin:6px 0}
+.race span{font-size:12px;width:71px}
+#notice{font-size:13px}
+}
+#floor #room3 span{left:clamp(24px,5vh,46px)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span aria-hidden="true">✦</span> ANIAGENTS <i>/</i> ARCADE</div>
+  <nav><button id="pace" aria-pressed="false" title="Slow all game clocks to 65%">Slow pace</button><button id="menu" hidden>Games</button><button id="pause" hidden>Pause</button><button id="hub" hidden>← Back to hub</button></nav>
+</header>
+<main>
+  <section id="home" aria-label="Zoo Shift game selection">
+    <div class="poster">
+      <div id="sky" aria-hidden="true"></div>
+      <div class="mast"><div class="tag">★ &nbsp; THE NIGHT CREW &nbsp; ★</div><h1>ZOO <em>SHIFT</em></h1><p>Four games. One very busy workshop.</p></div>
+      <div id="cast" aria-hidden="true"></div>
+    </div>
+    <div class="line"><h2>Choose a game</h2><span>1–4 &nbsp; / &nbsp; TAP TO SELECT</span></div>
+    <button id="fullShift">Play the full shift · four activities</button>
+    <p id="shiftStatus"></p>
+    <div id="cards"></div>
+  </section>
+  <section id="game" hidden>
+    <div id="shiftProgress" aria-live="polite"></div>
+    <div class="heading"><div><div class="eyebrow">ZOO SHIFT &nbsp; / &nbsp; <span id="kind"></span></div><h2 id="name" tabindex="-1"></h2></div>
+      <div class="hud"><div>TIME<strong id="time">—</strong></div><div id="goal">GOAL<strong id="done">—</strong></div><div>SCORE<strong id="score">0</strong></div></div>
+    </div>
+    <div class="timer"><div id="bar"></div></div>
+    <div id="objective" aria-live="polite"></div>
+    <div id="arena"></div>
+    <div id="notice" role="status"></div>
+    <div id="guide"></div>
+  </section>
+  <footer>OFFLINE &nbsp; ✦ &nbsp; Fictional parcels, devices and signals &nbsp; ✦ &nbsp; Session scores only</footer>
+</main>
+<dialog id="sheet" aria-labelledby="headline"><div id="art" aria-hidden="true"></div><div id="label" class="eyebrow"></div><h2 id="headline"></h2><div id="brief"></div><div id="actions"></div></dialog>
+<noscript>Enable JavaScript for this offline arcade.</noscript>
+<script>/* WC_BRIDGE */</script>
+<script>
+(() => {
+'use strict';
+// art.js
+// Vector stickers, props and backgrounds. The three faces are original geometric drawings.
+const ink='#161632', cream='#fff4d6', gold='#ffcd57', mint='#69e1c5';
+const colors=['#ff91ac',mint,gold,'#a8aeff'];
+const rooms=['Art Studio','Library','Café','Stage'];
+const icons=['★','◆','●','▲'], shapes=['Star','Gem','Dot','Peak'];
+const svg=(v,s)=>`<svg aria-hidden="true" focusable="false" viewBox="${v}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+const box=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const disc=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const path=(d,c,stroke='none',w=0)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const group=(x,y,s,body)=>`<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function animal(i){
+  let leftRight=fn=>[-1,1].map(d=>fn(d)).join('');
+  const fur=['#9166cb','#bd6d43','#fa703a'][i];
+  const body=box(17,60,66,45,ink,20)+box(21,62,58,40,['#324486','#237f74','#b33653'][i],17)+path('M39 76L50 93L61 76',cream)+disc(50,93,4,gold);
+  let face;
+  if(i===0){
+    face=path('M7 9L31 16Q50 9 69 16L93 9L89 37Q103 79 50 84Q-3 79 11 37Z',fur,ink,4)
+      +leftRight(d=>disc(50+18*d,48,21,cream)+disc(50+18*d,48,17,ink)+disc(50+18*d,48,14,gold)+disc(50+16*d,48,10,ink)+disc(47+16*d,44,4,'white'))
+      +path('M43 56L50 68L57 56L50 51Z','#ff8a38',ink,3)+path('M19 24L42 31M58 31L81 24','none',ink,5);
+  }else{
+    face=(i===1?leftRight(d=>disc(50+31*d,25,17,ink)+disc(50+31*d,25,13,fur)+disc(50+31*d,25,7,'#703a38')):path('M10 46L7 5L40 26H60L93 5L90 46',fur,ink,5)+path('M15 20L31 32L16 40M85 20L69 32L84 40','#8d343b'))
+      +path(i===1?'M9 48Q10 15 50 15Q90 15 91 48Q97 83 50 84Q3 83 9 48Z':'M9 41L29 23Q50 15 71 23L91 41L87 48L97 56L55 83H45L3 56L13 48Z',fur,ink,4)
+      +(i===1?disc(50,63,16,'#ffe1ae')+path('M20 40H80','none',ink,3):path('M9 56Q26 45 50 59Q74 45 91 56L54 80H46Z',cream))
+      +leftRight(d=>(i===1?disc(50+18*d,43,15,ink)+disc(50+18*d,43,12,'#ffd195'):'')+disc(50+18*d,44,6,ink)+disc(48+18*d,42,2,'white')+disc(50+24*d,57,3,'#ff9980'))
+      +path('M42 58Q50 54 58 58Q50 72 42 58',ink)+path('M44 68Q50 73 56 68','none',ink,2);
+  }
+  return body+face+leftRight(d=>disc(50+30*d,94,9,ink)+disc(50+30*d,94,6,fur));
+}
+function face(i){return svg('0 0 100 105',animal(i))}
+function skyline(){
+  let stars=rep(90,i=>disc(i*137%1080,i*i*7%183,1+i%3*.36,i%4?'#eeddf9':gold));
+  let city=rep(24,i=>{
+    let y=110+(i*47%95),x=i*47;
+    return box(x,y,44,200,'#313166')+box(x+8,y-8,11,9,'#313166')+rep(12,k=>box(x+6+k%3*12,y+9+Math.floor(k/3)*14,5,7,(i+k)%4?'#51518b':'#fdba75'));
+  });
+  return svg('0 0 1080 300',box(0,0,1080,300,'#48448d')+stars+disc(862,94,81,'#fff3bc')+disc(891,62,15,'#ffe49d')+disc(822,78,8,'#ffe49d')+city+box(0,238,1080,64,'#25254c')+box(0,255,1080,8,'#171736'));
+}
+function parcel(x,y,s){
+  return group(x,y,s,box(0,0,60,50,ink,6)+box(4,4,52,42,'#db7742',3)+box(4,4,52,10,'#ffbc58')+box(24,4,12,25,cream)+box(9,32,12,8,cream));
+}
+function crew(){
+  return svg('0 0 455 245',group(22,75,1.46,animal(2))+group(270,56,1.62,animal(1))+group(130,10,1.95,animal(0))
+    +box(0,196,455,50,ink,8)+box(5,202,445,12,'#9f6176')+box(5,214,445,32,'#673f5d')
+    +parcel(7,157,1.02)+parcel(368,145,1.23)
+    +box(150,144,141,64,ink,9)+box(156,150,129,50,'#6865b5',5)+box(143,202,155,7,'#aaa9ff',3)+path('M220 157L225 170L238 175L225 180L220 193L215 180L202 175L215 170Z',gold));
+}
+function badge(i){
+  const art=[
+    path('M6 35H28M12 48H31M21 61H37','none',ink,5)+parcel(28,18,.96)+path('M47 12L43 5M64 11L70 4','none',ink,4),
+    box(6,29,78,40,ink,6)+box(10,33,70,31,'#419b92',3)+box(31,17,28,18,ink,5)+box(36,22,18,7,cream)+box(10,35,70,12,cream)+box(39,39,12,15,ink,3)+disc(45,46,3,gold),
+    path('M19 41Q-2 23 20 6M71 41Q92 23 70 6M29 34Q17 22 30 13M61 34Q73 22 60 13','none',ink,5)+disc(45,25,10,ink)+disc(45,25,5,cream)+path('M45 35L28 68H62Z','#fc8558',ink,5)+path('M38 52H52','none',ink,4),
+    box(37,3,16,17,ink,3)+disc(45,43,30,ink)+disc(45,43,25,cream)+path('M45 23V43L60 35','none',ink,6)+disc(45,43,5,'#ee5854')+path('M12 17L20 10M78 17L70 10','none',ink,5)
+  ];
+  return svg('0 0 90 78',art[i]);
+}
+function desk(i){
+  const prop=[
+    path('M12 72L30 12L53 72','none',ink,5)+box(6,17,51,40,ink,3)+box(10,21,43,32,cream)+disc(21,32,6,gold)+path('M10 51L23 39L32 46L44 33L53 51', '#fa688d'),
+    box(5,20,55,50,ink,3)+rep(5,k=>box(10+k*9,28+k%2*5,7,36-k%2*5,[gold,cream,'#ed6f8e'][k%3])),
+    box(37,31,25,21,ink,8)+box(3,24,46,39,ink,8)+box(7,28,38,31,cream,6)+box(10,31,32,7,'#ae5c40',4)+box(0,62,57,6,ink,3),
+    box(7,9,51,59,ink,5)+disc(32,25,11,'#737bc2')+disc(32,25,6,ink)+disc(32,49,15,'#737bc2')+disc(32,49,9,ink)+disc(32,49,4,cream)
+  ];
+  return svg('0 0 90 90',group(11,0,1,prop[i])+box(2,68,86,11,ink,3)+box(6,70,78,4,'#e59869')+box(9,78,7,12,ink)+box(74,78,7,12,ink));
+}
+
+// core.js
+const $=id=>document.getElementById(id);
+const embedded=window.parent!==window;
+const best=[0,0,0,0],crewNames=['Owl','Bear','Fox'];
+let index=0,mode,phase='menu',state,slow=false,duo=false,stage=0,bank=0,last=0,feedback=0,attemptOpen=false,contentRng=104;
+let shiftActive=false,shiftIndex=0,shiftScore=0,shiftPerfect=true,shiftWins=[],shiftCheckpoint=104,perfectRibbons=0;
+let manualClock=false;
+const CONTENT_SEED=104;
+function randomContent(){contentRng=(Math.imul(1664525,contentRng)+1013904223)>>>0;return contentRng/4294967296}
+const btn=(action,text,cls='',seat)=>`<button class="${cls}" data-act="${action}"${seat===0||seat===1?' data-seat="'+seat+'"':''}>${text}</button>`;
+function hint(s){if($('objective').textContent!==s)$('objective').textContent=s}
+function say(s,error=false){
+  $('notice').textContent=s;
+  $('notice').classList.toggle('error',error);
+  feedback=2.25;
+}
+function hud(){
+  const t=Math.max(state.time,0),p=Math.min(1,t/state.limit);
+  $('time').textContent=Math.ceil(t)+'s';
+  $('time').classList.toggle('error',t<=6);
+  $('bar').style.transform='scaleX('+p+')';
+  $('done').textContent=state.done+'/'+mode.target();
+  $('score').textContent=state.score;
+}
+function updateShiftProgress(){
+  const e=$('shiftProgress');
+  if(!e)return;
+  e.style.display=shiftActive?'block':'none';
+  if(shiftActive)e.textContent='FULL SHIFT  ·  '+shiftWins.length+'/4 activities cleared  ·  '+mode.name+' '+(index===0?'round '+(stage+1)+'/3':'');
+}
+function modal(label,title,body,actions){
+  $('art').innerHTML=badge(index);
+  $('label').textContent=label;
+  $('headline').textContent=title;
+  $('brief').innerHTML=body;
+  $('actions').innerHTML=actions.map(([name,fn],i)=>`<button class="${i?'alt':'primary'}">${name}</button>`).join('');
+  [...$('actions').children].forEach((b,i)=>b.onclick=actions[i][1]);
+  if(!$('sheet').open)$('sheet').showModal();
+  $('actions').firstElementChild.focus();
+}
+function menu(abandonActive=true){
+  if(abandonActive&&attemptOpen&&(phase==='play'||phase==='paused'||phase==='end')){
+    attemptOpen=false;
+    window.WCBridge?.abandon();
+  }
+  shiftActive=false;
+  $('shiftProgress').style.display='none';
+  phase='menu';
+  $('sheet').close();
+  $('home').hidden=false;
+  $('game').hidden=$('menu').hidden=$('pause').hidden=true;
+  $('pace').hidden=false;
+  $('cards').innerHTML=modes.map((m,i)=>`<button style="--c:${colors[i]}" data-mode="${i}">
+    <span class="tile"><span>0${i+1}</span>${badge(i)}<b>↗</b></span>
+    <span class="copy"><strong>${m.name}</strong><span>${m.tag}</span><small>${m.players?'1–2 LOCAL':'1 PLAYER'} <b>${best[i]?'BEST '+best[i]:m.type}</b></small></span></button>`).join('');
+  [...$('cards').children].forEach((b,i)=>b.onclick=()=>intro(i));
+  $('fullShift').onclick=fullShiftIntro;
+  $('shiftStatus').textContent=perfectRibbons?'Perfect shift ribbons earned: '+perfectRibbons:'Clear all four activities for a perfect-shift ribbon.';
+  window.scrollTo(0,0);
+}
+function intro(i){
+  shiftActive=false;
+  index=i;mode=modes[i];phase='intro';stage=bank=0;
+  document.documentElement.style.setProperty('--accent',colors[i]);
+  const choices=[[mode.players?'Start solo':'Start shift',()=>{duo=false;start()}]];
+  if(mode.players)choices.push([mode.players,()=>{duo=true;start()}]);
+  choices.push(['Choose another game',menu]);
+  modal('ZOO SHIFT  /  '+mode.type+(slow?'  /  SLOW':''),mode.name,typeof mode.info==='function'?mode.info():mode.info,choices);
+}
+function fullShiftIntro(){
+  index=0;mode=modes[0];phase='intro';
+  modal('ZOO SHIFT  /  FULL SHIFT','Four games, one clean run',
+    '<p>Play Hot Potato Pipeline, Desk Raid, Signal Jam and Deadline Duel in order. Progress is kept between activities. If one fails, retry that activity; the perfect-shift ribbon is reserved for a clear run with no retries.</p><p>Choose one player or two local players. Each activity keeps its own controls and rules.</p>',
+    [['Solo shift',()=>launchFullShift(false)],['Two local players',()=>launchFullShift(true)],['Choose a game',menu]]);
+}
+function launchFullShift(two){
+  shiftActive=true;shiftIndex=0;shiftScore=0;shiftPerfect=true;shiftWins=[];duo=two;stage=0;bank=0;index=0;mode=modes[0];contentRng=CONTENT_SEED;shiftCheckpoint=contentRng;
+  start(false);
+}
+function nextShiftActivity(){
+  index++;shiftIndex=index;mode=modes[index];stage=0;bank=shiftScore;shiftCheckpoint=contentRng;phase='intro';
+  modal('FULL SHIFT  /  '+shiftWins.length+' OF 4 CLEARED',mode.name,typeof mode.info==='function'?mode.info():mode.info,
+    [['Start '+mode.name,()=>start(true)],['Abandon shift',menu]]);
+}
+function finishShift(){
+  const score=state.score;
+  if(shiftWins.length!==4)return;
+  attemptOpen=false;window.WCBridge?.finish({outcome:'win',score:[score,0],assisted:slow});
+  if(shiftPerfect&&!slow)perfectRibbons++;
+  phase='end';
+  const ribbon=shiftPerfect&&!slow;
+  modal('FULL SHIFT  /  4 OF 4 CLEARED',ribbon?'Perfect shift!':'Shift complete!',
+    '<p>Hot Potato Pipeline, Desk Raid, Signal Jam and Deadline Duel all cleared.</p><p><b>'+score+' points</b> · '+(ribbon?'Perfect-shift ribbon earned!':'No ribbon this run.')+'</p>',
+    [['Play shift again',()=>fullShiftIntro()],['Choose a game',menu]]);
+}
+function start(continueAttempt=false){
+  $('sheet').close();
+  $('home').hidden=$('pace').hidden=true;
+  $('game').hidden=$('menu').hidden=$('pause').hidden=false;
+  $('kind').textContent=mode.type+(duo?' • 2P':'')+(slow?' • SLOW':'');
+  $('name').textContent=mode.name;
+  $('guide').textContent=mode.guide();
+  $('arena').className=mode.id;
+  const limit=mode.limit();
+  state={limit,time:limit,score:bank,done:0,errors:0};
+  phase='play';
+  if(continueAttempt!==true){contentRng=CONTENT_SEED;window.WCBridge?.begin();attemptOpen=true;}
+  updateShiftProgress();
+  say('');mode.setup();hud();
+  $('name').focus({preventScroll:true});window.scrollTo(0,0);last=performance.now();
+}
+function pause(){
+  if(phase==='paused'){phase='play';$('sheet').close();last=performance.now();return}
+  if(phase!=='play')return;
+  phase='paused';
+  modal(mode.name,'On a break','<p>'+$('guide').textContent+'</p>',[['Resume',pause],['Restart round',restartCurrent],['Choose a game',menu]]);
+}
+function restartCurrent(){if(shiftActive){shiftPerfect=false;contentRng=shiftCheckpoint;}start(true);}
+function finish(win,reason,outcome=win?'win':'loss'){
+  if(phase!=='play')return;
+  phase='end';
+  const bonus=win?Math.floor(Math.max(state.time,0))*5:0;
+  state.score+=bonus;hud();
+  best[index]=Math.max(best[index],state.score);
+  const more=index===0&&stage<2&&win;
+  if(shiftActive){
+    if(!win){
+      shiftPerfect=false;phase='end';
+      modal(mode.name,outcome==='draw'?'Draw · replay the same cards':'Activity paused',
+        '<p>'+reason+'</p><p>Shift progress: '+shiftWins.length+' / 4 activities. Retry this activity to continue.</p>',
+        [['Retry this activity',restartCurrent],['Abandon shift',menu]]);
+      return;
+    }
+    if(more){
+      const next=()=>{stage++;bank=state.score;shiftCheckpoint=contentRng;start(true)};
+      modal(mode.name,'Round clear!','<p>'+reason+'</p><p>Full shift · '+shiftWins.length+'/4 activities cleared</p>',[['Next round',next],['Abandon shift',menu]]);
+      return;
+    }
+    shiftScore=state.score;shiftWins.push(mode.id);
+    if(shiftWins.length===4){finishShift();return;}
+    phase='end';
+    modal(mode.name,'Activity clear!',
+      '<p>'+reason+'</p><p>Shift progress: '+shiftWins.length+' / 4 · '+shiftWins.map(id=>modes.find(m=>m.id===id).name).join(' · ')+'</p>',
+      [['Next activity',nextShiftActivity],['Abandon shift',menu]]);
+    return;
+  }
+  if(attemptOpen&&!more){
+    const pairedScore=mode.scorePair?mode.scorePair():duo&&(index===1||index===2)?[state.score,state.score]:[state.score,0];
+    attemptOpen=false;
+    window.WCBridge?.finish({outcome,score:pairedScore,assisted:slow});
+  }
+  const next=()=>{if(more){stage++;bank=state.score;start(true)}else{if(win){stage=bank=0}start()}};
+  modal(mode.name,more?'Round clear!':outcome==='draw'?'Draw!':win?'Shift complete!':'Shift over',
+    '<p>'+reason+'</p><p><b>'+state.score+' points</b> · '+state.done+' / '+mode.target()+' complete<br>'+(win?'Includes '+bonus+' time bonus':'Retry starts at '+bank+' points')+'</p>',
+    [[more?'Next round':win?'Play again':'Retry',next],['Choose a game',menu]]);
+}
+function action(key){
+  if(phase!=='play')return;
+  mode.act(key);
+  if(phase==='play'){hud();if(state.time<=0)finish(false,index===3?'Bear stamped the last parcel first.':'Time ran out.')}
+}
+function frame(now){
+  if(phase==='play'&&!manualClock){const dt=Math.max(0,Math.min(.25,(now-last)/1000))*(slow?.65:1);update(dt)}
+  last=now;
+  requestAnimationFrame(frame);
+}
+function update(dt){
+  if(phase!=='play')return;
+  state.time-=dt;
+  if(feedback>0&&(feedback-=dt)<=0)$('notice').textContent='';
+  if(state.time<=1e-9){state.time=0;finish(false,index===3?'Bear stamped the last parcel first.':'Time ran out.');}
+  else {mode.tick(dt);hud()}
+}
+const roomButtons=(seat)=>rooms.map((n,i)=>`<button data-act="r${i}"${seat===0||seat===1?' data-seat="'+seat+'"':''} style="--c:${colors[i]}"><span>${i+1} · ${n}</span><b id="token${i}"></b></button>`).join('');
+function mapKeys(key){return /^[1-4]$/.test(key)?'r'+(+key-1):key}
+
+
+// pipeline.js
+// The original 3 / 5 / 7 relay. One parcel, one shared power cooldown.
+const pipeline=(()=>{
+  const jobs=[
+    [['Paint swatch',0,1],['Tea tray',2,3],['Story card',1,0]],
+    [['Costume',3,0],['Sketch',0,2],['Recipe',2,1],['Cue sheet',1,3],['Poster',3,2]],
+    [['Lantern',3,2],['Color cards',0,3],['Menu',2,1],['Folio',1,0],['Backdrop',0,3],['Tea set',2,3],['Stage notes',3,1]]
+  ];
+  const powers=['Glide','+5 sec','Leap'];
+  const shiftJobs=[
+    [['Color card',0,2],['Tea set',1,3],['Sketch',3,0],['Poster',2,1]],
+    [['Stage notes',3,1],['Paint tray',0,2],['Costume',1,3],['Story book',2,0],['Backdrop',3,2]],
+    [['Menu',2,1],['Lantern',3,0],['Recipe',1,2],['Folio',0,3],['Cup set',2,3],['Cue sheet',1,0]]
+  ];
+  let pos,dest,hero,carry,handed,boost,cool,heat,delivered,spotlight;
+  const parcels=()=>shiftActive?shiftJobs:jobs;
+  const location=r=>r===4?[50,50]:[r%2?75:25,r>1?75:25];
+  const at=()=>pos[0]===50?-1:pos[0]>50?1+2*(pos[1]>50):2*(pos[1]>50);
+  const goal=()=>{const list=parcels()[stage],job=list&&list[state.done];return job?(carry&&shiftActive&&!handed?-1:job[carry?2:1]):-1};
+  function setup(){
+    pos=[50,50];dest=-1;hero=0;boost=cool=heat=spotlight=0;carry=handed=false;delivered=new Set();
+    $('arena').innerHTML=`<div id="floor">${rooms.map((n,i)=>`<button id="room${i}" data-act="r${i}" style="--c:${colors[i]}"><span>${n}</span>${desk(i)}<b></b></button>`).join('')}<button id="midway" class="midway" data-act="midway">Lit midway desk</button><div id="runner"></div></div>
+      <div class="row" id="team">${powers.map((p,i)=>btn(''+(i+1),face(i)+(i+1)+' '+crewNames[i])).join('')}</div>
+      <div class="row">${btn(' ','Pick up','primary interact')}${btn('shift','Glide','power')}</div>`;
+    refresh();
+  }
+  function refresh(){
+    const j=parcels()[stage][state.done];
+    $('midway').hidden=!shiftActive;
+    $('midway').textContent='Lit midway desk';
+    for(let i=0;i<4;i++){
+      const b=$('room'+i);
+      b.className=i===goal()?(carry?'drop':'pick'):'';
+      b.querySelector('b').textContent=i===goal()?(carry?'▼ HAND OFF':'✦ PICK UP'):'';
+    }
+    if(spotlight>0&&goal()>=0)$('room'+goal()).classList.add('spotlight');
+    $('runner').innerHTML=face(hero)+(carry?'<b>'+svg('0 0 60 50',parcel(0,0,1))+'</b>':'');
+    [...$('team').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===hero));
+    document.querySelector('.interact').textContent=(carry?'Hand off':'Pick up')+' · Space';
+    const route=shiftActive&&carry&&!handed?' → Midway helper → ':' → ';
+    hint('Round '+(stage+1)+'  /  P'+(stage+1)+'-'+(state.done+1)+' · '+j[0]+route+(goal()<0?'Lit desk':rooms[goal()]));
+    position();
+  }
+  function position(){
+    $('runner').style.left=pos[0]+'%';$('runner').style.top=pos[1]+'%';
+    document.querySelector('.power').textContent=(cool>0?'Wait '+Math.ceil(cool)+'s':powers[hero]+' · Shift');
+    if(carry&&goal()>=0)$('room'+goal()).querySelector('b').textContent='▼ HAND OFF · '+Math.ceil(heat)+'s';
+    if(shiftActive&&carry&&!handed)$('midway').textContent='HAND OFF · '+Math.ceil(heat)+'s';
+  }
+  function act(k){
+    if(/^[123]$/.test(k)){hero=+k-1;refresh();say(crewNames[hero]+' · '+powers[hero]);return}
+    if(k==='midway'&&shiftActive){dest=4;return}
+    if(/^r[0-3]$/.test(k))dest=+k[1];
+    else if(['arrowleft','a','arrowright','d','arrowup','w','arrowdown','s'].includes(k)){
+      let r=dest>=0?dest:at()>=0?at():goal();
+      if(k==='arrowleft'||k==='a')r&=2;
+      if(k==='arrowright'||k==='d')r|=1;
+      if(k==='arrowup'||k==='w')r&=1;
+      if(k==='arrowdown'||k==='s')r|=2;
+      dest=r;
+    }else if(k==='shift'){
+      if(cool>0)return;
+      cool=shiftActive?4:10;
+      if(hero===0)boost=shiftActive?1.4:2.4;
+      if(hero===1){if(shiftActive){spotlight=2;refresh()}else state.time+=5;}
+      if(hero===2){pos=location(goal()<0?4:goal());dest=-1}
+      position();say(powers[hero]+' activated!');
+    }else if(k===' '){
+      if((dest>=0&&dest!==at())||at()!==goal()){say('Reach '+rooms[goal()]+' first.',true);return}
+      if(!carry){carry=true;handed=false;heat=shiftActive?[12,10,8][stage]:6;say('Parcel is hot! '+heat+' seconds to hand off.')}
+      else{
+        if(shiftActive&&!handed){if(at()!==-1){say('Take the parcel to the lit midway desk.',true);return}handed=true;say('The helper passed it on. Reach '+rooms[parcels()[stage][state.done][2]]+'.');refresh();return}
+        const id=(stage+1)+'-'+(state.done+1);
+        if(delivered.has(id)){say('Parcel P'+id+' was already delivered.',true);carry=false;refresh();return}
+        delivered.add(id);
+        state.done++;state.score+=100;carry=handed=false;
+        if(state.done===parcels()[stage].length)return finish(true,shiftActive?'Round '+(stage+1)+' handoffs complete.':'Every parcel made it on time.');
+        say('Delivered! +100');
+      }
+      refresh();
+    }
+  }
+  function tick(dt){
+    boost=Math.max(0,boost-dt);cool=Math.max(0,cool-dt);
+    if(spotlight>0&&(spotlight=Math.max(0,spotlight-dt))===0)document.querySelectorAll('#floor button').forEach(b=>b.classList.remove('spotlight'));
+    if(carry&&(heat-=dt)<=0){if(shiftActive){pos=location(parcels()[stage][state.done][1]);dest=-1;handed=false;}carry=false;say(shiftActive?'Deadline missed. The parcel returned to origin.':'Too hot! Pick it up again.',true);refresh()}
+    if(dest>=0){
+      const destPos=location(dest),dx=destPos[0]-pos[0],dy=destPos[1]-pos[1];
+      const f=[71,55,66][hero]*dt*(boost?1.85:1)/Math.hypot(dx,dy);
+      if((dx===0&&dy===0)||f>=1){pos=destPos;dest=-1;say(crewNames[hero]+' reached '+rooms[at()])}
+      else {pos[0]+=dx*f;pos[1]+=dy*f}
+    }
+    position();
+  }
+  return {id:'pipeline',name:'Hot Potato Pipeline',type:'RELAY',tag:'Run hot parcels across the workshop.',limit:()=>shiftActive?60:[30,32,36][stage],target:()=>parcels()[stage].length,
+    info:()=>shiftActive?'<p>Deliver 4, 5 and 6 parcels in three 60-second rounds. A parcel has 12, 10 or 8 seconds to reach the destination. Use the lit midway helper before the desk accepts it; a late parcel returns to its origin. Courier dash, spotter highlight and Fox leap recharge in four seconds.</p>':'<p>Tap the marked room or steer with arrows. When you arrive, tap <b>Pick up</b> or press <b>Space</b>. Reach the next marker and hand off within six seconds.</p><p>Deliver 3, 5, then 7 parcels. Switch crew with 1–3. Shift triggers Owl’s glide, Bear’s extra time or Fox’s instant leap to the marker. Powers share a 10s cooldown.</p>',
+    guide:()=> 'Tap rooms or use arrows / WASD. Space picks up, passes or deposits. Tap the lit midway desk for the helper. 1–3 switch crew; Shift uses a role ability. P pauses.',setup,tick,act,
+    observe:()=>({position:pos.slice(),destination:dest,seat:hero,carrying:carry,handed,goal:goal(),remaining:state.time,delivered:[...delivered]})};
+})();
+
+// raid.js
+// Two independent stations. A finished half can expire while the partner is working.
+const raid=(()=>{
+  const keys=[['q','w','a','s'],['u','i','j','k']];
+  const parts=[['Paint','Paper','Sugar','Ribbon'],['Brush','Stamp','Cup','Bell']];
+  let jobs,step,complete,lock,lockSeat,shelfB,holderB,returnTicks,pendingB;
+  function round(){
+    jobs=[0,1].map(()=>{let a=Math.floor(randomContent()*4);return shiftActive?[a,(a+1)%4,(a+2)%4]:[a,(a+1+Math.floor(randomContent()*3))%4]});
+    step=[0,0];complete=[false,false];lock=0;lockSeat=-1;
+    render();
+  }
+  function setup(){
+    shelfB=true;holderB=-1;returnTicks=0;pendingB=-1;
+    $('arena').innerHTML='<div class="raid-shared" role="group" aria-label="Shared component shelf"><b>Shared shelf</b><span id="shared" role="status"></span>'+btn('c0','Owl · claim B','',0)+btn('c1','Bear · claim B','',1)+btn('dropB','Drop outside board','',0)+'</div><div class="twins">'+[0,1].map(i=>`<div class="station">
+      <h3>${face(i)} ${i?'Bear':'Owl'}${duo?' · P'+(i+1):''}</h3><div id="plan${i}"></div>
+      <div class="pads">${parts[i].map((n,j)=>btn(keys[i][j],'<small>'+keys[i][j].toUpperCase()+' · '+rooms[j]+'</small>'+desk(j)+'<b>'+n+'</b>','',i)).join('')}</div>
+      ${btn(i?'l':'f','Fit part · '+(i?'L':'F'),'fit primary',i)}</div>`).join('')+'</div><div id="lock"></div>';
+    round();
+  }
+  function render(){
+    hint('Build kit '+(state.done+1)+' of '+(shiftActive?1:4)+' · Collect both lists in order');
+    $('shared').textContent=pendingB>=0?crewNames[pendingB]+' is claiming Part B…':shelfB?'Part B is on the shared shelf.':holderB>=0?crewNames[holderB]+' is holding Part B.':'Part B is on the floor outside the board; returns in '+Math.ceil(returnTicks)+' ticks.';
+    const claimWindow=shelfB||pendingB>=0;
+    $('arena').querySelectorAll('[data-act="c0"],[data-act="c1"]').forEach(b=>b.disabled=!claimWindow);
+    const dropButton=$('arena').querySelector('[data-act="dropB"]');
+    dropButton.disabled=holderB<0;dropButton.dataset.seat=holderB<0?0:holderB;
+    for(let i=0;i<2;i++){
+      $('plan'+i).innerHTML=complete[i]?'✓ Parts deposited':step[i]===jobs[i].length?'Ready! Fit parts ↓':jobs[i].map((j,k)=>k<step[i]?'<s>'+parts[i][j]+'</s>':'<b>'+parts[i][j]+'</b>').join(' → ');
+      let b=document.querySelectorAll('.fit')[i];
+      b.disabled=complete[i]||step[i]!==jobs[i].length;
+    }
+    tick(0);
+  }
+  function tick(dt){
+    if(returnTicks>0&&(returnTicks-=dt*60)<=0){returnTicks=0;shelfB=true;holderB=-1;say('Part B returned to the shelf.');render();return;}
+    if(lock>0&&(lock-=dt)<=0){
+      complete[lockSeat]=false;lock=0;lockSeat=-1;say('Latch opened. Fit both desks again.',true);
+      return render();
+    }
+    $('lock').textContent=lock>0?'Latch closes in '+lock.toFixed(1)+'s':'Fit both parts within 3 seconds of each other.';
+  }
+  function act(k){
+    if(k==='c0'||k==='c1'){
+      const seat=k==='c0'?0:1;
+      if(shelfB&&pendingB<0){
+        pendingB=seat;say(crewNames[seat]+' is claiming Part B…');
+        requestAnimationFrame(()=>{if(pendingB>=0){holderB=pendingB;shelfB=false;pendingB=-1;say(crewNames[holderB]+' claimed Part B.');render();}});
+      }
+      else if(pendingB===1&&seat===0){pendingB=0;say('Same-tick claim: Owl has priority for Part B.');}
+      else say('Part B is already held or returning.',true);
+      render();return;
+    }
+    if(k==='dropB'){
+      if(holderB>=0){holderB=-1;returnTicks=120;say('Part B dropped outside the board. Shelf return: 120 ticks.');render();}
+      return;
+    }
+    for(let i=0;i<2;i++){
+      if(complete[i])continue;
+      if(k===(i?'l':'f')&&step[i]===jobs[i].length){
+        complete[i]=true;
+        if(lock>0){
+          state.done++;state.score+=150;
+          if(state.done===(shiftActive?1:4))return finish(true,shiftActive?'Three distinct parts assembled.':'Four kits ready for shipping.');
+          say('Kit assembled! +150');round();return;
+        }
+        lock=3;lockSeat=i;render();return;
+      }
+      let j=keys[i].indexOf(k);
+      if(j<0||step[i]===jobs[i].length)continue;
+      if(j!==jobs[i][step[i]]){step[i]=0;state.time-=1;say(crewNames[i]+' dropped the parts. −1s',true)}
+      else {step[i]++;say(crewNames[i]+' found '+parts[i][j])}
+      render();
+    }
+  }
+  return {id:'raid',name:'Desk Raid',type:'ASSEMBLY',tag:'Find the parts and sync two desks.',players:'Two players · shared screen',limit:()=>shiftActive?60:45,target:()=>shiftActive?1:4,
+    info:()=>shiftActive?'<p>Collect three distinct parts and assemble them at both desks before the 60-second round ends. Each seat has its own ordered controls and inventory. A dropped shared Part B returns to its shelf after two seconds; simultaneous claims go to seat 0.</p><p>Solo players can operate both desks. In two-player mode Owl uses Q W A S and F; Bear uses U I J K and L.</p>':'<p>Each desk has a two-part list. Tap the named parts in order. A wrong pick resets that desk and costs 1s. The shared Part B shelf resolves a same-tick claim for Owl; dropping it starts a 120-tick return.</p><p>When both are ready, press both <b>Fit part</b> buttons within 3s. Build four kits. Work both desks solo or split them with a friend.</p>',
+    guide:()=> 'Owl uses Q W A S and F to fit. Bear uses U I J K and L to fit. Tap either desk. P pauses.',setup,tick,act,
+    observe:()=>({steps:step.slice(),complete:complete.slice(),lists:jobs.map(a=>a.slice()),sharedPart:{onShelf:shelfB,onFloor:returnTicks>0,holder:holderB,pending:pendingB,returnTicks}})};
+})();
+
+// signal.js
+// Only the transmitter can see the code. Only the receiver sees the shuffled room legend.
+const signal=(()=>{
+  let code,layout,step,radio,penaltyApplied,fadeElapsed,fadeRemaining,runnerRoom;
+  function round(){
+    code=Array.from({length:shiftActive?1:3+Math.floor(state.done/2)},()=>Math.floor(randomContent()*4));
+    layout=[0,1,2,3];
+    for(let j=3;j>0;j--){const k=Math.floor(randomContent()*(j+1));[layout[j],layout[k]]=[layout[k],layout[j]]}
+    step=0;radio=true;penaltyApplied=false;runnerRoom=0;render();
+  }
+  function render(){
+    const text=duo?'Pass to receiver':'Show rooms';
+    $('arena').classList.toggle('faded',shiftActive&&fadeRemaining>0);
+    const visibleCode=shiftActive?[code[step]]:code;
+    $('arena').innerHTML=radio?
+      `<div class="radio"><h3>${face(2)} Fox · ${shiftActive?'Map reader':'Transmitter'}</h3><div class="wave">${rep(40,i=>'<i style="height:'+(10+25*Math.abs(Math.sin(i*.8)*Math.cos(i*.3)))+'px"></i>')}</div>
+      <div class="code">${visibleCode.map(i=>'<div><b>'+icons[i]+'</b>'+shapes[i]+'</div>').join('')}</div>
+      <p>${shiftActive?(!duo?'Scripted map ping · ':'')+'Call the next symbol.':duo?'Call the shapes to your partner.':'Remember the shapes from left to right.'}</p></div>
+      ${btn(' ',text+' · Space','primary wide',duo?1:0)}`:
+      shiftActive?`<div class="receiver"><h3>${face(0)} Owl · Runner</h3><p>Local room view</p><div class="local-symbol"><b>${icons[runnerRoom]}</b> ${shapes[runnerRoom]}</div><p>${rooms[runnerRoom]}</p><div class="row">${btn('prev','← Previous room','',0)}${btn('next','Next room →','',0)}</div></div>${btn('confirm','Confirm local symbol · Space','wide primary',0)}`:
+      `<div class="receiver"><h3>${face(0)} Owl · Receiver</h3><div class="choices">${roomButtons()}</div></div>${btn(' ','Replay code · −2s · Space','wide')}`;
+    if(!radio&&!shiftActive)layout.forEach((v,i)=>$('token'+i).textContent=icons[v]+' '+shapes[v]);
+    progress();
+  }
+  function progress(){hint('Signal '+(state.done+1)+' / 4  ·  '+(radio?'Read the code':'Enter shapes in order  '+step+'/'+code.length)+'  ·  Misses '+state.errors+'/3')}
+  function confirmLocal(){
+    if(runnerRoom!==code[step]){
+      if(++state.errors===3)return finish(false,'Three missed signals. Try calling the shapes out loud.');
+      const penalty=!penaltyApplied?3:0;penaltyApplied=true;state.time=Math.max(0,state.time-penalty);
+      say(penalty?'Wrong local room. −3s once.':'Wrong local room. The map reader pings again.',true);
+      step=0;radio=true;render();return;
+    }
+    step++;state.score+=125;state.done++;
+    if(state.done===4)return finish(true,'All four local symbols confirmed.');
+    say('Symbol confirmed. Next map ping ready.');round();
+  }
+  function act(k){
+    if(k===' '){
+      if(shiftActive&&!radio){confirmLocal();return;}
+      if(!radio){state.time-=2;step=0;say('Replaying from the start. −2s')}
+      radio=!radio;render();return;
+    }
+    if(shiftActive&&!radio){
+      if(k==='prev'||k==='arrowleft'){runnerRoom=(runnerRoom+3)%4;render();say('Now at '+rooms[runnerRoom]);return}
+      if(k==='next'||k==='arrowright'){runnerRoom=(runnerRoom+1)%4;render();say('Now at '+rooms[runnerRoom]);return}
+      if(k==='confirm'){confirmLocal();return}
+      return;
+    }
+    k=mapKeys(k);
+    if(radio||!/^r[0-3]$/.test(k))return;
+    if(layout[+k[1]]!==code[step]){
+      if(++state.errors===3)return finish(false,'Three missed signals. Try calling the shapes out loud.');
+      const penalty=!penaltyApplied?3:0;penaltyApplied=true;state.time=Math.max(0,state.time-penalty);
+      say(penalty?'Static! Review the code. −3s once.':'Static! Review the code.',true);
+      step=0;radio=true;render();return;
+    }
+    step++;progress();say('✓ Shape '+step+' received');
+    if(step===code.length){
+      state.score+=125;state.done++;
+      if(state.done===4)return finish(true,'All four signals decoded.');
+      round();say('Signal decoded! +125');
+    }else if(shiftActive){radio=true;render();say('Next symbol pinged.');}
+  }
+  function tick(dt){
+    if(!shiftActive)return;
+    fadeElapsed+=dt;
+    if(fadeElapsed>=15){fadeElapsed-=15;fadeRemaining=2;}
+    else if(fadeRemaining>0)fadeRemaining=Math.max(0,fadeRemaining-dt);
+    $('arena').classList.toggle('faded',fadeRemaining>0);
+  }
+  function setup(){fadeElapsed=fadeRemaining=0;round();}
+  return {id:'signal',name:'Signal Jam',type:'MEMORY',players:'Two players · pass and play',tag:'Decode a hidden sequence of shapes.',limit:()=>shiftActive?60:48,target:()=>4,
+    info:()=>shiftActive?'<p>The map reader pings four symbols in order. The runner sees the room symbols and confirms each one. The map fades for two seconds every 15 seconds. Solo uses a scripted ping; pass-and-play keeps the reader and runner views separate.</p>':'<p>Read Fox’s code, then switch to Owl’s rooms. Tap the matching shapes in order or use 1–4. The room labels shuffle for each new signal.</p><p>Solo players can replay for 2s. In pass and play, one partner reads the code aloud while the other looks away, then hands over the screen. Decode four signals before three misses.</p>',
+    guide:()=> 'Space switches views. Tap rooms or press 1–4. Replay costs 2s and restarts the code. P pauses.',setup,act,tick,
+    observe:()=>({view:radio?'map-reader':'runner',signal:radio?code[step]:undefined,localRoom:radio?undefined:{room:runnerRoom,symbol:runnerRoom},step,total:code.length,errors:state.errors,remaining:state.time})};
+})();
+
+// duel.js
+// Fixed queue and opponent pace. The target and slider use the same coordinate space.
+const duel=(()=>{
+  const queue=[2,0,3,1,0],locations=[.56,.32,.71,.45,.62],period=4.6;
+  const shiftQueue=[2,0,3,1],shiftLocations=[.56,.32,.71,.45];
+  const orders=()=>shiftActive?shiftQueue:queue,gates=()=>shiftActive?shiftLocations:locations,pace=()=>shiftActive?12:period;
+  const p2keys=['q','w','a','s'];
+  let elapsed,cpuElapsed,loaded,cycle,cursor,delayRemaining,delayUsed,cpuPending;
+  let p2Done,p2Loaded,p2Cycle,p2Cursor,p2Score,p2Delay,p2DelayUsed,pendingWinner,pendingFrames;
+  function setup(){
+    elapsed=cpuElapsed=cycle=delayRemaining=p2Cycle=p2Delay=0;loaded=p2Loaded=false;delayUsed=cpuPending=p2DelayUsed=false;p2Done=p2Score=0;pendingWinner='';pendingFrames=0;
+    $('arena').innerHTML=`<div class="race">${[2,1].map((i,j)=>'<div>'+face(i)+'<span>'+(j?(duo?'Bear · P2':'Bear · CPU'):'Fox · P1')+'</span><div class="track"><div id="track'+j+'"></div></div><b id="count'+j+'"></b></div>').join('')}</div>
+      <div id="belt"><div id="zone"></div><div id="zone2"></div><div id="cursor">${svg('0 0 60 50',parcel(0,0,1))}</div><div id="cursor2" hidden>${svg('0 0 60 50',parcel(0,0,1))}</div></div>
+      <div id="choices1" class="choices">${roomButtons(0)}</div>
+      <div id="choices2" class="choices" ${duo?'':'hidden'}>${rooms.map((n,i)=>btn('p2r'+i,'QWAS'[i]+' · '+n,'',1)).join('')}</div>
+      ${btn(' ','Fox stamp · Space','wide primary stamp1',0)}${duo?btn('p2stamp','Bear stamp · L','wide stamp2',1):''}${btn('shift',duo?'Delay Bear · once':'Delay CPU · once','wide',0)}${duo?btn('p2delay','O · delay Fox once','wide',1):''}`;
+    rooms.forEach((_,i)=>$('token'+i).textContent=icons[i]+' '+shapes[i]);
+    render();tick(0);
+  }
+  function render(){
+    const n=orders()[state.done],n2=orders()[p2Done];
+    const fox=state.done>=mode.target()?'Fox finished':loaded?'Fox: stamp in the striped gate':'Fox loads '+icons[n]+' '+shapes[n]+' from '+rooms[n];
+    const bear=p2Done>=mode.target()?'Bear finished':p2Loaded?'Bear: stamp in the striped gate':'Bear loads '+icons[n2]+' '+shapes[n2]+' from '+rooms[n2];
+    hint(duo?fox+'  ·  '+bear:fox+'  ·  '+(cpuPending?'Bear finished':'CPU Bear is racing'));
+    document.querySelectorAll('#choices1 button').forEach(b=>b.disabled=loaded);
+    document.querySelectorAll('#choices2 button').forEach(b=>b.disabled=p2Loaded);
+    document.querySelector('.stamp1').disabled=!loaded;
+    if(duo)document.querySelector('.stamp2').disabled=!p2Loaded;
+    $('arena').querySelector('[data-act="shift"]').disabled=delayUsed;
+    if(duo)$('arena').querySelector('[data-act="p2delay"]').disabled=p2DelayUsed;
+    $('zone').style.left=(gates()[state.done]-.13)*100+'%';
+    $('zone2').style.left=(gates()[p2Done]-.13)*100+'%';
+    $('zone2').hidden=!duo;
+    $('cursor').hidden=!loaded;$('cursor2').hidden=!p2Loaded;
+  }
+  function tick(dt){
+    elapsed+=dt;
+    let p1dt=dt,p2dt=dt,cpuDt=dt;
+    if(duo){
+      if(delayRemaining>0){const held=Math.min(p2dt,delayRemaining);delayRemaining-=held;p2dt-=held;}
+      if(p2Delay>0){const held=Math.min(p1dt,p2Delay);p2Delay-=held;p1dt-=held;}
+    }else if(delayRemaining>0){const held=Math.min(cpuDt,delayRemaining);delayRemaining-=held;cpuDt-=held;}
+    cpuElapsed+=duo?0:cpuDt;
+    const rival=duo?p2Done:Math.min(mode.target(),cpuElapsed/pace());
+    $('track0').style.width=(state.done+(loaded?.5:0))*100/mode.target()+'%';
+    $('track1').style.width=(rival+(duo&&p2Loaded?.5:0))*100/mode.target()+'%';
+    $('count0').textContent=state.done+'/'+mode.target();
+    $('count1').textContent=Math.floor(rival)+'/'+mode.target();
+    if(!duo&&rival>=mode.target()){
+      if(!cpuPending)cpuPending=true;
+      else return finish(false,'Bear stamped the last parcel first.');
+    }
+    if(loaded){
+      cycle+=p1dt*(.66+.08*state.done);
+      cursor=.05+.90*(1-Math.abs(cycle%2-1));
+      $('cursor').style.left=cursor*100+'%';
+      const inside=Math.abs(cursor-gates()[state.done])<=.13;
+      $('belt').classList.toggle('inside',inside);
+      document.querySelector('.stamp1').textContent=inside?'Fox stamp now · Space':'Fox waits for gate · Space';
+    }
+    if(p2Loaded){
+      p2Cycle+=p2dt*(.66+.08*p2Done);
+      p2Cursor=.05+.90*(1-Math.abs(p2Cycle%2-1));
+      $('cursor2').style.left=p2Cursor*100+'%';
+      $('belt').classList.toggle('inside2',Math.abs(p2Cursor-gates()[p2Done])<=.13);
+      document.querySelector('.stamp2').textContent=Math.abs(p2Cursor-gates()[p2Done])<=.13?'Bear stamp now · L':'Bear waits for gate · L';
+    }
+    if(pendingWinner){
+      pendingFrames--;
+      if(pendingFrames<=0)resolveRace();
+    }
+  }
+  function resolveRace(){
+    if(state.done>=mode.target()&&p2Done>=mode.target())return finish(false,'Both teams stamped together. Draw.','draw');
+    if(state.done>=mode.target())return finish(true,'Fox completed the order first.');
+    if(p2Done>=mode.target())return finish(false,'Bear completed the order first.');
+    pendingWinner='';
+  }
+  function terminalTick(){if(!pendingWinner){pendingWinner='finish';pendingFrames=1;}}
+  function miss(){state.errors++;say('Miss! Reload the parcel.',true);loaded=false;$('belt').classList.remove('inside');render()}
+  function act(k){
+    if(k==='shift'){
+      if(delayUsed){say('Bear’s delay was already used.',true);return}
+      delayUsed=true;delayRemaining=2;render();say('Bear delayed for 120 ticks.');return;
+    }
+    if(k==='p2delay'||k==='o'){
+      if(!duo||p2DelayUsed){say('Fox delay already used.',true);return}
+      p2DelayUsed=true;p2Delay=2;render();say('Fox delayed for 120 ticks.');return;
+    }
+    const seatRoom=p2keys.indexOf(k);
+    if(seatRoom>=0)k='p2r'+seatRoom;
+    if(k==='l')k='p2stamp';
+    k=mapKeys(k);
+    if(/^p2r[0-3]$/.test(k)&&duo&&!p2Loaded){
+      const pick=+k.slice(-1);
+      if(pick!==orders()[p2Done]){say('Bear picked the wrong desk. −1s',true);state.time--;tick(0);return}
+      p2Loaded=true;p2Cycle=0;render();tick(0);
+    }else if(k==='p2stamp'&&duo&&p2Loaded){
+      if(Math.abs(p2Cursor-gates()[p2Done])>.13){state.errors++;say('Bear missed the gate. Reload.',true);p2Loaded=false;$('belt').classList.remove('inside2');render();return}
+      p2Done++;p2Score+=100;p2Loaded=false;$('belt').classList.remove('inside2');
+      if(p2Done===mode.target()){terminalTick();if(state.done===mode.target())return resolveRace();render();say('Bear reached the finish.');return}
+      render();tick(0);
+    }else if(!loaded&&/^r[0-3]$/.test(k)){
+      if(+k[1]!==orders()[state.done]){say('Wrong desk! Bear gains 1s.',true);elapsed++;state.time--;tick(0);return}
+      loaded=true;cycle=0;render();tick(0);
+    }else if(loaded&&k===' '){
+      if(Math.abs(cursor-gates()[state.done])>.13)return miss();
+      state.done++;state.score+=100;loaded=false;$('belt').classList.remove('inside');
+      if(state.done===mode.target()){
+        if(duo){terminalTick();if(p2Done===mode.target())return resolveRace();render();say('Fox reached the finish.');return}
+        else return cpuPending?finish(false,'Both teams stamped together. Draw.','draw'):finish(true,'You beat Bear by '+(pace()*mode.target()-cpuElapsed).toFixed(1)+'s!');
+      }
+      render();tick(0);say('Stamped! +100');
+    }
+  }
+  return {id:'duel',name:'Deadline Duel',type:'TIMING',tag:'Time each stamp to outrun Bear.',limit:()=>shiftActive?60:23,target:()=>shiftActive?4:5,
+    players:'Two local players · same screen',
+    info:()=>shiftActive?'<p>Fox and Bear receive the same four-card order in a 60-second race. Load each named desk, then stamp in the striped gate. Shift delays Bear for two seconds once. '+(duo?'Bear P2 uses Q W A S and L and can press O to delay Fox once.':'The scripted Bear uses the same queue and can be delayed once.')+' Same-tick finishes draw. A draw retries with the same cards.</p>':'<p>Fox and CPU Bear race through five identical orders. Choose the named desk with 1–4 or tap it. Stamp with Space or the button when the parcel’s center is inside the striped gate.</p><p>Miss the gate and reload. Wrong desks cost 1s. Bear finishes one order every 4.6s. In two-player mode Bear uses Q W A S and L. Shift delays Bear once; O delays Fox once. Same-tick finishes draw.</p>',
+    guide:()=> 'Fox: 1–4, Space. Bear P2: Q W A S, L; O delays Fox once. Tap each seat row. P pauses.',setup,act,tick,
+    scorePair:()=>duo?[state.score,p2Score]:[state.score,0],
+    observe:()=>({order:orders().slice(),done:state.done,rivalDone:duo?p2Done:undefined,cpu:duo?undefined:Math.min(mode.target(),cpuElapsed/pace()),loaded,cursor,gate:gates()[state.done],delayUsed,delayRemaining,cpuPending,p2Done,p2Loaded,p2Cursor,p2Score,p2DelayUsed,p2Delay,pendingWinner,remaining:state.time})};
+})();
+
+// main.js
+const modes=[pipeline,raid,signal,duel];
+window.WCZoo=Object.freeze({
+  version:'v1',
+  begin(modeId='pipeline',{shift=false,twoPlayer=false}={}){
+    if(attemptOpen){window.WCBridge?.abandon();attemptOpen=false;}
+    manualClock=true;slow=false;
+    if(shift){launchFullShift(!!twoPlayer);return this.observe();}
+    const chosen=modes.findIndex(m=>m.id===modeId);
+    if(chosen<0)throw new RangeError('Unknown Zoo Shift activity: '+modeId);
+    shiftActive=false;stage=0;bank=0;index=chosen;mode=modes[index];duo=!!twoPlayer;start(false);
+    return this.observe();
+  },
+  step(input=null,frames=1){
+    if(input!==null&&input!==undefined)action(String(input));
+    const count=Math.max(0,Math.min(3600,Math.floor(Number(frames)||0)));
+    for(let i=0;i<count&&phase==='play';i++)update((1/60)*(slow?.65:1));
+    return this.observe();
+  },
+  observe(){
+    const snapshot={version:'v1',phase,modeId:mode?.id??null,modeName:mode?.name??null,attemptActive:attemptOpen,
+      seed:CONTENT_SEED,shift:{active:shiftActive,index:shiftIndex,cleared:shiftWins.slice(),score:shiftScore,perfect:shiftPerfect,ribbons:perfectRibbons},
+      target:mode?mode.target():null,state:state?{time:state.time,limit:state.limit,score:state.score,done:state.done,errors:state.errors}:null};
+    if(mode&&typeof mode.observe==='function')snapshot.activity=mode.observe();
+    return snapshot;
+  }
+});
+if(window.WCGame?.observe)window.WCGame.observe(()=>window.WCZoo.observe());
+else if(!window.WCGame)window.WCGame=window.WCZoo;
+$('sky').innerHTML=skyline();
+$('cast').innerHTML=crew();
+$('hub').hidden=!embedded;
+$('hub').onclick=()=>{
+  menu(false);
+  if(embedded)window.parent.postMessage({type:'back-to-hub',mode_id:'zoo-shift'},'*');
+};
+$('menu').onclick=menu;
+$('pause').onclick=pause;
+$('pace').onclick=()=>{
+  slow=!slow;
+  $('pace').setAttribute('aria-pressed',slow);
+  $('pace').textContent=slow?'Slow pace ✓':'Slow pace';
+};
+$('arena').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(b)action(b.dataset.act);
+});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();phase==='paused'?pause():menu()});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(phase==='menu'&&/^[1-4]$/.test(k)&&!e.repeat){intro(+k-1);return}
+  if(phase==='paused'&&k==='p'&&!e.repeat){pause();return}
+  if(phase!=='play')return;
+  if(k==='escape'||k==='p'){e.preventDefault();if(!e.repeat)pause();return}
+  if(k===' '||k.startsWith('arrow'))e.preventDefault();
+  if(!e.repeat)action(k);
+});
+window.addEventListener('blur',()=>{if(phase==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play')pause()});
+menu();
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "portal-arcade": "{phase,stamps,choice,clock,left,id:q?.id,state:s}",
+  "zoo-shift": "{index,phase,slow,duo,stage,bank,contentRng,state}",
+  "game-mutation": "{index,rules,phase,practice,changedClears,results,run}",
+  "camera-tag": "{role,difficulty,phase,guest,roomIndex,countdown,round:{gates:round.gates,runner:round.runner,angle:round.angle,tags:round.tags,laps:round.laps,time:round.time,lock:round.lock,points:round.points,steps:round.steps,boost:round.boost,breaks:round.breaks,immune:round.immune,hidden:round.hiddenTime,anchor:round.anchor}}",
+  "world-anarchy": "{seed:s.seed,mode:s.mode,hp:s.hp,bridges:s.bridges,score:s.score,room:s.index,t:s.t,counts:s.counts,law:s.law,best:s.best,x:s.x,y:s.y,vx:s.vx,vy:s.vy,ground:s.ground,safe:s.safe,votes:s.votes}",
+  "windowball": "{phase,remaining,extra,wait,server,b,rally,best,gate,bankShot,ai,aimClock,score:[...score],venue:matchState.venue,transfers:matchState.transferIndex,possessor:matchState.possession}",
+  "perspective-break": "{level:S.level,bank:S.bank,swap:S.swap,assist:S.assist,won:S.won,score:total(),at:S.at,tick:S.simTick,step:S.step,tilt:S.tilt,bridge:S.bridge,lock:S.lock,grace:S.grace}",
+  "director-cut": "{monster,arena,scene,round,turn,phase,seq,index,points,duo,step,time,pattern,patternSeed,total,lead,paused,records}"
+}

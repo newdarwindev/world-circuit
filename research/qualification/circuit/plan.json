@@ -1,0 +1,47 @@
+{
+  "id": "WC-E-PANORAMA-1",
+  "candidate": "37d31518f550594b52932af833c44313955a21691c2dfc2f455ac3f5deff8346",
+  "split": "Eight new paired route seeds. The G02 content is fixed. G03 card P03, G04 room 1 and G07 odd route have been measured before. No claim of eight independent maps.",
+  "seeds": [
+    843019101,
+    843020147,
+    843021197,
+    843022249,
+    843023267,
+    843024317,
+    843025367,
+    843026389
+  ],
+  "policies": [
+    "random",
+    "scripted",
+    "learned"
+  ],
+  "environments": [
+    "Light order test family, prompt indices 37 to 44",
+    "Content 104",
+    "P03 at 1729",
+    "Room 1 standard via Portal guest",
+    "Eight new course seeds 43 to 50",
+    "CPU rally from Cinder, Fold or Echo according to suspended host",
+    "Route 107",
+    "Eight different test permutations, new reset seeds starting at 9600000"
+  ],
+  "episodeBounds": [
+    1200,
+    3000,
+    2000,
+    6000,
+    10000,
+    1801,
+    15000,
+    100
+  ],
+  "limits": {
+    "maxTransitions": 1500000,
+    "peakRSSBytes": 536870912,
+    "wallSeconds": 900
+  },
+  "scoring": "All eight terminal wins for a completed circuit. Mean return is the fraction of stops won. Keep each native score and native reward separate. Draws, caps, illegal actions and missing replays cannot count as a success.",
+  "replay": "Record public decisions and timing on the first run. Replay the same actions in a new simulator. Require identical input availability, observed states, events, rewards, terminal and native replay digests. No scoring changes after examining results."
+}

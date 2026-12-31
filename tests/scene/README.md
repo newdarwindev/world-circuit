@@ -1,0 +1,9 @@
+# WCScene adapter notes
+
+`WCScene.make({game,seed,frame,tick,state,terminal,view,action})` is a pure, no-dependency adapter. `game` is `G01` through `G08`; `view` requires integer `width` and `height` from 1 to 8192 plus boolean `split` and `reduced`. Invalid envelope data returns `null`. A missing or non-record observer state uses a calm idle fallback.
+
+The result contains bounded semantic pose and emotion IDs for `studio.js`, fixed caption tokens, safe action summaries, terminal facts, and one or two view records with millionth-normalized rectangles, camera settings and scene-schema-shaped entities. Actor and prop asset IDs match the game-specific `GAME_ART` roster in `src/studio/studio.js`. Split screens assign actor slots by view and round the first pixel half upward.
+
+Observer limitations are deliberate. Portal Arcade and Perspective Break currently expose no public player transform; their adapter keeps the actor at the safe origin. Game Mutation exposes progress but no transform. Zoo Shift exposes desk cursor and gate values rather than a world transform. Camera Tag publishes runner motion and room geometry, but this adapter only reads the runner transform. World Anarchy exposes its player coordinates. Windowball exposes the ball and possession but no consistent actor transform. Director's Cut exposes sequence progress without a world transform. The adapter does not infer hitboxes, ownership, wins, captions, player identity, or private text from missing fields. The caller supplies terminal facts separately.
+
+The `caption` field is a token such as `progress` or `complete`, not display text. UI copy remains owned by the caller. `positionMm` uses observed coordinates only when a bounded `x` and `y` pair is present; otherwise it is `[0,0,0]`. No game observer object is copied into the result.

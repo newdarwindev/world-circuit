@@ -1,0 +1,13 @@
+id,evidence,outcome,scope,files
+baseline,Evidence/baseline/rc1.json,BASELINE,"Historical RC1 build, 599 archive entries, browser rechecks and 30 source groups.",1
+source,Evidence/source/research-source.json,PASS,"Independent rebuild, script parsing, unit checks and revision pins.",1
+lab,Evidence/lab/lab.json,PASS,Offline Circuit Lab and data checked in desktop Chrome and a 360 px emulated touch viewport.,9
+audit,Evidence/audit/recordings.json,PASS,"Game-only evidence. Paired replay, fixed-seed regeneration, native VM and independent negative checks.",9
+simulator,Evidence/simulator/panorama.json,SIMULATION,"24 simulated routes, 192 stops, matched input and observation digests. No complete circuit wins.",4
+recall,Evidence/recall/report.json,SIMULATION,"The 3,000 ordinary Mimic policy episodes reuse 24 held-out patterns.",6
+specialists,Evidence/specialists/GAME-ONLY-RESULTS.json,SIMULATION,Earlier individual variant and ensemble reports. Different trial seeds and reward units.,1
+comparison,Evidence/comparison/STAGE-E-REPORT.md,SIMULATION,"Earlier per-game and two ensemble cohorts with budgets, results and limits.",1
+doors,Evidence/doors/navigation.json,PASS,All eight hub transitions and returns in desktop Chrome.,10
+compact,Evidence/compact/navigation.json,PASS,"Emulated touch layout, all eight transitions and returns.",10
+files,Evidence/files/standalone.json,PASS,Quick independent-file checks using visible controls in Chrome.,9
+circuit,Evidence/circuit/journey.json,PASS,"Visible inputs, eight wins, persisted frame and badges, eight replays after reload. Quarry course, co-operative scripted seats.",34

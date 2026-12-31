@@ -1,0 +1,185 @@
+{
+  "asset": "Ganesha",
+  "source": "native/art/scribe/build.py",
+  "glb": "native/project/cast/ganesha.glb",
+  "glb_sha256": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+  "glb_bytes": 2135476,
+  "master": "private/dec31/atelier/scribe-final/ganesha.blend",
+  "render": "private/dec31/atelier/scribe-final/hero.png",
+  "gesture_render": "private/dec31/atelier/scribe-final/gesture.png",
+  "triangle_estimate_with_modifiers": 137976,
+  "draw_units": 47,
+  "gltf_nodes": 73,
+  "gltf_meshes": 47,
+  "gltf_skins": 1,
+  "gltf_animation_names": [
+    "Take"
+  ],
+  "gltf_time_range_seconds": [
+    0,
+    8
+  ],
+  "root_transform": "identity",
+  "fps": 24,
+  "frames": [
+    0,
+    192
+  ],
+  "duration_seconds": 8,
+  "writing_contact_blender_local": [
+    -0.1,
+    -0.82,
+    0.83
+  ],
+  "writing_plane_blender_local": {
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "z": 0.83
+  },
+  "sampled_tip_positions": [
+    [
+      1,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      24,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      48,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      49,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      60,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      64,
+      [
+        -0.098328,
+        -0.819751,
+        0.83
+      ]
+    ],
+    [
+      72,
+      [
+        -0.09,
+        -0.818,
+        0.83
+      ]
+    ],
+    [
+      80,
+      [
+        -0.083929,
+        -0.815393,
+        0.83
+      ]
+    ],
+    [
+      88,
+      [
+        -0.082,
+        -0.814,
+        0.83
+      ]
+    ],
+    [
+      96,
+      [
+        -0.085313,
+        -0.814938,
+        0.83
+      ]
+    ],
+    [
+      104,
+      [
+        -0.092,
+        -0.817,
+        0.83
+      ]
+    ],
+    [
+      112,
+      [
+        -0.097688,
+        -0.819063,
+        0.83
+      ]
+    ],
+    [
+      120,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      121,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      144,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      168,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ],
+    [
+      193,
+      [
+        -0.1,
+        -0.82,
+        0.83
+      ]
+    ]
+  ],
+  "max_perpendicular_contact_error_m": 0.0,
+  "clip": "Take",
+  "animation": "single scene take; authored idle, attentive writing curl, finishing stroke, settle; matching endpoints",
+  "scope": "procedural original 3D geometry with UVMap meshes, no image planes, no external assets, no environment in GLB; studio render objects excluded from export",
+  "tilak": "small warm saffron/vermilion modeled mark from approved R1 portrait"
+}

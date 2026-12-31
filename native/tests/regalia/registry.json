@@ -1,0 +1,948 @@
+{
+  "schema": "wc-regalia-registry/1",
+  "shelves_manifest_sha256": "509b3c794130cb5f3f4a18e099746890a3dac0e2d211d4b0df05c91712e34ee6",
+  "sources": {
+    "native/art/regalia/shelves/build.py": "de32b088013407f33f99341778da079907b960d3de6889d1e814002a3e6274d8",
+    "native/art/regalia/coat/build.py": "a0339a65844840c22d5638816f1411f90e616b39f9a5c7f43307bfa20a76da63",
+    "native/art/regalia/paws/build.py": "b30ba2a69cf8594f32b6f833fd2ed9870a80a4fd68ba2e2f40bb4ad35a15f1f3",
+    "native/art/regalia/scribe/build.py": "788df82f123b1f9f0597506be7bdd421d67c94fa805c10b7ac92558de1ec0f81",
+    "native/art/regalia/wings/build.py": "c3ba66414fa42168ecd9531a09efcdc94995b00b517bc6ade637d60aff5b4a8d",
+    "native/art/regalia/shelves/manifest.json": "509b3c794130cb5f3f4a18e099746890a3dac0e2d211d4b0df05c91712e34ee6",
+    "native/art/regalia/paws/manifest.json": "9cca2529720e5d83cf2d78ebdb5254cf930ab00d1c16b54e914a5fb4af53700a",
+    "native/project/portrait/wardrobe.gd": "4d9be307a6d9cd06a834a57f373e3145c33bf71f561e8573fb68d00acc499445",
+    "native/project/portrait/booth.gd": "c9034756f7a78b7f55f8dcf4ba4a1c0a572633f552213237adc762262ae27d23",
+    "native/art/atelier_coat/build.py": "e327becb9053b14b32bcdc828221f4fecf3af26610667b98c631ce6754ffe367",
+    "native/art/atelier_paws/build.py": "d5d41c60caa92d2b5b3a6e0d68683b5c2291fa2e36a440673c3f41eef1a00616",
+    "native/art/atelier_wings/build.py": "c1f6372a7cab57e1bc705eecb7d8699400c46b9d615acf1c0b5dec4aa3ff39c2",
+    "native/project/portrait/orchard.gd": "04044a7f85376d646e18e903ccb79a47645bf1ee0e5efeaa385aa7f0d9b8aefd",
+    "native/project/portrait/atmosphere.gdshader": "409c23d0e85b3f560b0bb106cff90249817216ef039d65cda60ec06bc8921fac",
+    "native/project/portrait/horizon.gdshader": "963975baec6cbf18455f9177541c9690914861880dcf721d5e5eccb6ba0b0be3",
+    "native/project/portrait/timber.gdshader": "9a8755e85c5f8d99b41515d882696f434e3bbd7f72c490d2ccce245476b76dc5"
+  },
+  "approved_portraits": {
+    "bat": {
+      "filename": "bat.strix-portrait.png",
+      "sha256": "29a59bfaf8a3f0b1e5b18cff2902ed3309b840b13118f9e3bd2836c612857d48",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "bear": {
+      "filename": "bear.bazz-portrait.png",
+      "sha256": "4d132abf01e31d4efbcadbb8cbc8a56639b7fdc4e39fb76861d97f84b4a6e211",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "cat": {
+      "filename": "cat.win-portrait.png",
+      "sha256": "a48f01603e1547db17b8bcc87f5cfc3d3528600ca97ea25ae1d0a9a2a7a9169d",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "eagle": {
+      "filename": "eagle.air-portrait.png",
+      "sha256": "b566f506ba29c8dac5b811c9bd17e0061a20cc609f8bf341de3b49e378c9c817",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "fox": {
+      "filename": "fox.redmi-portrait.png",
+      "sha256": "191c41ac4b31743d75acea7d8fd3bdeea2658f50c225e1120478543538add9ba",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "frog": {
+      "filename": "frog.galaxy-portrait.png",
+      "sha256": "9d8e34c399382821151c28148dca2b89d393e58cfec5e54d8d1d410e428f0995",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "ganesha": {
+      "filename": "ganesha.six-portrait.png",
+      "sha256": "46afe99b59adb00cf258f59106b674c40d8281b006f57b29837ce226a49f71c3",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "lion": {
+      "filename": "lion.pro-portrait.png",
+      "sha256": "b4fcba8f2690f535083f0ec53b49e373f1bb31bd460ca08f3b6e09503a78d4e5",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "owl": {
+      "filename": "owl.strix-portrait.png",
+      "sha256": "635ef25da10f1b4c60335c338038894861712bf6c5163aad80474ce76f2ce7a9",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "panda": {
+      "filename": "panda.pixel-portrait.png",
+      "sha256": "5637865a3d39069c0eee37a2707a710ffb8f0e1c7059f0e005006223d8bc7beb",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "tiger": {
+      "filename": "tiger.moto-portrait.png",
+      "sha256": "d0349ed03562fd60dbfa4256d8e5e5a18df74e148493576b584af438e558d9a1",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    },
+    "wolf": {
+      "filename": "wolf.bazz-portrait.png",
+      "sha256": "1341b91074cbe50056f76edd1e18c6592ea1ee165f85372f54379a85b0cbecb9",
+      "approval": "Canonical portrait verified against Fleet S3 library"
+    }
+  },
+  "identities_snapshot_sha256": "556b1d8db0b64c4c5fe4a2cae2050c33cb3a2edc30d2b7c24704d563a07b9047",
+  "assets": [
+    {
+      "path": "assets/regalia/coat.glb",
+      "sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+      "bytes": 822320,
+      "triangles": 30906,
+      "meshes": 9,
+      "surfaces": 9,
+      "materials": [
+        "Coat",
+        "Lining",
+        "Light",
+        "Trim",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord"
+      ],
+      "uv_primitives": 9,
+      "normal_primitives": 9,
+      "nodes": [
+        "Coat_Coat",
+        "Coat_Lining",
+        "Coat_Light",
+        "Coat_Trim",
+        "Coat_Thread",
+        "Coat_Shade",
+        "Coat_Brass",
+        "Coat_Toggle",
+        "Coat_Cord"
+      ],
+      "actors": [
+        "bat",
+        "bear",
+        "cat",
+        "eagle",
+        "fox",
+        "frog",
+        "ganesha",
+        "lion",
+        "owl",
+        "panda",
+        "tiger",
+        "wolf"
+      ]
+    },
+    {
+      "path": "assets/regalia/eagle-left.glb",
+      "sha256": "0df53955834c055c28c1db58529da93a257204fd6e2a88f7374dd98c4ef5fc46",
+      "bytes": 886676,
+      "triangles": 24472,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "Shade",
+        "Eagle feather deep",
+        "Trim",
+        "Eagle feather barbule",
+        "Eagle feather edge",
+        "Thread",
+        "Coat",
+        "Lining",
+        "Light",
+        "Cord",
+        "Toggle",
+        "Brass"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "Eagle left raised sleeve wing"
+      ],
+      "actors": [
+        "eagle"
+      ]
+    },
+    {
+      "path": "assets/regalia/eagle-right.glb",
+      "sha256": "3c8bc8fd528729b67f692ca9af014beb1ee6fd24a43d5903875ffcaf160265bd",
+      "bytes": 837624,
+      "triangles": 23560,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "Shade",
+        "Eagle feather deep",
+        "Eagle feather barbule",
+        "Eagle feather edge",
+        "Thread",
+        "Coat",
+        "Trim",
+        "Lining",
+        "Light",
+        "Cord",
+        "Toggle",
+        "Brass"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "Eagle right raised sleeve wing"
+      ],
+      "actors": [
+        "eagle"
+      ]
+    },
+    {
+      "path": "assets/regalia/elephant-left.glb",
+      "sha256": "3c5945c87657ba6ccda9dfb7f60f35195ff88c920ddbb2d797ab0f0ef06cc363",
+      "bytes": 470180,
+      "triangles": 20364,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawLight",
+        "Pad",
+        "PawDark",
+        "Claw"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Elephant Left Sleeve and Hand"
+      ],
+      "actors": [
+        "ganesha"
+      ]
+    },
+    {
+      "path": "assets/regalia/elephant-right.glb",
+      "sha256": "2231c5acc6afbb592f856941f2f8468ece0102e138211abe063216c264e27905",
+      "bytes": 454672,
+      "triangles": 19788,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawDark",
+        "Pad",
+        "Claw",
+        "PawLight"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Elephant Right Sleeve and Hand"
+      ],
+      "actors": [
+        "ganesha"
+      ]
+    },
+    {
+      "path": "assets/regalia/frog-left.glb",
+      "sha256": "339652382f7144d84613f2f334ea3a9408d29fd0f6a0289a6629cc7de53e1637",
+      "bytes": 480332,
+      "triangles": 20760,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawLight",
+        "PawDark",
+        "Pad",
+        "Claw"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Frog Left Sleeve and Hand"
+      ],
+      "actors": [
+        "frog"
+      ]
+    },
+    {
+      "path": "assets/regalia/frog-right.glb",
+      "sha256": "02c86c9149d4b92b44d90855540a6d5733b673a09bcf07acb7f721d415e3d712",
+      "bytes": 471836,
+      "triangles": 20404,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawDark",
+        "Pad",
+        "Claw",
+        "PawLight"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Frog Right Sleeve and Hand"
+      ],
+      "actors": [
+        "frog"
+      ]
+    },
+    {
+      "path": "assets/regalia/ganesha-portrait.glb",
+      "sha256": "7eb3c5e5df6b208945b18da2e3b8238db4f782d8c2906e98142d09072eb63a01",
+      "bytes": 2433584,
+      "triangles": 84394,
+      "meshes": 4,
+      "surfaces": 28,
+      "materials": [
+        "Elephant silver",
+        "Ear rose",
+        "Ear blush",
+        "Tusk ivory",
+        "Tusk shadow",
+        "Mouth crease",
+        "Eye socket",
+        "Crown brass",
+        "Crown highlight",
+        "Crown enamel",
+        "Crown jewel",
+        "Tilak vermilion",
+        "Fur highlight",
+        "Fur shadow",
+        "Eye ivory",
+        "Amber iris",
+        "Pupil",
+        "Catchlight"
+      ],
+      "uv_primitives": 28,
+      "normal_primitives": 28,
+      "nodes": [
+        "CrownHead",
+        "EyeL",
+        "EyeR",
+        "Curl"
+      ],
+      "actors": [
+        "ganesha"
+      ]
+    },
+    {
+      "path": "assets/regalia/left.glb",
+      "sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+      "bytes": 462064,
+      "triangles": 20128,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawLight",
+        "PawDark",
+        "Pad",
+        "Claw"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Portrait Left Sleeve and Hand"
+      ],
+      "actors": [
+        "bat",
+        "bear",
+        "cat",
+        "fox",
+        "lion",
+        "panda",
+        "tiger",
+        "wolf"
+      ]
+    },
+    {
+      "path": "assets/regalia/owl-left.glb",
+      "sha256": "c41a26ba6764ce215b237ba0b9e23e318b3b389b58af645ba14acd2ca8116c97",
+      "bytes": 884844,
+      "triangles": 24472,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "Owl feather deep",
+        "Trim",
+        "Owl feather barbule",
+        "Owl feather edge",
+        "Thread",
+        "Coat",
+        "Lining",
+        "Light",
+        "Cord",
+        "Toggle",
+        "Shade",
+        "Brass"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "Owl left raised sleeve wing"
+      ],
+      "actors": [
+        "owl"
+      ]
+    },
+    {
+      "path": "assets/regalia/owl-right.glb",
+      "sha256": "11deb03fc77dc554a4293c218fc7c4a1db9e58b8ebcb3c91ad922da2badd20c7",
+      "bytes": 836420,
+      "triangles": 23560,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "Owl feather deep",
+        "Owl feather barbule",
+        "Owl feather edge",
+        "Thread",
+        "Coat",
+        "Trim",
+        "Lining",
+        "Light",
+        "Cord",
+        "Toggle",
+        "Shade",
+        "Brass"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "Owl right raised sleeve wing"
+      ],
+      "actors": [
+        "owl"
+      ]
+    },
+    {
+      "path": "assets/regalia/right.glb",
+      "sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+      "bytes": 446556,
+      "triangles": 19552,
+      "meshes": 1,
+      "surfaces": 14,
+      "materials": [
+        "Coat",
+        "Light",
+        "Trim",
+        "Lining",
+        "Thread",
+        "Shade",
+        "Brass",
+        "Toggle",
+        "Cord",
+        "Paw",
+        "PawDark",
+        "Pad",
+        "Claw",
+        "PawLight"
+      ],
+      "uv_primitives": 14,
+      "normal_primitives": 14,
+      "nodes": [
+        "Portrait Right Sleeve and Hand"
+      ],
+      "actors": [
+        "bat",
+        "bear",
+        "cat",
+        "fox",
+        "lion",
+        "panda",
+        "tiger",
+        "wolf"
+      ]
+    },
+    {
+      "path": "assets/shelves/bat.glb",
+      "sha256": "118f29b2ca11091ada9ab6b814cf72e20377db7e5bb4929a442d2cb1b6c7cb11",
+      "bytes": 841188,
+      "triangles": 18504,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "brass",
+        "ink",
+        "leather",
+        "wood",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "bat regalia shelving"
+      ],
+      "actors": [
+        "bat"
+      ]
+    },
+    {
+      "path": "assets/shelves/bear.glb",
+      "sha256": "d098adbb7e3c03d15fc399c222d9da53d1990087e0dac5128c19706515c33bee",
+      "bytes": 1356148,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "bear regalia shelving"
+      ],
+      "actors": [
+        "bear"
+      ]
+    },
+    {
+      "path": "assets/shelves/beetle.glb",
+      "sha256": "ef5bee5c69ad02ad803c21c2f9913994e65bf679f639f119ab0ef8a881b191d7",
+      "bytes": 1356868,
+      "triangles": 30016,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "beetle regalia shelving"
+      ],
+      "actors": [
+        "beetle"
+      ]
+    },
+    {
+      "path": "assets/shelves/cat.glb",
+      "sha256": "12dbd582f2f5a229b51fbc6b527701f83b4c390ef7949be8ac48aaa3c244dccc",
+      "bytes": 1356120,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "cat regalia shelving"
+      ],
+      "actors": [
+        "cat"
+      ]
+    },
+    {
+      "path": "assets/shelves/eagle.glb",
+      "sha256": "85bd6155b28b8fef6e69330ad85169458d0cedcf38b0f2ff8afc4adde8e7475a",
+      "bytes": 1349684,
+      "triangles": 29844,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "brass",
+        "ink",
+        "leather",
+        "wood",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "eagle regalia shelving"
+      ],
+      "actors": [
+        "eagle"
+      ]
+    },
+    {
+      "path": "assets/shelves/fox.glb",
+      "sha256": "9563eaa555fe2b5eacc72fecda2d3cc319efb65358e1cc6160488992b8ed8506",
+      "bytes": 1356848,
+      "triangles": 30016,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "fox regalia shelving"
+      ],
+      "actors": [
+        "fox"
+      ]
+    },
+    {
+      "path": "assets/shelves/frog.glb",
+      "sha256": "dbc76126d9343cbd4f66ac0f19dc5bd0f7e78e9ca1670b466ad1888ec0a310a2",
+      "bytes": 1356100,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "frog regalia shelving"
+      ],
+      "actors": [
+        "frog"
+      ]
+    },
+    {
+      "path": "assets/shelves/ganesha.glb",
+      "sha256": "1fd25e2aa576659958ab90e2347b9bb12af30da66a7971baee2edf1caf6ca686",
+      "bytes": 1356872,
+      "triangles": 30016,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "ganesha regalia shelving"
+      ],
+      "actors": [
+        "ganesha"
+      ]
+    },
+    {
+      "path": "assets/shelves/leopard.glb",
+      "sha256": "6f3f930aa038ce9e553eca453cbd0896a507333db2ccf545b85303d71a8abcd2",
+      "bytes": 1356140,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "leopard regalia shelving"
+      ],
+      "actors": [
+        "leopard"
+      ]
+    },
+    {
+      "path": "assets/shelves/lion.glb",
+      "sha256": "2a6ecaf09a1112044a8477e831e627c90da85df6057129caf73bf8386191a11b",
+      "bytes": 1356108,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "lion regalia shelving"
+      ],
+      "actors": [
+        "lion"
+      ]
+    },
+    {
+      "path": "assets/shelves/otter.glb",
+      "sha256": "e1b5b2e8cd70740c2fa6c6c3212bb70b34aefc7fb66badba7b6564959846159a",
+      "bytes": 1356132,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "otter regalia shelving"
+      ],
+      "actors": [
+        "otter"
+      ]
+    },
+    {
+      "path": "assets/shelves/owl.glb",
+      "sha256": "38019ec1fce495d57524fa2d59cb5e3af1fe5d3ba7dd473327fb93962f6cfaa0",
+      "bytes": 1349668,
+      "triangles": 29844,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "brass",
+        "ink",
+        "leather",
+        "wood",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "owl regalia shelving"
+      ],
+      "actors": [
+        "owl"
+      ]
+    },
+    {
+      "path": "assets/shelves/panda.glb",
+      "sha256": "7939f1cf94b54978cfb5e711a6fb1ea8083f6a511920df4e4fc27ec87df7cc9e",
+      "bytes": 1356092,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "panda regalia shelving"
+      ],
+      "actors": [
+        "panda"
+      ]
+    },
+    {
+      "path": "assets/shelves/tiger.glb",
+      "sha256": "0375d18bcef82ce7bee902918f833a82ff22f4012d8f279c2fcb2d80c5c3bce1",
+      "bytes": 1356140,
+      "triangles": 29740,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "wood",
+        "ink",
+        "leather",
+        "brass",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "tiger regalia shelving"
+      ],
+      "actors": [
+        "tiger"
+      ]
+    },
+    {
+      "path": "assets/shelves/wolf.glb",
+      "sha256": "206aa083aa7204ef9ec66a923c3031abe6e92488c1cb5554d3de69031b187100",
+      "bytes": 1349660,
+      "triangles": 29844,
+      "meshes": 1,
+      "surfaces": 12,
+      "materials": [
+        "brass",
+        "ink",
+        "leather",
+        "wood",
+        "book",
+        "paper",
+        "gilt_tooling",
+        "book_wine",
+        "book_oak",
+        "book_night",
+        "accent",
+        "porcelain"
+      ],
+      "uv_primitives": 12,
+      "normal_primitives": 12,
+      "nodes": [
+        "wolf regalia shelving"
+      ],
+      "actors": [
+        "wolf"
+      ]
+    }
+  ]
+}

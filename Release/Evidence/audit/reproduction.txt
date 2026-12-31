@@ -1,0 +1,9 @@
+Paired route 1 of 8 including deterministic replay 119904
+Paired route 2 of 8 including deterministic replay 237488
+Paired route 3 of 8 including deterministic replay 347408
+Paired route 4 of 8 including deterministic replay 460982
+Paired route 5 of 8 including deterministic replay 574014
+Paired route 6 of 8 including deterministic replay 683856
+Paired route 7 of 8 including deterministic replay 793678
+Paired route 8 of 8 including deterministic replay 901886
+{"digest":"3d338264ee3d7439cd7eb96484eed2bed393273570aff6dfd7f37d4ed79a515f","summary":[{"policy":"random","episodes":8,"completed":0,"traversed":8,"stopsWon":8,"meanReward":0.125,"crossings":17,"decisions":180384,"caps":0,"illegal":0,"replays":64},{"policy":"scripted","episodes":8,"completed":0,"traversed":8,"stopsWon":54,"meanReward":0.84375,"crossings":16,"decisions":82422,"caps":0,"illegal":0,"replays":64},{"policy":"learned","episodes":8,"completed":0,"traversed":8,"stopsWon":26,"meanReward":0.40625,"crossings":24,"decisions":187936,"caps":0,"illegal":0,"replays":64}]}

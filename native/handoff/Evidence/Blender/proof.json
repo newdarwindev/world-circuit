@@ -1,0 +1,24 @@
+{
+  "test": "blender-proof-stdio/1",
+  "actor_id": "owl",
+  "frame": 48,
+  "azimuth_deg": 0.0,
+  "resolution": [
+    512,
+    512
+  ],
+  "renderer": "Blender 4.5.8 LTS",
+  "image_relative": "proofs/final-owl-frame-048.png",
+  "provenance_relative": "proofs/final-owl-frame-048.json",
+  "png_bytes": 210055,
+  "png_rgba_alpha": true,
+  "immutable_duplicate_rejected": true,
+  "transfer_paths_sanitized": true,
+  "triangles": 80052,
+  "source_glb_triangles": 80052,
+  "inspector_triangles": 80052,
+  "startup_objects_before_import": 0,
+  "ignored_non_source_meshes": [
+    "Icosphere"
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "schema": "world-circuit-panorama-shells/1",
+  "status": "PASS",
+  "coordinate_system": "Blender Z-up; GLB export via glTF Y-up conversion",
+  "eye_origin_blender": [
+    0.0,
+    -2.716,
+    1.39
+  ],
+  "scope": "closed static architectural room shells; no actors, devices, desks, chairs, movable props, screens, or floor openings",
+  "reuse": "native/art/interiors/build.py palette, wall_and_floor, stylized_shell, landscape, add_motif, framed_art, wall_sconce, arch_frame, and geometry helpers are called without edits",
+  "rooms": [
+    {
+      "animal": "ganesha",
+      "display_name": "Ganesha",
+      "mood": "carved interview study",
+      "file": "private/dec31/atelier/panorama/shells/ganesha.glb",
+      "sha256": "4eff40d2ef64c3b8bd86d9b78a87679d2fd517407a1a328cc4745c2c7247a61f",
+      "bytes": 7484768,
+      "triangles": 84448,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.1161102587547408e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "ganesha / accent",
+        "ganesha / architectural relief",
+        "ganesha / book",
+        "ganesha / floor",
+        "ganesha / floor2",
+        "ganesha / glass",
+        "ganesha / glow",
+        "ganesha / metal",
+        "ganesha / panorama sky",
+        "ganesha / sun",
+        "ganesha / textile",
+        "ganesha / trim",
+        "ganesha / wall",
+        "ganesha / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "owl",
+      "display_name": "Owl",
+      "mood": "violet key-keeper archive",
+      "file": "private/dec31/atelier/panorama/shells/owl.glb",
+      "sha256": "9f45a842c74bd70975fcc563e051f8d2338154a3c8e75cc262eccf3c4e1d4500",
+      "bytes": 7092756,
+      "triangles": 86346,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.116056218052706e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 15,
+      "materials": [
+        "owl / accent",
+        "owl / architectural relief",
+        "owl / distant purple garden",
+        "owl / floor",
+        "owl / floor2",
+        "owl / glass",
+        "owl / glow",
+        "owl / lavender moon",
+        "owl / metal",
+        "owl / moonlit evergreen",
+        "owl / panorama sky",
+        "owl / sun",
+        "owl / trim",
+        "owl / wall",
+        "owl / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "lion",
+      "display_name": "Lion",
+      "mood": "sunset skyline salon",
+      "file": "private/dec31/atelier/panorama/shells/lion.glb",
+      "sha256": "6475c51f5d5fd7e5173b271625b4df9a38a1ed28010d1e4284add12583b61bf1",
+      "bytes": 5335352,
+      "triangles": 64346,
+      "degenerate_triangles": 0,
+      "min_cross2": 4.853329747205111e-16,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 15,
+      "materials": [
+        "lion / accent",
+        "lion / architectural relief",
+        "lion / floor",
+        "lion / floor2",
+        "lion / glass",
+        "lion / glow",
+        "lion / metal",
+        "lion / panorama sky",
+        "lion / ridge",
+        "lion / ridgefar",
+        "lion / sun",
+        "lion / tree",
+        "lion / trim",
+        "lion / wall",
+        "lion / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "bear",
+      "display_name": "Bear",
+      "mood": "warm walnut reading room",
+      "file": "private/dec31/atelier/panorama/shells/bear.glb",
+      "sha256": "7852f6f312d5e6df32ec655e6bf08df00aa7d42f96bb87b3ca5deac9e5971513",
+      "bytes": 6812724,
+      "triangles": 79524,
+      "degenerate_triangles": 0,
+      "min_cross2": 3.894454203567932e-16,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 12,
+      "materials": [
+        "bear / accent",
+        "bear / floor",
+        "bear / floor2",
+        "bear / glass",
+        "bear / glow",
+        "bear / leaf",
+        "bear / metal",
+        "bear / panorama sky",
+        "bear / tree",
+        "bear / trim",
+        "bear / wall",
+        "bear / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "cat",
+      "display_name": "Cat",
+      "mood": "evergreen review desk",
+      "file": "private/dec31/atelier/panorama/shells/cat.glb",
+      "sha256": "d4df5f824bfc1cc376226db7fcdfe19fc8231fa9d11aafe248578b01bea22c2f",
+      "bytes": 6007268,
+      "triangles": 69916,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.116056218052706e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "cat / accent",
+        "cat / architectural relief",
+        "cat / floor",
+        "cat / floor2",
+        "cat / glass",
+        "cat / glow",
+        "cat / metal",
+        "cat / panorama sky",
+        "cat / ridge",
+        "cat / ridgefar",
+        "cat / sun",
+        "cat / trim",
+        "cat / wall",
+        "cat / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "frog",
+      "display_name": "Frog",
+      "mood": "sunlit glasshouse",
+      "file": "private/dec31/atelier/panorama/shells/frog.glb",
+      "sha256": "6354c47eaecb8b18335b10b1fae8499ed6a952296e01d4bb13c6044897004b1f",
+      "bytes": 5614468,
+      "triangles": 75440,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.0113682445708305e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 15,
+      "materials": [
+        "frog / accent",
+        "frog / floor",
+        "frog / floor2",
+        "frog / flower",
+        "frog / glass",
+        "frog / glow",
+        "frog / leaf",
+        "frog / leafstem",
+        "frog / metal",
+        "frog / panorama sky",
+        "frog / sun",
+        "frog / tree",
+        "frog / trim",
+        "frog / wall",
+        "frog / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "panda",
+      "display_name": "Panda",
+      "mood": "quiet garden lesson room",
+      "file": "private/dec31/atelier/panorama/shells/panda.glb",
+      "sha256": "8cd59d3bce38e779053eff0b02a07d344547abe8742fef689637f84663d66f73",
+      "bytes": 5718584,
+      "triangles": 78680,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.0113682445708305e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "panda / accent",
+        "panda / floor",
+        "panda / floor2",
+        "panda / flower",
+        "panda / glass",
+        "panda / glow",
+        "panda / leaf",
+        "panda / metal",
+        "panda / panorama sky",
+        "panda / sun",
+        "panda / tree",
+        "panda / trim",
+        "panda / wall",
+        "panda / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "otter",
+      "display_name": "Otter",
+      "mood": "riverbank mobile studio",
+      "file": "private/dec31/atelier/panorama/shells/otter.glb",
+      "sha256": "62295e71c5305cdb3d04120be7008a8d85c3198383d5f9c5d97b04a297d8f17c",
+      "bytes": 5146828,
+      "triangles": 64852,
+      "degenerate_triangles": 0,
+      "min_cross2": 3.93966326363865e-16,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "otter / accent",
+        "otter / bank",
+        "otter / floor",
+        "otter / floor2",
+        "otter / glass",
+        "otter / glow",
+        "otter / metal",
+        "otter / panorama sky",
+        "otter / tree",
+        "otter / trim",
+        "otter / wall",
+        "otter / water",
+        "otter / waterhi",
+        "otter / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "eagle",
+      "display_name": "Eagle",
+      "mood": "alpine proposal room",
+      "file": "private/dec31/atelier/panorama/shells/eagle.glb",
+      "sha256": "7bac6a5a7427c0cf3ce173fb0e9256212139279aec88f74340171b7b46461fa3",
+      "bytes": 5359544,
+      "triangles": 64458,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.198787267577739e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 15,
+      "materials": [
+        "eagle / accent",
+        "eagle / architectural relief",
+        "eagle / far alpine blue",
+        "eagle / floor",
+        "eagle / floor2",
+        "eagle / foothill evergreen",
+        "eagle / glass",
+        "eagle / glow",
+        "eagle / metal",
+        "eagle / middle alpine blue",
+        "eagle / panorama sky",
+        "eagle / snow",
+        "eagle / trim",
+        "eagle / wall",
+        "eagle / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "tiger",
+      "display_name": "Tiger",
+      "mood": "amber field-notes workshop",
+      "file": "private/dec31/atelier/panorama/shells/tiger.glb",
+      "sha256": "9fb61e09991e0ec8e5b2429abd2c8aca66ec6ef25c7cc103f09989c1592a21c2",
+      "bytes": 7111968,
+      "triangles": 80936,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.116056218052706e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 13,
+      "materials": [
+        "tiger / accent",
+        "tiger / architectural relief",
+        "tiger / floor",
+        "tiger / floor2",
+        "tiger / glass",
+        "tiger / glow",
+        "tiger / leaf",
+        "tiger / metal",
+        "tiger / panorama sky",
+        "tiger / tree",
+        "tiger / trim",
+        "tiger / wall",
+        "tiger / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "bat",
+      "display_name": "Bat",
+      "mood": "moonlit media observatory",
+      "file": "private/dec31/atelier/panorama/shells/bat.glb",
+      "sha256": "72faee228254986e834cfba5f21451b74bd1bb2a336d77a95e96257e7ebe7e2c",
+      "bytes": 6783232,
+      "triangles": 82962,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.1161102587547408e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 13,
+      "materials": [
+        "bat / accent",
+        "bat / architectural relief",
+        "bat / floor",
+        "bat / floor2",
+        "bat / glass",
+        "bat / glow",
+        "bat / metal",
+        "bat / panorama sky",
+        "bat / ridge",
+        "bat / tree",
+        "bat / trim",
+        "bat / wall",
+        "bat / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "wolf",
+      "display_name": "Wolf",
+      "mood": "dusk fixture workshop",
+      "file": "private/dec31/atelier/panorama/shells/wolf.glb",
+      "sha256": "bb734923111faf32efa1bbec1102e5a96f51c6fb8453edf1be4f45019981251e",
+      "bytes": 5404348,
+      "triangles": 64974,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.2562211835992642e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 15,
+      "materials": [
+        "wolf / accent",
+        "wolf / architectural relief",
+        "wolf / far alpine blue",
+        "wolf / floor",
+        "wolf / floor2",
+        "wolf / foothill evergreen",
+        "wolf / glass",
+        "wolf / glow",
+        "wolf / metal",
+        "wolf / middle alpine blue",
+        "wolf / panorama sky",
+        "wolf / snow",
+        "wolf / trim",
+        "wolf / wall",
+        "wolf / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "fox",
+      "display_name": "Fox",
+      "mood": "violet gallery nook",
+      "file": "private/dec31/atelier/panorama/shells/fox.glb",
+      "sha256": "8181ffb80ec3ec7b3a569b101554475bbd5b8f9815df0091ee67bf7de45c63d5",
+      "bytes": 5716664,
+      "triangles": 78680,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.2643078468513704e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "fox / accent",
+        "fox / floor",
+        "fox / floor2",
+        "fox / flower",
+        "fox / glass",
+        "fox / glow",
+        "fox / leaf",
+        "fox / metal",
+        "fox / panorama sky",
+        "fox / sun",
+        "fox / tree",
+        "fox / trim",
+        "fox / wall",
+        "fox / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "leopard",
+      "display_name": "Leopard",
+      "mood": "green-accent interface atelier",
+      "file": "private/dec31/atelier/panorama/shells/leopard.glb",
+      "sha256": "dc90253c5fb436a277d335e0f86c0bfaa6a1678fb6ccd3583a787c31d4e24da3",
+      "bytes": 6005588,
+      "triangles": 69916,
+      "degenerate_triangles": 0,
+      "min_cross2": 2.116056218052706e-13,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "leopard / accent",
+        "leopard / architectural relief",
+        "leopard / floor",
+        "leopard / floor2",
+        "leopard / glass",
+        "leopard / glow",
+        "leopard / metal",
+        "leopard / panorama sky",
+        "leopard / ridge",
+        "leopard / ridgefar",
+        "leopard / sun",
+        "leopard / trim",
+        "leopard / wall",
+        "leopard / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    },
+    {
+      "animal": "beetle",
+      "display_name": "Beetle",
+      "mood": "arched garden pixel gallery",
+      "file": "private/dec31/atelier/panorama/shells/beetle.glb",
+      "sha256": "fa505b5aeaa532769161430e0d6c238543aae12e41451212d1d2dfddedc39039",
+      "bytes": 6038528,
+      "triangles": 78032,
+      "degenerate_triangles": 0,
+      "min_cross2": 1.2643078468513704e-15,
+      "mesh_objects_after_join": 1,
+      "gltf_meshes": 1,
+      "gltf_nodes": 1,
+      "gltf_materials": 14,
+      "materials": [
+        "beetle / accent",
+        "beetle / floor",
+        "beetle / floor2",
+        "beetle / flower",
+        "beetle / glass",
+        "beetle / glow",
+        "beetle / leaf",
+        "beetle / metal",
+        "beetle / panorama sky",
+        "beetle / sun",
+        "beetle / tree",
+        "beetle / trim",
+        "beetle / wall",
+        "beetle / wood"
+      ],
+      "external_uris": false,
+      "camera_eye_origin_blender": [
+        0.0,
+        -2.716,
+        1.39
+      ],
+      "shell_bounds_blender": {
+        "x": [
+          -5.12,
+          5.12
+        ],
+        "y": [
+          -6.9,
+          1.58
+        ],
+        "z": [
+          -0.2,
+          3.58
+        ]
+      },
+      "closure": {
+        "floor_top_z": 0.0,
+        "ceiling_bottom_z": 3.38,
+        "all_six_sides_present": true,
+        "screens_or_cutouts": false,
+        "wall_junction_overlap_m": 0.02
+      }
+    }
+  ]
+}

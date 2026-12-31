@@ -1,0 +1,95 @@
+{
+  "started": "2026-12-31T09:31:17.787+00:00",
+  "app_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "name": "standalone",
+  "status": "PASS",
+  "requests": 0,
+  "errors": [],
+  "console_errors": [],
+  "touch": false,
+  "modes": [
+    {
+      "mode": "portal-arcade",
+      "sha256": "91ecde9743dfc748360346be00a871d05bc29d799052fef846a84503ec3d7cda",
+      "observed": {
+        "title": "Cleared!",
+        "stamps": "★ 1 stamp"
+      }
+    },
+    {
+      "mode": "zoo-shift",
+      "sha256": "59f5a662b94ba7cce07051ca8d71ed28765ff22d3b9700327f7e68b918917f3b",
+      "observed": {
+        "started": "30s",
+        "advanced": "29s"
+      }
+    },
+    {
+      "mode": "game-mutation",
+      "sha256": "dacb1823e651e19715aa5924ba3acdb8c4596ed5170f43612fb127f6f6b2c25c",
+      "observed": {
+        "action": "Launch",
+        "feedback": "Circle parcel · 1 right · off target"
+      }
+    },
+    {
+      "mode": "camera-tag",
+      "sha256": "493436fc437616ba367a36a6dd55621f65a26aeba7feaa379bd1346858625108",
+      "observed": {
+        "started": "1:30",
+        "advanced": "1:29"
+      }
+    },
+    {
+      "mode": "world-anarchy",
+      "sha256": "c31f0cc53c2b20fcb9fadded33f93962e36eadd21dc332ef76f82a7338d8e606",
+      "observed": {
+        "started": "0:36",
+        "advanced": "0:35"
+      }
+    },
+    {
+      "mode": "windowball",
+      "sha256": "ca0f8e94d9fbf6a61f6fe25c0b3f0d23c0ae873f7427242d815f47d799ef4786",
+      "observed": {
+        "started": "1:30",
+        "advanced": "1:29"
+      }
+    },
+    {
+      "mode": "perspective-break",
+      "sha256": "e31c6f94bca6d01e22a441dc850603a4082941ff9635ac02dc54aef2e62b1d38",
+      "observed": {
+        "aligned": "SOLID · 1/1"
+      }
+    },
+    {
+      "mode": "director-cut",
+      "sha256": "fb4a0ff123d3794a867b07cf2c1aebd3928cf5cfce7ddb865f31bfaf5fd6d444",
+      "observed": {
+        "title": "Print it!",
+        "visible_grades": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ]
+      }
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "geometry": {
+    "css": [
+      1350,
+      940
+    ],
+    "outer": [
+      1350,
+      1110
+    ]
+  },
+  "scope": "Visible first actions",
+  "ended": "2026-12-31T09:31:45.345+00:00"
+}

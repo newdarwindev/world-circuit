@@ -1,0 +1,15 @@
+✔ all eight RC6 journal rows survive the real key filter, duplicate finish and a restart (4.95425ms)
+✔ two clean writers produce two receipts but unlock a single badge in either order (0.714ms)
+✔ reset fences racing old browser writes, including checkpoints after reset (0.806ms)
+✔ first committed reset fences a second pending reset instead of reviving its generation (0.488083ms)
+✔ malformed lock recovery waits for an active creator and removes only aged stale data (0.115542ms)
+✔ restart validates encoded signature and keeps unrelated state out of the game (0.161916ms)
+✔ tour receipts survive and trimmed optional films cannot be revived by a stale closer (0.103208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.624

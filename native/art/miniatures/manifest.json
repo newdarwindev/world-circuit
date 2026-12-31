@@ -1,0 +1,235 @@
+{
+  "schema": "wc-carousel-miniatures/1",
+  "palette_hex": {
+    "ink": "#151a38",
+    "enamel_teal": "#24bfb0",
+    "coral": "#f26f62",
+    "ivory": "#f4e7c5",
+    "brass": "#d6a84f"
+  },
+  "authoring": "Blender 4.5.8 static geometry, stock glTF 2.0 binary, no external assets",
+  "contract": {
+    "top_z": 0,
+    "skirt_bottom_z": -0.15,
+    "radius_limit": 1.06,
+    "camera_position": [
+      0,
+      -4,
+      2.2
+    ],
+    "camera_target": [
+      0,
+      0,
+      0.56
+    ]
+  },
+  "islands": [
+    {
+      "id": "portal-arcade",
+      "file": "native/project/assets/islands/portal-arcade.glb",
+      "sha256": "867b2d9fdfccdf1299599951f939e85ff46bd05c75e1f804500f9493f885a299",
+      "bytes": 1330208,
+      "triangles": 40808,
+      "gltf_meshes": 2,
+      "gltf_nodes": 2,
+      "materials": 12,
+      "material_names": [
+        "brass",
+        "ink",
+        "enamel_teal",
+        "wood",
+        "ivory",
+        "sea_light",
+        "paper",
+        "glass",
+        "coral",
+        "frog",
+        "sea",
+        "lime"
+      ],
+      "gltf_cameras": 0,
+      "gltf_lights": 0,
+      "external_uris": false,
+      "static_transform": {},
+      "motion_pivots_gltf": {
+        "Leap": [
+          0.4000000059604645,
+          0.38999998569488525,
+          0.47999998927116394
+        ]
+      },
+      "accessor_bounds_min": [
+        -1,
+        -0.37841907143592834,
+        -1
+      ],
+      "accessor_bounds_max": [
+        1,
+        1.176200032234192,
+        1
+      ],
+      "xy_radius_from_world_vertices": 1.0,
+      "world_z_bounds": [
+        -0.15,
+        1.1762
+      ],
+      "z_span_from_world_vertices": 1.3262
+    },
+    {
+      "id": "zoo-shift",
+      "file": "native/project/assets/islands/zoo-shift.glb",
+      "sha256": "160f070af58497499c4b662c3308df50d46a67e4aec2d147cb3b188d81a020c4",
+      "bytes": 1147748,
+      "triangles": 31072,
+      "gltf_meshes": 2,
+      "gltf_nodes": 2,
+      "materials": 8,
+      "material_names": [
+        "brass",
+        "ink",
+        "enamel_teal",
+        "wood",
+        "ivory",
+        "paper",
+        "coral",
+        "glass"
+      ],
+      "gltf_cameras": 0,
+      "gltf_lights": 0,
+      "external_uris": false,
+      "static_transform": {},
+      "motion_pivots_gltf": {
+        "Parcel": [
+          0.019999999552965164,
+          0.44999998807907104,
+          0.38999998569488525
+        ]
+      },
+      "accessor_bounds_min": [
+        -1,
+        -0.1499999761581421,
+        -1
+      ],
+      "accessor_bounds_max": [
+        1,
+        1.2625000476837158,
+        1
+      ],
+      "xy_radius_from_world_vertices": 1.0,
+      "world_z_bounds": [
+        -0.15,
+        1.2625
+      ],
+      "z_span_from_world_vertices": 1.4125
+    },
+    {
+      "id": "game-mutation",
+      "file": "native/project/assets/islands/game-mutation.glb",
+      "sha256": "b5c0de6761eac2f3c91cc6cca9780557482c84acd128d024507a7674d62493c7",
+      "bytes": 895340,
+      "triangles": 25424,
+      "gltf_meshes": 4,
+      "gltf_nodes": 4,
+      "materials": 11,
+      "material_names": [
+        "brass",
+        "paper",
+        "ink",
+        "enamel_teal",
+        "wood",
+        "ivory",
+        "violet",
+        "sea",
+        "snow",
+        "glass",
+        "coral"
+      ],
+      "gltf_cameras": 0,
+      "gltf_lights": 0,
+      "external_uris": false,
+      "static_transform": {},
+      "motion_pivots_gltf": {
+        "Rule1": [
+          -0.5799999833106995,
+          0.7200000286102295,
+          0.4300000071525574
+        ],
+        "Rule2": [
+          0,
+          0.8199999928474426,
+          0.6100000143051147
+        ],
+        "Rule3": [
+          0.5799999833106995,
+          0.7200000286102295,
+          0.4300000071525574
+        ]
+      },
+      "accessor_bounds_min": [
+        -1,
+        -0.18000000715255737,
+        -1
+      ],
+      "accessor_bounds_max": [
+        1,
+        1.4159998893737793,
+        1
+      ],
+      "xy_radius_from_world_vertices": 1.0589,
+      "world_z_bounds": [
+        -0.15,
+        1.416
+      ],
+      "z_span_from_world_vertices": 1.566
+    },
+    {
+      "id": "camera-tag",
+      "file": "native/project/assets/islands/camera-tag.glb",
+      "sha256": "92679dad8e1529a1ea51386cd39c0f98058b8a850d547793bc3775238a70aaf4",
+      "bytes": 1201744,
+      "triangles": 34867,
+      "gltf_meshes": 2,
+      "gltf_nodes": 2,
+      "materials": 10,
+      "material_names": [
+        "brass",
+        "ink",
+        "enamel_teal",
+        "wood",
+        "ivory",
+        "paper",
+        "coral",
+        "glass",
+        "sea_light",
+        "violet"
+      ],
+      "gltf_cameras": 0,
+      "gltf_lights": 0,
+      "external_uris": false,
+      "static_transform": {},
+      "motion_pivots_gltf": {
+        "Lens": [
+          0,
+          0.4699999988079071,
+          -0.10000000149011612
+        ]
+      },
+      "accessor_bounds_min": [
+        -1,
+        -0.1499999761581421,
+        -1
+      ],
+      "accessor_bounds_max": [
+        1,
+        1.1200000047683716,
+        1
+      ],
+      "xy_radius_from_world_vertices": 1.0,
+      "world_z_bounds": [
+        -0.15,
+        1.42
+      ],
+      "z_span_from_world_vertices": 1.57
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "app": "native/bridge/World-Circuit.html",
+  "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "capture": {
+    "fps": 24,
+    "frames": 192,
+    "width": 1280,
+    "height": 720,
+    "codec": "Theora",
+    "container": "Ogg",
+    "audio": false
+  },
+  "modes": [
+    {
+      "mode_id": "camera-tag",
+      "file": "camera-tag.ogv",
+      "sha256": "922610d32a5f43259d629954a46b24cee64e0fecb63f1c626b570903f53f012d",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "ANIAGENTS \u00a0 / \u00a0 STUDIO ARCADE\nCAMERA TAG\n\u2190 Back to hub\nHow to play\nPause\nLION \u00b7 P1\n0\nCLASSIC CHASE\n1:29\nOWL \u00b7 P2\n0\n\u25c6 Gate 1/4\nShield 2s\nOWL\u2019S EDIT SUITE\nLocal chase\n\nLion \u2022 WASD or arrows to run. Space to dash. Follow gold diamonds to the flag. Owl \u2022 J / L or drag to aim. Lock for 1.5s. K switches anchor.\n\nGates / laps\n0 / 0\nTags / escapes\n0 / 0\nSh",
+      "scripted_actions": [
+        "choose duo",
+        "Enter Start",
+        "hold J+W then J+D"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "89"
+      }
+    },
+    {
+      "mode_id": "windowball",
+      "file": "windowball.ogv",
+      "sha256": "7b2ac8c90345347053d60cc3f26f1426ad5089ae7225574b8020c2ce78d73ba5",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "ANIAGENTS\n/ WORLD CIRCUIT\nLOCAL PLAY\nMotion on\nWINDOWBALL\n\u2039 Hub\nGAME\nClassic Match\nWorld Circuit\nSolo vs CPU\n2 players\nPRESENTATION \u00b7 VISUAL ONLY\nCanopy\nDesk\nMirror\nLantern\nCinder\nAperture\nFold\nEcho\nPause\nReset\n1 / CAT\n0\n1:30\n0\nOWL / 2\n\u25c7 NORMALSpeed \u00d71\n\u25b3 BANK+1 bounce\n\u25cb SLOWSpeed \u00d70.75\nCat serves first. Aim with your position.\nNORMAL \u00b7 1 BOUNCE LEF",
+      "scripted_actions": [
+        "visible mode selector 2-player",
+        "click Start",
+        "Cat up",
+        "Owl up",
+        "hold ArrowUp"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "131"
+      }
+    },
+    {
+      "mode_id": "portal-arcade",
+      "file": "portal-arcade.ogv",
+      "sha256": "0a1a9df5008ca0b2881f6d5aa3dd573e2a52aa418539d556f17cbad5ca9d7bf7",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "\u2190 Back to hub\nPortal Arcade\n\u2605 0 stamps\n?\n1\nDraft\n2\nPractice\n3\nVote\n4\nCabinet\nFrogfall\nCABINET\n\u26f6\n\u2605 1 / 3\n20s\n\nAim right and hop for 3 stars. The wind on pad 3 turns you around.\n\n\u2190 Left\nHop\nRight \u2192\nPause\nPad 2 of 5 \u00b7 Facing right \u00b7 \u2190 \u2192 aim, Space hops",
+      "scripted_actions": [
+        "click Call a vote \u2192",
+        "click A \u00b7 Admit",
+        "click Count now",
+        "click Play cabinet",
+        "Hop with game button"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "32"
+      }
+    },
+    {
+      "mode_id": "zoo-shift",
+      "file": "zoo-shift.ogv",
+      "sha256": "3fcf186b72b935f28e5f28e3bb3ba6929cc67c1c7554acd2fd9a2aa69b26a607",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "\u2726\nANIAGENTS\n/\nARCADE\nGames\nPause\n\u2190 Back to hub\nZOO SHIFT \u00a0 / \u00a0 RELAY\nHot Potato Pipeline\nTIME\n30s\nGOAL\n0/3\nSCORE\n0\nRound 1 / P1-1 \u00b7 Paint swatch \u2192 Art Studio\nArt Studio\n\u2726 PICK UP\nLibrary\nCaf\u00e9\nStage\n1 Owl\n2 Bear\n3 Fox\nPick up \u00b7 Space\nGlide \u00b7 Shift\nTap rooms or use arrows / WASD. Space picks up, passes or deposits. Tap the lit midway desk for the hel",
+      "scripted_actions": [
+        "Start shift",
+        "choose visible parcel"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "186"
+      }
+    },
+    {
+      "mode_id": "game-mutation",
+      "file": "game-mutation.ogv",
+      "sha256": "7344ae6defc3cd4cb0e92bbcb4fed497e3ed768af1b5f033fc2a8c923bb4cc41",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "ANIAGENTS \u00a0 / \u00a0 OWL'S WORKSHOP\nGAME MUTATION\n\u2190 Hub\nOptions\nParcel Pinball\nLantern Relay\nBridge Parade\nStack Garden\nROUND\n0 / 5\nDELIVERED\n0 / 6\nSCORE\n0\nTIME\n30s\nPause\nOriginal settings\nParcel in flight\u2026\n\u25c0\ufe0e\n\u25b6\ufe0e\nLaunch\nBASELINE \u00b7 ROUND 0\nParcel Pinball\n\nUse \u25c0\ufe0e \u25b6\ufe0e to aim the dotted path. Launch six parcels into gates with matching shapes. Each wall boun",
+      "scripted_actions": [
+        "enter action",
+        "click Launch"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "191"
+      }
+    },
+    {
+      "mode_id": "world-anarchy",
+      "file": "world-anarchy.ogv",
+      "sha256": "dcdbd5514d4b5e0bd2044eef4c311081f9eb639922e681b4db2ab754799f96df",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "FLOOR IS LAVA\nWORLD ANARCHY\n\u2039 Hub\n?\n\u2161\n1/4 Archive Perch\n\u2665\u2665\u2665\n0:36\n00000 PT\n\u25b0 Bridge \u00d73\nDash ready\nSIMULATED CROWD\nWORLD vote \u00b7 8s\n0 votes\n4 gates \u00b7 3 hearts \u00b7 vote while you run\n1\nGlass crack\nStriped edges fall\n0%\n2\nSpring tide\nEdges bounce you up\n0%\nPause \u2161\n\u2190\u2192 Move\nSpace Jump\nX Dash\nE Bridge\n12 Vote\nSEED 0412 / BEST 0",
+      "scripted_actions": [
+        "click Go",
+        "hold ArrowRight",
+        "ArrowUp jump"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "89"
+      }
+    },
+    {
+      "mode_id": "perspective-break",
+      "file": "perspective-break.ogv",
+      "sha256": "bc6ef74687ed263dc1b73e5b42f3f3d52f9e7a06c7f5e723760e21dfb782c7c0",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "ANIAGENTS \u00a0 / \u00a0 COUCH CO-OP\nPerspective Break\n\u2039 Back to hub\n\u25eb Split view\n\u21c4 Roles swap on clear\n\u21bb Retry\n? \u00a0Help\nPUZZLE 01 / 05 \u00b7 Split Leaf \u00b7 75s\nThe Library Splice\nTEAM SCORE\n0000\nVIEW\n45\u00b0\nALIGN \u00b7 1/1\nLens, rotate to 90\u00b0 to line up the two marks.\nSEAT 0 \u00b7 A/D VIEW OR MOVE\nLens\nA View left\nD View right\nW Hold / jump\nS Ready\nSEAT 1 \u00b7 \u2190/\u2192 VIEW OR MOVE",
+      "scripted_actions": [
+        "Start two players if offered",
+        "W then D movement"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "31"
+      }
+    },
+    {
+      "mode_id": "director-cut",
+      "file": "director-cut.ogv",
+      "sha256": "712bfadd8ce26fedc2d5f2662713734582dee72e84058e1b09b8017a06a86ef3",
+      "source_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+      "activity": "Director\u2019s Cut\nDirect a scene\nMonster Mimic\nAPRICOT RIDGE\nWIDE / PIP\nShow 3D cast\nSCENE 01\n0 PTS\nThe surprise guest\n\nOne move per cue. Aim for the middle of the stripe.\n\nPlaces!\nPause\nSetup\nSHOT LIST\nSTAND BY\nGasp\nWave\nCut\nBow\nHop\nGrin\n1\nBow\n2\nHop\n3\nWave\n4\nGasp\n5\nGrin\n6\nCut\nANIAGENTS \u00a0 / \u00a0 LOCAL STUDIO \u00a0 \u00b7 \u00a0 SILENT\nREDUCE MOTION\nP \u00b7 PAUSE",
+      "scripted_actions": [
+        "click Watch Ollo"
+      ],
+      "excerpt": "8-second window beginning after the listed visible game actions",
+      "timing": {
+        "frames": 192,
+        "duration_seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "capture": "Page.startScreencast JPEG; app viewport only"
+      },
+      "stream": {
+        "codec_name": "theora",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_read_frames": "177"
+      }
+    }
+  ]
+}

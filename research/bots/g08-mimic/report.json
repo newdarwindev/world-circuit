@@ -1,0 +1,334 @@
+{
+  "id": "SYN-G08-MIMIC-PORT-v1",
+  "status": "legacy metrics retained; use fresh-report.json for corrected response-deadline and feedback semantics",
+  "task": {
+    "mode": "G08 Monster Mimic",
+    "variant": "ordinary unassisted timed Mimic, no beat-take, no assist, no step mode",
+    "sourcePath": "src/games/director-cut/index.html",
+    "sourceSha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c",
+    "exactActions": [
+      "Bow",
+      "Hop",
+      "Wave",
+      "Gasp",
+      "Grin"
+    ],
+    "rules": "One LCG-seeded Fisher–Yates permutation of 0–4. Play prefixes of 3, 4, then 5 cues. Watch exposes one cue at a time. During recall cues are hidden. A correct move in q∈[0.20,0.80] scores 70 or 100; wrong move or mistiming submits a loss immediately. Clearing all 12 submits a win. This port uses center-window timing."
+  },
+  "interface": {
+    "reset": "MimicEpisode({seed, rules})",
+    "observe": "immutable public observation with cue only in watch phase and legalActions",
+    "step": "step('continue') during watch/ready/next; step(0..4,{elapsedMs}) during live",
+    "policyMemory": "external agent may retain only cues previously observed during watch",
+    "hiddenAccess": "pattern and seed are not exposed in observations or the environment object; policy methods receive only observations"
+  },
+  "rng": {
+    "algorithm": "LCG32: state=(1664525*state+1013904223) mod 2^32; Fisher–Yates order matches source seededRandom",
+    "episodeSeedSearchRanges": {
+      "train": [
+        100000,
+        1099999
+      ],
+      "development": [
+        2000000,
+        2999999
+      ],
+      "test": [
+        4000000,
+        4999999
+      ]
+    },
+    "explorationSeedRange": [
+      6000000,
+      6000004
+    ],
+    "policySeedRange": [
+      7000000,
+      7050000
+    ]
+  },
+  "split": {
+    "fullPatternCount": 120,
+    "trainPatternCount": 72,
+    "developmentPatternCount": 24,
+    "heldOutTestPatternCount": 24,
+    "patternSplitSeed": 2901,
+    "testPatternCodes": [
+      "42103",
+      "30142",
+      "12034",
+      "13024",
+      "04132",
+      "21403",
+      "14023",
+      "01234",
+      "24103",
+      "13402",
+      "02431",
+      "20413",
+      "13420",
+      "43102",
+      "10324",
+      "12304",
+      "14230",
+      "32410",
+      "32014",
+      "34120",
+      "02134",
+      "04123",
+      "20134",
+      "14032"
+    ],
+    "note": "Exact full 5-cue permutations are disjoint across train/development/test. Repeated seed realizations do not create additional independent pattern families."
+  },
+  "experiment": {
+    "trainingPairs": 5,
+    "trainingEpisodesPerPair": 400,
+    "heldOutEpisodesPerPair": 24,
+    "totalHeldOutRows": 360,
+    "policies": [
+      "memory_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "next cue from agent memory of public demonstration",
+      "alpha": 0.2,
+      "gamma": 0.95,
+      "epsilon": "linear 0.8 to 0.05 during first 80 percent of training",
+      "learningReward": "+1 correct source move, -1 on terminal mistake"
+    },
+    "sampleEfficiency": {
+      "devCheckEveryEpisodes": 50,
+      "firstFullDevelopmentClearAtEpisodeByRun": {
+        "0": 50,
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50
+      }
+    },
+    "metrics": {
+      "memory_script": {
+        "episodes": 120,
+        "successes": 120,
+        "exact_clear_rate": 1,
+        "mean_official_score": 1200,
+        "mean_actions": 12,
+        "timeouts": 0,
+        "illegal_actions": 0,
+        "worst_run_clear_rate": 1
+      },
+      "uniform_legal": {
+        "episodes": 120,
+        "successes": 0,
+        "exact_clear_rate": 0,
+        "mean_official_score": 21.666666666666668,
+        "mean_actions": 1.2166666666666666,
+        "timeouts": 0,
+        "illegal_actions": 0,
+        "worst_run_clear_rate": 0
+      },
+      "tabular_q": {
+        "episodes": 120,
+        "successes": 120,
+        "exact_clear_rate": 1,
+        "mean_official_score": 1200,
+        "mean_actions": 12,
+        "timeouts": 0,
+        "illegal_actions": 0,
+        "worst_run_clear_rate": 1
+      }
+    },
+    "perRun": {
+      "0": {
+        "memory_script": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        },
+        "uniform_legal": {
+          "denominator": 24,
+          "successes": 0,
+          "exact_clear_rate": 0,
+          "mean_official_score": 33.333333333333336,
+          "paired_success_difference_vs_memory_script": -1
+        },
+        "tabular_q": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        }
+      },
+      "1": {
+        "memory_script": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        },
+        "uniform_legal": {
+          "denominator": 24,
+          "successes": 0,
+          "exact_clear_rate": 0,
+          "mean_official_score": 16.666666666666668,
+          "paired_success_difference_vs_memory_script": -1
+        },
+        "tabular_q": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        }
+      },
+      "2": {
+        "memory_script": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        },
+        "uniform_legal": {
+          "denominator": 24,
+          "successes": 0,
+          "exact_clear_rate": 0,
+          "mean_official_score": 8.333333333333334,
+          "paired_success_difference_vs_memory_script": -1
+        },
+        "tabular_q": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        }
+      },
+      "3": {
+        "memory_script": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        },
+        "uniform_legal": {
+          "denominator": 24,
+          "successes": 0,
+          "exact_clear_rate": 0,
+          "mean_official_score": 25,
+          "paired_success_difference_vs_memory_script": -1
+        },
+        "tabular_q": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        }
+      },
+      "4": {
+        "memory_script": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        },
+        "uniform_legal": {
+          "denominator": 24,
+          "successes": 0,
+          "exact_clear_rate": 0,
+          "mean_official_score": 25,
+          "paired_success_difference_vs_memory_script": -1
+        },
+        "tabular_q": {
+          "denominator": 24,
+          "successes": 24,
+          "exact_clear_rate": 1,
+          "mean_official_score": 1200,
+          "paired_success_difference_vs_memory_script": 0
+        }
+      }
+    },
+    "pairedDifferencesVsMemoryScript": {
+      "uniform_legal": {
+        "numerator": -120,
+        "denominator": 120,
+        "meanClearRateDifferenceVsMemoryScript": -1
+      },
+      "tabular_q": {
+        "numerator": 0,
+        "denominator": 120,
+        "meanClearRateDifferenceVsMemoryScript": 0
+      }
+    },
+    "heldOutFailureCount": 120,
+    "heldOutFailuresFile": "held-out-failures.csv",
+    "trainingActions": 10053,
+    "evaluationActions": 3026,
+    "trainingCurveFile": "training-curve.csv",
+    "trainingEpisodesFile": "training-episodes.csv",
+    "developmentCurveFile": "development-curve.csv"
+  },
+  "resourceUse": {
+    "cpuSeconds": 1.011692,
+    "trainingEpisodes": 2000,
+    "evaluationRecords": 360
+  },
+  "sourceParity": {
+    "status": "SUPERSEDED",
+    "preparedFixture": "fresh-parity-fixtures.json",
+    "limit": "This legacy report predates the corrected response timing/feedback model. Its tables and prior results remain preserved; current recheck status is in fresh-report.json."
+  },
+  "limitations": [
+    "Simulator is a hand-transcribed port from the pinned game HTML; shared-game adapter parity is pending.",
+    "The small test set has 24 held-out full permutations per trained policy, not 200 distinct paired episodes per seed.",
+    "All successful policies act at the response-window center; human timing noise and frame delivery are not modeled.",
+    "The memory script is an upper baseline that copies only previously demonstrated public cues.",
+    "No result here establishes strength or capability in other G08 scenes or any other game."
+  ],
+  "sourcePins": {
+    "src/games/director-cut/index.html": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c",
+    "research/bots/g08-mimic/port.js": "d042ef97889c0c477fc069638176802210e4abfe042f14df54f70c6b345f6173",
+    "research/bots/g08-mimic/policies.js": "d21777839eeed23ffaca5d850bc4ead375fca8b596d54b9072fecc8794d6da6b",
+    "research/bots/g08-mimic/study.js": "ea1affd5341dd81c47f2e1fe7f8d5b0e0634cec7b123f91e3f8e422fb7707fc7",
+    "research/bots/common/rng.js": "29e137c7552459a939847394b5a9858de6e5765fede7a8195a020a063abf7e1f"
+  },
+  "artifacts": {
+    "training-curve.csv": {
+      "sha256": "c322c415f5b8cb69f37101ce2ef98ed34e9dfd5c383e49687344ed8298e8b62d",
+      "bytes": 1516
+    },
+    "training-episodes.csv": {
+      "sha256": "879dbb14a348630a762e104773ba621519804cfa84fd3c34baa8c60f5596d62c",
+      "bytes": 267160
+    },
+    "development-curve.csv": {
+      "sha256": "bab701c71a4ebc9e9326c7006ee222520f7c1921d6f02ef87c96d08083e128ce",
+      "bytes": 8497
+    },
+    "evaluation.csv": {
+      "sha256": "256fbed73ac5f5afc14433b1e6f5675ee8599307b3831b6ca30aeb604bbe4efc",
+      "bytes": 53118
+    },
+    "held-out-failures.csv": {
+      "sha256": "f8ab926e05d247aa2954bfc54c7e5027a2bda4284205a8a909f0aac8b04db362",
+      "bytes": 14661
+    },
+    "parity-fixtures.json": {
+      "sha256": "4e424d4317f83f57853b33792e29e86fb7a36e6c3e2f8858ba3f8705500312ae",
+      "bytes": 977501
+    },
+    "q-tables.json": {
+      "sha256": "052a0baef9e380867474f9f832a9d5ee836ccaf165a165a9a142d5994decdcab",
+      "bytes": 5120
+    }
+  }
+}

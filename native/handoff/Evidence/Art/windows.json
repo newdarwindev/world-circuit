@@ -1,0 +1,188 @@
+{
+	"all_valid": true,
+	"count": 30,
+	"godot": "4.5.1-stable (official)",
+	"meshes": [
+		{
+			"actor": "owl",
+			"draws": 6,
+			"lite": false,
+			"triangles": 752
+		},
+		{
+			"actor": "owl",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "cat",
+			"draws": 6,
+			"lite": false,
+			"triangles": 942
+		},
+		{
+			"actor": "cat",
+			"draws": 4,
+			"lite": true,
+			"triangles": 586
+		},
+		{
+			"actor": "beetle",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "beetle",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "eagle",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "eagle",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "ganesha",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "ganesha",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "lion",
+			"draws": 6,
+			"lite": false,
+			"triangles": 942
+		},
+		{
+			"actor": "lion",
+			"draws": 4,
+			"lite": true,
+			"triangles": 586
+		},
+		{
+			"actor": "bear",
+			"draws": 6,
+			"lite": false,
+			"triangles": 752
+		},
+		{
+			"actor": "bear",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "frog",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "frog",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "panda",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "panda",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "otter",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "otter",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "tiger",
+			"draws": 6,
+			"lite": false,
+			"triangles": 942
+		},
+		{
+			"actor": "tiger",
+			"draws": 4,
+			"lite": true,
+			"triangles": 586
+		},
+		{
+			"actor": "bat",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "bat",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "wolf",
+			"draws": 6,
+			"lite": false,
+			"triangles": 752
+		},
+		{
+			"actor": "wolf",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "fox",
+			"draws": 6,
+			"lite": false,
+			"triangles": 742
+		},
+		{
+			"actor": "fox",
+			"draws": 4,
+			"lite": true,
+			"triangles": 442
+		},
+		{
+			"actor": "leopard",
+			"draws": 6,
+			"lite": false,
+			"triangles": 942
+		},
+		{
+			"actor": "leopard",
+			"draws": 4,
+			"lite": true,
+			"triangles": 586
+		}
+	],
+	"schema": "wc-casement-geometry/1"
+}

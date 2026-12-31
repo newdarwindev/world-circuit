@@ -1,0 +1,403 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "interactive_source",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9855,
+				"mean_abs": 0.15286590331218,
+				"samples": 13904
+			},
+			"name": "screen_drag",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "wheel_zoom",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "reset_pixels",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 5970,
+				"mean_abs": 0.104420972030296,
+				"samples": 13904
+			},
+			"name": "arrow",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "board_uses_camera",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9603,
+				"mean_abs": 0.153880186052082,
+				"samples": 13904
+			},
+			"name": "mixer_drag",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "inactive_camera_unchanged",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "on_glass",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9972,
+				"mean_abs": 0.146609060742793,
+				"samples": 13904
+			},
+			"name": "device_drag",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "unloaded",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "bounds",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "owl_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 7456,
+				"mean_abs": 0.0979813749447006,
+				"samples": 13904
+			},
+			"name": "owl_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "cat_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 7868,
+				"mean_abs": 0.0967683446774703,
+				"samples": 13904
+			},
+			"name": "cat_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "beetle_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9280,
+				"mean_abs": 0.112238451441958,
+				"samples": 13904
+			},
+			"name": "beetle_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "eagle_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9717,
+				"mean_abs": 0.100357213156176,
+				"samples": 13904
+			},
+			"name": "eagle_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "ganesha_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8297,
+				"mean_abs": 0.0942538566721262,
+				"samples": 13904
+			},
+			"name": "ganesha_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "lion_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8441,
+				"mean_abs": 0.106863385678877,
+				"samples": 13904
+			},
+			"name": "lion_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "bear_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8512,
+				"mean_abs": 0.0994801237521172,
+				"samples": 13904
+			},
+			"name": "bear_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "frog_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9383,
+				"mean_abs": 0.0925268059193454,
+				"samples": 13904
+			},
+			"name": "frog_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "panda_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9390,
+				"mean_abs": 0.0975162914168557,
+				"samples": 13904
+			},
+			"name": "panda_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "otter_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8830,
+				"mean_abs": 0.0884474504801206,
+				"samples": 13904
+			},
+			"name": "otter_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "tiger_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 9670,
+				"mean_abs": 0.101082950051321,
+				"samples": 13904
+			},
+			"name": "tiger_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "bat_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 6986,
+				"mean_abs": 0.0925843141000703,
+				"samples": 13904
+			},
+			"name": "bat_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "wolf_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8361,
+				"mean_abs": 0.0882886766034883,
+				"samples": 13904
+			},
+			"name": "wolf_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "fox_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 8698,
+				"mean_abs": 0.108024805786369,
+				"samples": 13904
+			},
+			"name": "fox_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "leopard_image",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 7368,
+				"mean_abs": 0.111219920831951,
+				"samples": 13904
+			},
+			"name": "leopard_back",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "no_camera_left",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "owl",
+			"path": "entry.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "mix.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "glass.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "cat",
+			"path": "cat-back.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "eagle",
+			"path": "eagle-back.png",
+			"primary": "camera",
+			"source": "preview",
+			"view": "screen"
+		}
+	],
+	"interaction": [],
+	"lite": true,
+	"modes": [],
+	"passed": true,
+	"rooms": {
+		"bat": "c0de286e71d84807b113a2a23fc5d9f6219ea0ae211c26b035bf8ef00efdbec1",
+		"bear": "c877d653ef87f8fdcaaa8b7a2976d5feb46841199ff855e0beaec352b921ebec",
+		"beetle": "89b73baf4f485b450d4ee5a1a41c0dc4da2310bf99e7030009d942305330ca4a",
+		"cat": "50b9b83e0094e1a152b8ccad5937c8f7ab40676ce71f30d39916c964a0d00461",
+		"eagle": "f61806b42155eaa1cd6da61f163bdafe712581bd3e8d799681fbd696a554a5bc",
+		"fox": "e38c949f156dde1a1bc3c5d4515c9769272bddba56f29c0086bb6d8cbf68c1e8",
+		"frog": "d5e452977a58be84d04b23b5b8aa3e24885a272738d4775c78212a845dcf2626",
+		"ganesha": "29be132e79327ab16f2b8038b39c07e2448fcfa90d5b20439be7e2ae5a184874",
+		"leopard": "842935104b11d73dcb6f5e80264d8b09c7d6f81837438daa190fb7f89fa616f8",
+		"lion": "5633b85023c3ff4ebac6506db060a2c6d0a2e3f1b2e0be9c14e1bd99898f738e",
+		"otter": "8805e7dfdfafc78664a7896d5ca9a98e76793bdd4eb344c8e220556948cc50b7",
+		"owl": "80767e52f5d2067b3a824b1b3e4c664c5af2e2384026e8249095d853c6af89e3",
+		"panda": "4f060e9fc605d661b9b8d36fa2182f0be24b4b9fbb9f62ddae4e1d8e22a6b065",
+		"tiger": "13df155605b5f9b1653561eb8d12e0f87b70e41dd616442ca76b10e3f1b8f007",
+		"wolf": "b18fd47770b190503311cc170e7409c7743f03e95e23a6fcc2a9049f3f6bf0ed"
+	},
+	"schema": "wc-interactive-panorama/1"
+}

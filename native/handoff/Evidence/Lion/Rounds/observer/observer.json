@@ -1,0 +1,893 @@
+{
+  "failures": [],
+  "modes": [
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 1589,
+      "mode": "portal-arcade",
+      "packets": 8,
+      "samples": [
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 0.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 1.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 4.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 8.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 13.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "portal-arcade",
+          "mood": "curious",
+          "point": null,
+          "pose": "wave",
+          "readout": "",
+          "seed": 983294621.0,
+          "tick": 29.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 32
+    },
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 484,
+      "mode": "zoo-shift",
+      "packets": 9,
+      "samples": [
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 2.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 3.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 5.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 8.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 12.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 14.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "zoo-shift",
+          "mood": "curious",
+          "point": null,
+          "pose": "idle",
+          "readout": "",
+          "seed": 2801699775.0,
+          "tick": 16.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 23
+    },
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 485,
+      "mode": "game-mutation",
+      "packets": 9,
+      "samples": [
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 1.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 4.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 6.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 12.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 15.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "game-mutation",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Changed rounds · 0 / 5",
+          "seed": 2782473104.0,
+          "tick": 17.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 23
+    },
+    {
+      "distinct_points": 1,
+      "elapsed_ms": 448,
+      "mode": "camera-tag",
+      "packets": 8,
+      "samples": [
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 0.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 1.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 4.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 5.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 12.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "camera-tag",
+          "mood": "curious",
+          "point": [
+            0.3479,
+            0.5399
+          ],
+          "pose": "think",
+          "readout": "Gates 0 · Tags 0",
+          "seed": 1247853688.0,
+          "tick": 14.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 9
+    },
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 518,
+      "mode": "world-anarchy",
+      "packets": 9,
+      "samples": [
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 4.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 5.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 9.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 11.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 13.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 15.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "world-anarchy",
+          "mood": "focused",
+          "point": null,
+          "pose": "mimic",
+          "readout": "Room 1 / 4 · Hearts 3",
+          "seed": 287274141.0,
+          "tick": 17.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 15
+    },
+    {
+      "distinct_points": 1,
+      "elapsed_ms": 633,
+      "mode": "windowball",
+      "packets": 8,
+      "samples": [
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 2.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 5.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 9.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 13.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 22.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "progress",
+          "mode": "windowball",
+          "mood": "focused",
+          "point": [
+            0.5,
+            0.5
+          ],
+          "pose": "reach",
+          "readout": "0 – 0 · Crossings 0",
+          "seed": 757112151.0,
+          "tick": 25.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 35
+    },
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 483,
+      "mode": "perspective-break",
+      "packets": 9,
+      "samples": [
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 0.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 1.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 3.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 6.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 10.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 12.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "paused",
+          "mode": "perspective-break",
+          "mood": "curious",
+          "point": null,
+          "pose": "think",
+          "readout": "Room 1 / 5 · Align",
+          "seed": 358957931.0,
+          "tick": 13.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 21
+    },
+    {
+      "distinct_points": 0,
+      "elapsed_ms": 450,
+      "mode": "director-cut",
+      "packets": 9,
+      "samples": [
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 0.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 1.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 3.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 6.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 7.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 11.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 13.0,
+          "version": 1.0,
+          "visit": 1.0
+        },
+        {
+          "caption": "ready",
+          "mode": "director-cut",
+          "mood": "curious",
+          "point": null,
+          "pose": "present",
+          "readout": "",
+          "seed": 293131665.0,
+          "tick": 15.0,
+          "version": 1.0,
+          "visit": 1.0
+        }
+      ],
+      "video": 24
+    }
+  ]
+}

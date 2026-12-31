@@ -1,0 +1,19 @@
+{
+  "seed": 600600,
+  "trainingEpisodes": 100,
+  "actions": [
+    "offset_-35",
+    "offset_0",
+    "offset_45"
+  ],
+  "table": [
+    [
+      "approach:0;score:0-0",
+      [
+        0.16,
+        0,
+        0.18886777503018454
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>World Circuit Studio · A private screening</title>
+<style>
+@font-face{font-family:Studio;src:url('project/fonts/regular.ttf')}@font-face{font-family:Studio;src:url('project/fonts/bold.ttf');font-weight:700}
+*{box-sizing:border-box}
+:root{--ink:#fbf2da;--sun:#ffca77;--washed:#c5becf;--line:#443c56;--mint:#88e0c5;--mid:#1c192a}
+body{margin:0;background:#110f1c;color:var(--ink);font:18px/1.57 Studio,system-ui,sans-serif}
+a{color:var(--sun);text-underline-offset:.2em}a:hover{color:#fff}
+button,select{font:inherit;color:inherit;background:#232032;border:1px solid #6b617e;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--sun)}
+button[aria-pressed=true]{color:#171024;background:var(--sun);border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+header,main,footer{max-width:1230px;margin:auto;padding:0 5vw}
+header,nav,.selector,.brand{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+header{justify-content:space-between;padding-top:23px;padding-bottom:23px;font-size:15px}
+header a{text-decoration:none;color:var(--ink)}
+.brand{font-weight:bold;letter-spacing:.08em;text-transform:uppercase;gap:11px}
+.brand svg{width:31px;stroke:var(--sun);fill:none;stroke-width:2.5}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:var(--mid)}
+img{display:block;width:100%;height:auto}
+.hero img{min-height:400px;object-fit:cover;object-position:45% center}
+.title{padding:120px 4% 4%;background:linear-gradient(transparent,#100d19e6 68%,#100d19fa);position:absolute;bottom:0;left:0;right:0}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.09}
+h1{font-size:clamp(42px,6.2vw,92px);margin:7px 0 0}h2{font-size:clamp(31px,4.2vw,58px)}h3{font-size:1.23em}
+.quick{padding:25px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+p{max-width:47em;color:var(--washed)}
+strong{color:var(--ink)}.eyebrow{color:var(--sun);font-size:13px;letter-spacing:.15em;font-weight:bold;text-transform:uppercase}
+small,figcaption{font-size:15px;color:var(--washed);line-height:1.46}
+section{border-top:1px solid var(--line);padding:42px 0;scroll-margin-top:16px}
+section>.eyebrow{margin-bottom:13px;color:var(--mint)}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin-bottom:18px}
+figure{margin:0}figure img{border:1px solid var(--line);border-radius:12px;background:#161222}
+figcaption{padding:9px 1px}
+kbd,code{font:inherit;font-size:.9em;display:inline-block;line-height:1.48;color:var(--ink);background:#2d2740;border:1px solid #4a4163;border-radius:5px;padding:0 .35em}
+.selector{margin:22px 0 16px;gap:10px}
+.selector label{color:var(--mint);font-weight:bold}
+#actor{min-width:136px;margin-right:auto}
+#review p{margin-bottom:10px}#review figcaption{min-height:44px}
+.details{padding:20px 0}summary{color:var(--sun);cursor:pointer;font-weight:bold}
+ul{padding-left:22px;color:var(--washed)}li{margin-bottom:.35em}
+footer{padding-top:24px;padding-bottom:65px;border-top:1px solid var(--line)}
+@media(max-width:735px){.quick,.pair{grid-template-columns:1fr;gap:12px}.hero img{min-height:315px}.title{padding-left:5%}section{padding:28px 0}.selector{font-size:16px}body{font-size:17px}#actor{min-width:125px}}
+@media print{body{background:white;color:black;font-size:13px}p,small,figcaption,strong{color:black}header,nav,.selector{display:none}.title{color:white}.pair,figure,li{break-inside:avoid}section{padding:12px 0}}
+</style></head><body id="top">
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-28 20 20)"/><circle cx="28" cy="6" r="3" fill="#ffca77"/></svg>World Circuit</div>
+<nav aria-label="Guide"><a href="#play">Play</a><a href="#review">Cast</a><a href="#studio">Studio</a><a href="#proof">Checks</a></nav></header>
+<main>
+<div class="hero"><img src="Images/cover.jpg" width="1536" height="864" alt="Bear hosting the cast room at a wooden desk. Two animated guests appear on a tablet.">
+<div class="title"><div class="eyebrow">Stage F &nbsp; / &nbsp; RC8 &nbsp; / &nbsp; 31 December 2026</div><h1>The studio tour</h1></div></div>
+<div class="quick"><p><strong>Start beside this guide.</strong> Open <code>Play.command</code> on Mac or run <code>./Play.sh</code> on Linux x86-64. The first room may take a moment while the renderer prepares its materials.</p>
+<p>Live rounds use an existing Node.js 20+ and Chrome or Chromium. You can explore the studio without them. The <a href="bridge/World-Circuit.html">original RC6 game</a> uses a separate save.</p></div>
+<section id="play">
+<div class="eyebrow">01 &nbsp; / &nbsp; From the map</div>
+<h2>Pick a door. Bring back a badge.</h2>
+<div class="pair"><figure><img src="Images/circuit.jpg" alt="Zoo Shift miniature and its game preview"><figcaption>Eight rotating dioramas. The small clip is a recording.</figcaption></figure>
+<div><p>Drag a miniature. Use the arrows to change destinations. Pick <strong>Portal Arcade</strong>, choose Play and follow the in-game prompts. A badge appears after a qualifying win. Return to the map with <kbd>F6</kbd> and check your progress.</p><p>For a different view, try Windowball and <kbd>F7</kbd>. Look at the ball on the court, then at the host and the second view. The live game sends its position to the model.</p></div></div>
+<div class="pair"><figure><img src="Images/live.jpg" alt="Windowball in the live tracking test"><figcaption>The tracking test continued to a 0–5 loss.</figcaption></figure>
+<figure><img src="Images/restored.jpg" alt="Fresh game process with an earned badge"><figcaption>Portal Arcade retained its 1–0 win badge after reopening.</figcaption></figure></div></section>
+<section id="review">
+<div class="eyebrow">02 &nbsp; / &nbsp; Model room</div>
+<h2>See the cast from every angle.</h2>
+<p>Choose <strong>Visit studio</strong>. Press <kbd>F3</kbd> to turn the seated character, <kbd>S</kbd> to spin and <kbd>↑</kbd> for a closer view. Try a different expression. In Room, <kbd>P</kbd> opens a portrait for the twelve performers with additional reference art.</p>
+<div class="selector"><label for="actor">Artist</label><select id="actor"><option>Owl</option><option>Bat</option><option>Bear</option><option>Beetle</option><option>Cat</option><option>Eagle</option><option>Fox</option><option>Frog</option><option>Ganesha</option><option>Leopard</option><option>Lion</option><option>Otter</option><option>Panda</option><option>Tiger</option><option>Wolf</option></select>
+<button data-look="room" aria-pressed="false">Room</button><button data-look="portrait" aria-pressed="true">Portrait</button><button data-look="angles" aria-pressed="false">Eight angles</button></div>
+<figure><a id="full" href="Images/owl-portrait.jpg"><img id="cast" src="Images/owl-portrait.jpg" alt="Owl in the portrait booth"></a><figcaption id="caption" aria-live="polite">Owl · portrait booth. Select the picture to inspect its pixels.</figcaption></figure>
+<p>These are saved engine frames. Compare the alternate Owl and Frog designs, inspect the feather layering in profile or look at Ganesha’s separate crown in Portrait. Beetle, Leopard and Otter have the Studio R1 design only. Their portrait option is unavailable.</p>
+<div class="pair"><figure><img loading="lazy" src="Images/character.jpg" alt="Fox on the Strix character stage"><figcaption>Strix · live geometry on the character stage</figcaption></figure>
+<figure><img loading="lazy" src="Images/orbital.jpg" alt="The back of Cat’s unoccupied room"><figcaption>Strix · F2 looks around the empty architectural shell. Drag to turn. Use + or − to change the field of view.</figcaption></figure></div>
+</section>
+<section id="studio">
+<div class="eyebrow">03 &nbsp; / &nbsp; At the desk</div>
+<h2>Put a second view on the glass.</h2>
+<div class="pair"><figure><img loading="lazy" src="Images/visitors.jpg" alt="Animated guests on the fictional Fieldnote page"><figcaption>Strix · two independent guest scenes</figcaption></figure><div>
+<h3>Call the cast</h3><p>Back in Room, press <kbd>V</kbd>. Pick a guest and look for a wave. Enlarge the device, then try the same control again. A hit should stay on the right tile as the camera changes. Close the call before opening the switcher.</p></div></div>
+<div class="pair"><div><h3>Direct three sources</h3>
+<p>Open Studio Mix with <kbd>F9</kbd>. Promote the desk, alternate camera or game with <kbd>F10</kbd>. Select a lens on the device or press <kbd>F4</kbd> to try Portrait and 360°. Use <kbd>F5</kbd> to switch from a game preview to a studio recording. Watch a live round pause when it leaves the main panel. Return to it and resume. A recorded preview cannot earn a result.</p><p>These views use fictional pages, character cameras and the bundled game. They never capture your desktop.</p></div>
+<figure><img loading="lazy" src="Images/desk.jpg" alt="Studio Mix in a room"><figcaption>Lion · multiple sources on the in-world display</figcaption></figure></div>
+<div class="pair"><figure><img loading="lazy" src="Images/director.jpg" alt="Director's program inset"><figcaption>Lion · shot planning and playback</figcaption></figure>
+<div><h3>Review a take</h3><p>Exit the game and mix. Try <kbd>R</kbd> for a rendered room, <kbd>F</kbd> for Cinema or <kbd>D</kbd> for Director. Cinema uses the supplied silent film and a tracked opening for the screen. In Room, <kbd>C</kbd> cycles real cameras.</p><p>Press <kbd>Space</kbd> to pause. Step a frame with <kbd>[</kbd> or <kbd>]</kbd>. Open the cut editor with <kbd>E</kbd>. Press <kbd>Esc</kbd> to return to the controls.</p></div></div></section>
+<section id="proof">
+<div class="eyebrow">04 &nbsp; / &nbsp; Review desk</div>
+<h2>What still needs a person?</h2>
+<p>Check the likeness, silhouette and gestures against the approved art. Try a co-op round with two people. Record the stop, camera, input device, action and observed outcome for any issue. <strong>The strict 60 FPS gate remains open.</strong> The fixed-step review footage cannot establish live performance.</p>
+<details class="details"><summary>Open the verification records</summary>
+<ul>
+<li><a href="NOTES.md">Release notes</a> and <a href="TESTS.csv">test outcomes</a></li>
+<li><a href="Evidence/Native-runs.csv">Recorded engine runs</a> and <a href="Evidence/Timing/frames.csv">frame measurements</a></li>
+<li><a href="Images/index.json">Picture provenance</a> and <a href="Notices/CREDITS.md">production credits</a></li>
+<li><a href="WORK-REGISTER.csv">18 packages</a>, <a href="CHANGES.csv">file changes</a> and <a href="Manifest.json">release manifest</a></li>
+</ul></details>
+</section></main>
+<footer><small>WORLD CIRCUIT &nbsp; / &nbsp; PRIVATE REVIEW &nbsp; · &nbsp; <a href="#top">Return to start</a></small></footer>
+<script>
+const actor=document.querySelector('#actor'), frame=document.querySelector('#cast'),full=document.querySelector('#full');
+const choices=[...document.querySelectorAll('[data-look]')];
+let look='portrait';
+function update(){
+ const id=actor.value.toLowerCase(),available=!['beetle','leopard','otter'].includes(id);
+ if(!available&&look==='portrait')look='room';
+ for(const b of choices){
+   b.disabled=!available&&b.dataset.look==='portrait';
+   b.style.opacity=b.disabled?'.48':'1';
+   b.setAttribute('aria-pressed',String(b.dataset.look===look));
+ }
+ frame.src=full.href='Images/'+id+'-'+look+'.jpg';
+ frame.alt=actor.value+' · '+({room:'Studio room',portrait:'Portrait booth',angles:'Eight rendered angles'})[look];
+ document.querySelector('#caption').textContent=frame.alt+'. '+(available?'Select the picture to inspect its pixels.':'Studio R1 reference only. No separate portrait.');
+}
+actor.addEventListener('change',update);
+for(const b of choices)b.addEventListener('click',()=>{look=b.dataset.look;update()});
+update();
+</script></body></html>

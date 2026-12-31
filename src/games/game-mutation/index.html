@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Game Mutation · AniAgents</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff6de;--honey:#ffd064;--mint:#60f0cb;--berry:#ff8da5;--dust:#bbb9dc;--line:#46436a;--panel:#21213e;--ink:#111126;--violet:#b5a5ff}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 15% 0%,#312856,transparent 65%),#111126;min-height:100vh;font:16px/1.45 ui-rounded,"Trebuchet MS",Arial,sans-serif}
+main{max-width:1210px;padding:20px 26px;margin:auto}
+h1,h2,h3,p{margin:0} h1{font:italic 1000 clamp(23px,3.4vw,44px)/.99 Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px #7353aa}
+h1 em{color:var(--honey)}
+header,.bar,.brand,footer,.row,.split{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{justify-content:flex-start}.brand svg{width:54px;flex:none}
+.key,small,.tag{font:700 12px/1.4 ui-monospace,"Courier New",monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--dust)}
+.key{color:var(--honey)}.tag{color:var(--mint)}button{cursor:pointer;touch-action:manipulation;border-radius:12px;border:1px solid #55517d;font:inherit;font-weight:750;color:var(--paper);background:#333154;min-height:45px;padding:9px 15px;transition:background .12s,transform .12s}
+button:hover:enabled{background:#484370}button:active:enabled{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.48;cursor:default}
+.quiet{background:transparent;border-color:var(--line);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 14px}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;background:#1b1b36;color:#d7d3f4;border-color:#3f3b64;padding:12px 4px}
+nav svg{width:26px;height:26px}nav [aria-pressed=true]{color:var(--honey);background:#403347;border:1px solid var(--honey);box-shadow:inset 0 -3px #f6ac44}
+.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(300px,1fr);gap:16px}
+.stage,aside,dialog{border:1px solid var(--line);border-radius:21px;background:var(--panel);box-shadow:0 10px 28px #05051440;overflow:hidden}
+.stage{align-self:start}.bar{padding:12px 18px;background:#1a1933;gap:4px}
+.bar span{display:block;font-size:22px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#score{color:var(--honey)}#goal{color:var(--mint)}
+#scene{position:relative;overflow:hidden;background:#171930}
+canvas{display:block;width:100%;aspect-ratio:8/5}
+#label{position:absolute;top:9px;left:12px;background:#17162eea;border-radius:8px;padding:5px 9px;color:#faf4ff;font-size:13px;font-weight:750}
+#clock{height:4px;background:var(--mint);transform-origin:left}
+#feedback{font-weight:bold;line-height:1.3;text-align:center;color:#fff4cf;min-height:40px;display:grid;align-items:center;padding:6px 12px}
+.pad{display:grid;grid-template-columns:1fr 1fr 2.4fr;gap:10px;padding:0 16px 16px}
+.pad button{min-height:54px;box-shadow:inset 0 -4px #13132e80;font-size:19px}
+.primary,.primary:hover:enabled{background:var(--honey);color:#211830;border-color:#fff3a2;font-weight:900}
+.primary:hover:enabled{background:#ffe09a}
+aside{padding:20px;display:flex;flex-direction:column;gap:16px}
+h2{font-size:27px;letter-spacing:-.035em;line-height:1.16;margin:6px 0 9px}
+p{color:#dfdef3;font-size:15px} .rules{border-block:1px solid var(--line);padding:16px 0}
+.row{margin-top:10px;color:#e1e0f8;font-size:15px}.row b{color:var(--mint);text-align:right}
+#delta{font-weight:800;color:var(--honey);font-size:15px}.budget{margin-top:auto}
+.meter{display:flex;gap:5px;margin:10px 0}
+.meter i{height:8px;flex:1;background:#434068;border-radius:3px}.meter .filled{background:var(--honey)}
+.cost{font:700 13px/1.4 monospace;color:#ccc8f0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;font-size:14px;padding:8px}
+footer{margin-top:14px;color:var(--dust);font-size:13px;flex-wrap:wrap}
+dialog{padding:24px;width:min(560px,94vw);color:inherit;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#0b0921cd;backdrop-filter:blur(4px)}
+dialog p{margin:10px 0}dialog .actions{margin-top:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.cards button{background:#302d54;padding:16px 8px}
+.cards button:hover{border-color:var(--mint)}.cards span,.cards b{display:block}
+.cards .key{font-size:24px}.cards span{color:var(--mint);font-size:15px;margin-top:6px}
+.cards svg{width:100%;max-width:170px}
+label{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--mint)}
+#tally{color:var(--mint);font-weight:800}
+#coach{border-left:3px solid var(--mint);padding:8px 10px;background:#17162e;color:#fff4cf;border-radius:4px 10px 10px 4px}
+[hidden]{display:none!important}
+@media(min-width:861px) and (max-height:820px){
+main{max-width:min(1180px,141vh);padding:10px 18px}nav{margin:10px 0}aside{padding:14px;gap:10px}.bar{padding:7px 16px}.pad button{min-height:46px}.rules{padding:10px 0}.pad{padding-bottom:10px}
+}
+@media(max-width:860px){
+main{max-width:740px;padding:12px}.layout{grid-template-columns:1fr;gap:12px}aside{padding:16px;gap:12px}
+nav button{font-size:14px;gap:5px}.brand svg{width:42px}nav{margin:12px 0}
+.rules{padding:12px 0}footer{justify-content:center}
+}
+@media(max-width:570px){
+main{padding:9px}h1{font-size:clamp(18px,5.5vw,28px)}.brand{gap:6px}.brand svg{width:34px}.brand small{font-size:9px}
+header .quiet{font-size:12px;padding:6px}nav{gap:5px;margin:9px 0}nav button{display:grid;justify-items:center;font-size:12px;line-height:1.1;min-height:55px;padding:7px 2px}
+nav svg{width:22px;height:22px}.bar{padding:8px 10px}.bar span{font-size:18px}.bar small{font-size:10px}
+#label{top:5px;left:5px;font-size:11px;padding:3px 6px}#feedback{font-size:14px;min-height:46px;padding:4px}
+.pad{padding:0 9px 10px;gap:6px}.pad button{padding:7px;font-size:16px}
+h2{font-size:23px}dialog{padding:16px}.cards{gap:6px}.cards button{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.reduce *{transition:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 54 54" aria-hidden="true"><path fill="#ffcd68" d="M2 3l18 7h14l18-7-4 18v17L27 52 6 38V21Z"/><path fill="#2d2348" d="M7 11l20 6 20-6-3 22-17 12L10 33Z"/><g fill="#fff2d6"><circle cx="18" cy="25" r="9"/><circle cx="36" cy="25" r="9"/></g><g fill="#171627"><circle cx="19" cy="25" r="4"/><circle cx="35" cy="25" r="4"/></g><path fill="#ffd064" d="M22 33h10l-5 7Z"/></svg>
+<div><small>ANIAGENTS &nbsp; / &nbsp; OWL'S WORKSHOP</small><h1>Game <em>Mutation</em></h1></div></div>
+<div class="actions"><button id="hub" class="quiet" hidden>← Hub</button><button class="quiet" id="options">Options</button></div>
+</header>
+<nav aria-label="Microgames"></nav>
+<div class="layout">
+<section class="stage" aria-label="Game board">
+<div class="bar"><div><small>Round</small><span id="round"></span></div><div><small id="goalName"></small><span id="goal"></span></div><div><small>Score</small><span id="score">0</span></div><div><small>Time</small><span id="time">60s</span></div><button id="pause" class="quiet">Pause</button></div>
+<div id="scene"><canvas width="1280" height="800" aria-label="Owl's workshop play area" aria-describedby="feedback guide" role="img"></canvas><div id="label"></div></div>
+<div id="clock"></div>
+<div id="feedback" aria-live="off"></div>
+<div class="pad"><button id="left" aria-label="Left or previous">◀︎</button><button id="right" aria-label="Right or next">▶︎</button><button class="primary" id="action"></button></div>
+</section>
+<aside>
+<div><div class="tag" id="phase"></div><h2 id="name"></h2><p id="guide"></p></div>
+<div class="rules"><small>Active rules</small><div id="delta"></div><div class="row"><span id="rule0"></span><b id="v0"></b></div><div class="row"><span id="rule1"></span><b id="v1"></b></div><div class="row"><span id="rule2"></span><b id="v2"></b></div></div>
+<div><small>How this round works</small><p id="log"></p><p id="coach" role="status" aria-live="polite"></p></div>
+<div class="budget"><div class="split"><small>Mutation budget</small><b class="key" id="used"></b></div><div class="meter" aria-hidden="true"></div><div class="cost">API calls 0 / 0 &nbsp; · &nbsp; Spend $0.00</div></div>
+<div class="actions"><button id="retry">Retry</button><button id="reset" class="quiet">Reset to baseline</button></div>
+</aside>
+</div>
+<footer><span>← → Move &nbsp; · &nbsp; Space Act &nbsp; · &nbsp; P Pause &nbsp; · &nbsp; R Retry</span><span>Fast solo picks &nbsp; / &nbsp; Optional 2-seat table ballot &nbsp; / &nbsp; Offline</span></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="key" id="kicker"></div><h2 id="heading"></h2><div id="body"></div><div id="choices" class="actions"></div></dialog>
+</main>
+<script>/* WC_BRIDGE */</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+ctx.scale(1.6,1.6);
+const gold='#ffd064', mint='#60f0cb', pink='#ff8da5', ink='#17152e', white='#fff4dc', violet='#c4a5ff';
+const colors=[mint,pink,gold,violet], shapes=['Diamond','Circle','Star','Square'];
+const icons=[
+'<path d="M3 8l10-5 10 5v11l-10 5-10-5zM3 8l10 5 10-5M13 13v11M8 6l10 5v5"/>',
+'<path d="M4 8h18M7 8V6a6 5 0 0 1 12 0v2M6 8l2 12h10l2-12M6 20h14M13 20v5M13 12v4"/>',
+'<path d="M2 19L24 8M2 10l22 3M4 6v16M22 4v14M9 11v6m8-6v2"/>',
+'<path d="M3 18h20v6H3zM6 12h14v6H6zM13 12V7Q5 9 5 2q8 0 8 5 0-5 8-5 0 6-8 5"/>'
+];
+// Rules are numeric tuples. Each authored card replaces only its own index.
+const games=[
+ {name:'Parcel Pinball',goal:'Delivered',target:6,act:'Launch',base:[1,1,30],fields:['Wall bounces','Gate points','Round length'],
+ guide:'Use ◀︎ ▶︎ to aim the dotted path. Launch six parcels into gates with matching shapes. Each wall bounce adds a bonus point.',
+ cards:[['P01','Double bounce',0,2],['P02','Golden goal',1,2],['P03','Triple bounce',0,3],['P04','Normal goal',1,1],['P05','Normal bounce',0,1],['P06','No wall bounce',0,0],['P07','Platinum goal',1,3],['P08','Quick round',2,20],['P09','Tuned round',2,25],['P10','Long round',2,40]]},
+ {name:'Lantern Relay',goal:'Lit',target:5,act:'Light',base:[1,8,30],fields:['Carry capacity','Light duration','Round length'],
+ guide:'Use ◀︎ ▶︎ to reach an unlit lamp matching the first symbol in your pack. Light all five before they fade. An empty pack takes a moment to refill.',
+ cards:[['L01','Double carry',0,2],['L02','Lasting light',1,12],['L03','Single carry',0,1],['L04','Short light',1,8],['L05','Triple carry',0,3],['L06','Steady glow',1,10],['L07','Quick fade',1,6],['L08','Quick round',2,20],['L09','Tuned round',2,25],['L10','Long round',2,40]]},
+ {name:'Bridge Parade',goal:'Crossings',target:4,act:'Step',base:[6,2,30],fields:['Turn every','Striped step','Round length'],
+ guide:'Use ◀︎ ▶︎ to choose the lane with a star on the next row. Step across four bridges. Striped tiles jump extra rows. Stars shift right on each turn. A miss returns you to the near bank.',
+ cards:[['B01','Fast turn',0,4],['B02','Short step',1,1],['B03','Slow turn',0,6],['B04','Long step',1,2],['B05','Steady turn',0,5],['B06','Leap step',1,3],['B07','Quick round',2,20],['B08','Tuned round',2,25],['B09','Long round',2,40]]},
+ {name:'Stack Garden',goal:'Stacks',target:4,act:'Drop',base:[3,1,30],fields:['Stack height','Block points','Round length'],
+ guide:'Drop a moving block above a numbered planter. Fill all four to the marked height. Use ◀︎ ▶︎ to nudge the crane. A gap or a full planter earns no points.',
+ cards:[['S01','Tall stack',0,4],['S02','Double yield',1,2],['S03','Short stack',0,3],['S04','Normal yield',1,1],['S05','Quick stack',0,2],['S06','Triple yield',1,3],['S07','Quick round',2,20],['S08','Tuned round',2,25],['S09','Long round',2,40]]}
+];
+games.forEach((g,i)=>{
+ Object.freeze(g.base);
+ g.cards.forEach(Object.freeze);Object.freeze(g.cards);Object.freeze(g.fields);Object.freeze(g);
+ const b=document.createElement('button');
+ b.innerHTML='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[i]+'</svg>'+g.name;
+ b.onclick=()=>{if(i!==index)confirmReset(i)};
+ document.querySelector('nav').append(b);
+});
+const settings={reduce:matchMedia('(prefers-reduced-motion:reduce)').matches, relaxed:false};
+let index=0, game, rules, history, results, run, phase, practice, vote, fx=[], notice='', until=0;
+let changedClears=0, attemptBound=false, attemptFinished=false, seriesFinished=false, seriesStarted=false, assistedSeries=false, practiceReturn=null;
+const limit=5, seed=1729, hz=60;
+const ballotApi=()=>window.WCBallot&&typeof window.WCBallot.open==='function'&&typeof window.WCBallot.cast==='function'&&typeof window.WCBallot.close==='function'?window.WCBallot:null;
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const wrap=(x,n)=>((x%n)+n)%n;
+const fmt=(i,value)=>i===2?value+'s':value+([['',''],['',' s'],[' steps',' rows'],['','']][index][i]||'');
+const rounds=()=>history.length;
+const delta=c=>c.name+' · '+fmt(c.k,c.from)+' → '+fmt(c.k,c.to);
+const last=()=>history[rounds()-1];
+function recountChangedClears(){changedClears=history.reduce((n,item,i)=>n+(results[i+1]?.success&&JSON.stringify(item.winner.after)!==JSON.stringify(game.base)?1:0),0)}
+const say=(msg,seconds=.7)=>{notice=msg;until=run.tick+Math.round(seconds*hz);if(phase==='play')setText('coach',practice?'Practice · '+msg:msg)};
+function setText(id,value){if($(id).textContent!==String(value))$(id).textContent=value}
+function init(i){
+ if(seriesStarted&&!seriesFinished)window.WCBridge?.abandon();
+ index=i;game=games[i];history=[];results=[];practice=null;vote=null;rules=game.base;changedClears=0;attemptBound=false;attemptFinished=false;seriesFinished=false;seriesStarted=false;assistedSeries=false;practiceReturn=null;
+ [...document.querySelectorAll('nav button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ ready();
+}
+function ready(){
+ phase='ready';attemptBound=false;attemptFinished=false;fx=[];notice='';until=0;
+ run={duration:settings.relaxed?120:rules[2],tick:0,score:0,count:0,at:index===1?2:index===2?1:0,busy:0,flight:null,pack:[],lit:[0,0,0,0,0],row:0,steps:0,turn:0,heights:[0,0,0,0],shift:0};
+ if(index===1)refill();
+ sync();paint();
+}
+function start(){
+ phase='play';
+ if(!practice&&run.duration>60)assistedSeries=true;
+ if(!practice&&!attemptBound&&!seriesFinished){window.WCBridge?.begin();attemptBound=true;attemptFinished=false;seriesStarted=true}
+ previous=performance.now();acc=0;sync();
+}
+function sync(){
+ let active=phase==='play';
+ setText('action',active?game.act:practice?'Play practice':rounds()?'Start round '+rounds():'Play baseline');
+ setText('round',practice?'Lab':rounds()+' / 5');setText('goalName',game.goal);
+ setText('phase',practice?'Practice · unranked':rounds()===5?'Finale':rounds()?'Mutation '+rounds():'Baseline · Round 0');
+ setText('name',game.name);setText('guide',game.guide);
+ let ruleText=practice?practice.label:rounds()?delta(last().winner):'Original settings';
+ setText('delta',ruleText);setText('label',ruleText);
+ for(let i=0;i<3;i++){setText('rule'+i,game.fields[i]);setText('v'+i,i===2?fmt(i,run.duration):fmt(i,rules[i]))}
+ setText('log',practice?'Practice is unranked. Your series score and votes stay unchanged.':rounds()?'Baseline '+results[0].score+' pts · '+last().summary:'Step 1 · Learn the board: '+game.guide+' Step 2 · Use Left/Right and '+game.act+'. Step 3 · Clear the goal and vote on one rule. Each round restarts seed '+seed+'.');
+ setText('used',rounds()+' / 5');
+ document.querySelector('.meter').innerHTML=Array.from({length:limit},(_,i)=>'<i class="'+(i<rounds()?'filled':'')+'"></i>').join('');
+ $('pause').disabled=!active;$('retry').disabled=!active&&!practice;
+ setText('retry',practice?'Exit practice':'Retry');
+ $('left').disabled=$('right').disabled=!active;
+ $('action').disabled=false;
+ document.body.classList.toggle('reduce',settings.reduce);
+ setText('coach',practice?'Practice · unranked. Your series score and saved results stay unchanged.':phase==='ready'?'Start with Space or the large '+game.act+' button. The arrows move or aim.':phase==='play'?'Round started. '+game.guide:phase==='vote'?'Choose A or B, or abstain to keep these rules and vote again.':phase==='locked'?'Read the one-field change, then start the same seeded board.':phase==='result'?'Review progress. Retry keeps these rules; Undo removes only the newest patch.':'The clock is stopped. Resume or retry when ready.');
+ hud();
+}
+function hud(){
+ setText('goal',run.count+' / '+game.target);setText('score',run.score);
+ const remaining=Math.max(0,run.duration-run.tick/hz);
+ setText('time',Math.ceil(remaining)+'s');
+ $('clock').style.transform='scaleX('+(remaining/run.duration)+')';
+ setText('feedback',run.tick<until?notice:hint());
+}
+
+// Fixed-step simulation. No randomness, input polling, persistent storage or generated rules.
+const targetId=()=>[0,1,1,0,1,0][(run.count+seed%3)%6]||0;
+function aim(u=1){
+ const unfolded=.5+run.at*u/8, bounces=Math.abs(Math.floor(unfolded));
+ const x=1-Math.abs(wrap(unfolded,2)-1);
+ let hit=Math.abs(x-(targetId()?.75:.25))<.12 && bounces<=rules[0];
+ return {x,bounces,hit};
+}
+const lamps=[0,1,2,0,1];
+function refill(){
+ run.pack=[];
+ for(let i of [3,1,2,4,0]){
+   if(run.lit[i]===0)run.pack.push(lamps[i]);
+   if(run.pack.length===rules[0])break;
+ }
+}
+const safeLane=row=>wrap([1,2,0,2,1,0][row]+run.turn+run.count,3);
+const stripe=row=>row===1||row===3;
+const crane=()=>60+680*(1-Math.abs(wrap((run.tick+run.shift)/180,2)-1));
+const planter=i=>145+i*170;
+const over=()=>[0,1,2,3].find(i=>Math.abs(planter(i)-crane())<=65);
+function hint(){
+ if(index===0){
+   if(run.flight)return 'Parcel in flight…';
+   const a=aim(), dir=run.at===0?'center':Math.abs(run.at)+(run.at<0?' left':' right');
+   return shapes[targetId()]+' parcel · '+dir+' · '+(a.bounces>rules[0]?'over bounce limit':a.hit?'on target, +'+(a.bounces+rules[1]):'off target');
+ }
+ if(index===1)return run.pack.length?'Pack '+run.pack.map(i=>shapes[i]).join(' / ')+' · Lamp '+(run.at+1)+' '+shapes[lamps[run.at]]+(run.lit[run.at]?' lit':' dark'):'Refilling pack…';
+ if(index===2)return 'Lane '+(run.at+1)+' · Star in '+(safeLane(run.row)+1)+' · Shift in '+(rules[0]-run.steps%rules[0])+' steps';
+ const i=over();
+ return (i===undefined?'Over a gap':'Planter '+(i+1)+' · '+run.heights[i]+' / '+rules[0])+' · '+run.heights.join(' – ');
+}
+function move(d){
+ if(phase!=='play'||run.flight)return;
+ if(index===0)run.at=clamp(run.at+d,-8*rules[0]-3,8*rules[0]+3);
+ if(index===1||index===2)run.at=wrap(run.at+d,index===1?5:3);
+ if(index===3&&!run.busy)run.shift+=d*(wrap(run.tick+run.shift,360)<180?1:-1)*16;
+ until=0;setText('coach',practice?'Practice · '+hint():hint());hud();
+}
+function reward(points,x,y){
+ run.score+=points;
+ fx.push({x,y,born:run.tick,points});
+ if(fx.length>8)fx.shift();
+ say('+'+points+' · '+['Delivered!','Lamp lit!','Across!','Block planted!'][index],.45);
+}
+function act(){
+ if(phase==='ready'){start();return}
+ if(phase!=='play'||run.busy||run.flight)return;
+ switch(index){
+ case 0:
+   run.flight={born:run.tick,duration:26+aim().bounces*9};break;
+ case 1:
+   if(!run.pack.length)return;
+   if(run.lit[run.at])return say('Already lit. Try a dark lamp.');
+   if(lamps[run.at]!==run.pack[0])return say('Match the first symbol in your pack.');
+   run.pack.shift();run.lit[run.at]=rules[1]*hz;
+   run.count=run.lit.filter(Boolean).length;
+   reward(1,120+140*run.at,270);
+   if(!run.pack.length)run.busy=24;break;
+ case 2:{
+   const ok=run.at===safeLane(run.row);
+   run.steps++;
+   if(run.steps%rules[0]===0)run.turn++;
+   if(ok)run.row+=stripe(run.row)?rules[1]:1;
+   else{run.row=0;say('Miss! Back to the near bank.')}
+   if(run.row>=6){run.count++;run.row=0;reward(5,400,220)}
+   run.busy=7;break;
+ }
+ case 3:
+   run.flight={born:run.tick,duration:16,x:crane(),pot:over()};break;
+ }
+ hud();checkEnd();
+}
+function arrive(){
+ const f=run.flight;run.flight=null;
+ if(index===0){
+   const a=aim();
+   if(a.hit){
+     reward(rules[1]+a.bounces,190+a.x*420,194);
+     run.count++;run.at=0;
+   }else say(a.bounces>rules[0]?'Bounce limit exceeded. Try a shallower angle.':'Miss! Aim for the matching shape.');
+ }else{
+   const i=f.pot;
+   if(i===undefined)return say('Miss! Watch the gaps.');
+   if(run.heights[i]>=rules[0])return say('Planter full. Try another one.');
+   run.heights[i]++;
+   if(run.heights[i]===rules[0])run.count++;
+   reward(rules[1],planter(i),380-run.heights[i]*40);
+ }
+}
+function tick(){
+ run.tick++;
+ if(run.busy>0&&!--run.busy&&index===1)refill();
+ if(run.flight&&run.tick-run.flight.born>=run.flight.duration)arrive();
+ if(index===1){
+   let lost=false;
+   for(let i=0;i<5;i++)if(run.lit[i]&&!--run.lit[i])lost=true;
+   if(lost){run.count=run.lit.filter(Boolean).length;say('Lamp faded! Relight it.')}
+ }
+ fx=fx.filter(f=>run.tick-f.born<35);
+ checkEnd();
+}
+function checkEnd(){
+ if(run.count>=game.target||run.tick>=run.duration*hz)finish();
+}
+// Patch validation is atomic: exactly one declared numeric field may change.
+const patchChoices=()=>game.fields.map((_,k)=>[...new Set([game.base[k],...game.cards.filter(c=>c[2]===k).map(c=>c[3])])]);
+function validatePatch(before,changes){
+ if(!Array.isArray(changes)||changes.length!==1)return null;
+ const change=changes[0],k=game.fields.indexOf(change.field);
+ if(k<0||!Number.isInteger(change.value)||!patchChoices()[k].includes(change.value)||change.value===before[k])return null;
+ const after=before.slice();after[k]=change.value;
+ // All four toy boards remain inside their authored geometry and timer bounds.
+ if(index===0&&!(after[0]>=0&&after[0]<=3&&after[1]>=1&&after[1]<=3))return null;
+ if(index===1&&!(after[0]>=1&&after[0]<=3&&after[1]>=6&&after[1]<=12))return null;
+ if(index===2&&!(after[0]>=4&&after[0]<=6&&after[1]>=1&&after[1]<=3))return null;
+ if(index===3&&!(after[0]>=2&&after[0]<=4&&after[1]>=1&&after[1]<=3))return null;
+ if(!(after[2]===20||after[2]===25||after[2]===30||after[2]===40))return null;
+ return Object.freeze(after);
+}
+function candidates(){
+ const pair=rounds()===0?[0,1]:[[0,1],[1,2],[2,0]][rounds()%3];
+ return pair.map(k=>{
+   const eligible=game.cards.filter(c=>c[2]===k&&c[3]!==rules[k]&&validatePatch(rules,[{field:game.fields[k],value:c[3]}]));
+   if(!eligible.length)return null;
+   const used=history.filter(h=>h.winner.k===k).length;
+   const pick=rounds()===0?0:(seed+rounds()*7+used*3+k*5)%eligible.length;
+   const c=eligible[pick];
+   const after=validatePatch(rules,[{field:game.fields[k],value:c[3]}]);
+   return after?Object.freeze({id:c[0],name:c[1],k,from:rules[k],to:c[3],after}):null;
+ }).filter(Boolean);
+}
+// Modal transitions keep voting, practice and scored play separate.
+function show(kicker,heading,content,buttons,cancel){
+ const d=$('modal');setText('kicker',kicker);setText('heading',heading);
+ $('body').innerHTML=content;$('choices').replaceChildren();
+ buttons.forEach(([title,fn,primary,seat])=>{
+   const b=document.createElement('button');b.textContent=title;
+   if(Number.isInteger(seat))b.dataset.seat=String(seat);
+   if(primary)b.className='primary';b.onclick=fn;$('choices').append(b);
+ });
+ d.oncancel=e=>{e.preventDefault();if(cancel)cancel()};
+ if(!d.open)d.showModal();
+ d.scrollTop=0;
+ (d.querySelector('.primary')||d.querySelector('button')).focus({preventScroll:true});
+}
+function close(){if($('modal').open)$('modal').close()}
+function resume(){close();start()}
+function pause(){
+ if(phase!=='play')return;
+ phase='pause';
+ show('Clock stopped','Paused','<p>'+game.guide+'</p>',[['Resume',resume,true],['Retry',retry],['Options',options]],resume);
+}
+function retry(){close();ready();start()}
+function confirmReset(i){
+ if(phase==='ready'&&!rounds()&&!results.length&&!practice){init(i);return}
+ const prev=phase;phase='confirm';
+ const back=()=>{close();phase=prev;if(prev==='play')start()};
+ show('Fresh session',i===index?'Reset to baseline?':'Switch to '+games[i].name+'?','<p>This clears the current run, scores and votes.</p>',[['Keep playing',back,true],['Start fresh',()=>{close();init(i)}]],back);
+}
+function options(){
+ const prev=phase;phase='options';
+ const done=()=>{
+   close();phase=prev;
+   if(prev==='play')start();
+   else if(prev==='pause'){phase='play';pause()}
+   else ready();
+ };
+ const toggles=[['reduce','Reduce motion'],['relaxed','120 seconds from the next attempt']];
+ show('Offline settings','Options',toggles.map(([id,label])=>'<label><input type="checkbox" id="'+id+'" '+(settings[id]?'checked':'')+'>'+label+'</label>').join('')+
+ '<p>Use arrows to move, Space to act, P to pause and R to retry. Tab through buttons and press Enter to select. Fast solo picks apply immediately. The optional 2-seat table ballot runs for exactly 480 shared ticks and uses a rotating tie order plus a visible no-vote fallback.</p><p>All rule changes are prewritten and local. No calls, purchases or live data.</p>',[['Done',done,true]],done);
+ toggles.forEach(([id])=>$(id).onchange=()=>{settings[id]=$(id).checked;document.body.classList.toggle('reduce',settings.reduce)});
+}
+function finish(){
+ phase='result';hud();paint();
+ const outcome=Object.freeze({score:run.score,count:run.count,success:run.count>=game.target,time:Math.ceil(run.tick/hz)});
+ attemptFinished=true;
+ if(!practice){results[rounds()]=outcome;recountChangedClears()}
+ result(outcome);
+}
+function result(outcome=results[rounds()]){
+ phase='result';
+ setText('coach',practice?'Practice result · Your scored series is unchanged.':rounds()===limit?'Series complete · Start a new session or practice a version without changing this result.':'Review the clear or timeout, compare this rule version, then retry, vote, undo or practice.');
+ const finalRound=rounds()===5&&!practice;
+ let info='<p>'+outcome.count+' / '+game.target+' '+game.goal.toLowerCase()+' · '+outcome.score+' points · '+outcome.time+'s</p><p>Board seed '+seed+' · rule version v'+rounds()+' · round clock '+run.duration+'s</p>';
+ let buttons=[];
+ if(practice){
+   info+='<p>'+practice.label+' · Your session is unchanged.</p>';
+   buttons=[['Return to results',endPractice,true],['Replay practice',retry]];
+ }else{
+   if(rounds()){
+     info+='<p>Baseline '+results[0].score+' pts → Round '+rounds()+' '+outcome.score+' pts</p>';
+     info+=rules.map((n,i)=>'<div class="row">'+game.fields[i]+'<b>'+fmt(i,game.base[i])+' → '+fmt(i,n)+'</b></div>').join('');
+     info+='<p>Practice replays the same deterministic board without changing recorded score. Undo last patch restores only the most recent voted version and replays that rematch.</p>';
+   }
+   if(finalRound)buttons.push(['New session',()=>{close();init(index)},true]);
+   else{buttons.push(['Vote for round '+(rounds()+1),offer,true]);buttons.push(['Retry round',retry]);if(rounds())buttons.push(['Undo last patch',undoLast])}
+   if(rounds())buttons.push(['Practice A',()=>branch(0)],['Practice B',()=>branch(1)],['Undo · practice',()=>branch(2)],['Baseline · practice',()=>branch(3)]);
+ }
+ if(finalRound&&!practice&&!seriesFinished){
+   const outcomeName=changedClears>0?'win':'loss';
+   window.WCBridge?.finish({outcome:outcomeName,score:[changedClears,0],assisted:assistedSeries});seriesFinished=true;
+ }
+ if(finalRound&&!practice)info+='<p>Series '+(changedClears?'win':'loss')+' · '+(changedClears?'at least one changed rematch cleared':'no changed rematch cleared')+'.</p>';
+ info+='<p>Changed rematch clears: '+changedClears+'</p>';
+ show(practice?'Practice':finalRound?'Session complete · 5 / 5 changes':'Round '+rounds()+' complete',finalRound?(changedClears?'Rule Keeper earned':'No changed rematch cleared'):outcome.success?'Target reached!':'Time’s up',info,buttons);
+}
+function undoLast(){
+ if(phase!=='result'||practice||!history.length)return;
+ const h=history.pop();rules=h.before;results.length=history.length+1;recountChangedClears();close();ready();start();
+}
+function branch(i){
+ const h=last();practiceReturn={attemptBound,attemptFinished};
+ practice=i<2?{rules:h.cards[i].after,label:(i?'B · ':'A · ')+delta(h.cards[i])}:{rules:i===2?h.before:game.base,label:i===2?'Undo · previous rules':'Baseline · original rules'};
+ close();rules=practice.rules;ready();
+}
+function endPractice(){
+ practice=null;rules=last().winner.after;close();ready();
+ if(practiceReturn){attemptBound=practiceReturn.attemptBound;attemptFinished=practiceReturn.attemptFinished;practiceReturn=null}
+ const o=results[rounds()];run.count=o.count;run.score=o.score;hud();result(o);
+}
+function preview(c){
+ const glyph=c.k===2?'◷':index===0?(c.k?'★':'↗'):index===1?(c.k?'◴':'◆'):index===2?(c.k?'↑':'↻'):(c.k?'★':'■');
+ return '<svg viewBox="0 0 170 36" aria-hidden="true"><text x="85" y="24" fill="'+gold+'" font-size="19" text-anchor="middle">'+glyph.repeat(c.k===2?1:Math.min(5,c.to))+'</text></svg>';
+}
+function offer(record=true){
+ phase='vote';
+ const cards=candidates();if(cards.length!==2){say('No eligible one-field patch.');return}
+ if(record)recordChoice('vote-open',0);
+ const rotation=rounds()%cards.length;
+ const visible=cards.slice(rotation).concat(cards.slice(0,rotation));
+ vote={mode:'solo',cards:visible};
+ const cancel=()=>{vote=null;result()};
+ const table=ballotApi()?['Open 8-second, 2-seat ballot',openTable]:null;
+ show('One rule changes · Round '+(rounds()+1),'Make a rule choice','<p>Choose one card for a fast solo rematch, or open an 8-second ballot for two real local seats. No scripted votes. Each card changes one visible rule; the board seed stays '+seed+'.</p><div class="cards">'+visible.map((c,i)=>'<button id="card'+i+'"><b class="key">'+(i?'B':'A')+'</b><b>'+c.name+'</b>'+preview(c)+'<small>'+game.fields[c.k]+'</small><span>'+fmt(c.k,c.from)+' → '+fmt(c.k,c.to)+'</span><small>'+c.id+'</small></button>').join('')+'</div>',[['Abstain',()=>cast(2)],['Cancel vote',cancel],...(table?[table]:[])],cancel);
+ $('card0').onclick=()=>cast(0);$('card1').onclick=()=>cast(1);
+}
+function currentBallotTick(){
+ const shared=window.WCGame?.tick;
+ return Number.isSafeInteger(shared)?shared:localTick;
+}
+function openTable(record=true){
+ const api=ballotApi();
+ if(!api||phase!=='vote'||!vote||vote.mode!=='solo')return;
+ if(record)recordChoice('table-open',0);
+ const cards=vote.cards,rotation=rounds()+1,tick=currentBallotTick();
+ if(!Number.isSafeInteger(tick)||tick<0||tick>0xffffffff-480){say('The table ballot clock is unavailable. Choose a fast solo card.');return}
+ const fallback=cards[rotation%cards.length].id.toLowerCase();
+ const poll=api.open({id:'game-mutation-r'+(rounds()+1)+'-table',options:cards.map(c=>c.id.toLowerCase()),seats:[0,1],tick,rotation,fallback});
+ vote={mode:'table',cards,poll,skipped:[],closed:null};phase='table-vote';renderTableVote();
+}
+function tableCard(option){return vote?.cards.find(c=>c.id.toLowerCase()===option)||null}
+function tableTally(poll,closed){
+ const lines=poll.order.map(id=>{
+   const card=tableCard(id),count=closed.counts[id.toLowerCase()];
+   return card.name+' · '+count+' vote'+(count===1?'':'s')+(id.toLowerCase()===poll.fallback?' · fallback':'');
+ });
+ const seats=poll.seats.map(seat=>{
+   const cast=poll.votes.find(v=>v.seat===seat);
+   return 'Seat '+(seat+1)+': '+(cast?tableCard(cast.option).name:'pass');
+ });
+ const summary='Table ballot · '+closed.total+' of '+poll.seats.length+' local votes · tie order '+closed.order.map(id=>tableCard(id).id).join(' → ')+'. '+(closed.total?'':'No votes: marked fallback selected.');
+ return {lines,seats,summary};
+}
+function tableNextSeat(){
+ if(!vote?.poll)return null;
+ return vote.poll.seats.find(seat=>!vote.poll.votes.some(v=>v.seat===seat)&&!vote.skipped.includes(seat))??null;
+}
+function renderTableVote(){
+ if(phase!=='table-vote'||!vote?.poll)return;
+ const poll=vote.poll,seat=tableNextSeat();
+ const fallback=tableCard(poll.fallback);
+ const cards=poll.order.map(id=>tableCard(id)).filter(Boolean);
+ const remaining=Math.max(0,poll.closesAt-currentBallotTick());
+ const text=seat===null
+  ?'<p>Both local seats have locked or passed. The ballot stays open until tick '+poll.closesAt+'.</p>'
+  :'<p>Seat '+(seat+1)+': choose one card, or pass. '+(seat?'Pass control from Seat 1; its choice is locked.':'Seat 2 will choose next. No scripted seats are included.')+'</p>';
+ const content='<p>Shared ballot · exactly 480 World Circuit ticks (8 seconds at 60 Hz). Frozen local seats: Seat 1 and Seat 2.</p>'+text+
+  '<div class="cards">'+cards.map((c,i)=>'<button id="table-card'+i+'" '+(seat===null?'disabled':'data-seat="'+seat+'"')+'><b class="key">'+(i?'B':'A')+'</b><b>'+c.name+'</b>'+preview(c)+'<small>'+game.fields[c.k]+'</small><span>'+fmt(c.k,c.from)+' → '+fmt(c.k,c.to)+'</span><small>'+c.id+(c===fallback?' · NO-VOTE FALLBACK':'')+'</small></button>').join('')+'</div>'+
+  '<p id="table-count">'+poll.votes.length+' / '+poll.seats.length+' local seats voted · '+Math.ceil(remaining/hz)+'s remaining</p><p>Fallback if no one votes: '+fallback.name+' ('+fallback.id+'). Rotating visible order breaks ties.</p>';
+ const buttons=seat===null?[['Cancel ballot',cancelTable,true]]:[['Pass Seat '+(seat+1),()=>passTableSeat(seat),false,seat],['Cancel ballot',cancelTable]];
+ show('Table vote · 480 ticks',seat===null?'Votes locked':'Local seat '+(seat+1)+' votes',content,buttons);
+ if(seat!==null)cards.forEach((c,i)=>$('table-card'+i).onclick=()=>castTableSeat(seat,c,i));
+}
+function castTableSeat(seat,card,visualIndex,record=true){
+ if(phase!=='table-vote'||!vote?.poll||tableNextSeat()!==seat)return;
+ const option=card.id.toLowerCase(),tick=currentBallotTick();
+ const next=ballotApi()?.cast(vote.poll,seat,option,tick);
+ if(!next||next===vote.poll)return;
+ vote.poll=next;
+ if(record)recordChoice('table-vote-'+seat+'-'+option,seat);
+ renderTableVote();
+}
+function passTableSeat(seat,record=true){
+ if(phase!=='table-vote'||!vote?.poll||tableNextSeat()!==seat)return;
+ if(record)recordChoice('table-pass-'+seat,seat);
+ vote.skipped.push(seat);renderTableVote();
+}
+function cancelTable(record=true){
+ if(!vote||vote.mode!=='table')return;
+ if(record)recordChoice('table-cancel',0);
+ vote=null;phase='result';close();result(results[rounds()]);
+}
+function closeTableAtBoundary(){
+ if(phase!=='table-vote'||!vote?.poll)return;
+ const poll=vote.poll;
+ if(currentBallotTick()<poll.closesAt)return;
+ const closed=ballotApi()?.close(poll,poll.closesAt);
+ if(!closed)return;
+ vote.closed=closed;phase='ballot-confirm';
+ const winner=tableCard(closed.winner),tally=tableTally(poll,closed);
+ const apply=()=>{recordChoice('table-confirm',0);commitVote(winner,tally.summary+' '+tally.seats.join(' · '),true,poll.id)};
+ show('Final confirmation · 480 ticks','Confirm table result','<p>'+tally.seats.join(' · ')+'</p><p>'+tally.lines.join(' &nbsp; / &nbsp; ')+'</p><p>Selected: '+winner.name+'. '+tally.summary+'</p><p>The patch will be revalidated before this rematch starts.</p>',[
+   ['Confirm vote and start round '+(rounds()+1),apply,true],['Keep current rules',cancelTable]
+ ]);
+}
+function commitVote(winner,summary,autoStart=false,pollId=null){
+ const after=validatePatch(rules,[{field:game.fields[winner.k],value:winner.to}]);
+ if(!after){vote=null;close();result();return}
+ const selected=Object.freeze({...winner,after});
+ const cards=vote.cards;
+ if(pollId)window.WCGame?.event?.({type:'pollClosed',poll:pollId,winner:selected.id.toLowerCase(),applyTick:currentBallotTick()});
+ history.push(Object.freeze({version:rounds()+1,before:rules.slice(),cards,winner:selected,summary}));
+ rules=after;vote=null;phase='locked';sync();
+ const go=()=>{close();ready();attemptBound=seriesStarted;start()};
+ if(autoStart){go();return}
+ show('Vote locked · local choice',selected.name,'<p>'+summary+'</p><p>'+game.fields[selected.k]+' changes from '+fmt(selected.k,selected.from)+' to '+fmt(selected.k,selected.to)+'.</p><p>Same board. '+rounds()+' / 5 changes used.</p>',[['Start round '+rounds(),go,true]],go);
+}
+function cast(seat,record=true){
+ if(phase!=='vote'||!vote||vote.mode!=='solo'||rounds()>=limit)return;
+ if(seat===2){
+   if(record)recordChoice('solo-pass',0);
+   vote=null;phase='abstain';
+   show('No rule change','Current rules stay active','<p>Abstaining does not advance the patch history or count as a vote. You can vote on this same two-card ballot or continue the current rules unchanged.</p>',[
+     ['Vote again',offer,true],['Continue unchanged',()=>{recordChoice('solo-continue',0);close();ready();attemptBound=seriesStarted;start()}]
+   ],offer);
+   return;
+ }
+ const winner=vote.cards[seat];
+ if(record)recordChoice('solo-'+(seat?'b':'a'),0);
+ commitVote(winner,'Fast solo pick · Seat 1 chose '+(seat?'B':'A')+'.');
+}
+// Record a bounded decision fact. The common input adapter already recorded
+// the originating key or click. Replaying both as inputs would apply it twice.
+function recordChoice(choice,seat){
+ window.WCGame?.event?.({type:'decision',choice,seat});
+}
+
+// Workshop art uses a single 800 × 500 coordinate space, scaled to the display.
+function box(x,y,w,h,c,r=0){
+ ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function poly(p,c){
+ ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(p[0],p[1]);
+ for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
+ ctx.closePath();ctx.fill();
+}
+function orb(x,y,r,c,ry=r){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,r,ry,0,0,7);ctx.fill()}
+function stroke(x,y,X,Y,c,w=2){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+function text(s,x,y,c=white,size=20){ctx.fillStyle=c;ctx.textAlign='center';ctx.font='900 '+size+'px Arial,sans-serif';ctx.fillText(s,x,y)}
+function grad(y,h,...cs){const g=ctx.createLinearGradient(0,y,0,y+h);cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1),c));return g}
+function glow(x,y,r,c){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c.slice(0,7)+'00');orb(x,y,r,g)}
+function icon(i,x,y,r,c){
+ if(i===0)poly([x,y-r,x+r,y,x,y+r,x-r,y],c);
+ if(i===1)orb(x,y,r*.9,c);
+ if(i===2){
+   let p=[];for(let j=0;j<10;j++){const a=j*Math.PI/5,d=j%2?r*.48:r;p.push(x+Math.sin(a)*d,y-Math.cos(a)*d)}poly(p,c);
+ }
+ if(i===3)box(x-r*.8,y-r*.8,1.6*r,1.6*r,c,3);
+}
+function shelf(x,w){
+ box(x,-5,w,203,'#241930',5);
+ for(let j=0;j<4;j++){
+   const y=40+44*j;
+   for(let k=0;k<Math.floor((w-10)/11);k++){
+     const h=21+wrap((j+k+1)*17+x,17+j+1),X=x+6+k*11;
+     box(X,y-h,10,h,['#57528a','#974e66','#926448','#4b6583','#537875'][wrap(x+13*k+j,5)],2);
+     box(X,y-h+5,9,2,'#f9d9a457');
+   }
+   box(x,y,w,7,'#75404c');box(x,y,w,2,'#d0855e');
+ }
+ for(let X of [x-3,x+w-4]){box(X,-10,8,198,'#513045');box(X,-10,2,198,'#985557')}
+}
+function room(){
+ box(0,0,800,500,grad(0,185,'#241a42','#5a3652'));
+ shelf(0,112);shelf(140,132);shelf(528,132);shelf(688,112);
+ box(285,-10,230,188,'#b87761',25);box(293,-10,214,184,grad(0,150,'#302e72','#7657ad','#fa9476'),20);
+ for(let i=0;i<34;i++)icon(0,299+i*37%203,5+i*29%105,i%3+1,'#ffefce');
+ glow(403,61,65,'#fff5c862');orb(403,59,30,'#fff2c7');orb(415,49,25,'#7560b0');
+ for(let i=0;i<13;i++){let x=294+i*16,y=102+i*43%35;box(x,y,16,50,'#443b77');box(x+6,y+6,4,8,'#e7a882')}
+ for(let x of [338,460]){box(x,0,5,164,'#36234e');box(x,0,1,164,'#ffbf78')}
+ box(293,96,214,4,'#39284d');box(0,160,800,38,'#623c53');box(0,159,800,6,'#db985d');box(0,166,800,7,'#45273e');
+ for(let x of [125,675]){
+   stroke(x,-5,x,52,gold,3);glow(x,70,76,'#ffb64b80');
+   box(x-9,43,18,12,'#b46a42',5);orb(x,70,18,'#ffe59a',23);
+   box(x-20,52,40,6,gold,2);box(x-20,82,40,6,'#c88045',2);box(x-3,89,6,12,gold);
+ }
+ box(0,192,800,308,grad(192,308,'#464273','#292b55','#1d203a'));
+ for(let i=-5;i<=5;i++)stroke(400+i*70,192,400+i*150,500,'#70689864');
+ for(let y of [202,230,264,305,355,418,497])stroke(0,y,800,y,'#8076ae53');
+ for(let side of [0,1]){
+   ctx.save();if(side){ctx.translate(800,0);ctx.scale(-1,1)}
+   poly([0,163,65,176,3,458,0,460],'#331f38');
+   poly([0,141,66,160,0,421],'#965265');
+   stroke(64,168,0,421,'#f4aa6a',5);ctx.restore();
+ }
+}
+const backdrop=document.createElement('canvas');backdrop.width=1280;backdrop.height=800;room();backdrop.getContext('2d').drawImage(canvas,0,0);
+function owl(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ orb(0,0,48,'#090b234d',12);
+ for(let d of [-1,1])orb(d*15,-5,12,'#eca652',7);
+ box(-33,-58,66,49,'#141330',16);box(-29,-55,58,44,'#324880',13);box(-2,-45,4,32,gold);
+ for(let d of [-1,1]){
+   orb(d*31,-32,10,'#253365',19);
+   poly([d*3,-51,d*28,-52,d*10,-31],gold);
+ }
+ orb(0,-23,6,gold);orb(0,-23,3,'#986139');
+ poly([-43,-104,-17,-94,17,-94,43,-104,36,-67,-36,-67],'#ad623b');
+ box(-38,-94,76,53,'#ce7c43',19);box(-31,-89,62,45,'#ffd58d',17);
+ for(let d of [-1,1]){
+   const a=d*17;
+   orb(a,-69,18,'#512c3d');orb(a,-69,16,'#fff0c4');orb(a,-69,11,'#e29b43');orb(a,-69,8,ink);orb(a+3,-73,3,white);
+   poly([d*4,-83,d*37,-95,d*26,-83],ink);
+ }
+ poly([-7,-61,7,-61,0,-49],'#ea8a2d');ctx.restore();
+}
+function parcel(x,y,id,s=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ const c=colors[id];orb(0,26,31,'#15142d77',9);box(-28,-23,56,53,ink,9);box(-25,-22,50,48,c,7);box(-22,-18,44,40,'#272341',6);
+ poly([-25,-20,-16,-31,16,-31,25,-20],white);icon(id,0,1,16,c);ctx.restore();
+}
+function gate(x,id){
+ const c=colors[id];glow(x,159,105,c+'55');
+ box(x-65,80,130,134,ink,20);box(x-60,85,120,125,c,17);box(x-53,92,106,112,'#211b3a',12);
+ box(x-47,99,94,95,grad(100,95,'#302747',c+'44'),8);
+ icon(id,x,136,25,c);text(id?'CIRCLE':'DIAMOND',x,182,white,15);
+ poly([x-54,198,x+54,198,x+68,216,x-68,216],c);box(x-65,216,130,5,ink,2);
+ for(let d of [-1,1])box(x+d*57-2,120,4,48,white,2);
+}
+function shot(u){
+ const y=345-u*135, a=aim(u);
+ return [400+(a.x-.5)*(420+(1-u)*196),y];
+}
+function fieldParcels(){
+ for(let s of [-1,1]){
+   stroke(400+s*210,208,400+s*348,400,'#ada5e6',7);
+   stroke(400+s*210,212,400+s*348,404,'#69508c',7);
+ }
+ gate(295,0);gate(505,1);
+ for(let i=0;i<2;i++){
+   const x=295+i*210;
+   poly([x-59,222,x+59,222,x+85,390,x-85,390],colors[i]+'10');
+   for(let y=240;y<385;y+=44){const p=400+(x-400)*(1+(y-210)*.0034);
+     poly([p-15,y+5,p,y-4,p+15,y+5,p,y+1],colors[i]+'47')}
+ }
+ const n=14+Math.abs(run.at)*2;
+ for(let i=1;i<n;i++){
+   let u=i/n;
+   if(aim(u).bounces<=rules[0])orb(...shot(u),3.5,white);
+ }
+ orb(...shot(1),8,gold);orb(...shot(1),4,ink);
+ owl(400,494,1.10);
+ const f=run.flight,u=f?(run.tick-f.born)/f.duration:0;
+ parcel(...shot(u),targetId(),1-.2*u);
+ for(let x of [157,643]){orb(x,446,50,'#15152d',16);box(x-35,425,70,20,'#736392',5);box(x-35,423,70,7,'#c0a3ae',4);icon(2,x,434,10,gold)}
+}
+function fieldLamps(){
+ for(let i=0;i<5;i++){
+   const x=120+i*140,c=colors[lamps[i]],on=run.lit[i];
+   orb(x,300,61,'#14133166',15);box(x-50,267,100,33,i===run.at?gold:'#716799',8);
+   box(x-14,238,28,32,ink);box(x-45,144,90,100,ink,19);
+   if(on)glow(x,192,94,c+'88');
+   box(x-38,151,76,85,on?c:'#30274b',15);icon(lamps[i],x,193,25,on?ink:c);
+   box(x-48,138,96,13,gold,5);box(x-48,235,96,13,gold,5);
+   text(on?Math.ceil(on/hz)+'s':i+1,x,291,ink,23);
+ }
+ owl(120+140*run.at,483,1.02);
+ run.pack.forEach((c,i)=>parcel(120+140*run.at+(i?31:-15),344,c,i?.56:.8));
+}
+function fieldBridge(){
+ for(let j=5;j>=0;j--){
+   const y=372-j*41,w=171-j*10;
+   for(let i=0;i<3;i++){
+     const x=400+(i-1)*w,ok=i===safeLane(j);
+     box(x-w*.47,y-17,w*.94,42,ink,8);
+     box(x-w*.47,y-18,w*.94,34,j<run.row?'#46395b':ok?j===run.row?gold:mint:'#6a608c',7);
+     if(ok){
+       icon(2,x,y,15,ink);
+       if(stripe(j))for(let d of [-1,1])for(let m=0;m<3;m++)stroke(x+d*(24+m*9),y+10,x+d*(29+m*9),y-11,ink,4);
+     }
+     if(j===run.row&&i===run.at){ctx.strokeStyle=white;ctx.lineWidth=4;ctx.strokeRect(x-w*.47,y-18,w*.94,34)}
+   }
+ }
+ owl(400+(run.at-1)*174,490,.88);
+ for(let i=0;i<run.count;i++)owl(340+i*40,157,.48);
+}
+function fieldGarden(){
+ stroke(45,119,755,119,ink,11);stroke(45,116,755,116,gold,4);
+ for(let i=0;i<4;i++){
+   const x=planter(i),c=colors[i];
+   box(x-70,390,140,51,ink,10);box(x-65,389,130,41,c,8);text(i+1,x,418,ink,25);
+   for(let j=0;j<rules[0];j++){
+     const y=349-40*j;
+     box(x-61,y,122,36,'#15152fa0',7);
+     if(j<run.heights[i]){box(x-60,y,120,34,c,7);icon(i,x,y+17,13,ink)}
+     else stroke(x-40,y+17,x+40,y+17,'#aaa0c77a',3);
+   }
+   if(run.heights[i]===rules[0]){const y=340-rules[0]*40;orb(x-12,y,14,mint,8);orb(x+12,y,14,mint,8);stroke(x,y,x,y+10,mint,4)}
+ }
+ const f=run.flight,x=f?f.x:crane();
+ box(x-40,101,80,30,ink,6);box(x-33,107,66,16,gold,3);
+ stroke(x,130,x,155,gold,5);
+ const base=f&&f.pot!==undefined?365-run.heights[f.pot]*40:460;
+ const y=f?172+(base-172)*Math.pow((run.tick-f.born)/f.duration,2):172;
+ if(!f)stroke(x,y,x,392,'#fff2bd70',3);
+ box(x-49,y-17,98,34,gold,6);icon(2,x,y,14,ink);
+ owl(47,484,.78);
+}
+function paint(){
+ ctx.drawImage(backdrop,0,0,800,500);
+ [fieldParcels,fieldLamps,fieldBridge,fieldGarden][index]();
+ for(let f of fx){
+   const t=(run.tick-f.born)/35;
+   if(!settings.reduce){
+     for(let j=0;j<9;j++)icon(0,f.x+Math.cos(j*7)*t*94,f.y+Math.sin(j*7)*t*85,6*(1-t),colors[j%4]);
+   }
+   const y=f.y-(settings.reduce?0:60*t);
+   box(f.x-25,y-27,50,34,ink,12);text('+'+f.points,f.x,y,gold,26);
+ }
+}
+
+// UI bindings. The embedding host only receives the fixed back intent.
+const embedded=window.parent!==window;
+$('hub').hidden=!embedded;
+$('hub').onclick=()=>{if(embedded&&seriesStarted&&!seriesFinished)window.WCBridge?.abandon();pause();if(embedded)window.parent.postMessage({type:'back-to-hub',mode_id:'game-mutation'},'*')};
+$('options').onclick=options;$('pause').onclick=pause;
+$('retry').onclick=()=>practice?endPractice():retry();
+$('reset').onclick=()=>confirmReset(index);
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);
+$('action').onclick=act;
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ const key=e.key.toLowerCase();
+ if($('modal').open){
+   if(phase==='vote'&&['a','b'].includes(key)&&!e.repeat){e.preventDefault();cast(Number(key==='b'))}
+   else if(phase==='pause'&&key==='p'&&!e.repeat)resume();
+   return;
+ }
+ if(!['arrowleft','arrowright',' ','p','r'].includes(key))return;
+ e.preventDefault();
+ if(key==='arrowleft'||key==='arrowright')move(key==='arrowleft'?-1:1);
+ else if(!e.repeat){
+   if(key===' ')act();
+   if(key==='p')pause();
+   if(key==='r'&&phase==='play')retry();
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+let previous=0,acc=0,localTick=0,localClockAcc=0;
+function loop(now){
+ const elapsed=previous?Math.max(0,Math.min(now-previous,250)):0;
+ if(!Number.isSafeInteger(window.WCGame?.tick)){
+   localClockAcc+=elapsed*hz/1000;
+   while(localClockAcc>=1){localTick++;localClockAcc--}
+ }
+ if(phase==='play'){
+   acc+=elapsed*hz/1000;
+   while(acc>=1&&phase==='play'){tick();acc--}
+   if(phase==='play'){hud();paint()}
+ }else if(phase==='table-vote'&&vote?.poll){
+   closeTableAtBoundary();
+   if(phase==='table-vote')setText('table-count',vote.poll.votes.length+' / '+vote.poll.seats.length+' local seats voted · '+Math.ceil(Math.max(0,vote.poll.closesAt-currentBallotTick())/hz)+'s remaining');
+ }
+ previous=now;
+ requestAnimationFrame(loop);
+}
+init(0);requestAnimationFrame(loop);
+function observedState(){
+ return {
+   game:'game-mutation',index,phase,practice:Boolean(practice),rules:rules.slice(),changedClears,
+   results:results.map(r=>({count:r.count,score:r.score,success:r.success,time:r.time})),
+   history:history.map(h=>({version:h.version,before:h.before.slice(),option:h.winner.id.toLowerCase(),after:h.winner.after.slice()})),
+   run:{tick:run.tick,duration:run.duration,count:run.count,score:run.score,at:run.at},
+   ballot:vote?.mode==='table'?{id:vote.poll.id,options:vote.poll.options.slice(),seats:vote.poll.seats.slice(),tick:vote.poll.tick,rotation:vote.poll.rotation,fallback:vote.poll.fallback,order:vote.poll.order.slice(),closesAt:vote.poll.closesAt,votes:vote.poll.votes.map(v=>({seat:v.seat,option:v.option,tick:v.tick})),skipped:vote.skipped.slice(),closed:vote.closed?{winner:vote.closed.winner,total:vote.closed.total,closedAt:vote.closed.closedAt}:null}:null
+ };
+}
+window.WCGame?.observe?.(()=>observedState());
+})();
+</script>
+</body>
+</html>
+

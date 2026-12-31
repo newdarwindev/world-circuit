@@ -1,0 +1,107 @@
+{
+  "tool": "4.5.8 LTS",
+  "sources": {
+    "Beetle.jpg": "422d3882972574f24cf07d26ee02428a61ecbb167ca516f15c822e277307a41d",
+    "Frog.jpg": "026f01dd6e3ff7e9041acb39713e0304d58f3c5f4a79adf2a11a020a84e51075",
+    "Frog.png": "9d8e34c399382821151c28148dca2b89d393e58cfec5e54d8d1d410e428f0995"
+  },
+  "actors": {
+    "beetle": {
+      "glb": "native/project/cast/beetle.glb",
+      "master": "private/dec31/atelier/garden-final/blender/beetle-hero.blend",
+      "sha256": "3e76074c74de3eccee895537d02ea5409ac0d98fba278259053b287e2d1b7c19",
+      "bytes": 3197576,
+      "nodes": 58,
+      "meshes": 17,
+      "primitives": 17,
+      "triangles": 77196,
+      "degenerate_triangles": 0,
+      "skins": 1,
+      "animations": [
+        "Take"
+      ],
+      "animated_nodes": 40,
+      "duration_seconds": 8,
+      "position_min": [
+        -0.5084,
+        0,
+        -0.37
+      ],
+      "position_max": [
+        0.5084,
+        1.9164,
+        0.705
+      ],
+      "uv_primitives": 17,
+      "materials": [
+        "Beetle · amber eye rim",
+        "Beetle · amethyst piping",
+        "Beetle · aurora emerald edge",
+        "Beetle · burnished shell gold",
+        "Beetle · deep jade chitin",
+        "Beetle · engraved brass",
+        "Beetle · eye glints",
+        "Beetle · honey iris",
+        "Beetle · layered malachite elytra",
+        "Beetle · leaf green",
+        "Beetle · petrol chitin shadow",
+        "Beetle · plum velvet jacket",
+        "Beetle · polished pupil",
+        "Beetle · rose mouth interior",
+        "Beetle · smile",
+        "Beetle · violet shell refraction",
+        "Beetle · warm linen shirt"
+      ],
+      "extensions": [
+        "KHR_materials_clearcoat"
+      ]
+    },
+    "frog": {
+      "glb": "native/project/cast/frog.glb",
+      "master": "private/dec31/atelier/garden-final/blender/frog-hero.blend",
+      "sha256": "26d1981b84d6c8e152072a419479d2c15db7cc70c258f7d142a59e9aac4f2234",
+      "bytes": 3157800,
+      "nodes": 51,
+      "meshes": 14,
+      "primitives": 14,
+      "triangles": 76732,
+      "degenerate_triangles": 0,
+      "skins": 1,
+      "animations": [
+        "Take"
+      ],
+      "animated_nodes": 36,
+      "duration_seconds": 8,
+      "position_min": [
+        -0.473,
+        0,
+        -0.315
+      ],
+      "position_max": [
+        0.473,
+        1.72,
+        0.705
+      ],
+      "uv_primitives": 14,
+      "materials": [
+        "Frog · blue wool edge",
+        "Frog · chestnut iris",
+        "Frog · coral tongue",
+        "Frog · deep navy coat",
+        "Frog · deep pond pigment",
+        "Frog · deep pupil",
+        "Frog · eye glints",
+        "Frog · golden eye white",
+        "Frog · lime enamel",
+        "Frog · pond green enamel",
+        "Frog · saffron shirt",
+        "Frog · warm brass buttons",
+        "Frog · warm ivory",
+        "Frog · warm open smile interior"
+      ],
+      "extensions": [
+        "KHR_materials_clearcoat"
+      ]
+    }
+  }
+}

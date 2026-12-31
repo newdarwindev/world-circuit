@@ -1,0 +1,90 @@
+:root{
+  color-scheme:dark;
+  --mint:#8df4d2;--blue:#afbcff;--gold:#ffbf85;--ink:#f2f6fb;--muted:#adbed4;--line:#2b4056;--card:#12263a;
+  font:16px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:#091727;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1156px,100%);padding:25px 26px 16px;font-variant-numeric:tabular-nums}
+body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(ellipse at 80% -28%,#19514f80,transparent 55%)}
+header,.brand,.split,.tableLabel,.receipt,.head,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:2rem;line-height:1.1;letter-spacing:-1.5px}
+h2{font-size:1.64rem;letter-spacing:-.9px;line-height:1.2}
+h3{font-size:1.1rem;letter-spacing:-.35px}
+p{color:var(--muted);margin-top:5px;font-size:.94rem}
+b{color:var(--ink)}
+.eyebrow,.stamp,.label{color:var(--mint);font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:1.6px}
+.stamp{border:1px solid #30655f;border-radius:25px;padding:7px 14px;letter-spacing:1.2px}
+nav{display:flex;gap:22px;margin:15px 0 22px;border-bottom:1px solid var(--line)}
+button,select{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+nav button{font-weight:650;color:var(--muted);min-height:45px;font-size:.95rem;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+nav button:hover{color:white}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+select{min-height:44px;padding:6px 12px;border:1px solid #4e6980;background:var(--card);border-radius:9px;font-weight:600;max-width:100%}
+label{font-size:.91rem;color:var(--muted);display:flex;align-items:center;gap:9px;min-width:0}
+.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 23px}
+.stat{padding:14px 18px 15px;font-size:.98rem}
+.scripted{--c:var(--mint)}
+.learned{--c:var(--blue)}
+.random{--c:var(--gold)}
+.stat strong,.line strong,.pill{color:var(--c)}
+.stat strong{font-size:1.04rem;letter-spacing:-.3px}
+.stat .v{font-weight:750;font-size:1.45rem;line-height:1}
+small{color:var(--muted);font-size:.8rem;font-weight:500}
+.track{height:8px;border-radius:8px;background:#071726;overflow:hidden;margin-top:11px}
+.track i{display:block;height:100%;background:var(--c);border-radius:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:20px;align-items:start}
+.grid>*{min-width:0}
+.tableLabel{margin:0 0 10px 2px}
+.tableLabel span,.receipt,footer{font-size:.83rem;color:var(--muted)}
+.rows{padding:6px}
+.row{display:grid;grid-template-columns:2.35fr repeat(3,1fr);align-items:center;width:100%;padding:0 9px;gap:6px;color:var(--muted);font-size:.8rem;min-height:33px;text-align:center}
+button.row{color:var(--ink);border-radius:10px;min-height:49px;font-size:.93rem;letter-spacing:-.2px}
+button.row+button{border-top:1px solid #273c51}
+.row[aria-pressed=true]{background:#1c4250;box-shadow:inset 3px 0 var(--mint)}
+.row:hover{background:#244558}
+.row>:first-child{text-align:left}
+.game{display:flex;align-items:center;gap:10px;font-weight:630}
+.game svg{width:48px;height:34px;flex:none;object-fit:cover;border-radius:6px;background:#11283c}
+.pill{border-radius:6px;padding:4px;background:color-mix(in srgb,var(--c) var(--heat),#112136);font-weight:650;font-size:.89rem}
+.detail{overflow:hidden}
+.picture svg{display:block;width:100%;height:auto}
+.pad,article{padding:19px 21px}
+.pad h3{font-size:1.32rem;letter-spacing:-.55px}
+.head+div,.sub,.card h3+p{margin-top:7px}
+.line{padding:12px 0;border-bottom:1px solid var(--line);font-size:.91rem}
+.line:last-child{border:0;padding-bottom:0}
+.line span{text-align:right}
+.pad .head{margin-bottom:8px}
+.receipt{justify-content:flex-start;flex-wrap:wrap;gap:6px 19px;margin:16px 0}
+.receipt b{color:var(--mint)}
+footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}
+code{font-size:.85rem;color:#d7e5fd;display:block;background:#0a1c2e;border-radius:8px;padding:12px;overflow-wrap:anywhere;margin:10px 0 0}
+.notes{margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article h3:not(:first-child),.notes .label{margin-top:20px}
+aside{padding:16px 20px;color:var(--muted);margin:16px 0;background:#113439;border-left:3px solid var(--mint);border-radius:6px}
+details{margin:12px 0 4px}
+summary{cursor:pointer;font-size:.87rem;color:var(--mint);padding:6px 0}
+details p{font-size:.86rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}.detail{display:grid;grid-template-columns:40% minmax(0,1fr)}
+  .picture svg{height:100%;object-fit:cover}.picture{overflow:hidden}.picture svg{background:#0f2336}
+}
+@media(max-width:675px){
+  body{padding:18px 13px}.brand{gap:6px}.brand svg{width:36px}.stamp{border:0;padding:0;font-size:.62rem;max-width:95px;text-align:right}
+  h1{font-size:1.65rem}.eyebrow{font-size:.65rem;letter-spacing:.9px}
+  h2{font-size:1.4rem}.split{display:block}.split label{margin-top:13px}
+  select{flex:1;min-width:0}nav{gap:0;justify-content:space-between;margin:10px 0 17px}nav button{font-size:clamp(.73rem,3.3vw,.88rem)}
+  .stats{gap:6px;margin:13px 0 18px}.stat{padding:10px 9px;border-radius:11px}.stat strong{font-size:.88rem}
+  .stat .v{font-size:1.1rem}.stat small{font-size:.7rem}.stat .head{display:grid;gap:5px}.track{margin-top:7px;height:6px}
+  .game>span{display:none}.row{grid-template-columns:minmax(0,2.35fr) repeat(3,minmax(0,1fr));padding:0 4px;gap:3px;font-size:.7rem}
+  .rows{padding:4px}.pill{padding:5px 0;font-size:.8rem}button.row{font-size:.84rem;min-height:46px}
+  .detail{display:block}.picture svg{height:auto}.tableLabel span{font-size:.73rem}.tableLabel{gap:4px}
+  .receipt{display:grid}.pad,article{padding:16px}.line{font-size:.86rem;gap:7px}
+}
+@media(max-width:360px){.rows .row{font-size:.65rem}.rows button.row{font-size:.78rem}.stamp{min-width:83px;letter-spacing:.75px;font-size:.59rem}.stat{padding:8px 5px}}

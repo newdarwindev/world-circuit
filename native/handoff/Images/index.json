@@ -1,0 +1,368 @@
+{
+  "cover": {
+    "image": "cover.jpg",
+    "sha256": "fe679610b66018248242fb1aad78ac64efb06eb10dabb8f9acfd012877a578be",
+    "capture": "rc8/p19-B/switching/desk-portrait.png",
+    "capture_sha256": "c1725835ae3dcd2838455429e4e180e95faf465b5efe1c8b1c00a14b6ad5b84c"
+  },
+  "circuit": {
+    "image": "circuit.jpg",
+    "sha256": "bb34cc1decf73ac56df49eb56049ae4bc3df9af796079f03d692498d487e6507",
+    "capture": "rc8/p19-B/map/place-2.png",
+    "capture_sha256": "616c434eb2643b801ea3cc4d8622026c8961dc785b0ef5fa19676e8537d1b58b"
+  },
+  "win": {
+    "image": "win.jpg",
+    "sha256": "ecf72b3e2f2e82c854de575b7e6dc98bf9a3ebfd79729980af7637519960d0d0",
+    "capture": "rc8/p19-B/passport/result.png",
+    "capture_sha256": "7a5b2cedac10502e704a59854d81fb517f2bfbd719c73cde133e79b28d417b9a"
+  },
+  "restored": {
+    "image": "restored.jpg",
+    "sha256": "d654aa1a37d17cd17a269eb7c114b6c0ef7519063aa5aee9fd51cfa437e3d230",
+    "capture": "rc8/p19-B/passport/reopened.png",
+    "capture_sha256": "455ac8c2cec05ef2a9ebfa619749ebaa5c5c28118202d84a843047650ffc29bd"
+  },
+  "live": {
+    "image": "live.jpg",
+    "sha256": "86e2e4ec09f23343069f7a0aca49ea42e5eef6c36b8eb35dc2b3f2d1ce9521f5",
+    "capture": "rc8/p19-B/tracking/active.png",
+    "capture_sha256": "dc00f97280e864c02e02fb79be0e02c76232351ffcd58af6652cbf53f8fe2dac"
+  },
+  "loss": {
+    "image": "loss.jpg",
+    "sha256": "871f88a8ef62b41a7b614670112475a64c41a91b04c4d6939ccd2a90b22f1399",
+    "capture": "rc8/p19-B/tracking/terminal.png",
+    "capture_sha256": "efee1b34a537b1fcacdd1609fcc5c77c3f8284b011bf7903d0a31fc855e88cfc"
+  },
+  "visitors": {
+    "image": "visitors.jpg",
+    "sha256": "441aac67aa24b891c645774bb9b7c484362b4f88f54e3ac234847bde5d9a11a0",
+    "capture": "pilots/pilot19/strix/qualification/rounds/guests/two-guests.png",
+    "capture_sha256": "8a993d122a75670a8190d2fbae1d55970120abafed77faf809f002399e9b3629"
+  },
+  "desk": {
+    "image": "desk.jpg",
+    "sha256": "887c126c013e1c8a7956858a419aad88e9738df713b9e9c619b7f8768a7aac33",
+    "capture": "rc8/p19-B/switching/room.png",
+    "capture_sha256": "0e611679b0f06b8a502c54b945257eefdde3ed6d6a8accb212ecd58bc4eb0628"
+  },
+  "relay": {
+    "image": "relay.jpg",
+    "sha256": "8cdc80a81986993c987c9528c9d7625d59a51abdb52742195b1d2f4d199b7c52",
+    "capture": "pilots/pilot19/strix/qualification/render/relay/room.png",
+    "capture_sha256": "953ffd91577a7c84209cc50f023420af1916d153f62f983ba65c3a2ab5ae9f14"
+  },
+  "director": {
+    "image": "director.jpg",
+    "sha256": "8b28f8bd0ec84aa05734efc5233311dc34480e810553f53c71198860e2a080c6",
+    "capture": "rc8/p19-R/direction/program-inset.png",
+    "capture_sha256": "c84757255d9b9adce363628e0a88190b51cd61efbecd2dfc45dc83d8207cc992"
+  },
+  "orbital": {
+    "image": "orbital.jpg",
+    "sha256": "3eefb142fe5eb21c10ba3619ad0bd72f9d208661812ffa6ac101ffb0d704cfe9",
+    "capture": "pilots/pilot19/strix/qualification/render/scouting/cat-back.png",
+    "capture_sha256": "7960726e037a1b49d410bf0456ba8ce534e32e4d77c6f97b8830461c414706e0"
+  },
+  "character": {
+    "image": "character.jpg",
+    "sha256": "f00b43bdcf73633609aba31a43b72a58835cb5c1b6801e3e5a6bf41f330defec",
+    "capture": "pilots/pilot19/strix/qualification/render/gallery/fox-body.png",
+    "capture_sha256": "46a364776d2d18aa326d8bba1492f891a9201dbd02b8b7bc138f8cafd83b532b"
+  },
+  "owl": {
+    "image": "owl.jpg",
+    "sha256": "8f1fe74f10d0ae5048411dc80ed8e3a759118f0a040d0b02273fc5e40736a39c",
+    "capture": "rc8/p19-R/portrait/owl-081.png",
+    "capture_sha256": "4c36ffe0cc2a54a0ba32e3f6ce92d7439cbd76222ed72d96d2ed61366890465d"
+  },
+  "lowlight": {
+    "image": "lowlight.jpg",
+    "sha256": "0883c1615fabb6a9970b7370f9a46f04f4e7d58a25a7f30ccd5cf19f68528414",
+    "capture": "rc8/p19-R/confidence/restored.png",
+    "capture_sha256": "93fee08ad55308d4dc3672f5a44ef2e74b4e0f866125ceb189a903b012dd2541"
+  },
+  "take": {
+    "image": "take.jpg",
+    "sha256": "9644c2c81b859baaea639cfba78095a7bc9fea52ca31bdd6a58c99fe344681be",
+    "capture": "rc8/p19-R/survey/cat-cinema.png",
+    "capture_sha256": "886f7dffbfc7dbea11669ee48b8e350497ad6c7027d4d9e739e1d56e7276b35e"
+  },
+  "table": {
+    "image": "table.jpg",
+    "sha256": "d5f1c3ffefe3e2fa99711e8fcdf4c9059b180cd231a301b2ce80bddf51432102",
+    "capture": "rc8/p19-B/phones/otter-game.png",
+    "capture_sha256": "b7511ec3b3defc9fceb7d588012d96bb7d6bd190caae15e8f38b6651f67835a8"
+  },
+  "strportrait": {
+    "image": "strportrait.jpg",
+    "sha256": "de96bd4336b83ef0e882f8a18acc521afb142977658d388a3e9f2b4ce91e6780",
+    "capture": "pilots/pilot19/strix/qualification/render/portrait/fox-081.png",
+    "capture_sha256": "7010f567cb6d6e9e2eb45a7ebf84748fe5b2eecd3b725c72d70f005dbe3ecbbd"
+  },
+  "frog3d": {
+    "image": "frog3d.jpg",
+    "sha256": "6cdf89b1b7ac6e6297875325aaef1f877fdc2a1b59473470c72fa1bc4dcaee35",
+    "capture": "rc8/p19-R/portrait/frog-081.png",
+    "capture_sha256": "c05de4ccfd187eeac666ede97660a8108b0984e395e6b9c46bcae4c0ea248b5b"
+  },
+  "blender": {
+    "image": "blender.jpg",
+    "sha256": "f9450abe4b48995b82e05d7599c110bdebc82ea0a337928dcd7aa8d21bd9a4b6",
+    "capture": "atelier/director/final-checks/proof-output/proofs/final-owl-frame-048.png",
+    "capture_sha256": "4b0af3f0f9ac4a1c197450354e60469839e67fb48960aeb05a2ee4eb5d77aebe"
+  },
+  "bat-angles": {
+    "image": "bat-angles.jpg",
+    "sha256": "79cc443ac409c9ef6ff0a6563158750664be7de8f7faf77e4677d33872cdcdec",
+    "capture": "rc8/p19-R/turntable/bat.jpg",
+    "capture_sha256": "79cc443ac409c9ef6ff0a6563158750664be7de8f7faf77e4677d33872cdcdec"
+  },
+  "bat-room": {
+    "image": "bat-room.jpg",
+    "sha256": "6e1ed3925fec6b14cf9368b1f52b8d85488cc3968c819a668727e26a9a4fc013",
+    "capture": "rc8/p19-R/standard/bat-room.png",
+    "capture_sha256": "78b8e682f26e85d1810b62fdffdb2985d4ba8e4af897d19d3e9a5845d4c4495e"
+  },
+  "bat-portrait": {
+    "image": "bat-portrait.jpg",
+    "sha256": "21459d26b68b17f448aea73e1b155f75c0af5a144225a2b6e5e3d24629653842",
+    "capture": "rc8/p19-R/portrait/bat-081.png",
+    "capture_sha256": "b6af55e0c366773a8892563736a428101e5fac53784bac70c255e91a466d215f"
+  },
+  "bear-angles": {
+    "image": "bear-angles.jpg",
+    "sha256": "360585e717b323638f7f3c2f1f60a14855444acbc98a29657c20c95af6843222",
+    "capture": "rc8/p19-R/turntable/bear.jpg",
+    "capture_sha256": "360585e717b323638f7f3c2f1f60a14855444acbc98a29657c20c95af6843222"
+  },
+  "bear-room": {
+    "image": "bear-room.jpg",
+    "sha256": "1554bef886397bf852eff21c72f9a7be455f6239d227415fcf951128b3db4607",
+    "capture": "rc8/p19-R/standard/bear-room.png",
+    "capture_sha256": "b36a57e0d3e841ed90c63dad4715c4d16cea34e4a048a2d0957a2c2b6d91cef2"
+  },
+  "bear-portrait": {
+    "image": "bear-portrait.jpg",
+    "sha256": "95a3a837a80c9e2f44ece3214055ea3bac7e3c6ae8e81235651ef17ab0f26aab",
+    "capture": "rc8/p19-R/portrait/bear-081.png",
+    "capture_sha256": "ca55ea9c43201a7954cf1297ed2dd39e0f38db5a107e36f816bdc467a5bb0c0f"
+  },
+  "beetle-angles": {
+    "image": "beetle-angles.jpg",
+    "sha256": "a1b043c54ceb47685f21a2847f522393dbb324823285ec2a83b0008d77a0d07a",
+    "capture": "rc8/p19-R/turntable/beetle.jpg",
+    "capture_sha256": "a1b043c54ceb47685f21a2847f522393dbb324823285ec2a83b0008d77a0d07a"
+  },
+  "beetle-room": {
+    "image": "beetle-room.jpg",
+    "sha256": "51a15b363133b52fbfaf2fc0600ebab951c9c5305347d837d456914582807ea7",
+    "capture": "rc8/p19-R/standard/beetle-room.png",
+    "capture_sha256": "0e356ffa5cb31792f623399b8f0eac3b19fbd00f96e8b7c60d784173cb6942c8"
+  },
+  "cat-angles": {
+    "image": "cat-angles.jpg",
+    "sha256": "a7017428c5b0cdb1a82127e9b6ce7661be3ee2b0ce4a93e389fdf0699bf52fd2",
+    "capture": "rc8/p19-R/turntable/cat.jpg",
+    "capture_sha256": "a7017428c5b0cdb1a82127e9b6ce7661be3ee2b0ce4a93e389fdf0699bf52fd2"
+  },
+  "cat-room": {
+    "image": "cat-room.jpg",
+    "sha256": "4e5b3b1d839055e05de56ae07e57c086870e6b2b80f7191da12f606d140e8ab5",
+    "capture": "rc8/p19-R/standard/cat-room.png",
+    "capture_sha256": "6448a059b901a5d848477068735668c22ebea7216b4921292a886b30ab579786"
+  },
+  "cat-portrait": {
+    "image": "cat-portrait.jpg",
+    "sha256": "a7be7066c4df82b6f4d9831d08c6f673dbd51bfcf3239f28761a9301e9c6fd93",
+    "capture": "rc8/p19-R/portrait/cat-081.png",
+    "capture_sha256": "bff6175ed935e44ae624a897976d10de62cfb3f194fcb20154ced928556bc09b"
+  },
+  "eagle-angles": {
+    "image": "eagle-angles.jpg",
+    "sha256": "2132334b9a2d51dc48c86acbd595afc44c338e378a52fd320cf74a35f8f4308d",
+    "capture": "rc8/p19-R/turntable/eagle.jpg",
+    "capture_sha256": "2132334b9a2d51dc48c86acbd595afc44c338e378a52fd320cf74a35f8f4308d"
+  },
+  "eagle-room": {
+    "image": "eagle-room.jpg",
+    "sha256": "7f32ee44bc95635df925be41dabf6f4c49ac01cf2266bc0c4f24c77dec8daf4e",
+    "capture": "rc8/p19-R/standard/eagle-room.png",
+    "capture_sha256": "eb6d3663dbfae96c9de5acd1d19ed3fad907ced4f3b54603a015ab2837afff40"
+  },
+  "eagle-portrait": {
+    "image": "eagle-portrait.jpg",
+    "sha256": "a56a1928fb0283502b7b705905670ccc1512fcdf4267bc708b17aebfe5549b61",
+    "capture": "rc8/p19-R/portrait/eagle-081.png",
+    "capture_sha256": "9fe4df3997898283d9d132e4da26d01d5b56163f62fe938cf2cbffcec1977271"
+  },
+  "fox-angles": {
+    "image": "fox-angles.jpg",
+    "sha256": "8d6ec679aedbb44f3067b1221b66950d928235d8c883bbcc2048aaf18a0aee7e",
+    "capture": "rc8/p19-R/turntable/fox.jpg",
+    "capture_sha256": "8d6ec679aedbb44f3067b1221b66950d928235d8c883bbcc2048aaf18a0aee7e"
+  },
+  "fox-room": {
+    "image": "fox-room.jpg",
+    "sha256": "036f3089cd6610ff60f5e6a34ee98e23927c22ce5d34d66c71a3f25d3c2be9c4",
+    "capture": "rc8/p19-R/standard/fox-room.png",
+    "capture_sha256": "bb54c9ffe171ccf57044ce9addbf047bd097c73d47ee583d0c26b1e9b1aeda3a"
+  },
+  "fox-portrait": {
+    "image": "fox-portrait.jpg",
+    "sha256": "c3d8f7b78ca99a106954c4079957fa66e5485c227268d264d306f5de06d3f502",
+    "capture": "rc8/p19-R/portrait/fox-081.png",
+    "capture_sha256": "abd92c4e5bf71cc795b1b19e34ff6f0a5d3efcc7dc4e96316414b542e1a17c91"
+  },
+  "frog-angles": {
+    "image": "frog-angles.jpg",
+    "sha256": "2729e0059dcc7d4b956b94296f8980927d9931cb89dd7fd1694c0221cb836e9f",
+    "capture": "rc8/p19-R/turntable/frog.jpg",
+    "capture_sha256": "2729e0059dcc7d4b956b94296f8980927d9931cb89dd7fd1694c0221cb836e9f"
+  },
+  "frog-room": {
+    "image": "frog-room.jpg",
+    "sha256": "08aa38e6a316f87321f686172e3b6ec1cbe6b650dad708113250a46fe01d020c",
+    "capture": "rc8/p19-R/standard/frog-room.png",
+    "capture_sha256": "5ba9064ff393854ec49712e154c16db81f27689a572a61b24d2f21f763c2dd2f"
+  },
+  "frog-portrait": {
+    "image": "frog-portrait.jpg",
+    "sha256": "db35fd4f042f6ba659b0c572d6464005da4fe255314e15ad62b08acf3602b637",
+    "capture": "rc8/p19-R/portrait/frog-081.png",
+    "capture_sha256": "c05de4ccfd187eeac666ede97660a8108b0984e395e6b9c46bcae4c0ea248b5b"
+  },
+  "ganesha-angles": {
+    "image": "ganesha-angles.jpg",
+    "sha256": "828ba3eeaeb208114f8f796b3f7aa84f9730c54b568eff79fe082d5916fee030",
+    "capture": "rc8/p19-R/turntable/ganesha.jpg",
+    "capture_sha256": "828ba3eeaeb208114f8f796b3f7aa84f9730c54b568eff79fe082d5916fee030"
+  },
+  "ganesha-room": {
+    "image": "ganesha-room.jpg",
+    "sha256": "268270e3367d5ef086051954d09af3cd84e48452290397869edc6d27216bafcb",
+    "capture": "rc8/p19-R/standard/ganesha-room.png",
+    "capture_sha256": "b20e1a0a2e8a5ed84cc6c672f1760edf5f8cdbd1cf4bcf2e2e5cb2314ea19fb4"
+  },
+  "ganesha-portrait": {
+    "image": "ganesha-portrait.jpg",
+    "sha256": "98a6b7f73a2d7da431b5fd65eb34c5f173e4f10ff76884cd2878e233b6fdd7b7",
+    "capture": "rc8/p19-R/portrait/ganesha-081.png",
+    "capture_sha256": "871def4f165b90422573aca9fc3ce29572a0f771fce3b870001a65971e3135bc"
+  },
+  "leopard-angles": {
+    "image": "leopard-angles.jpg",
+    "sha256": "7cabccc5d4ba758b791b50c032e8b8bf7ab910fecb250900a79e30d79773ed13",
+    "capture": "rc8/p19-R/turntable/leopard.jpg",
+    "capture_sha256": "7cabccc5d4ba758b791b50c032e8b8bf7ab910fecb250900a79e30d79773ed13"
+  },
+  "leopard-room": {
+    "image": "leopard-room.jpg",
+    "sha256": "72d562823e24bcbbd8a6348d4268bc6a10fc1f0f765dd44f206e6925a5290b37",
+    "capture": "rc8/p19-R/standard/leopard-room.png",
+    "capture_sha256": "0f1cca64109df0989e7af862bcd9d5041164aceeb5a86e0aec48989ff6422784"
+  },
+  "lion-angles": {
+    "image": "lion-angles.jpg",
+    "sha256": "5eca61027985d2a4d0522ec89241f419f6334d0a7cba0bc1e35c31e17df13054",
+    "capture": "rc8/p19-R/turntable/lion.jpg",
+    "capture_sha256": "5eca61027985d2a4d0522ec89241f419f6334d0a7cba0bc1e35c31e17df13054"
+  },
+  "lion-room": {
+    "image": "lion-room.jpg",
+    "sha256": "4ed3a3606eba5c3a3f029921445442bc879da0f4ac989ddfe38fd97c9ac54cb4",
+    "capture": "rc8/p19-R/standard/lion-room.png",
+    "capture_sha256": "069005790fcd21063ee4874f9dcf93fc3808e32f94b798fa88e69a1f79fe1f7c"
+  },
+  "lion-portrait": {
+    "image": "lion-portrait.jpg",
+    "sha256": "31d9a594fead215555c2ecda8fcd961d7e9bea974a4183f28f3b7b200a82b025",
+    "capture": "rc8/p19-R/portrait/lion-081.png",
+    "capture_sha256": "bb1f0e779d87181397144565a582786477026228c3e6f5fb71f68578a5db7e48"
+  },
+  "otter-angles": {
+    "image": "otter-angles.jpg",
+    "sha256": "fafa9e20214cad210bc8693421184d9e3f0190b2dca42f25054f7d763cc14196",
+    "capture": "rc8/p19-R/turntable/otter.jpg",
+    "capture_sha256": "fafa9e20214cad210bc8693421184d9e3f0190b2dca42f25054f7d763cc14196"
+  },
+  "otter-room": {
+    "image": "otter-room.jpg",
+    "sha256": "46739264d0b82f8e3a6210bd4838c39544278ec8feb3c4805e651ee84ad09b0d",
+    "capture": "rc8/p19-R/standard/otter-room.png",
+    "capture_sha256": "23f924d22e6431f14279f86f64a62fafb745a6fc7fa4023948e7826cf0ddd371"
+  },
+  "owl-angles": {
+    "image": "owl-angles.jpg",
+    "sha256": "1a9782e56f06ebaad3d1f8c7c70eaf319bdacdea8343409c0aef1674b74dcefd",
+    "capture": "rc8/p19-R/turntable/owl.jpg",
+    "capture_sha256": "1a9782e56f06ebaad3d1f8c7c70eaf319bdacdea8343409c0aef1674b74dcefd"
+  },
+  "owl-room": {
+    "image": "owl-room.jpg",
+    "sha256": "2e4a09201920d998ca420fef41f21b2974841753e437de8370f327a339aa4277",
+    "capture": "rc8/p19-R/standard/owl-room.png",
+    "capture_sha256": "44ce3e870bb0a2a6480e2b6243cde0ae5d83f0705e41e7b18cdc55ae81502577"
+  },
+  "owl-portrait": {
+    "image": "owl-portrait.jpg",
+    "sha256": "a93e92c2da7dc409e089edb479a8db0ccdbfce5f8ea9e7036c4c38f8579569c5",
+    "capture": "rc8/p19-R/portrait/owl-081.png",
+    "capture_sha256": "4c36ffe0cc2a54a0ba32e3f6ce92d7439cbd76222ed72d96d2ed61366890465d"
+  },
+  "panda-angles": {
+    "image": "panda-angles.jpg",
+    "sha256": "293b8651f28216b4ad27fdaf090659975d4ffbc73b6981d04bf10ae11607e64a",
+    "capture": "rc8/p19-R/turntable/panda.jpg",
+    "capture_sha256": "293b8651f28216b4ad27fdaf090659975d4ffbc73b6981d04bf10ae11607e64a"
+  },
+  "panda-room": {
+    "image": "panda-room.jpg",
+    "sha256": "7b792af09286f450e3f0a0b38d3310bd2fa7500f5faad5075594942b15bca1d0",
+    "capture": "rc8/p19-R/standard/panda-room.png",
+    "capture_sha256": "e0075ab138397a900aba0e9ed81ff30eeb7ca0f80b7624ff717e1886ec30909c"
+  },
+  "panda-portrait": {
+    "image": "panda-portrait.jpg",
+    "sha256": "55af525d6f1af54aaae1afc9cf8cd9a4bcbd19b30907f8a494a95aa663f6bea9",
+    "capture": "rc8/p19-R/portrait/panda-081.png",
+    "capture_sha256": "f7ddb303337be76c272fde7c5c463eea4e6420a37e4013aaf98e9652e36e9cbd"
+  },
+  "tiger-angles": {
+    "image": "tiger-angles.jpg",
+    "sha256": "46090fff68a826119616962312b0b2c55687931d78792ff70448268820e25fca",
+    "capture": "rc8/p19-R/turntable/tiger.jpg",
+    "capture_sha256": "46090fff68a826119616962312b0b2c55687931d78792ff70448268820e25fca"
+  },
+  "tiger-room": {
+    "image": "tiger-room.jpg",
+    "sha256": "0ccddaa96729c453dc866e1d38569852a9b3b591aebeed470113390058e95dbf",
+    "capture": "rc8/p19-R/standard/tiger-room.png",
+    "capture_sha256": "b4cea80c34ae0d79fe8bd499f2ff82b61661778edd5ec0a1a805bc3967829ddb"
+  },
+  "tiger-portrait": {
+    "image": "tiger-portrait.jpg",
+    "sha256": "030060bd55643a3c5fe1e3ece2e8fe41e172f3b2ebcec98c0a29f1d02634963e",
+    "capture": "rc8/p19-R/portrait/tiger-081.png",
+    "capture_sha256": "255287544b6031eb4c33e795de5b1b5b9df3cd5968a1fe2ab55fde85695be580"
+  },
+  "wolf-angles": {
+    "image": "wolf-angles.jpg",
+    "sha256": "36b7fbb83d174d6854d33b37c1baea682dd1d7516d36dcfce93c6009cf00c0d9",
+    "capture": "rc8/p19-R/turntable/wolf.jpg",
+    "capture_sha256": "36b7fbb83d174d6854d33b37c1baea682dd1d7516d36dcfce93c6009cf00c0d9"
+  },
+  "wolf-room": {
+    "image": "wolf-room.jpg",
+    "sha256": "8671ef68528bb6b82352faa5cbc371b52c084cf6551bd75b3c9e4bfb6306c735",
+    "capture": "rc8/p19-R/standard/wolf-room.png",
+    "capture_sha256": "17678d7821cc79016261b8dfba6405c5dcd12064fabc02a574367b97e967ba64"
+  },
+  "wolf-portrait": {
+    "image": "wolf-portrait.jpg",
+    "sha256": "e0397326295852760f7ee434298b5c9d05f3cb1f44e958245d680ef7e05c5174",
+    "capture": "rc8/p19-R/portrait/wolf-081.png",
+    "capture_sha256": "e642020122c777365e333fb7b859498ebb93f077f4d5448f1b5f6e45cee5a2f1"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G05 quarry isolated browser fixture</title>
+<button id="help">How to play</button>
+<dialog id="menu"><div id="guide"></div><button id="main-close">Close help</button></dialog>
+<script>
+(() => {
+  let tick=0, queue=[], observer=null;
+  const events=[], bridge=[];
+  window.__quarryEvents=events;window.__bridgeResults=bridge;
+  window.WCGame=Object.freeze({get tick(){return tick},seed:107,now:()=>1000+tick*1000/60,
+    raf(fn){queue.push(fn);return queue.length},event(body){events.push({tick,body})},
+    focus(el,options){el?.focus(options)},observe(fn){observer=fn}});
+  window.WCBallot={open({id,options,seats,tick,rotation,fallback}){return {id,options,seats,tick,rotation,fallback,
+    order:options.map((_,i)=>options[(i+rotation)%options.length]),closesAt:tick+480,votes:[]}},
+    cast(p,seat,option,tick){if(tick<p.tick||tick>=p.closesAt||!p.seats.includes(seat)||!p.options.includes(option))return p;
+      return {...p,votes:[...p.votes.filter(v=>v.seat!==seat),{seat,option}].sort((a,b)=>a.seat-b.seat)}},
+    close(p,tick){if(tick<p.closesAt)return null;const counts=Object.fromEntries(p.options.map(x=>[x,0]));for(const v of p.votes)counts[v.option]++;
+      const total=p.votes.length,max=Math.max(...Object.values(counts));return {winner:total?p.order.find(x=>counts[x]===max):p.fallback,counts,total,order:p.order,closedAt:p.closesAt}}};
+  window.WCBridge={begin(){bridge.push({type:'begin'})},abandon(){bridge.push({type:'abandon'})},finish(result){bridge.push({type:'finish',result})}};
+  function frame(){tick++;const tasks=queue;queue=[];for(const fn of tasks)fn(window.WCGame.now());requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+  document.querySelector('#help').onclick=()=>document.querySelector('#menu').showModal();
+  document.querySelector('#main-close').onclick=()=>document.querySelector('#menu').close();
+})();
+</script>
+<script src="../../src/games/world-anarchy/quarry.js"></script>

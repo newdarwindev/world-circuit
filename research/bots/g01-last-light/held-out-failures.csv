@@ -1,0 +1,6 @@
+run,policy,policySeed,episodeSeed,prompt,orderIndex,order,outcome,score,frames,actionCount,replayDigest
+0,tabular_q,7000002,8198,Light lanterns a a warm,2,213,loss,0,1200,1200,cc034d3affffcc9ff113aa856ea6e0464fe610076d3289334e015fd25a3cbf1c
+0,tabular_q,7000005,43076,Light lanterns a a little,2,213,loss,0,1200,1200,b32d251d767a4f812a17716a4e1264b0a226d5fbf75cb5f599ae4b22b2ff44ad
+0,tabular_q,7000008,13634,Light lanterns a three soft,2,213,loss,0,1200,1200,f6e6a28c5f94c578359ebbd116b42b3e7db7aa471ac465356e0b19460a36cf8f
+0,tabular_q,7000011,54188,Light lanterns a three warm,2,213,loss,0,1200,1200,bbdce1eeecbc64aa15e8f2113ef9d73a0971e9702a40ace7e930169504b70da7
+0,tabular_q,7000014,28922,Light lanterns a three blue,2,213,loss,0,1200,1200,a9d68d999803169c741387fe68493d45b67ff7f299cdded21e79af6ecb45b392

@@ -1,0 +1,26 @@
+{
+  "sha256": "2d28bb4ddfcc897587c53753445633fb3b6fc56ec17844b048cb1d0e4f933c3e",
+  "bytes": 815728,
+  "models": {
+    "Tea": {
+      "surfaces": 4,
+      "triangles": 8866
+    },
+    "China": {
+      "surfaces": 4,
+      "triangles": 8866
+    },
+    "Folios": {
+      "surfaces": 6,
+      "triangles": 6136
+    },
+    "Orchids": {
+      "surfaces": 8,
+      "triangles": 9262
+    },
+    "Pen": {
+      "surfaces": 2,
+      "triangles": 648
+    }
+  }
+}

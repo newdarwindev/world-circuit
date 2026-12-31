@@ -1,0 +1,170 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "real_monitor",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 909,
+				"mean_abs": 0.0228156469641381,
+				"samples": 7788,
+				"size": [
+					816,
+					459
+				]
+			},
+			"name": "room_moving",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "projection",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 1217,
+				"mean_abs": 0.028028818493302,
+				"samples": 7788,
+				"size": [
+					1440,
+					810
+				]
+			},
+			"name": "screen_moving",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "enlarged",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 1367,
+				"mean_abs": 0.0345119650348779,
+				"samples": 7788,
+				"size": [
+					1280,
+					720
+				]
+			},
+			"name": "primary_moving",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "mix_input",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 789,
+				"mean_abs": 0.0179545768505139,
+				"samples": 7788,
+				"size": [
+					448,
+					252
+				]
+			},
+			"name": "monitor_moving",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "subpanel",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 1422,
+				"mean_abs": 0.0368489557316781,
+				"samples": 7788,
+				"size": [
+					1280,
+					720
+				]
+			},
+			"name": "return_moving",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "full_again",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "unused_camera_disabled",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"widths": [
+					816,
+					816,
+					816,
+					816,
+					816,
+					816,
+					816,
+					816,
+					816
+				]
+			},
+			"name": "stable_band",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "detail_cap",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "owl",
+			"path": "room.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "owl",
+			"path": "screen.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		},
+		{
+			"artist": "owl",
+			"path": "monitor.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "screen"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-camera-relay/1"
+}

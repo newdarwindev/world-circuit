@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "New Darwin World Circuit / game-only replay v1, review proposal",
+  "type": "object",
+  "properties": {
+    "pins": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "build": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "rules": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "catalog": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "hz": {
+          "const": 60
+        },
+        "rng": {
+          "const": "lcg32-v1"
+        }
+      },
+      "required": [
+        "v",
+        "build",
+        "rules",
+        "catalog",
+        "hz",
+        "rng"
+      ],
+      "additionalProperties": false
+    },
+    "start": {
+      "type": "object",
+      "properties": {
+        "game": {
+          "enum": [
+            "G01",
+            "G02",
+            "G03",
+            "G04",
+            "G05",
+            "G06",
+            "G07",
+            "G08"
+          ]
+        },
+        "venue": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "voters": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "game",
+        "venue",
+        "seed",
+        "players",
+        "voters"
+      ],
+      "additionalProperties": false
+    },
+    "endTick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36000
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tick": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36000
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "frame": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4097
+          },
+          "seat": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "body": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "axis"
+                  },
+                  "control": {
+                    "enum": [
+                      "move",
+                      "view"
+                    ]
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -127,
+                    "maximum": 127
+                  }
+                },
+                "required": [
+                  "type",
+                  "control",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "press"
+                  },
+                  "control": {
+                    "enum": [
+                      "primary",
+                      "secondary",
+                      "up",
+                      "down",
+                      "left",
+                      "right"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "control"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "choose"
+                  },
+                  "choice": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "choice"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "vote"
+                  },
+                  "poll": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  },
+                  "option": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "poll",
+                  "option"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "guest"
+                  },
+                  "game": {
+                    "enum": [
+                      "G04",
+                      "G06"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "game"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "restart"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "return"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "tick",
+          "seq",
+          "frame",
+          "seat",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 4096,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "pins",
+    "start",
+    "endTick",
+    "actions"
+  ],
+  "additionalProperties": false
+}

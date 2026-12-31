@@ -1,0 +1,868 @@
+{
+	"checks": [
+		{
+			"evidence": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 5.0,
+				"lastCommand": "open:portal-arcade",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 33,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 34.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 1
+			},
+			"name": "first_stop_from_map",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 46.0,
+				"lastCommand": "open:portal-arcade",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 50,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 67.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 1
+			},
+			"name": "clean_journal",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 463.0,
+				"lastCommand": "key",
+				"lastReward": {
+					"label": "Portal Arcade · earned",
+					"mode": "portal-arcade",
+					"type": "badge"
+				},
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 1 result · ★ 1 · Win",
+				"ready": true,
+				"received": 434,
+				"round": {
+					"assisted": false,
+					"mode": "portal-arcade",
+					"outcome": "win",
+					"score": [
+						1.0,
+						0.0
+					],
+					"status": "complete"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "complete",
+					"mode": "portal-arcade",
+					"mood": "delighted",
+					"point": null,
+					"pose": "celebrate",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 926.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 3.0,
+				"writes": 19
+			},
+			"name": "checkpoint_before_leave",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 463.0,
+				"lastCommand": "key",
+				"lastReward": {
+					"label": "Portal Arcade · earned",
+					"mode": "portal-arcade",
+					"type": "badge"
+				},
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 1 result · ★ 1 · Win",
+				"ready": true,
+				"received": 435,
+				"round": {
+					"assisted": false,
+					"mode": "portal-arcade",
+					"outcome": "win",
+					"score": [
+						1.0,
+						0.0
+					],
+					"status": "complete"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "complete",
+					"mode": "portal-arcade",
+					"mood": "delighted",
+					"point": null,
+					"pose": "celebrate",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 926.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 3.0,
+				"writes": 19
+			},
+			"name": "terminal",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 463.0,
+				"lastCommand": "key",
+				"lastReward": {
+					"label": "Portal Arcade · earned",
+					"mode": "portal-arcade",
+					"type": "badge"
+				},
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 1 result · ★ 1 · Win",
+				"ready": true,
+				"received": 435,
+				"round": {
+					"assisted": false,
+					"mode": "portal-arcade",
+					"outcome": "win",
+					"score": [
+						1.0,
+						0.0
+					],
+					"status": "complete"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "complete",
+					"mode": "portal-arcade",
+					"mood": "delighted",
+					"point": null,
+					"pose": "celebrate",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 926.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 3.0,
+				"writes": 19
+			},
+			"name": "score_and_badge",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"earned": [
+					0
+				]
+			},
+			"name": "badge_on_model_route",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 46.0,
+				"lastCommand": "open:portal-arcade",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results · ★ 1",
+				"ready": true,
+				"received": 48,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 1473011898.0,
+					"tick": 67.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 0.0,
+				"writes": 21
+			},
+			"name": "new_process_restores_once",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"interaction": [
+		{
+			"sample": "first",
+			"state": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 46.0,
+				"lastCommand": "open:portal-arcade",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 50,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 67.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 1
+			},
+			"texture": {
+				"available": true,
+				"label": "first",
+				"path": "first-frame.png",
+				"pixel_sha256": "8d9f6bb9d69f5241dd993cb052503eff9a5a7962aad1042d05c8ca6898d2ad02",
+				"samples": [
+					"101729ff",
+					"313069ff",
+					"465580ff",
+					"101b2fff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "voted",
+			"state": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 76.0,
+				"lastCommand": "key",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 74,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 133.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 5
+			},
+			"texture": {
+				"available": true,
+				"label": "voted",
+				"path": "voted-frame.png",
+				"pixel_sha256": "feafc7a416b39dbbab5e0bd130460a56348b485b7b857b511523c7ce9cca3f0d",
+				"samples": [
+					"101729ff",
+					"efd88cff",
+					"465580ff",
+					"101b2fff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "admitted",
+			"state": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 315.0,
+				"lastCommand": "key",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 314,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 626.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 5
+			},
+			"texture": {
+				"available": true,
+				"label": "admitted",
+				"path": "admitted-frame.png",
+				"pixel_sha256": "1daf80d85be4902097660c31cbabe5853d5482ca74fce77ea99aac1d7d350344",
+				"samples": [
+					"101729ff",
+					"0b1129ff",
+					"465580ff",
+					"121933ff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "start",
+			"state": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 344.0,
+				"lastCommand": "up",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 332,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "playing"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 676.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 7
+			},
+			"texture": {
+				"available": true,
+				"label": "start",
+				"path": "start-frame.png",
+				"pixel_sha256": "fd5e36233557b49dc81a58086c721d49c61785265d2ab8b364b416267d68e3b3",
+				"samples": [
+					"101729ff",
+					"313069ff",
+					"465580ff",
+					"101b31ff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "hop-2",
+			"state": {
+				"badges": {
+					"count": "0 / 8 badges",
+					"earned": []
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 385.0,
+				"lastCommand": "key",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 369,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "playing"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 766.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 1.0,
+				"storageRevision": 1.0,
+				"writes": 11
+			},
+			"texture": {
+				"available": true,
+				"label": "hop-2",
+				"path": "hop-2-frame.png",
+				"pixel_sha256": "f090e0659d44b74e6b5617a3497cb09854da8133241d228805a330bd46e1f276",
+				"samples": [
+					"101729ff",
+					"313069ff",
+					"465580ff",
+					"101b2fff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "hop-4",
+			"state": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 433.0,
+				"lastCommand": "key",
+				"lastReward": {
+					"label": "Portal Arcade · earned",
+					"mode": "portal-arcade",
+					"type": "badge"
+				},
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 1 result · ★ 1 · Win",
+				"ready": true,
+				"received": 409,
+				"round": {
+					"assisted": false,
+					"mode": "portal-arcade",
+					"outcome": "win",
+					"score": [
+						1.0,
+						0.0
+					],
+					"status": "complete"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "complete",
+					"mode": "portal-arcade",
+					"mood": "delighted",
+					"point": null,
+					"pose": "celebrate",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 862.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 3.0,
+				"writes": 19
+			},
+			"texture": {
+				"available": true,
+				"label": "hop-4",
+				"path": "hop-4-frame.png",
+				"pixel_sha256": "125c2b9a963dc95c877c704bea20839d894b6807ef649323f9447f59eb653985",
+				"samples": [
+					"101729ff",
+					"0b1129ff",
+					"465580ff",
+					"121a31ff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "result",
+			"state": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 463.0,
+				"lastCommand": "key",
+				"lastReward": {
+					"label": "Portal Arcade · earned",
+					"mode": "portal-arcade",
+					"type": "badge"
+				},
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 1 result · ★ 1 · Win",
+				"ready": true,
+				"received": 435,
+				"round": {
+					"assisted": false,
+					"mode": "portal-arcade",
+					"outcome": "win",
+					"score": [
+						1.0,
+						0.0
+					],
+					"status": "complete"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "complete",
+					"mode": "portal-arcade",
+					"mood": "delighted",
+					"point": null,
+					"pose": "celebrate",
+					"readout": "",
+					"seed": 272069409.0,
+					"tick": 926.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 3.0,
+				"writes": 19
+			},
+			"texture": {
+				"available": true,
+				"label": "result",
+				"path": "result-frame.png",
+				"pixel_sha256": "7eadc15bc4e16714424f339528b89a4dd12d71bde3378667706484e2428ca104",
+				"samples": [
+					"101729ff",
+					"0b1129ff",
+					"465580ff",
+					"121a31ff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		},
+		{
+			"sample": "reopened",
+			"state": {
+				"badges": {
+					"count": "1 / 8 badges",
+					"earned": [
+						"Portal Arcade · earned"
+					]
+				},
+				"capture": "screencast",
+				"focusId": "player",
+				"frame": 46.0,
+				"lastCommand": "open:portal-arcade",
+				"lastReward": null,
+				"mode": "portal-arcade",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results · ★ 1",
+				"ready": true,
+				"received": 48,
+				"round": {
+					"assisted": null,
+					"mode": "portal-arcade",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"save": {
+					"issue": null,
+					"state": "saved"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "portal-arcade",
+					"mood": "curious",
+					"point": null,
+					"pose": "wave",
+					"readout": "",
+					"seed": 1473011898.0,
+					"tick": 68.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"storageCount": 3.0,
+				"storageRevision": 0.0,
+				"writes": 21
+			},
+			"texture": {
+				"available": true,
+				"label": "reopened",
+				"path": "reopened-frame.png",
+				"pixel_sha256": "dc06037b78980329ab008a9b132a36038f7c1e748851159c6f27d1aa970f9063",
+				"samples": [
+					"101729ff",
+					"313069ff",
+					"465580ff",
+					"101b2fff"
+				],
+				"saved": true,
+				"size": [
+					1200,
+					720
+				]
+			}
+		}
+	],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-studio-playback-qa/1"
+}

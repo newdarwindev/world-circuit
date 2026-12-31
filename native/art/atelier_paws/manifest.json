@@ -1,0 +1,281 @@
+{
+  "schema": "regalia-paws/1",
+  "authoring": "Blender 4.5.8 offline; custom swept sleeve/hand meshes; separate left/right GLBs; no body or external assets.",
+  "contact": {
+    "beadCenterBlender": [
+      -0.438,
+      -0.408,
+      1.345
+    ],
+    "fingerRadius": 0.031,
+    "screenRightHandTargetMaxZ": 1.4,
+    "shoulderCenters": {
+      "left": [
+        -0.32,
+        0,
+        0.923
+      ],
+      "right": [
+        0.32,
+        0,
+        0.923
+      ]
+    },
+    "elbowCenters": {
+      "left": [
+        -0.47,
+        -0.108,
+        0.62
+      ],
+      "right": [
+        0.47,
+        -0.108,
+        0.62
+      ]
+    },
+    "wristCenters": {
+      "left": [
+        -0.536,
+        -0.256,
+        1.054
+      ],
+      "right": [
+        0.536,
+        -0.256,
+        1.054
+      ]
+    }
+  },
+  "models": {
+    "portrait-left": {
+      "path": "private/dec31/atelier/atelier_paws/left.glb",
+      "bytes": 462064,
+      "boundsBlender": {
+        "min": [
+          -0.6653870940208435,
+          -0.4322393834590912,
+          0.5162392258644104
+        ],
+        "max": [
+          -0.1971263885498047,
+          0.12138456106185913,
+          1.3660000562667847
+        ]
+      },
+      "triangles": 20128,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "portrait-right": {
+      "path": "private/dec31/atelier/atelier_paws/right.glb",
+      "bytes": 446556,
+      "boundsBlender": {
+        "min": [
+          0.1971263885498047,
+          -0.49140965938568115,
+          0.5162392258644104
+        ],
+        "max": [
+          0.6653870940208435,
+          0.12138456106185913,
+          1.3835564851760864
+        ]
+      },
+      "triangles": 19552,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "frog-left": {
+      "path": "private/dec31/atelier/atelier_paws/frog-left.glb",
+      "bytes": 480332,
+      "boundsBlender": {
+        "min": [
+          -0.6653870940208435,
+          -0.4322393834590912,
+          0.5162392258644104
+        ],
+        "max": [
+          -0.1971263885498047,
+          0.12138456106185913,
+          1.3660000562667847
+        ]
+      },
+      "triangles": 20760,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "frog-right": {
+      "path": "private/dec31/atelier/atelier_paws/frog-right.glb",
+      "bytes": 471836,
+      "boundsBlender": {
+        "min": [
+          0.1971263885498047,
+          -0.4950000047683716,
+          0.5162392258644104
+        ],
+        "max": [
+          0.6653870940208435,
+          0.12138456106185913,
+          1.3835564851760864
+        ]
+      },
+      "triangles": 20404,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "elephant-left": {
+      "path": "private/dec31/atelier/atelier_paws/elephant-left.glb",
+      "bytes": 470180,
+      "boundsBlender": {
+        "min": [
+          -0.6653870940208435,
+          -0.43300002813339233,
+          0.5162392258644104
+        ],
+        "max": [
+          -0.1971263885498047,
+          0.12138456106185913,
+          1.3660000562667847
+        ]
+      },
+      "triangles": 20364,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    },
+    "elephant-right": {
+      "path": "private/dec31/atelier/atelier_paws/elephant-right.glb",
+      "bytes": 454672,
+      "boundsBlender": {
+        "min": [
+          0.1971263885498047,
+          -0.49140965938568115,
+          0.5162392258644104
+        ],
+        "max": [
+          0.6653870940208435,
+          0.12138456106185913,
+          1.3835564851760864
+        ]
+      },
+      "triangles": 19788,
+      "degenerateTriangles": 0,
+      "meshCount": 1,
+      "materials": [
+        "Brass",
+        "Claw",
+        "Coat",
+        "Cord",
+        "Light",
+        "Lining",
+        "Pad",
+        "Paw",
+        "PawDark",
+        "PawLight",
+        "Shade",
+        "Thread",
+        "Toggle",
+        "Trim"
+      ],
+      "nodes": 1,
+      "externalUris": []
+    }
+  },
+  "proofs": [
+    "private/dec31/atelier/atelier_paws/pair-proof.png",
+    "private/dec31/atelier/atelier_paws/frog-proof.png",
+    "private/dec31/atelier/atelier_paws/elephant-proof.png",
+    "private/dec31/atelier/atelier_paws/pair-proof-angled.png",
+    "private/dec31/atelier/atelier_paws/frog-proof-angled.png",
+    "private/dec31/atelier/atelier_paws/elephant-proof-angled.png"
+  ]
+}

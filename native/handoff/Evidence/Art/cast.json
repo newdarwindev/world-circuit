@@ -1,0 +1,979 @@
+{
+  "schema": "wc-assets/2",
+  "game": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "actors": {
+    "owl": {
+      "levels": [
+        {
+          "sha256": "5094abf154289277a5b7e7ee4ba72628da924f92a9928c667d44208e342cb09a",
+          "detail": 0,
+          "triangles": 80052,
+          "ratio": 1.0,
+          "joints": 21,
+          "primitives": 30,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 47398,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "e9cfec1c84e662115660e41c4f46a7b08ffed19c8db97bae21ca47ebe4d061da",
+          "detail": 1,
+          "triangles": 40010,
+          "ratio": 0.4998,
+          "joints": 21,
+          "primitives": 30,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 38183,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "030a48e5f8eab00407695bed5518dd8ae54cb2a294665a914b5e589b6c87c3d6",
+          "detail": 2,
+          "triangles": 20178,
+          "ratio": 0.25206,
+          "joints": 21,
+          "primitives": 30,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 23639,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "original_plate": "987d34a7a1f14cb66200785ebcd9a25181bf9d1c2870366460c3d2737178540a",
+      "film": "28786f57b74b720f9253404482638daa89d1b205ca0091f4c0c213e4b4730dbe",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 65036
+    },
+    "cat": {
+      "levels": [
+        {
+          "sha256": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+          "detail": 0,
+          "triangles": 65810,
+          "ratio": 1.0,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 35669,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "2c9a46c7f57b191260d8167ada828a8d6026c502fca66b2318c38991e8722c17",
+          "detail": 1,
+          "triangles": 32904,
+          "ratio": 0.49998,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 20789,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "89d36b989b50b2430bbb9065e3c7d678d51dcbf8397fa0857c8d67489fb26777",
+          "detail": 2,
+          "triangles": 16482,
+          "ratio": 0.25045,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 10757,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23798,
+        "draws": 1,
+        "sha256": "2e6f8075284d83d10237333811ce63f4e91db1edb5e5b29bfb3e4f8507983518"
+      },
+      "original_plate": "bddb1b4dc9794f7757e25df2c70a7d1dc8282a2420b682cd588afae81cfb56d2",
+      "film": "ad727164c3ea3e13a1f3eb611fec059ccdab1a8de519b60364b49966fd02637d",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 46508
+    },
+    "beetle": {
+      "levels": [
+        {
+          "sha256": "3e76074c74de3eccee895537d02ea5409ac0d98fba278259053b287e2d1b7c19",
+          "detail": 0,
+          "triangles": 77196,
+          "ratio": 1.0,
+          "joints": 40,
+          "primitives": 17,
+          "tracks": 120,
+          "added_tracks": [],
+          "weight_cases": 49510,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "a25a6b8492329df1d7e5a93798db6532110ec0a150ca68618802212d417ea923",
+          "detail": 1,
+          "triangles": 38664,
+          "ratio": 0.50085,
+          "joints": 40,
+          "primitives": 17,
+          "tracks": 120,
+          "added_tracks": [],
+          "weight_cases": 29078,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "54cb26a5865a0c4466ec4a8caa3e5937ca00378b764151e6e0861f6a5885b470",
+          "detail": 2,
+          "triangles": 19402,
+          "ratio": 0.25133,
+          "joints": 40,
+          "primitives": 17,
+          "tracks": 120,
+          "added_tracks": [],
+          "weight_cases": 17565,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "original_plate": "422d3882972574f24cf07d26ee02428a61ecbb167ca516f15c822e277307a41d",
+      "film": "0822abf4badb11f97ede0fe8ff2bf989458b90aac19d53b8695682194b634145",
+      "reference_identity": "R1 concept only. Canonical image unavailable.",
+      "room_triangles": 50108
+    },
+    "eagle": {
+      "levels": [
+        {
+          "sha256": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+          "detail": 0,
+          "triangles": 80760,
+          "ratio": 1.0,
+          "joints": 21,
+          "primitives": 27,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 44832,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "e707cb7d4bfe4295f69782df7e14abd4a82e3d8a5b43bf9526d0230664fdf58a",
+          "detail": 1,
+          "triangles": 40380,
+          "ratio": 0.5,
+          "joints": 21,
+          "primitives": 27,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 35139,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "74611c58bb25b4a7810dd5aad8ed15cf03edbd9e3561273e2802614eee4f0143",
+          "detail": 2,
+          "triangles": 20250,
+          "ratio": 0.25074,
+          "joints": 21,
+          "primitives": 27,
+          "tracks": 63,
+          "added_tracks": [],
+          "weight_cases": 20936,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "original_plate": "3b097f24c6141e1dcf1efef0495f0eed53a968ca0192f8dab1a173c1cf6dc662",
+      "film": "2f31a44674fde1818355db4b5e25323f267b649625a0154810db102c4d6049ea",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 43748
+    },
+    "ganesha": {
+      "levels": [
+        {
+          "sha256": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+          "detail": 0,
+          "triangles": 84056,
+          "ratio": 1.0,
+          "joints": 25,
+          "primitives": 47,
+          "tracks": 72,
+          "added_tracks": [],
+          "weight_cases": 1376,
+          "rigid_on_joint": 46,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "1c6dca025ad1f9a3627c8011e152fa32de5bb8d1cc1215c8df74bc68fcecf050",
+          "detail": 1,
+          "triangles": 42094,
+          "ratio": 0.50079,
+          "joints": 25,
+          "primitives": 47,
+          "tracks": 75,
+          "added_tracks": [
+            "neutral_bone::rotation",
+            "neutral_bone::scale",
+            "neutral_bone::translation"
+          ],
+          "weight_cases": 841,
+          "rigid_on_joint": 46,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "d2d90d5f3f2c89ef496c46e351729c316b3014f5459d75ab877ff9f2e331aaad",
+          "detail": 2,
+          "triangles": 21111,
+          "ratio": 0.25115,
+          "joints": 25,
+          "primitives": 47,
+          "tracks": 75,
+          "added_tracks": [
+            "neutral_bone::rotation",
+            "neutral_bone::scale",
+            "neutral_bone::translation"
+          ],
+          "weight_cases": 448,
+          "rigid_on_joint": 46,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "original_plate": "44a7251bb062f7800e5f79b7e0d0aafc7127f7e529d3c51eb75e9dbb64bae2aa",
+      "film": "515f6fe562a11658807afa8401d90c7cfe0dafa863a2f46589186a9f9f637dc1",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 61420
+    },
+    "lion": {
+      "levels": [
+        {
+          "sha256": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+          "detail": 0,
+          "triangles": 90714,
+          "ratio": 1.0,
+          "joints": 22,
+          "primitives": 19,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 48436,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "bb508fdde9aa9c94a0149bdf5fd5be1227d56a39e1da270f4d056cde70ceeb38",
+          "detail": 1,
+          "triangles": 45356,
+          "ratio": 0.49999,
+          "joints": 22,
+          "primitives": 19,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 29668,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "62cb92e564d9645a5a0133e5928b217e6efcb04a83bda425b6258d95011332e6",
+          "detail": 2,
+          "triangles": 22709,
+          "ratio": 0.25034,
+          "joints": 22,
+          "primitives": 19,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 16076,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23799,
+        "draws": 1,
+        "sha256": "8fac91aa39dac3f60cfb04dbc8fe43639ac91b15f423bb03d2a2aad2972fb9f4"
+      },
+      "original_plate": "b5216191b9b46266d914734db1d75735104bbb1f05376c0c7d43beffc3f16c43",
+      "film": "6d19f92c7df35098f08b153b6ba91ddb3453e1cd50adecae04238ca9382f02d1",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 40712
+    },
+    "bear": {
+      "levels": [
+        {
+          "sha256": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+          "detail": 0,
+          "triangles": 81100,
+          "ratio": 1.0,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 44401,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "7510e7864f4b4f74b63115b5b7e2764e9fac67b5ad6bacb27ddfaa647cfc9043",
+          "detail": 1,
+          "triangles": 40550,
+          "ratio": 0.5,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 27408,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "879c49f1c211338db43faed7ecf64af4b285e0ec7d40f3dbbe196342163f20ab",
+          "detail": 2,
+          "triangles": 20264,
+          "ratio": 0.24986,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 14676,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23791,
+        "draws": 1,
+        "sha256": "8a042836301ac8c23c60935333f3dce2da4498f28d461b95fae5ca437f1c3c74"
+      },
+      "original_plate": "fb2315773f4365f80fd6c72ae8cbafbef039a872d26537a8b45210cfa4a84cbf",
+      "film": "a055586d47cbd4dee07ede51327f8857c692736451cb2d1380beff5943ba2fe1",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 58804
+    },
+    "frog": {
+      "levels": [
+        {
+          "sha256": "26d1981b84d6c8e152072a419479d2c15db7cc70c258f7d142a59e9aac4f2234",
+          "detail": 0,
+          "triangles": 76732,
+          "ratio": 1.0,
+          "joints": 36,
+          "primitives": 14,
+          "tracks": 108,
+          "added_tracks": [],
+          "weight_cases": 49198,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "eee2ded9d9488e3125b5bb6c6adc842f4ca5de8fa1491dc30bc85b17b2876b57",
+          "detail": 1,
+          "triangles": 38408,
+          "ratio": 0.50055,
+          "joints": 36,
+          "primitives": 14,
+          "tracks": 108,
+          "added_tracks": [],
+          "weight_cases": 28924,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "7f3f900f3665e58462052adf4112d681bad289a96cd960df4aa6ebada927008a",
+          "detail": 2,
+          "triangles": 19251,
+          "ratio": 0.25089,
+          "joints": 36,
+          "primitives": 14,
+          "tracks": 108,
+          "added_tracks": [],
+          "weight_cases": 17543,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "original_plate": "026f01dd6e3ff7e9041acb39713e0304d58f3c5f4a79adf2a11a020a84e51075",
+      "film": "e2d98877c154a324c8db9ac29af8fb13752d974a954dd5a5d2ee5dd4cf929e3a",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 29764
+    },
+    "panda": {
+      "levels": [
+        {
+          "sha256": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+          "detail": 0,
+          "triangles": 63150,
+          "ratio": 1.0,
+          "joints": 23,
+          "primitives": 17,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 34301,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "526e6a776c216206258e1f8e92cf27d1e6dd4aea47debf99030889866015592a",
+          "detail": 1,
+          "triangles": 31574,
+          "ratio": 0.49998,
+          "joints": 23,
+          "primitives": 17,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 20053,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "3be9a270434cfa1eecaf53f737ebcfc6a2593bc92aceae625e32d23eb9c6a3c1",
+          "detail": 2,
+          "triangles": 15781,
+          "ratio": 0.2499,
+          "joints": 23,
+          "primitives": 17,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 10411,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23790,
+        "draws": 1,
+        "sha256": "dad1629b78db05ea316a1782ff8f4d4e2b60d4f7997d58760f49faeca5f86c78"
+      },
+      "original_plate": "52e835c6c0f43543ab646e33ab86d2ae750d241c7baf8275cad38f358007e46b",
+      "film": "cec6afb274a704b7f1ef40cdf3c08254ffd012b1152109ea8fdec54ae434964d",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 32612
+    },
+    "otter": {
+      "levels": [
+        {
+          "sha256": "57f6c6334335907138ecb1c67f5f3074cae97d04f5273d05f68222a43915cb4e",
+          "detail": 0,
+          "triangles": 66858,
+          "ratio": 1.0,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 36412,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "354c61aee795831ddf7d6892376381ca99f816d8285b52b6b1cefd41c812bd83",
+          "detail": 1,
+          "triangles": 33428,
+          "ratio": 0.49999,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 21569,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "adb3e94644321d4d2fb480c9fd76ae819a611fcd58259291927a1081374f9217",
+          "detail": 2,
+          "triangles": 16710,
+          "ratio": 0.24993,
+          "joints": 23,
+          "primitives": 18,
+          "tracks": 69,
+          "added_tracks": [],
+          "weight_cases": 11259,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23794,
+        "draws": 1,
+        "sha256": "a64e4d9b23ff4ae19e7fa8b6b5e6ceff22c84e1559030ad1f88145d751939f08"
+      },
+      "original_plate": "c0caefaaec758ecfe7c2cb684f358557518cd78570bd87b5c686e6b59f89d721",
+      "film": "62ebcf4ddff847c5d1686f568f11388a99352e766c4f707c4b636965958db994",
+      "reference_identity": "Proposed Otter identity from R1",
+      "room_triangles": 25760
+    },
+    "tiger": {
+      "levels": [
+        {
+          "sha256": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+          "detail": 0,
+          "triangles": 65970,
+          "ratio": 1.0,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 35801,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "212e7d202cee4df711080c1851179b037a3723fffa6786a219a58c3e7cefba16",
+          "detail": 1,
+          "triangles": 32985,
+          "ratio": 0.5,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 20708,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "9b42e767f27395e66dbe49a28f4634e017b4ab4cc25add086cea6c0f5f69e6ae",
+          "detail": 2,
+          "triangles": 16524,
+          "ratio": 0.25048,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 10857,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23795,
+        "draws": 1,
+        "sha256": "f08cb0218235c6d129671f824d98f78ebb155461c57168d0e786a0435bf149f2"
+      },
+      "original_plate": "11a8916c5a715d7e682e6552be6cc8508a486330d43e062b50ad62f5ca429745",
+      "film": "69b27293f0f04f261320777fea60e27b04be53c7a8c56b634d5f34cf284ca76a",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 41812
+    },
+    "bat": {
+      "levels": [
+        {
+          "sha256": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+          "detail": 0,
+          "triangles": 90520,
+          "ratio": 1.0,
+          "joints": 33,
+          "primitives": 29,
+          "tracks": 99,
+          "added_tracks": [],
+          "weight_cases": 49292,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "d920e578946fcb28daa0a0af27cc8eac2d2a5f72d598d612f14001461db775cb",
+          "detail": 1,
+          "triangles": 45259,
+          "ratio": 0.49999,
+          "joints": 33,
+          "primitives": 29,
+          "tracks": 99,
+          "added_tracks": [],
+          "weight_cases": 31064,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "e855c7ca4433458fd1746cfaafbe4f543d143b92352fa461fea60a7927989af0",
+          "detail": 2,
+          "triangles": 22622,
+          "ratio": 0.24991,
+          "joints": 33,
+          "primitives": 29,
+          "tracks": 99,
+          "added_tracks": [],
+          "weight_cases": 16424,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23794,
+        "draws": 1,
+        "sha256": "2fefc05d8a7beeb302cfcb6ea6e1798ecec29bc16478ca591e1985af26046c48"
+      },
+      "original_plate": "56c0a214e935e71fa455c6e1c73adebdca1d6f053ed4ef5cbe6a5d450131f8c1",
+      "film": "da96f0a663a2519b0e73fea0c0a92497aba136aca7ede6bb82fd4f42c4e07a5f",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 44204
+    },
+    "wolf": {
+      "levels": [
+        {
+          "sha256": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+          "detail": 0,
+          "triangles": 83676,
+          "ratio": 1.0,
+          "joints": 29,
+          "primitives": 30,
+          "tracks": 87,
+          "added_tracks": [],
+          "weight_cases": 45729,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "8104441a76bfaa416d41c2e52c9a44d95115c0d62c63f3c0b459b3b33e8d7893",
+          "detail": 1,
+          "triangles": 41838,
+          "ratio": 0.5,
+          "joints": 29,
+          "primitives": 30,
+          "tracks": 87,
+          "added_tracks": [],
+          "weight_cases": 28614,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "52679ad1c9ebc963e49b9af8055a7236345b381ca5152f876d2ff3a039b22759",
+          "detail": 2,
+          "triangles": 20931,
+          "ratio": 0.25014,
+          "joints": 29,
+          "primitives": 30,
+          "tracks": 87,
+          "added_tracks": [],
+          "weight_cases": 15056,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23795,
+        "draws": 1,
+        "sha256": "0a69fdd4f5c36cc54a4b06acf53dcb60394aa169c36fb8db33abf265b41cc6ea"
+      },
+      "original_plate": "862a64fc23e7deab081fa5cc28510ebdfb33232c8d176f38c6596ba232a25cc8",
+      "film": "be12377321eea9b996a04f4861751ac679de50c0c0a9b1eedb20e350d44ab99a",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 43384
+    },
+    "fox": {
+      "levels": [
+        {
+          "sha256": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+          "detail": 0,
+          "triangles": 100188,
+          "ratio": 1.0,
+          "joints": 32,
+          "primitives": 34,
+          "tracks": 96,
+          "added_tracks": [],
+          "weight_cases": 55069,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "1472dbd5bed07a21369bb2df9bca3aada30c2d9d611c572d39dc7552f967497c",
+          "detail": 1,
+          "triangles": 50093,
+          "ratio": 0.49999,
+          "joints": 32,
+          "primitives": 34,
+          "tracks": 96,
+          "added_tracks": [],
+          "weight_cases": 35888,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "cd4494bcd8e042ca55686180f64be2a5f43549e1a87c800a51ca758020fa003c",
+          "detail": 2,
+          "triangles": 25093,
+          "ratio": 0.25046,
+          "joints": 32,
+          "primitives": 34,
+          "tracks": 96,
+          "added_tracks": [],
+          "weight_cases": 19148,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23795,
+        "draws": 1,
+        "sha256": "7663f9d69a714ecac6c83e5a6de317d182e06c845f9d8303cc6a5a43fbf8e2af"
+      },
+      "original_plate": "91afef084330ea7629ac144608d8e2000452add5886ab6e502db2d18b028fd43",
+      "film": "540b74df36db8850c08e74987430be3db2e3d496aa2a80cffbbfab2417687f76",
+      "reference_identity": "Canonical portrait verified against Fleet S3 library",
+      "room_triangles": 50716
+    },
+    "leopard": {
+      "levels": [
+        {
+          "sha256": "4f417cda6b1bb703ac7d532869939ff55bfbfa02854c4599d27f97cddad6cb19",
+          "detail": 0,
+          "triangles": 66354,
+          "ratio": 1.0,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 36123,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "cac935f747e6d192cd21410960e7859ebcf5131a8cabedb6b3ef103a395f88c6",
+          "detail": 1,
+          "triangles": 33177,
+          "ratio": 0.5,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 20926,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        },
+        {
+          "sha256": "ca4d0d0795ed04887e4d7cc9c76b1da1fa874e687dae3a468ad8f4ab6e70e684",
+          "detail": 2,
+          "triangles": 16617,
+          "ratio": 0.25043,
+          "joints": 22,
+          "primitives": 16,
+          "tracks": 66,
+          "added_tracks": [],
+          "weight_cases": 10920,
+          "rigid_on_joint": 0,
+          "missing_uv": 0,
+          "degenerate": 0,
+          "bad_weights": 0
+        }
+      ],
+      "coating": {
+        "triangles": 23799,
+        "draws": 1,
+        "sha256": "996f57896910b85802d227d4e2bb10aafc8c35ec340da83519a8870aa4412c10"
+      },
+      "original_plate": "fde0bad41f00897929caa99d96825b6ba1de1316cc68c0e6a13650d6418c5ea3",
+      "film": "4c6790f31eb4a00648efebfc9abd270802bdf764853f6a1f0d06605c824e1810",
+      "reference_identity": "R1 concept only. Canonical image unavailable.",
+      "room_triangles": 28324
+    }
+  },
+  "previews": {
+    "camera-tag": "922610d32a5f43259d629954a46b24cee64e0fecb63f1c626b570903f53f012d",
+    "windowball": "7b2ac8c90345347053d60cc3f26f1426ad5089ae7225574b8020c2ce78d73ba5",
+    "portal-arcade": "0a1a9df5008ca0b2881f6d5aa3dd573e2a52aa418539d556f17cbad5ca9d7bf7",
+    "zoo-shift": "3fcf186b72b935f28e5f28e3bb3ba6929cc67c1c7554acd2fd9a2aa69b26a607",
+    "game-mutation": "7344ae6defc3cd4cb0e92bbcb4fed497e3ed768af1b5f033fc2a8c923bb4cc41",
+    "world-anarchy": "dcdbd5514d4b5e0bd2044eef4c311081f9eb639922e681b4db2ab754799f96df",
+    "perspective-break": "bc6ef74687ed263dc1b73e5b42f3f3d52f9e7a06c7f5e723760e21dfb782c7c0",
+    "director-cut": "712bfadd8ce26fedc2d5f2662713734582dee72e84058e1b09b8017a06a86ef3"
+  },
+  "owl_portrait": [
+    {
+      "level": "cast",
+      "sha256": "410186d6092312e2d59aa57e48691b9ca6fe9dd7d41a6e76e315cf3e2a850172",
+      "triangles": 111978,
+      "joints": 21
+    },
+    {
+      "level": "lod1",
+      "sha256": "f2b8b8f158745b403a37b95613d5ba384f7e9b25fc5c2d6607b20039c7301f23",
+      "triangles": 55989,
+      "joints": 21
+    },
+    {
+      "level": "lod2",
+      "sha256": "4917192b925fd3f3866e47de84a0f1ffa552d4bd8dbf30c46b75bd851d8a05ad",
+      "triangles": 27950,
+      "joints": 21
+    }
+  ],
+  "frog_portrait": [
+    {
+      "level": "cast",
+      "sha256": "b86c4b9e3e86c83fbca9f81ad45c9cbcbae0f75bcdfb9b3eceea59135019db94",
+      "triangles": 80996,
+      "joints": 36
+    },
+    {
+      "level": "lod1",
+      "sha256": "4ca5014b3f9f53438a816fac8f01ccf14868066ed9e09c91e3343a7e6ca25299",
+      "triangles": 40542,
+      "joints": 36
+    },
+    {
+      "level": "lod2",
+      "sha256": "3da9610b5653abfa457bc2d5987d35ac3086b13aa4992f52326522c483e5db35",
+      "triangles": 20315,
+      "joints": 36
+    }
+  ],
+  "islands": {
+    "portal-arcade": {
+      "triangles": 40808,
+      "sha256": "867b2d9fdfccdf1299599951f939e85ff46bd05c75e1f804500f9493f885a299",
+      "parts": [
+        "Leap"
+      ],
+      "surfaces": 17
+    },
+    "zoo-shift": {
+      "triangles": 31072,
+      "sha256": "160f070af58497499c4b662c3308df50d46a67e4aec2d147cb3b188d81a020c4",
+      "parts": [
+        "Parcel"
+      ],
+      "surfaces": 11
+    },
+    "game-mutation": {
+      "triangles": 25424,
+      "sha256": "b5c0de6761eac2f3c91cc6cca9780557482c84acd128d024507a7674d62493c7",
+      "parts": [
+        "Rule1",
+        "Rule2",
+        "Rule3"
+      ],
+      "surfaces": 21
+    },
+    "camera-tag": {
+      "triangles": 34867,
+      "sha256": "92679dad8e1529a1ea51386cd39c0f98058b8a850d547793bc3775238a70aaf4",
+      "parts": [
+        "Lens"
+      ],
+      "surfaces": 17
+    },
+    "world-anarchy": {
+      "triangles": 43956,
+      "sha256": "e773aa06d1c46ec750347a31e2d90073b2ed22a7c9102c4503d4f2a79e28cfb8",
+      "parts": [
+        "Flame"
+      ],
+      "surfaces": 10
+    },
+    "windowball": {
+      "triangles": 44248,
+      "sha256": "cafc157e5bc8b69c01abea1064ee4348c0599e53793e813221a12c0833b674b5",
+      "parts": [
+        "Ball"
+      ],
+      "surfaces": 10
+    },
+    "perspective-break": {
+      "triangles": 30340,
+      "sha256": "eb88cdf3195a2b3adbbfe2b600e021f1fad466564481b5dc1d273d5bf3f1964c",
+      "parts": [
+        "Compass"
+      ],
+      "surfaces": 11
+    },
+    "director-cut": {
+      "triangles": 38856,
+      "sha256": "b1a54cb30039710b48e02810a46dc1776500bed1816005da8455a7ed09027903",
+      "parts": [
+        "Mimic",
+        "Strings"
+      ],
+      "surfaces": 14
+    }
+  },
+  "scope": "Direct GLB inventory and file digests. Geometry defects and weights use hash-matched Blender builder reports. Visual likeness, intentional openings and joint contacts need separate review."
+}

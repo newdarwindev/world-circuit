@@ -1,0 +1,491 @@
+{
+  "count": 24,
+  "engine": "Godot 4.5.1 headless",
+  "evidence": [
+    {
+      "check": "stage_ready",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 2,
+          "gaming": false,
+          "grab": false,
+          "paused": false,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "space_pauses",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "step_forward_pauses_and_advances",
+      "details": {
+        "before": 5,
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 6,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "step_back_restores_frame",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "camera_cycle",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "B",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "director_view",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "enter_enlarges_screen",
+      "details": {
+        "screen_rect": "[P: (17.0, 41.0), S: (790.0, 444.0)]",
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "screen"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "screen_pointer_maps_center",
+      "details": {
+        "screen_rect": "[P: (17.0, 41.0), S: (790.0, 444.0)]",
+        "uv": "(0.5, 0.5)"
+      },
+      "ok": true
+    },
+    {
+      "check": "escape_restores_previous_view",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "arcade_popup_opens",
+      "details": {
+        "areas": [
+          "outside",
+          "dismiss",
+          "play-portal-arcade",
+          "play-zoo-shift",
+          "play-game-mutation",
+          "play-camera-tag",
+          "play-world-anarchy",
+          "play-windowball",
+          "play-perspective-break",
+          "play-director-cut",
+          "hub"
+        ],
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "arcade",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "popup_close_hit_target",
+      "details": {
+        "close_rect": "[P: (769.0, 193.0), S: (76.0, 32.0)]",
+        "factor": 0.735714285714286,
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "help_popup_open_and_dismiss",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "source_popup_open_and_dismiss",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "cast_popup_open_and_dismiss",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 5,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "headless_layout_metrics",
+      "details": {
+        "deck_size": "(824.0, 534.0)",
+        "deck_view": "(1120.0, 725.8253)",
+        "factor": 0.735714285714286,
+        "timeline": "[P: (400.0, 678.8253), S: (335.0, 28.0)]",
+        "viewport": "(824, 534)",
+        "window": "(824, 534)"
+      },
+      "ok": true
+    },
+    {
+      "check": "timeline_scrub_capture_and_release",
+      "details": {
+        "deck_size": "(824.0, 534.0)",
+        "deck_view": "(1120.0, 725.8253)",
+        "factor": 0.735714285714286,
+        "scrub_end_frame": 190,
+        "scrub_started": true,
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 190,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        },
+        "timeline": "[P: (400.0, 678.8253), S: (335.0, 28.0)]",
+        "viewport": "(824, 534)",
+        "window": "(824, 534)"
+      },
+      "ok": true
+    },
+    {
+      "check": "hide_controls",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": true,
+          "feed": 0,
+          "frame": 190,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "escape_restores_controls",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 190,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "right_visits_next_room",
+      "details": {
+        "initial": "owl",
+        "state": {
+          "artist": "cat",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 0,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "left_returns_previous_room",
+      "details": {
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 0,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "director"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "room_mouse_orbit_capture_and_release",
+      "details": {
+        "orbit": "(-0.055, 0.0375)",
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 0,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "desktop_and_compact_content_geometry",
+      "details": {
+        "compact": "[P: (0.0, 41.2), S: (824.0, 444.2429)]",
+        "compact_factor": 0.735714285714286,
+        "desktop": "[P: (0.0, 72.0), S: (1440.0, 743.1429)]",
+        "desktop_factor": 1.2857,
+        "viewport": "(824, 534)"
+      },
+      "ok": true
+    },
+    {
+      "check": "focus_loss_clears_pointer_modes",
+      "details": {
+        "scope": "synthetic notification; OS focus not available headless",
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 0,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "no_game_bridge_started",
+      "details": {
+        "received": 0,
+        "state": {
+          "artist": "owl",
+          "camera": "A",
+          "clean": false,
+          "feed": 0,
+          "frame": 0,
+          "gaming": false,
+          "grab": false,
+          "paused": true,
+          "popup": "",
+          "scrub": false,
+          "size": "(824, 534)",
+          "view": "room"
+        }
+      },
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "output": "navigation.json",
+  "passed": true,
+  "schema": "wc-native-navigation-smoke/1",
+  "target": "Studio native project"
+}

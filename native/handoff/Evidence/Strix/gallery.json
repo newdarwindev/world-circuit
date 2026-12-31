@@ -1,0 +1,551 @@
+{
+	"cast": {
+		"bat": {
+			"joints": 33,
+			"profile": 2961,
+			"rear": 3032,
+			"zoom": 6920
+		},
+		"bear": {
+			"joints": 23,
+			"profile": 2990,
+			"rear": 2549,
+			"zoom": 6453
+		},
+		"beetle": {
+			"joints": 40,
+			"profile": 2729,
+			"rear": 2783,
+			"zoom": 6864
+		},
+		"cat": {
+			"joints": 22,
+			"profile": 2668,
+			"rear": 2641,
+			"zoom": 7071
+		},
+		"eagle": {
+			"joints": 21,
+			"profile": 2615,
+			"rear": 2811,
+			"zoom": 6227
+		},
+		"fox": {
+			"joints": 32,
+			"profile": 3646,
+			"rear": 3848,
+			"zoom": 6728
+		},
+		"frog": {
+			"joints": 36,
+			"profile": 2127,
+			"rear": 1918,
+			"zoom": 5582
+		},
+		"ganesha": {
+			"joints": 25,
+			"profile": 3950,
+			"rear": 2841,
+			"zoom": 7361
+		},
+		"leopard": {
+			"joints": 22,
+			"profile": 2678,
+			"rear": 2664,
+			"zoom": 7149
+		},
+		"lion": {
+			"joints": 22,
+			"profile": 3099,
+			"rear": 3144,
+			"zoom": 7859
+		},
+		"otter": {
+			"joints": 23,
+			"profile": 2917,
+			"rear": 2564,
+			"zoom": 5690
+		},
+		"owl": {
+			"joints": 21,
+			"profile": 2837,
+			"rear": 2754,
+			"zoom": 6416
+		},
+		"panda": {
+			"joints": 23,
+			"profile": 2959,
+			"rear": 2855,
+			"zoom": 6625
+		},
+		"tiger": {
+			"joints": 22,
+			"profile": 2867,
+			"rear": 2774,
+			"zoom": 6860
+		},
+		"wolf": {
+			"joints": 29,
+			"profile": 3007,
+			"rear": 3042,
+			"zoom": 6682
+		}
+	},
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "open_same_3d_rig",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 2795,
+				"mean_abs": 0.0889150860020826,
+				"samples": 9030
+			},
+			"name": "profile",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "drag",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "zoom_key",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"changed": 4218,
+				"mean_abs": 0.124843550639031,
+				"samples": 9030
+			},
+			"name": "change_expression",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "change_pose",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "clear_overrides",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "turn",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "pause",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 21,
+				"profile": 2837,
+				"rear": 2754,
+				"zoom": 6416
+			},
+			"name": "owl_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 22,
+				"profile": 2668,
+				"rear": 2641,
+				"zoom": 7071
+			},
+			"name": "cat_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 40,
+				"profile": 2729,
+				"rear": 2783,
+				"zoom": 6864
+			},
+			"name": "beetle_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 21,
+				"profile": 2615,
+				"rear": 2811,
+				"zoom": 6227
+			},
+			"name": "eagle_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 25,
+				"profile": 3950,
+				"rear": 2841,
+				"zoom": 7361
+			},
+			"name": "ganesha_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 22,
+				"profile": 3099,
+				"rear": 3144,
+				"zoom": 7859
+			},
+			"name": "lion_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 23,
+				"profile": 2990,
+				"rear": 2549,
+				"zoom": 6453
+			},
+			"name": "bear_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 36,
+				"profile": 2127,
+				"rear": 1918,
+				"zoom": 5582
+			},
+			"name": "frog_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 23,
+				"profile": 2959,
+				"rear": 2855,
+				"zoom": 6625
+			},
+			"name": "panda_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 23,
+				"profile": 2917,
+				"rear": 2564,
+				"zoom": 5690
+			},
+			"name": "otter_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 22,
+				"profile": 2867,
+				"rear": 2774,
+				"zoom": 6860
+			},
+			"name": "tiger_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 33,
+				"profile": 2961,
+				"rear": 3032,
+				"zoom": 6920
+			},
+			"name": "bat_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 29,
+				"profile": 3007,
+				"rear": 3042,
+				"zoom": 6682
+			},
+			"name": "wolf_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 32,
+				"profile": 3646,
+				"rear": 3848,
+				"zoom": 6728
+			},
+			"name": "fox_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"joints": 22,
+				"profile": 2678,
+				"rear": 2664,
+				"zoom": 7149
+			},
+			"name": "leopard_rotates",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "restore_room",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "escape",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "owl",
+			"path": "gesture.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "owl",
+			"path": "owl-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "owl",
+			"path": "owl-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "cat",
+			"path": "cat-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "cat",
+			"path": "cat-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "beetle",
+			"path": "beetle-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "beetle",
+			"path": "beetle-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "eagle",
+			"path": "eagle-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "eagle",
+			"path": "eagle-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "ganesha",
+			"path": "ganesha-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "ganesha",
+			"path": "ganesha-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "lion",
+			"path": "lion-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "lion",
+			"path": "lion-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "bear",
+			"path": "bear-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "bear",
+			"path": "bear-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "frog",
+			"path": "frog-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "frog",
+			"path": "frog-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "panda",
+			"path": "panda-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "panda",
+			"path": "panda-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "otter",
+			"path": "otter-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "otter",
+			"path": "otter-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "tiger",
+			"path": "tiger-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "tiger",
+			"path": "tiger-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "bat",
+			"path": "bat-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "bat",
+			"path": "bat-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "wolf",
+			"path": "wolf-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "wolf",
+			"path": "wolf-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "fox",
+			"path": "fox-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "fox",
+			"path": "fox-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "leopard",
+			"path": "leopard-body.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		},
+		{
+			"artist": "leopard",
+			"path": "leopard-face.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "gallery"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-cast-gallery/1"
+}

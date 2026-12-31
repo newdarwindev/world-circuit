@@ -1,0 +1,10 @@
+{
+  "probes": [
+    "invalid boolean encoding rejected",
+    "omitted failure row detected",
+    "mutated stage outcome detected",
+    "object-to-string score loss detected",
+    "stale failure path detected"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,307 @@
+{
+  "schema": "wc-twilight-cast-v1",
+  "status": "PASS",
+  "source_images": {
+    "local-inputs/art/Wolf.jpg": "862a64fc23e7deab081fa5cc28510ebdfb33232c8d176f38c6596ba232a25cc8",
+    "local-inputs/art/Wolf.png": "1341b91074cbe50056f76edd1e18c6592ea1ee165f85372f54379a85b0cbecb9",
+    "local-inputs/art/Fox.jpg": "91afef084330ea7629ac144608d8e2000452add5886ab6e502db2d18b028fd43",
+    "local-inputs/art/Fox.png": "191c41ac4b31743d75acea7d8fd3bdeea2658f50c225e1120478543538add9ba",
+    "local-inputs/art/Bat.jpg": "56c0a214e935e71fa455c6e1c73adebdca1d6f053ed4ef5cbe6a5d450131f8c1",
+    "local-inputs/art/Bat.png": "29a59bfaf8a3f0b1e5b18cff2902ed3309b840b13118f9e3bd2836c612857d48"
+  },
+  "characters": [
+    {
+      "character": "Wolf",
+      "glb": {
+        "path": "native/project/cast/wolf.glb",
+        "bytes": 4700368,
+        "nodes": 31,
+        "meshes": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "channels": 87,
+            "samplers": 87,
+            "seconds": [
+              1.2417634351336027e-09,
+              8.00000031789144
+            ]
+          }
+        ],
+        "degenerate_triangles": 0,
+        "degenerate_by_material": {},
+        "cornea_position_bounds": {
+          "Wolf painted cornea": {
+            "min_y": 1.4196889400482178,
+            "max_y": 1.4970622062683105,
+            "center_y": 1.4583755731582642
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      "sha256": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+      "master": "private/dec31/atelier/twilight/wolf-master.blend",
+      "hero_render": "private/dec31/atelier/twilight/wolf-hero.png",
+      "mesh": {
+        "vertices": 43360,
+        "triangles": 83676,
+        "materials": 30,
+        "deform_groups": 26
+      },
+      "root_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "armature_bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "neck",
+        "head",
+        "ear.L",
+        "ear.R",
+        "lid.upper.L",
+        "lid.upper.R",
+        "face.brow.L",
+        "face.brow.R",
+        "face.cheek.L",
+        "face.cheek.R",
+        "face.corner.L",
+        "face.corner.R",
+        "face.chin",
+        "face.snout",
+        "shoulder.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "action": "Take",
+      "action_frame_range": [
+        1.0,
+        193.0
+      ],
+      "scene_fps": 24
+    },
+    {
+      "character": "Fox",
+      "glb": {
+        "path": "native/project/cast/fox.glb",
+        "bytes": 5520944,
+        "nodes": 34,
+        "meshes": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "channels": 96,
+            "samplers": 96,
+            "seconds": [
+              1.2417634351336027e-09,
+              8.00000031789144
+            ]
+          }
+        ],
+        "degenerate_triangles": 0,
+        "degenerate_by_material": {},
+        "cornea_position_bounds": {
+          "Fox painted cornea": {
+            "min_y": 1.4196889400482178,
+            "max_y": 1.4970622062683105,
+            "center_y": 1.4583755731582642
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      "sha256": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+      "master": "private/dec31/atelier/twilight/fox-master.blend",
+      "hero_render": "private/dec31/atelier/twilight/fox-hero.png",
+      "mesh": {
+        "vertices": 51670,
+        "triangles": 100188,
+        "materials": 34,
+        "deform_groups": 29
+      },
+      "root_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "armature_bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "neck",
+        "head",
+        "ear.L",
+        "ear.R",
+        "lid.upper.L",
+        "lid.upper.R",
+        "face.brow.L",
+        "face.brow.R",
+        "face.cheek.L",
+        "face.cheek.R",
+        "face.corner.L",
+        "face.corner.R",
+        "face.chin",
+        "face.snout",
+        "shoulder.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R",
+        "tail.base",
+        "tail.mid",
+        "tail.tip"
+      ],
+      "action": "Take",
+      "action_frame_range": [
+        1.0,
+        193.0
+      ],
+      "scene_fps": 24
+    },
+    {
+      "character": "Bat",
+      "glb": {
+        "path": "native/project/cast/bat.glb",
+        "bytes": 4742284,
+        "nodes": 35,
+        "meshes": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "channels": 99,
+            "samplers": 99,
+            "seconds": [
+              1.2417634351336027e-09,
+              8.00000031789144
+            ]
+          }
+        ],
+        "degenerate_triangles": 0,
+        "degenerate_by_material": {},
+        "cornea_position_bounds": {
+          "Bat painted cornea": {
+            "min_y": 1.4196889400482178,
+            "max_y": 1.4970622062683105,
+            "center_y": 1.4583755731582642
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      "sha256": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+      "master": "private/dec31/atelier/twilight/bat-master.blend",
+      "hero_render": "private/dec31/atelier/twilight/bat-hero.png",
+      "mesh": {
+        "vertices": 47044,
+        "triangles": 90520,
+        "materials": 29,
+        "deform_groups": 28
+      },
+      "root_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "armature_bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "neck",
+        "head",
+        "ear.L",
+        "ear.R",
+        "lid.upper.L",
+        "lid.upper.R",
+        "face.brow.L",
+        "face.brow.R",
+        "face.cheek.L",
+        "face.cheek.R",
+        "face.corner.L",
+        "face.corner.R",
+        "face.chin",
+        "face.snout",
+        "shoulder.L",
+        "forearm.L",
+        "hand.L",
+        "shoulder.R",
+        "forearm.R",
+        "hand.R",
+        "wing.L",
+        "wing.finger.L",
+        "wing.R",
+        "wing.finger.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "action": "Take",
+      "action_frame_range": [
+        1.0,
+        193.0
+      ],
+      "scene_fps": 24
+    }
+  ],
+  "proof_scope": "Only the rig and skinned mesh are shipped. Optional Cycles inspection requires a separate render pass."
+}

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Director's Cut · AniAgents</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d26;color:#f8f4df;font:16px Arial,sans-serif;--sun:#ffca60;--sea:#77e1cb;--pale:#bed0d5;--line:#405460}main{max-width:1140px;margin:auto;padding:0 24px 20px}button,select{font:inherit;color:inherit;background:#20323e;border:1px solid #49606e;cursor:pointer;padding:11px 15px;min-height:44px;border-radius:9px;font-weight:bold;touch-action:manipulation}button:hover:not(:disabled),select:hover{background:#344c5b}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.6;cursor:default}button:active:not(:disabled){transform:translateY(2px)}.row,header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.spread{justify-content:space-between}header{padding:19px 0}h1,h2,p{margin:0}h1{font:bold clamp(25px,3vw,37px) Georgia,serif;letter-spacing:-1.3px}svg{display:block}nav{gap:2px;padding:4px;border-radius:11px;background:#08141c}nav button{background:none;border:none;font-size:14px}nav button[aria-pressed=true]{background:#304655;color:var(--sea)}.studio{display:grid;grid-template-columns:2.08fr 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#192b36}.stage{position:relative;overflow:hidden;display:grid;place-items:center;background:#07151e;isolation:isolate}#studioCanvas{position:absolute;inset:5% 7%;z-index:1;width:86%;height:88%;pointer-events:none}.studio-toggle{position:absolute;right:12px;bottom:12px;z-index:3;padding:7px 10px;min-height:34px;font-size:12px;background:#0e1e28e8;border-color:#ffffff55}.studio-toggle[aria-pressed="true"]{color:#122431;background:var(--sea)}.stage>svg{width:100%;height:100%;position:absolute;inset:0;z-index:0}.stage:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 28%,#fff6c90a 47%,transparent 68%);opacity:.65}.stage[data-shot="1"]:after{background:radial-gradient(ellipse at 52% 24%,#ffdf9033,transparent 52%)}.stage[data-shot="2"]:after{background:radial-gradient(ellipse at 51% 22%,#9ff6df30,transparent 54%)}.stage[data-shot="3"]:after{background:radial-gradient(ellipse at 50% 28%,#e2a6ff30,transparent 54%)}.tag{position:absolute;left:15px;top:15px;z-index:2;background:#0f202be8;border:1px solid #ffffff22;border-radius:8px;padding:8px 11px;box-shadow:0 8px 24px #06101955}.tag.take-card{left:auto;right:15px;max-width:48%;text-align:right}.take-card b,.take-card small{display:block}.take-card b{font:700 11px/1.35 'Courier New',monospace;letter-spacing:.11em;color:var(--sun)}.take-card small{font:600 12px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none;color:#f8f4df;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.slate,.tag,.small,footer,.key{font:700 12px/1.3 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase}.slate{color:var(--sea)}.small,footer{color:var(--pale)}#shot{top:auto;bottom:16px}.aside{position:relative;padding:22px;display:flex;gap:13px;flex-direction:column;min-height:380px}h2{font:700 30px/1.05 Georgia,serif;letter-spacing:-.5px}p{line-height:1.42;color:#d5e1e4;font-size:15px}.cue-card{border-left:3px solid var(--sun);padding:8px 10px;background:#10212b;border-radius:0 8px 8px 0;color:#f2e9cf;font-size:13px;line-height:1.35}.cue-card strong{display:block;color:var(--sun);font:700 11px/1.4 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}.cue-card[hidden]{display:none}.prime{background:var(--sun);color:#122431;border:0;font-weight:800;flex:1}.prime:hover:not(:disabled){background:#ffde93}.aside>.row:last-child{margin-top:auto}.bar{height:22px;position:relative;background:#0c1b25;border-radius:7px;overflow:hidden;border:1px solid #617b88;box-shadow:inset 0 1px 3px #0008}.bar:before{content:'';position:absolute;inset:0 20%;background:linear-gradient(90deg,#2a625c,#367c6d,#2a625c);border-left:2px solid var(--sea);border-right:2px solid var(--sea)}.bar:after{content:'GOOD WINDOW';position:absolute;right:7px;top:3px;color:#d9fff2b0;font:700 8px/1 'Courier New',monospace;letter-spacing:.08em}#needle{position:absolute;z-index:1;top:0;width:5px;height:100%;background:#fff;box-shadow:0 0 9px #fffc;left:50%;border-radius:4px}#cue{color:var(--sun);font-size:29px;font-weight:900;line-height:1.1}#notes{color:var(--sea);font-weight:bold}.track{padding:19px 0 14px}#beats,#pads{display:flex;gap:9px}#beats{margin-top:9px}.beat,.pad{flex:1;min-width:0;text-align:center}.beat{position:relative;overflow:hidden;border:1px solid var(--line);padding:10px 0;background:#192b36;border-radius:8px;font-size:14px;font-weight:bold;transition:background-color .18s,border-color .18s,transform .18s}.beat.active{background:var(--sun);color:#102231;border-color:#ffe7a7;transform:translateY(-2px);box-shadow:0 4px 12px #0004}.beat.good{color:var(--sea);border-color:#77e1cb66}.beat.bad{color:#ffa49d;border-color:#ffa49d66}.pad{padding:12px 2px 14px;position:relative;border-bottom:4px solid #425865;background:linear-gradient(155deg,#2a4552,#1d303b);box-shadow:0 4px 0 #0a151d;transition:transform .16s,background .16s,border-color .16s}.pad:hover:not(:disabled){transform:translateY(-2px)}.pad:disabled{opacity:.58;filter:saturate(.65)}.pad svg{margin:0 auto 6px;color:var(--sea)}.pad:last-child svg{color:var(--sun)}.pad.hit{background:#466558;border-color:#b7ffdd;transform:translateY(-3px)}.key{position:absolute;left:10px;top:10px;color:var(--pale);border:1px solid var(--line);border-radius:4px;padding:2px 6px}footer{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11px}label{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:42px}input{width:19px;height:19px;accent-color:var(--sea)}select{padding:8px;font-size:14px}#opts{gap:8px}#opts select{flex:1;min-width:0}#opts select:first-child{flex:1 1 100%}[hidden]{display:none!important}.paused{position:absolute;inset:0;z-index:4;background:#0a1621d9;display:grid;place-items:center;text-align:center;font:700 35px Georgia}.paused small{display:block;font:16px Arial;margin-top:10px}#status{min-height:20px}#picture{transition:transform .28s ease-out;transform-origin:50% 50%}.still *{transition:none!important;animation:none!important}
+@media(max-width:820px){main{padding:0 12px 16px;max-width:650px}header{padding:10px 0}nav button{font-size:13px;padding:8px 10px}.studio{display:block}.stage{aspect-ratio:2.15}.aside{min-height:0;padding:14px;gap:8px}h2{font-size:24px}.track{padding:12px 0}.key{position:static;display:inline;border:0;padding:0 3px}.pad{font-size:14px;padding:8px 0}.pad svg{width:27px;height:27px}#cue{font-size:23px}#opts select:first-child{flex:1 1 40%}.tag{font-size:10px;left:8px;top:8px;padding:5px}#shot{bottom:8px}p{font-size:14px}#beats,#pads{gap:4px}.beat{font-size:12px;padding:8px 0}footer{gap:1px;margin-top:8px}}
+@media(max-width:540px){nav{width:100%}nav button{flex:1}header{gap:6px}#opts select:first-child{flex:1 1 100%}#beats .beat{font-size:11px;letter-spacing:-.4px}.pad{font-size:13px}.stage{aspect-ratio:1.96}.small,.slate{font-size:11px}.key{display:block;font-size:10px}.pad svg{margin-bottom:1px}.aside>.row:last-child button{font-size:14px;padding:8px}#title{font-size:22px}#notes{font-size:14px}}
+@media(max-height:640px) and (min-width:821px){.aside{min-height:320px;gap:9px;padding:14px}header{padding:7px 0}.track{padding:10px 0}.pad{padding:6px}.pad svg{height:25px}}
+</style>
+<main>
+<header><div class="row"><svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path fill="#ffca60" d="M2 14H40V36H2ZM2 12L0 5L37 0L39 7Z"/><path stroke="#102231" stroke-width="4" d="M8 4l6 7m7-9 6 7M6 21l7-8m6 8 7-8m5 8 7-8M2 22h38"/><path fill="#102231" d="M17 25v9l9-5Z"/></svg><h1>Director’s Cut</h1></div>
+<nav aria-label="Game"><button id="main">Direct a scene</button><button id="mimic">Monster Mimic</button></nav></header>
+<div class="studio">
+<div class="stage" id="stage"><svg viewBox="0 0 720 400" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="alt"><title id="alt">Fictional soundstage</title><g id="set"></g><g id="picture"></g></svg><canvas id="studioCanvas" aria-hidden="true" hidden></canvas>
+<div class="tag" id="place"></div><div class="tag" id="shot"></div><div class="tag take-card" id="takeCard"><b></b><small></small></div><button id="studioToggle" class="studio-toggle" type="button" hidden aria-pressed="false">Show 3D cast</button><div class="paused" id="veil" hidden><div>Paused<small>Resume when you’re ready.</small></div></div></div>
+<div class="aside">
+<div class="row spread"><span class="slate" id="phase"></span><span id="score" class="small"></span></div>
+<h2 id="title"></h2><p id="description"></p><div class="cue-card" id="cueCard" hidden><strong></strong><span></span></div>
+<div class="row" id="opts">
+<select id="scene" aria-label="Scene or arena"></select>
+<select id="speed" aria-label="Timing"><option value="1600">Regular</option><option value="2500">Slow</option><option value="0">Step by step</option></select>
+<select id="count" aria-label="Players"><option value="1">Solo</option><option value="2">2 players</option></select>
+</div>
+<div id="cue" aria-live="polite" aria-atomic="true"></div>
+<div class="bar" id="meter" aria-hidden="true"><div id="needle"></div></div>
+<div id="status" role="status"><span id="notes"></span></div>
+<div class="row"><button id="go" class="prime"></button><button id="again" hidden>Replay</button><button id="exit" hidden>Setup</button></div>
+</div></div>
+<section class="track" aria-label="Sequence"><div class="row spread"><span class="small" id="track"></span><span class="slate" id="hint"></span></div><div id="beats"></div></section>
+<div id="pads" aria-label="Action buttons"></div>
+<footer><span>AniAgents &nbsp; / &nbsp; Local studio &nbsp; · &nbsp; Silent</span><div class="row"><label><input type="checkbox" id="reduce">Reduce motion</label><label id="assistLabel" hidden><input type="checkbox" id="assist"><span id="assistText">Show pattern</span></label><label id="beatTakeLabel" hidden><input type="checkbox" id="beatTake">Beat take · 60 Hz</label><label id="attachLabel" hidden><input type="checkbox" id="attachTake"><span>Attach 12-pose take to next Pose cue</span></label><span>P · pause</span></div></footer>
+</main>
+<script>/* WC_BRIDGE */</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const actions=['Bow','Hop','Wave','Gasp','Grin','Cut'];
+const icons=['M5 12h13l6 7 8-2M10 13l-3 17m11-17 3 17M2 30h27M25 6l6 5-6 3','M5 28Q17 -13 31 28m-9-3 9 4 2-9M2 33h11m9 0h12','M12 23L6 14Q5 10 9 11l6 7-4-13q1-3 4-1l5 12-2-13q2-3 4 0l3 14 1-9q3-3 4 1v13Q26 39 12 29L3 21q0-4 4-2Z','M33 18a15 15 0 1 1-30 0 15 15 0 1 1 30 0M12 12v3m12-3v3m-2 8a4 5 0 1 1-8 0 4 5 0 1 1 8 0','M33 18a15 15 0 1 1-30 0 15 15 0 1 1 30 0M9 15q3-6 6 0m6 0q3-6 6 0M10 20q8 16 16 0Z','M3 14h30v17H3ZM3 11l-1-5 29-4 1 5ZM3 20h30M9 14l-4 6m14-6-4 6m14-6-4 6'];
+$('pads').innerHTML=actions.map((a,i)=>'<button class="pad" aria-keyshortcuts="'+(i+1)+'"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span class="key">'+(i+1)+'</span>'+a+'</button>').join('');
+const pads=[...document.querySelectorAll('.pad')];
+const scenes=[
+ ['The surprise guest','Pip hears a rustle, finds a guest, then welcomes Moss with an increasingly grand set of gestures.',[3,2,5,0,1,4],['A sound in the grass.','Pip finds the visitor and opens a paw.','Cut to Moss at the garden gate.','Moss answers with a formal bow.','The welcome turns into an eager hop.','Both actors land on a shared grin.']],
+ ['Gravity rehearsal','Moss demonstrates a safe jump. Pip tries to copy it, overshoots, and saves the rehearsal with a grin.',[1,3,5,1,1,5,4],['Moss tests the springboard.','A wobble interrupts the landing.','Cut to Pip at the far mark.','Pip attempts one careful jump.','The second jump goes much higher.','Return to Moss for the payoff.','Moss turns the stumble into a grin.']],
+ ['The last encore','Pip and Moss trade the spotlight, build to a bold final pose, then break into a shared surprise.',[2,0,5,4,2,0,5,3],['Pip calls the crowd back with a wave.','A small bow earns a louder cheer.','Cut to Moss in the other spotlight.','Moss claims the stage with a grin.','Moss waves to the back row.','Cut back for Pip’s encore bow.','Pip hears one last call from the wings.','The curtain catches both actors by surprise.']],
+ ['Three-shot director edit','A one-minute short in three chapters: discovery, a handoff, and a shared finish. Each shot has a framing, visibility and pose check.',[]]
+];
+const longChecks=[
+ {shot:1,kind:'Framing',actor:0,closeup:true,action:5,text:'Frame close on Pip · Cut',story:'Chapter one · Find the lantern egg',detail:'Bring Pip into the close frame.'},
+ {shot:1,kind:'Visibility',actor:0,action:2,text:'Keep Pip on her mark · Wave',story:'Chapter one · The first signal',detail:'Pip waves from the painted floor mark.'},
+ {shot:1,kind:'Pose',actor:0,action:0,text:'Cue the keeper’s bow · Bow',story:'Chapter one · A careful welcome',detail:'A clear bow lands inside the one-second cue.'},
+ {shot:2,kind:'Framing',actor:1,closeup:false,action:5,text:'Cut to medium on Moss · Cut',story:'Chapter two · The guest appears',detail:'Give Moss the center mark and the next frame.'},
+ {shot:2,kind:'Visibility',actor:1,action:2,text:'Keep Moss on his mark · Wave',story:'Chapter two · An answer across the set',detail:'Moss answers from the arch.'},
+ {shot:2,kind:'Pose',actor:1,action:1,text:'Cue Moss’s landing · Hop',story:'Chapter two · A careful landing',detail:'Hold the landing long enough to read.'},
+ {shot:3,kind:'Framing',actor:0,closeup:true,action:5,text:'Cut close on Pip · Cut',story:'Chapter three · One last look',detail:'Bring Pip into a close frame.'},
+ {shot:3,kind:'Visibility',actor:0,action:2,text:'Keep Pip on her mark · Wave',story:'Chapter three · The pair trade silhouettes',detail:'Pip waves back toward Moss.'},
+ {shot:3,kind:'Pose',actor:0,action:4,text:'Cue the shared finish · Grin',story:'Chapter three · Both actors finish together',detail:'End the film on an open, delighted pose.'}
+];
+const isLongCut=()=>!monster&&scene===3;
+const sets=[
+ ['Apricot Ridge','#9974b1','#ffac87','#ffdf90','#ab576c','#713d61','#432e50','#ea9367'],
+ ['Mint Lagoon','#247c99','#5acdc3','#fee4a3','#368e92','#21676f','#173c56','#5bb6ae'],
+ ['Lilac Orbit','#323466','#8164bd','#ffb694','#715896','#4d3871','#28274c','#997cca']
+];
+let monster=false,arena=0,scene=0,round=1,turn=1,lead=0,phase='idle',seq=[],records=[],index=0,points=0,duo=false,first=null,step=false,ms=1600,paused=false,time=0,stamp=0,actingWho=0,fails=false,playing=[],replaying=false,attemptOpen=false,attemptFinished=false,assistUsed=false,savedDirectorScene=0,beatTakeRun=false,assistBeat=false,misses=0,beatSavedCount=null,beatSavedSpeed=null;
+const names=['Pip','Moss','Ollo'];
+function storyAt(i){
+if(isLongCut())return longChecks[i]?.story||'Final frame · Let both actors settle.';
+if(monster)return 'Phrase '+round+' · Move '+(i+1)+' of '+(round+2);
+return scenes[scene][3]?.[i]||'Follow the action card and watch the timing stripe.'
+}
+function storyDetailAt(i){
+if(isLongCut())return longChecks[i]?.detail||'One check per green window.';
+if(monster)return isBeatTake()?'Aim at tick 30. One press settles this beat.':'Copy Ollo’s move when the needle reaches the green band.';
+return 'Aim for the center of the stripe. The next card shows the action and actor.'
+}
+function updateStoryCards(){
+const title=$('takeCard').querySelector('b'),detail=$('takeCard').querySelector('small'),head=$('cueCard').querySelector('strong'),body=$('cueCard').querySelector('span');
+const replayingNow=phase==='film',active=['watch','live','film'].includes(phase),rec=replayingNow?playing[index]:records[index];
+const story=replayingNow&&rec?.story?rec.story:storyAt(index),detailText=replayingNow&&rec?.detail?rec.detail:storyDetailAt(index);
+let shot=0,top='',bottom='',cueHead='',cueBody='',showCue=false;
+if(isLongCut())shot=replayingNow?(rec?.shot||1):(active?longChecks[index].shot:1);
+if(phase==='idle'){
+top=monster?(beatTakeSelected()?'OPTIONAL TAKE · SOLO':'MONSTER MIMIC'):'SCENE '+num(scene)+' · '+scenes[scene][0];
+bottom=monster?(beatTakeSelected()?'3 + 4 + 5 moves · retry keeps the bank':'Watch Ollo · Copy each move · Build to five'):'Choose a scene and pace, then roll.';
+}else if(active){
+top=isLongCut()?'SHOT '+shot+' / 3 · '+(longChecks[index]?.kind||'REPLAY'):monster?(isBeatTake()?'PHRASE '+round+' / 3 · '+(round+2)+' MOVES':'ROUND '+round+' / 3 · '+seq.length+' MOVES'):'TAKE IN PROGRESS · CUE '+(index+1)+' / '+seq.length;
+bottom=story;
+cueHead=isLongCut()?story+' · '+names[replayingNow?(rec?.who??lead):lead]:monster?'WATCH THE MOVE · '+(index+1)+' / '+seq.length:names[lead]+' · '+actions[seq[index]];
+cueBody=detailText;showCue=true;
+if(isLongCut()&&rec?.attachedTake){cueHead='OLLO TAKE · '+story;cueBody='12 recorded poses fill this Pose cue. '+detailText;}
+}else if(phase==='next'){
+top=isBeatTake()?'PHRASE BANKED · '+total+' / 12':'TAKE BEAT · '+round+' / 3';
+bottom=isBeatTake()?'The next phrase adds one move; earlier moves stay banked.':'That pattern is in the can. Ollo adds one move next.';
+}else if(phase==='miss'){
+top=isBeatTake()?'RETAKE · PHRASE '+round:'RETAKE · SAME PATTERN';
+bottom=isBeatTake()?misses+' phrase misses · '+total+' moves banked'+(misses>=2?' · slow assist is ready':''):'The set changes, but the pattern stays the same.';
+}else if(phase==='done'){
+const clears=records.filter(r=>r.ok).length;
+top=isLongCut()?'FINAL CUT · '+clears+' / 9 CHECKS':monster?'FINAL PATTERN · 12 MOVES':'FINAL CUT · '+records.filter(r=>r.ok).length+' / '+seq.length+' CUES';
+bottom=isLongCut()?(clears>=6?'The guest is found. Your cut clears the scene.':'The edit is saved. Another take can add the missing checks.') : monster?'Ollo and the player finish together.':records.some(r=>r.ok)?'The actors find their marks. Replay or direct another take.':'The actors miss their marks. Reset when ready.';
+}
+title.textContent=top;detail.textContent=bottom;$('cueCard').hidden=!showCue;head.textContent=cueHead;body.textContent=cueBody;
+if(shot)$('stage').dataset.shot=String(shot);else delete $('stage').dataset.shot;
+}
+function setArt(){
+const [n,a,b,c,d,e,f,g]=sets[arena];
+$('place').textContent=n;
+let stars='',props='';
+let scenic='';
+if(arena===0)scenic='<g opacity=".88"><path d="M90 300Q95 260 89 219M114 301Q120 264 119 230" fill="none" stroke="#573d32" stroke-width="9" stroke-linecap="round"/><path d="M42 244Q49 205 89 214Q122 183 153 226Q169 255 137 269H59Z" fill="#708f59"/><path d="M343 293Q342 259 371 245Q399 262 397 294Z" fill="#f5ead1" stroke="#fff3d3" stroke-width="4"/><circle cx="370" cy="267" r="13" fill="#ffca60" opacity=".75"/><path d="M526 210v72m-18-59h36l-5 30h-26z" fill="none" stroke="#fff0b6" stroke-width="5"/><circle cx="526" cy="237" r="10" fill="#ffca60" opacity=".55"/></g>';
+else if(arena===1)scenic='<g opacity=".72"><path d="M167 312L220 279L271 312ZM445 312L502 276L559 312Z" fill="#a1efe1" stroke="#dbfff3" stroke-width="4"/><path d="M190 263Q360 216 532 263" fill="none" stroke="#dffff6" stroke-width="5" stroke-dasharray="11 13"/><circle cx="360" cy="244" r="8" fill="#ffca60"/><path d="M352 226v-31m16 31v-31m-20 0h24" stroke="#fff0b6" stroke-width="4" stroke-linecap="round"/></g>';
+else scenic='<g opacity=".78"><path d="M70 104Q175 133 173 300H92V140M650 104Q545 133 547 300H628V140" fill="#542d66" stroke="#d792e5" stroke-width="5"/><path d="M108 306V179M612 306V179" stroke="#ffca60" stroke-width="5" stroke-dasharray="9 12"/><path d="M290 300L360 148L430 300Z" fill="#e3a4ff" opacity=".18"/><path d="M300 296L360 165L420 296" fill="none" stroke="#eab1ff" stroke-width="4" opacity=".75"/></g>';
+for(let i=1;i<33;i++){let x=i*173%720,y=i*53%163,r=i%4+1;stars+='<path transform="translate('+x+' '+y+') scale('+r/5+')" fill="#fff6cc" d="M0 -7L1 -1L6 0L1 1L0 7L-1 1L-6 0L-1 -1Z"/>'}
+
+for(let side of [0,1]){
+props+='<g transform="translate('+(side*720)+' 0) scale('+(side?-1:1)+' 1)">';
+for(let i=0;i<8;i++){
+let x=i*21-15,y=265+i*5,h=133-(i*47%99);
+props+='<g transform="translate('+x+' '+y+') scale('+(h/100)+')"><path fill="'+(i%2?e:f)+'" d="'+['M-37 4L-15-34H-30L-10-60H-20L0-108L22-60H10L31-34H15L35 4Z','M-22 5Q-60-95-35-75Q-20-70-10-40Q-25-130 0-101Q15-94 4-50Q38-94 23-51L17 0Z','M-28 0L-20-72L2-105L23-60L30 0Z'][arena]+'"/></g>'
+}
+props+='</g>'}
+$('set').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".68" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="deck" x2="0" y2="1"><stop stop-color="${g}"/><stop offset="1" stop-color="${e}"/></linearGradient></defs>
+<rect width="720" height="400" fill="url(#sky)"/>${stars}${scenic}
+<circle cx="364" cy="151" r="107" fill="${c}" opacity=".15"/><circle cx="364" cy="151" r="85" fill="${c}" opacity=".3"/><circle cx="364" cy="151" r="70" fill="${c}"/>
+${arena===2?'<ellipse cx="364" cy="151" rx="124" ry="22" fill="none" stroke="#fff0b7" stroke-width="7" transform="rotate(-16 364 151)"/>':''}
+<g fill="#fff6cd" opacity=".36"><path d="M-5 108H220Q196 84 173 95Q130 37 92 83Q49 67 35 96Z"/><path d="M488 130H755L703 97Q655 68 627 111Q582 92 557 121Z"/></g>
+<path fill="${d}" d="M0 198L83 129L117 155L174 127L253 206L300 173L389 222L486 176L541 197L627 120L720 190V400H0Z"/>
+<path fill="${e}" d="M0 182Q86 144 270 221T720 166V400H0Z"/>
+<path fill="${g}" d="M125 238H597L692 317H52Z"/><path stroke="${c}" stroke-width="3" opacity=".55" d="M307 247h99m-140 11h91m20 0h63m-124 13h111m-189 16h129"/>
+${props}<path fill="${f}" d="M0 216Q131 295 351 310Q580 272 720 223V400H0Z"/>
+<ellipse cx="360" cy="341" rx="328" ry="54" fill="${e}"/><ellipse cx="360" cy="326" rx="328" ry="54" fill="url(#deck)" stroke="${c}" stroke-width="4"/>
+<ellipse cx="360" cy="326" rx="302" ry="43" fill="none" stroke="${c}" opacity=".5" stroke-width="2"/>`;
+}
+function puppet(who,move,x,s){
+let fox=who===0,odd=who===2,coat=['#f58846','#ffe7bc','#82ead1'][who],dark=['#7b3942','#985570','#286778'][who],ink='#251f35',accent=['#34cfc0','#e85b51','#c168db'][who];
+let smile=move===4,gasp=move===3,wave=move===2,bow=move===0,jump=move===1;
+let parts='',ears='';
+for(let sign of [-1,1]){
+let side='<g transform="scale('+sign+' 1)">';
+parts+=side+`<path d="M19-48L${jump?38:20}-16" stroke="${dark}" stroke-width="23" stroke-linecap="round"/><ellipse cx="${jump?39:21}" cy="-10" rx="18" ry="10" fill="${coat}"/></g>`;
+ears+=side+(fox?`<path fill="${coat}" d="M20-148Q78-213 65-121L51-104Z"/><path fill="${dark}" d="M35-144L56-166L58-127Z"/>`:odd?`<path fill="none" stroke="${coat}" stroke-width="9" d="M33-140Q68-168 49-185"/><circle cx="49" cy="-185" r="14" fill="#ffcf67"/><path fill="${coat}" d="M52-135Q105-161 77-118L62-100Z"/>`:`<ellipse cx="32" cy="-172" rx="19" ry="52" fill="${coat}" transform="rotate(11 32 -172)"/><ellipse cx="32" cy="-173" rx="9" ry="39" fill="#f5a689" transform="rotate(11 32 -172)"/>`)+'</g>';
+}
+let tail=fox?`<path fill="${coat}" d="M-23-31Q-103-8-97-90Q-69-78-39-67Z"/><path fill="#fff4d6" d="M-97-90L-66-78L-75-69L-65-63L-87-47Q-99-60-97-90Z"/>`:odd?'<path stroke="#82ead1" stroke-width="16" fill="none" stroke-linecap="round" d="M-29-52Q-80-60-68-21M31-52Q80-60 68-21"/>':'<circle cx="-41" cy="-44" r="19" fill="#fff6df"/>';
+let eyes='';
+for(let side of [-1,1]){
+let z=side*26;
+eyes+=smile||bow?`<path stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round" d="M${z-8}-119q8 ${smile?-14:10} 16 0"/>`:`<ellipse cx="${z}" cy="-120" rx="${gasp?12:8}" ry="${gasp?15:11}" fill="${ink}"/><circle cx="${z+2}" cy="-125" r="3.6" fill="white"/>`;
+eyes+=`<ellipse cx="${side*42}" cy="-105" rx="10" ry="5" fill="#e97076" opacity=".7"/>`;
+}
+let hands='';
+for(let sign of [-1,1]){
+let up=wave&&sign>0||jump||smile;
+hands+=`<g transform="translate(${sign*31} -68) rotate(${-sign*(up?125:gasp?161:26)})"><rect width="20" height="48" x="-10" y="0" rx="10" fill="${coat}"/><circle cy="38" r="12" fill="${dark}"/></g>`;
+}
+return `<g transform="translate(${x} 329) scale(${s})"><ellipse rx="${jump?44:68}" ry="10" fill="#241e35" opacity=".45"/>
+<g id="body${who}" transform="translate(0 ${jump?-47:0})">${tail}${parts}<g transform="rotate(${bow?23:wave?-8:0} 0 -30)">
+<ellipse cy="-58" rx="41" ry="44" fill="${coat}"/><ellipse cy="-50" rx="25" ry="30" fill="#fff6df"/>
+<path fill="${accent}" d="M-37-87L39-91L34-75L57-58L37-51L20-71Q-20-66-37-78Z"/>
+<g transform="translate(0 ${bow?23:gasp?-6:0}) rotate(${bow?9:0} 0 -107)">${ears}
+<path d="M-65-117Q-60-166 0-166Q61-166 65-117Q75-80 0-78Q-76-80-65-117" fill="${coat}"/>
+${fox?'<path fill="#fff3d3" d="M-65-119Q-26-111 0-99Q26-111 65-119Q67-77 0-78Q-67-77-65-119"/>':''}
+${odd?'<ellipse cy="-147" rx="13" ry="12" fill="white"/><circle cy="-147" r="7" fill="#251f35"/><circle cx="2" cy="-150" r="3" fill="white"/>':''}
+${eyes}${gasp?'<ellipse cy="-101" rx="10" ry="14" fill="#251f35"/>':smile?'<path d="M-19-106H19Q0-68-19-106" fill="#251f35"/><path d="M-10-93Q0-103 10-93Q0-83-10-93" fill="#ff8b84"/>':'<path d="M-6-108H6Q0-97-6-108M-13-99Q-6-92 0-101Q7-92 13-99" fill="none" stroke="#251f35" stroke-width="3" stroke-linecap="round"/>'}
+</g>${hands}</g></g></g>`
+}
+function draw(move=-1,who=lead){
+const left=monster?2:(scene===1?1:0),right=monster?turn-1:1-left;
+const large=monster||!closeup;
+const pose=i=>i===who?move:-1;
+$('picture').innerHTML=puppet(left,pose(left),large?210:lead===left?312:590,large?1:lead===left?1.1:.67)+puppet(right,pose(right),large?510:lead===right?408:130,large?1:lead===right?1.1:.67);
+let label=monster?'Ollo  /  '+names[right]:(large?'Wide':'Single')+'  /  '+names[lead];
+$('shot').textContent=label;
+$('alt').textContent=sets[arena][0]+'. '+label+'. '+(move>=0?names[who]+' · '+actions[move]:'Ready');
+syncStudio(move,who)
+}
+
+let closeup=false,pattern=[],total=0,results=[],initialArena=0,patternSeed=0,takeRecords=[],readyTake=[];
+let studioView=null,studioActive=false;
+const studioReady=!!window.WCStudio?.mount;
+if(studioReady)$('studioToggle').hidden=false;
+function studioActors(){return monster?['beetle',turn===1?'fox':'cat']:scene===1?['cat','fox']:['fox','cat']}
+function studioPose(a){
+if(monster)return {pose:'mimic',direction:['down','up','right','left','up'][a]||'up',emotion:a===0?'focused':a===4?'delighted':'curious'};
+return [
+ {pose:'think',emotion:'focused'},
+ {pose:'celebrate',emotion:'delighted'},
+ {pose:'wave',emotion:'curious'},
+ {pose:'reach',emotion:'concerned'},
+ {pose:'celebrate',emotion:'delighted'},
+ {pose:'idle',emotion:'focused'}
+][a]||{pose:'idle',emotion:'curious'}
+}
+function syncStudio(a=-1,who=lead){
+if(!studioView)return;
+const chosen=a>=0?studioPose(a):{pose:'idle',emotion:'curious'};
+studioView.set({actors:studioActors(),actor:who===2?'beetle':who===1?'cat':'fox',pose:chosen.pose,direction:chosen.direction||'up',emotion:chosen.emotion,framing:closeup?'close':isLongCut()&&longChecks[index]?.closeup?'close':'wide',seed:isBeatTake()?110:patternSeed||1});
+studioView.update?.(index+(busy()?Math.min(1,time/Math.max(1,duration())):0));
+}
+function toggleStudio(){
+if(studioActive){studioView?.destroy();studioView=null;studioActive=false;$('studioCanvas').hidden=true;$('picture').style.visibility='visible';$('studioToggle').setAttribute('aria-pressed','false');$('studioToggle').textContent='Show 3D cast';return}
+if(!studioReady)return;
+try{
+studioView=window.WCStudio.mount($('studioCanvas'),{game:'G08',detail:'mid',actors:studioActors(),actor:monster?'beetle':scene===1?'cat':'fox',pose:'idle',emotion:'curious',framing:'wide',transparent:true,split:false,seed:isBeatTake()?110:patternSeed||1});
+if(!studioView||typeof studioView.set!=='function')throw new Error('renderer mount failed');
+studioActive=true;$('studioCanvas').hidden=false;$('picture').style.visibility='hidden';$('studioToggle').setAttribute('aria-pressed','true');$('studioToggle').textContent='Use 2D cast';syncStudio()
+}catch(_){studioView?.destroy();studioView=null;studioActive=false;$('studioCanvas').hidden=true;$('picture').style.visibility='visible';$('studioToggle').setAttribute('aria-pressed','false');$('studioToggle').textContent='2D cast ready'}
+}
+function newPatternSeed(){
+const requested=new URLSearchParams(window.location.search).get('seed');
+if(requested!==null&&/^\d{1,10}$/.test(requested)){const n=Number(requested);if(n<=4294967295)return n>>>0}
+if(window.crypto?.getRandomValues){const word=new Uint32Array(1);window.crypto.getRandomValues(word);return word[0]}
+return Math.floor(Math.random()*4294967296)>>>0
+}
+function seededRandom(seed){
+let state=seed||0x9e3779b9;
+return()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+}
+const beatTakeSelected=()=>monster&&$('beatTake').checked;
+const isBeatTake=()=>monster&&beatTakeRun;
+const busy=()=>['watch','live','ready','film'].includes(phase);
+const player=()=>duo?'P'+turn+' · ':'';
+const num=i=>String(i+1).padStart(2,'0');
+function switchMode(m){
+if(!monster)savedDirectorScene=Number($('scene').value)||0;
+if(attemptOpen&&!attemptFinished){attemptOpen=false;window.WCBridge?.abandon()}
+monster=m;
+$('main').setAttribute('aria-pressed',!m);$('mimic').setAttribute('aria-pressed',m);
+$('scene').innerHTML=(m?sets:scenes).map((s,i)=>'<option value="'+i+'">'+(m?'Set ':'Scene ')+num(i)+' · '+s[0]+'</option>').join('');
+if(m)$('scene').value='0';else $('scene').value=String(savedDirectorScene);
+if(m){$('beatTake').checked=false;$('beatTake').disabled=false;$('assist').checked=false;$('assist').disabled=false}
+$('assistLabel').hidden=!m;$('beatTakeLabel').hidden=!m;pads[5].hidden=m;
+setup();
+}
+function setup(){
+phase='idle';turn=round=1;total=points=0;first=null;results=[];records=[];paused=replaying=closeup=false;
+if(!monster)$('beatTake').checked=false;
+beatTakeRun=false;assistBeat=false;misses=0;
+scene=+$('scene').value;
+if(!beatTakeSelected()&&beatSavedCount!==null){$('count').value=beatSavedCount;$('speed').value=beatSavedSpeed;beatSavedCount=beatSavedSpeed=null}
+applyTiming();
+if(beatTakeSelected()){
+if(beatSavedCount===null){beatSavedCount=$('count').value;beatSavedSpeed=$('speed').value}
+$('count').value='1';$('speed').value='1600'
+}
+arena=initialArena=monster?scene:isLongCut()?0:scene;lead=monster?0:scene===1?1:0;seq=monster?[0,0,0]:isLongCut()?longChecks.map(c=>c.action):scenes[scene][2];duo=!isLongCut()&&!beatTakeSelected()&&$('count').value==='2';step=!isLongCut()&&!beatTakeSelected()&&+$('speed').value===0;
+$('count').disabled=isLongCut()||beatTakeSelected();$('speed').disabled=isLongCut()||beatTakeSelected();
+if(isLongCut()||beatTakeSelected())$('count').value='1';
+setArt();draw();paint();
+}
+function buttons(primary,secondary=false,exit=false){
+$('go').textContent=primary;$('again').hidden=!secondary;$('exit').hidden=!exit;
+}
+let quickSettings=null;
+function applyTiming(){
+if(isLongCut()){
+quickSettings??={speed:$('speed').value,count:$('count').value};
+$('speed').value='1600';$('count').value='1';
+}else if(quickSettings){$('speed').value=quickSettings.speed;$('count').value=quickSettings.count;quickSettings=null}
+}
+function paint(){
+let live=phase==='live',watch=phase==='watch',idle=phase==='idle',film=phase==='film',done=phase==='done',ready=phase==='ready',next=phase==='next';
+$('main').disabled=$('mimic').disabled=busy();
+const showBeatAssist=isBeatTake()&&phase==='miss'&&misses>=2;
+$('beatTakeLabel').hidden=!monster||!idle;
+$('assistLabel').hidden=!monster||(beatTakeSelected()&&!showBeatAssist);
+$('attachLabel').hidden=monster||!isLongCut()||!readyTake.length;
+$('assistText').textContent=isBeatTake()?'Slow assist':'Show pattern';
+$('assist').disabled=isBeatTake()?(!showBeatAssist||assistBeat):false;
+$('opts').hidden=!idle;$('veil').hidden=!paused;
+$('score').textContent=idle?(isBeatTake()?'Beat take · solo':beatTakeSelected()?'Beat take · solo':duo?'2 players':'1 player'):isLongCut()?points+' / 9 checks':isBeatTake()?total+' moves banked · '+points+' this phrase':points+' pts';
+$('title').textContent=monster?'Monster Mimic':scenes[scene][0];
+$('phase').textContent=idle?(monster?'Bonus game':'On the lot'):player()+(film?'Replay':isBeatTake()?'Phrase '+round+' / 3':isLongCut()?'Shot '+Math.floor(index/3+1)+' / 3':monster?'Round '+round+' / 3':'Scene '+num(scene));
+$('meter').hidden=!live||step;$('description').hidden=false;$('cue').hidden=false;
+$('track').textContent=monster?isBeatTake()?'Ollo’s beat take':'Ollo’s pattern':isLongCut()?'Three-shot timeline':'Shot list';
+$('hint').textContent=idle?'Try the controls':done||next?'Take complete':ready?'Stand by':isLongCut()&&live?'Check '+(index%3+1)+' / 3 · '+longChecks[index].kind:isBeatTake()&&live?'Beat '+(index+1)+' · tick 30 ('+(assistBeat?'15–60 slow assist':'15–45')+')':(watch?'Watch':film?'Replay':'Cue')+' '+(index+1)+' / '+(film?playing.length:seq.length);
+$('notes').textContent='';
+if(idle){
+$('description').textContent=monster?beatTakeSelected()?'Optional beat take · solo · 3 + 4 + 5 moves. Hit the first correct move at tick 30 (ticks 15–45). A miss restarts that phrase and keeps earlier moves; slow assist appears after two misses.':'Watch Ollo, then copy each move inside the green band. Three rounds build from three to five moves; a miss changes the arena but leaves the pattern ready to retry.':isLongCut()?'Three 20-second shots · framing, visibility and pose in each · clear six of nine. Cut, Wave and the pose named by the card each earn one check.':'Click through a six- or seven-cue story. The action name is on screen; press its pad as the needle enters green. A Cut hands the spotlight to the other actor. Choose a scene, pace or two local seats before rolling.';
+$('cue').hidden=true;
+$('notes').textContent=isLongCut()?'Three 20-second shots · three timed checks per shot · clear 6 of 9.':beatTakeSelected()?'Beat take · phrases of 3, 4, and 5 moves. First action only.':step?'No timer. Take one action per cue.':monster?'Match each move inside the green zone.':'Tap once per cue as the line crosses green.';
+buttons(monster?'Watch Ollo':'Start scene');
+}else if(ready){
+$('cue').textContent=monster?'Your turn!':'Places!';
+$('description').textContent=isBeatTake()?'Watch the phrase. First input is judged once against its tick-30 beat.':isLongCut()?'The 60-second cut starts when the first framing cue appears. Aim for the center of each green band.':step?'No rush. Choose each move when ready.':'One move per cue. Aim for the middle of the stripe.';
+buttons('Pause',false,true);
+}else if(watch||live||film){
+let hidden=monster&&live&&!$('assist').checked;
+$('description').textContent=watch?isBeatTake()?'Watch the phrase and its visible beat cues.':'Remember the moves and the gaps between them.':film?'The cast follows your actual directions.':isBeatTake()?assistBeat?'Slow assist is latched for this take. Target tick 30; accepts ticks 15 through 60.':'First action counts. Target tick 30; accepts ticks 15 through 45.':isLongCut()?'One check per green band; one clear per correct, on-time pose.':step?'Choose one action to advance.':monster?'Copy Ollo. Aim for the middle of the stripe.':'Direct '+names[lead]+'. Aim for the middle of the stripe.';
+$('cue').textContent=watch?'Ollo · '+actions[seq[index]]:film?(playing[index].a<0?'Awkward silence…':actions[playing[index].a]):isLongCut()?longChecks[index].text:hidden?'Move '+(index+1)+' ?':(seq[index]+1)+' · '+actions[seq[index]];
+$('notes').textContent=watch?'Watch only':film?playing[index].msg:isBeatTake()?assistBeat?'Slow assist · longer beat · pattern visible':'Beat at tick 30 · first press only':isLongCut()?'Aim for the center · one scoring check':'Get ready…';
+buttons(paused?'Resume':'Pause',false,true);
+}else if(next){
+$('cue').textContent=isBeatTake()?'Phrase '+round+' complete':'Pattern matched!';
+$('description').textContent=isBeatTake()?total+' earned moves banked. The next phrase adds one move.':'Ollo adds one move for the next round.';$('notes').textContent=isBeatTake()?total+' moves banked':total+' points so far';buttons(isBeatTake()?'Next phrase':'Next pattern',true,true);
+}else if(phase==='miss'){
+$('cue').textContent=isBeatTake()?'Phrase restart':'New arena!';
+$('description').textContent=isBeatTake()?fails+'. Phrase '+round+' restarts; '+total+' earlier moves stay banked.':fails+'. Try the same pattern in '+sets[arena][0]+'.';
+$('notes').textContent=isBeatTake()?(misses>=2?'Slow assist available. Enable it before retry.':misses+' phrase miss'+(misses===1?'':'es')+' · '+total+' moves banked'):total+' points banked · Seed '+patternSeed;buttons(isBeatTake()?'Retry phrase':'Try again',true,true);
+}else if(done){
+let score=monster?total:points,clears=records.filter(r=>r.ok).length;
+$('score').textContent=isLongCut()?clears+' / 9 checks':score+' pts';
+$('cue').textContent=monster?'Three clear!':isLongCut()?clears>=6?'Cut clear!':'Cut needs another take':points===100*seq.length?'Perfect take!':points>=60*seq.length?'Print it!':'Blooper reel!';
+$('description').textContent=monster?isBeatTake()?'Ollo takes a bow. You earned '+total+' of 12 moves.':'Ollo takes a bow. You matched all 12 moves.':isLongCut()?clears+' of 9 checks landed. Six clear the scene. Replay shows only the poses you recorded.':records.filter(r=>r.ok).length+' of '+seq.length+' cues landed. '+(records.some(r=>r.a===-1)?'Someone missed a mark.':'Roll the replay to see your cut.');
+$('notes').textContent=isBeatTake()?assistUsed?'Assisted beat take · 12 moves · no separate badge.':'Beat take · 12 moves earned.':isLongCut()?clears+' clear checks · 6 required · one minute elapsed.':duo&&turn===2?'P1 '+first+' · P2 '+score+' · '+(score===first?'Tie!':score>first?'P2 wins!':'P1 wins!'):duo?'Pass the controls to Player 2.':'Best this session · '+results[0];
+if(monster&&phase==='done')$('notes').textContent+=' · Seed '+patternSeed;
+buttons(duo&&turn===1?'Start P2':'Play again',true,true)
+}
+pads.forEach((b,i)=>{b.disabled=paused||!(idle||live)||live&&!!records[index];b.classList.remove('hit')});
+const timeline=film?playing:seq;
+$('beats').innerHTML=timeline.map((a,i)=>{
+const rec=film?playing[i]:records[i],active=(watch||film||live)&&i===index;
+const hide=monster&&!film&&!rec&&(idle||watch&&i>index||!watch&&!$('assist').checked);
+const shown=film&&rec&&rec.a>=0?rec.a:a;
+const label=film&&rec&&rec.a<0?(isLongCut()?'Missed · '+longChecks[i].kind:'Missed cue'):isLongCut()?longChecks[i].kind+' · '+actions[shown]:actions[shown];
+return '<div class="beat '+(active?'active':rec?(rec.ok?'good':'bad'):'')+'">'+(rec?(rec.ok?'✓ ':'× '):'')+(hide?'?':label)+'</div>'
+}).join('');
+updateStoryCards();
+}
+function start(){
+$('go').focus?.({preventScroll:true});
+if((phase==='idle'||phase==='miss')&&(!attemptOpen||attemptFinished)){
+window.WCBridge?.begin();attemptOpen=true;attemptFinished=false;beatTakeRun=beatTakeSelected();misses=0;assistBeat=false;
+if(beatTakeRun){$('assist').checked=false;$('assist').disabled=true;assistUsed=false;takeRecords=[]}else assistUsed=!!(monster&&$('assist').checked)
+}
+ms=+$('speed').value||1550;step=!isLongCut()&&!isBeatTake()&&+$('speed').value===0;
+if(monster&&round===1&&turn===1&&phase==='idle'){
+patternSeed=isBeatTake()?110:newPatternSeed();const random=seededRandom(patternSeed);
+pattern=[0,1,2,3,4];
+for(let i=4;i>0;i--){const j=Math.floor(random()*(i+1));[pattern[i],pattern[j]]=[pattern[j],pattern[i]]}
+}
+seq=monster?pattern.slice(0,round+2):isLongCut()?longChecks.map(c=>c.action):scenes[scene][2];
+records=[];points=0;fails=false;initialArena=arena;closeup=false;lead=monster?turn-1:scene===1?1:0;
+draw();enter(monster?'watch':'ready')
+}
+function act(a,who){
+if(a===5){
+lead=1-lead;closeup=!closeup;draw();
+const stage=$('stage');
+if(!$('reduce').checked&&stage.animate)stage.animate([{filter:'brightness(1)'},{filter:'brightness(1.45)'},{filter:'brightness(.94)'},{filter:'brightness(1)'}],{duration:360,easing:'ease-out'});
+return
+}
+actingWho=who;draw(a,who);
+const node=$('body'+who);if(!node||$('reduce').checked||!node.animate)return;
+const moves={
+0:[{transform:'translateY(0) rotate(0deg)'},{transform:'translateY(9px) rotate(4deg)'},{transform:'translateY(0) rotate(0deg)'}],
+1:[{transform:'translateY(0)'},{transform:'translateY(-53px)'},{transform:'translateY(-37px)'},{transform:'translateY(-47px)'}],
+2:[{transform:'translateY(4px) rotate(-2deg)'},{transform:'translateY(-2px) rotate(2deg)'},{transform:'translateY(0) rotate(0deg)'}],
+3:[{transform:'translateX(0) scale(1)'},{transform:'translateX(-7px) scale(1.04)'},{transform:'translateX(2px) scale(.98)'},{transform:'translateX(0) scale(1)'}],
+4:[{transform:'translateY(1px) scale(.98)'},{transform:'translateY(-5px) scale(1.04)'},{transform:'translateY(0) scale(1)'}]
+};
+node.animate(moves[a]||moves[4],{duration:a===1?520:a===3?430:340,easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+function duration(){
+if(phase==='ready')return 1550;
+if(phase==='film')return 1000;
+if(isBeatTake())return (assistBeat?75:60)*1000/60;
+if(isLongCut())return 400000/60;
+return ms*(monster?[1,.76,1.2,.8,1][index]:1);
+}
+function enter(p,i=0){
+phase=p;index=i;time=0;stamp=performance.now();$('needle').style.left='0%';
+if(p==='live'&&isLongCut()){lead=longChecks[i].actor;draw()}
+if(p==='film'){
+const r=playing[i];lead=r.leadBefore??lead;closeup=r.shotBefore??closeup;
+}
+paint();
+if(p==='watch'){$('shot').dataset.reset='no';act(seq[i],2)}
+else if(p==='film'){
+const r=playing[i],a=r.a;
+if(isLongCut()&&a===5){lead=r.leadAfter;closeup=r.shotAfter;draw()}
+else if(a>=0)act(a,r.who??lead);else draw()
+}
+else if(p==='live'){$('notes').textContent=step?'Take your time':'Wait for green'}
+}
+function action(a){
+if(paused||monster&&a===5)return;
+if(phase==='idle'){act(a,lead);$('notes').textContent=names[lead]+' · '+actions[a];return}
+if(phase!=='live'||records[index])return;
+const elapsed=time+performance.now()-stamp;
+const beatTick=isBeatTake()?Math.floor(elapsed*60/1000):null;
+const q=step?0.5:isLongCut()?Math.floor(elapsed*60/1000)/400:isBeatTake()?beatTick/(assistBeat?75:60):elapsed/duration();
+const same=a===seq[index],within=isBeatTake()?beatTick>=15&&beatTick<=(assistBeat?60:45):q>=.2&&q<=.8,ok=same&&within;
+const value=isLongCut()||isBeatTake()?(ok?1:0):ok?(Math.abs(.5-q)<=.12?100:70):0;
+const msg=!same?'Wanted '+actions[seq[index]]:!within?(isBeatTake()?beatTick<15?'Too early · tick '+beatTick:'Too late · tick '+beatTick:q<.2?'Too early':'Too late'):isLongCut()?'Clear check · '+longChecks[index].kind:isBeatTake()?'Beat hit · tick '+beatTick:value===100?(step?'Matched +100':'Spot on +100'):'Good +70';
+const leadBefore=lead,shotBefore=closeup,who=lead;
+const record={a,ok,msg,value,leadBefore,shotBefore,who,shot:Math.floor(index/3)+1,kind:isLongCut()?longChecks[index].kind:undefined,story:storyAt(index),detail:storyDetailAt(index)};
+if(ok&&isLongCut()&&longChecks[index].kind==='Pose'&&$('attachTake').checked&&readyTake.length){record.attachedTake=readyTake.slice();readyTake=[];$('attachTake').checked=false;record.msg+=' · Ollo take attached';}
+if(isLongCut()&&a===5){if(ok){lead=longChecks[index].actor;closeup=longChecks[index].closeup}draw()}
+else act(a,lead);
+record.leadAfter=lead;record.shotAfter=closeup;records[index]=record;
+points+=value;paint();$('notes').textContent=record.msg;pads[a].classList.add('hit');
+if(step){if(monster&&!ok){finish();return}
+if(index===seq.length-1){finish();return}
+enter('live',index+1);if(a!==5)draw(a,actingWho);$('notes').textContent=msg}
+}
+const best={};
+function finish(){
+if(monster){
+const bad=records.find(r=>!r.ok);
+if(bad){
+fails=bad.msg;phase='miss';
+if(isBeatTake()){misses++;paint();return}
+arena=(arena+1)%sets.length;setArt();draw(3,lead);paint();submitResult('loss',total+points,0);return
+}
+total+=points;
+if(isBeatTake())takeRecords.push(...records);
+if(round<3){phase='next';paint();return}
+if(isBeatTake())readyTake=takeRecords.slice();
+}
+if(isLongCut()){
+const clears=records.filter(r=>r.ok).length;
+phase='done';results=[clears];best['long-'+scene]=Math.max(best['long-'+scene]||0,clears);
+submitResult(clears>=6?'win':'loss',clears,9);paint();return
+}
+phase='done';
+let k=[monster,scene,ms,step,monster&&$('assist').checked].join('-');
+best[k]=Math.max(best[k]||0,monster?total:points);results=[best[k]];
+if(duo&&turn===1)first=monster?total:points;
+if(!duo||turn===2){
+let p1=duo?(turn===2?first:(monster?total:points)):(monster?total:points);
+let p2=duo?(turn===2?(monster?total:points):0):0;
+let outcome=duo?(p1===p2?'draw':p1>p2?'win':'loss'):(monster||points>=60*seq.length?'win':'loss');
+submitResult(outcome,p1,p2)
+}
+paint()
+}
+function submitResult(outcome,p1,p2){
+if(!attemptOpen||attemptFinished)return;
+attemptFinished=true;attemptOpen=false;
+window.WCBridge?.finish({outcome,score:[Math.trunc(p1),Math.trunc(p2)],assisted:!!(step||assistUsed)})
+}
+let prior,previousArena,previousLead,previousShot;
+function replay(){
+prior=phase;previousArena=arena;previousLead=lead;previousShot=closeup;
+playing=isBeatTake()&&takeRecords.length?takeRecords.slice():records.slice();arena=initialArena;lead=monster?turn-1:scene===1?1:0;closeup=false;setArt();enter('film');
+}
+function advance(){
+if(phase==='film'){
+if(index+1<playing.length){enter('film',index+1);return}
+arena=previousArena;lead=previousLead;closeup=previousShot;setArt();draw();phase=prior;paint();return
+}
+if(phase==='watch'){if(index+1<seq.length)enter('watch',index+1);else{draw();enter('ready')}return}
+if(phase==='ready'){enter('live');return}
+if(phase==='live'){
+if(!records[index])records[index]={a:-1,ok:false,msg:isLongCut()?'Missed '+longChecks[index].kind:'Missed '+actions[seq[index]],value:0,leadBefore:lead,shotBefore:closeup,who:lead,shot:Math.floor(index/3)+1,kind:isLongCut()?longChecks[index].kind:undefined,story:storyAt(index),detail:storyDetailAt(index)};
+if(index+1===seq.length||monster&&!records[index].ok)finish();
+else{const last=records[index];enter('live',index+1);$('notes').textContent=last.msg}
+}
+}
+function pause(){
+if(!busy())return;
+paused=!paused;stamp=performance.now();$('veil').hidden=!paused;$('go').textContent=paused?'Resume':'Pause';pads.forEach(b=>b.disabled=paused||phase!=='live'||!!records[index]);
+}
+function tick(t){
+if(busy()&&!paused){
+time+=Math.max(0,t-stamp);stamp=t;
+if(!(step&&phase==='live')){
+const q=isLongCut()&&phase==='live'?Math.floor(time*60/1000)/400:time/duration();
+if(phase==='watch'&&q>=.78&&$('shot').dataset.reset!=='yes'){draw();$('shot').dataset.reset='yes'}
+if(phase==='live'){
+$('needle').style.left='calc('+Math.min(100,100*q)+'% - 2px)';
+if(!records[index]&&isBeatTake()){
+const beatTick=Math.floor(time*60/1000),end=assistBeat?60:45;
+$('notes').textContent=beatTick<15?'Beat at tick 30 · waiting for 15':beatTick<=end?'Beat window · tick '+beatTick:'Beat passed · first action missed'
+}else if(!records[index]&&q>=.2)$('notes').textContent=q<=.8?'Now!':'Too late';
+}
+const takeFrameRecord=phase==='film'?playing[index]:phase==='live'?records[index]:null;
+if(takeFrameRecord?.attachedTake){
+const frames=takeFrameRecord.attachedTake,frame=Math.min(frames.length-1,Math.floor(Math.min(1,time/Math.max(1,duration()))*frames.length));
+if(takeFrameRecord._takeFrame!==frame){takeFrameRecord._takeFrame=frame;draw(frames[frame].a,takeFrameRecord.who??lead)}
+}
+if(studioView)studioView.update?.(index+Math.min(1,time/Math.max(1,duration())));
+if(q>=1)advance()
+}
+}
+requestAnimationFrame(tick)
+}
+$('go').onclick=()=>{
+if(busy()){pause();return}
+if(phase==='next')round++;
+if(phase==='done'){
+if(duo&&turn===1){turn=2;round=1;total=0;arena=scene;phase='idle';setArt()}
+else setup()
+}
+start()
+};
+$('exit').onclick=()=>{if(attemptOpen&&!attemptFinished){attemptOpen=false;window.WCBridge?.abandon()}if(monster){switchMode(false);return}setup()};$('again').onclick=replay;
+$('main').onclick=()=>switchMode(false);$('mimic').onclick=()=>switchMode(true);
+['scene','count','speed'].forEach(id=>$(id).onchange=setup);
+$('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('reduce').onchange=()=>document.body.classList.toggle('still',$('reduce').checked);$('reduce').onchange();
+$('assist').onchange=()=>{
+if(isBeatTake()&&misses>=2&&$('assist').checked){assistBeat=true;assistUsed=true;$('assist').disabled=true}
+else if(monster&&attemptOpen&&$('assist').checked)assistUsed=true;
+if(!paused&&(!busy()||!records[index]))paint()
+};
+$('beatTake').onchange=()=>{if(monster&&phase==='idle')setup()};
+pads.forEach((b,i)=>b.onclick=()=>action(i));
+$('studioToggle').onclick=toggleStudio;
+document.addEventListener('keydown',e=>{
+if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.tagName==='SELECT')return;
+if(/^[1-6]$/.test(e.key)){e.preventDefault();action(+e.key-1)}
+if(e.key.toLowerCase()==='p'||e.key==='Escape'){e.preventDefault();pause()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy()&&!paused)pause()});
+switchMode(false);requestAnimationFrame(tick);
+</script>
+</html>

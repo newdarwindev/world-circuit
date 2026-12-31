@@ -1,0 +1,442 @@
+{
+	"actors": {
+		"bat": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 120.94,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.232538536190987,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 23992,
+			"retained_triangles": 66528,
+			"solids": 0,
+			"source": "69a7a449dcfbbb1556f5c056264a10424a8223c0da5a352a14ac5629bc7bd45b",
+			"vista": "moon_sea"
+		},
+		"bear": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 113.956,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.197818100452423,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 26576,
+			"retained_triangles": 53108,
+			"solids": 0,
+			"source": "1de91563c484f60a355989321330eb103b3b995bb18897926b5dcbc619006955",
+			"vista": "pine_lake"
+		},
+		"cat": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 117.869,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.192551136016846,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 24972,
+			"retained_triangles": 40838,
+			"solids": 0,
+			"source": "6cacb874041676feb2bc0c7338dd8cf73a858334f022fcde0b69a7ed6d1b382d",
+			"vista": "rain_city"
+		},
+		"eagle": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 111.547,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.21450774371624,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "eagle-left.glb",
+					"sha256": "0df53955834c055c28c1db58529da93a257204fd6e2a88f7374dd98c4ef5fc46",
+					"triangles": 24472
+				},
+				"right": {
+					"file": "eagle-right.glb",
+					"sha256": "3c8bc8fd528729b67f692ca9af014beb1ee6fd24a43d5903875ffcaf160265bd",
+					"triangles": 23560
+				}
+			},
+			"removed_triangles": 41834,
+			"retained_triangles": 38926,
+			"solids": 0,
+			"source": "b688fc26ccbc4f7b2aeb6dc159952b011fcb2886bc3d240495029feda8d2bceb",
+			"vista": "alpine_lake"
+		},
+		"fox": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 126.58,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.217192709445953,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 26208,
+			"retained_triangles": 73980,
+			"solids": 0,
+			"source": "19603a180f2abfe59b491700063a7ead79259c8bad157d0cfd2b1ac92094e2da",
+			"vista": "twilight_garden"
+		},
+		"frog": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 93.104,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379579663277,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.204243302345276,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "frog-left.glb",
+					"sha256": "339652382f7144d84613f2f334ea3a9408d29fd0f6a0289a6629cc7de53e1637",
+					"triangles": 20760
+				},
+				"right": {
+					"file": "frog-right.glb",
+					"sha256": "02c86c9149d4b92b44d90855540a6d5733b673a09bcf07acb7f721d415e3d712",
+					"triangles": 20404
+				}
+			},
+			"removed_triangles": 44540,
+			"retained_triangles": 36456,
+			"solids": 0,
+			"source": "b86c4b9e3e86c83fbca9f81ad45c9cbcbae0f75bcdfb9b3eceea59135019db94",
+			"vista": "sunroom"
+		},
+		"ganesha": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 86.945,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.186681270599365,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "elephant-left.glb",
+					"sha256": "3c5945c87657ba6ccda9dfb7f60f35195ff88c920ddbb2d797ab0f0ef06cc363",
+					"triangles": 20364
+				},
+				"right": {
+					"file": "elephant-right.glb",
+					"sha256": "2231c5acc6afbb592f856941f2f8468ece0102e138211abe063216c264e27905",
+					"triangles": 19788
+				}
+			},
+			"portrait_head": "7eb3c5e5df6b208945b18da2e3b8238db4f782d8c2906e98142d09072eb63a01",
+			"removed_triangles": 84056,
+			"retained_triangles": 84394,
+			"solids": 0,
+			"source": "29e1ca88df42939fb66dcd61907f1e3f6775d0adbb18cab8dc3b4db5e138c256",
+			"vista": "lotus_dawn"
+		},
+		"lion": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 122.745,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.169302940368652,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 24396,
+			"retained_triangles": 66318,
+			"solids": 0,
+			"source": "e1f62876d450acf555fa092660b7e0fbd6ab8cc7f5e50800db05f3eb8a9fe6a1",
+			"vista": "sunset_mountain"
+		},
+		"owl": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 128.347,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379579663277,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.20192152261734,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "owl-left.glb",
+					"sha256": "c41a26ba6764ce215b237ba0b9e23e318b3b389b58af645ba14acd2ca8116c97",
+					"triangles": 24472
+				},
+				"right": {
+					"file": "owl-right.glb",
+					"sha256": "11deb03fc77dc554a4293c218fc7c4a1db9e58b8ebcb3c91ad922da2badd20c7",
+					"triangles": 23560
+				}
+			},
+			"removed_triangles": 32994,
+			"retained_triangles": 78984,
+			"solids": 0,
+			"source": "410186d6092312e2d59aa57e48691b9ca6fe9dd7d41a6e76e315cf3e2a850172",
+			"vista": "moon_garden"
+		},
+		"panda": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 103.054,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.178956508636475,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 20852,
+			"retained_triangles": 42298,
+			"solids": 0,
+			"source": "e516895f31bc21088b466191c6cbea4d3fbb82b7f8396c6dd82a8c490c6243a2",
+			"vista": "spring_garden"
+		},
+		"tiger": {
+			"detail": 0,
+			"joint": 3,
+			"load_ms": 102.252,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.193543970584869,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 25132,
+			"retained_triangles": 40838,
+			"solids": 0,
+			"source": "c59808b47da61f54d8b309b48ff6dbb402aaa5a931fc9866aad44c478d0edab3",
+			"vista": "warm_city"
+		},
+		"wolf": {
+			"detail": 0,
+			"joint": 4,
+			"load_ms": 107.384,
+			"missing": [],
+			"motion": {
+				"bead_max_mm": 68.5379505157471,
+				"bead_min_mm": 67.3819333314896,
+				"blink_envelope": 1.0,
+				"grip_error_mm": 0.0,
+				"margin": 0.222467422485352,
+				"seek_mismatch": 0
+			},
+			"parts": {
+				"coat": {
+					"file": "coat.glb",
+					"sha256": "f0febc7ef1ba479371c14d23b7a3c726097b5f1215eec43c428980593f54ddaf",
+					"triangles": 30906
+				},
+				"left": {
+					"file": "left.glb",
+					"sha256": "2946ad260afdda784e5878b69ea9d14e6c3b892a48252b3ec1080d46ec0d7654",
+					"triangles": 20128
+				},
+				"right": {
+					"file": "right.glb",
+					"sha256": "347eee1209f52d6b2fe45356043a76421e28bf41093b863246972e989ee8914e",
+					"triangles": 19552
+				}
+			},
+			"removed_triangles": 24936,
+			"retained_triangles": 58740,
+			"solids": 0,
+			"source": "ef6b57902d3126462e9d6b3ce94db0fe8c1e4ec29f7c05a200f58cc9f9bfec8f",
+			"vista": "dusk_mountain"
+		}
+	},
+	"engine": "4.5.1-stable (official)",
+	"errors": [],
+	"instance_check": "submitted transforms only",
+	"pictures": false,
+	"schema": "wc-studio-portrait/1"
+}

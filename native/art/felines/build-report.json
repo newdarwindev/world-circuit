@@ -1,0 +1,183 @@
+{
+  "schema": "native-felines-build-v1",
+  "coordinate_convention": "Blender Z-up, actor faces -Y; glTF exporter Y-up; identity actor root; no camera/light/desk in exports.",
+  "references": {
+    "cat": {
+      "path": "local-inputs/art/Cat.jpg",
+      "sha256": "bddb1b4dc9794f7757e25df2c70a7d1dc8282a2420b682cd588afae81cfb56d2"
+    },
+    "cat_portrait": {
+      "path": "local-inputs/art/Cat.png",
+      "sha256": "a48f01603e1547db17b8bcc87f5cfc3d3528600ca97ea25ae1d0a9a2a7a9169d"
+    },
+    "tiger": {
+      "path": "local-inputs/art/Tiger.jpg",
+      "sha256": "11a8916c5a715d7e682e6552be6cc8508a486330d43e062b50ad62f5ca429745"
+    },
+    "tiger_portrait": {
+      "path": "local-inputs/art/Tiger.png",
+      "sha256": "d0349ed03562fd60dbfa4256d8e5e5a18df74e148493576b584af438e558d9a1"
+    },
+    "leopard": {
+      "path": "local-inputs/art/Leopard.jpg",
+      "sha256": "fde0bad41f00897929caa99d96825b6ba1de1316cc68c0e6a13650d6418c5ea3"
+    },
+    "lion": {
+      "path": "local-inputs/art/Lion.jpg",
+      "sha256": "b5216191b9b46266d914734db1d75735104bbb1f05376c0c7d43beffc3f16c43"
+    },
+    "lion_portrait": {
+      "path": "local-inputs/art/Lion.png",
+      "sha256": "b4fcba8f2690f535083f0ec53b49e373f1bb31bd460ca08f3b6e09503a78d4e5"
+    }
+  },
+  "actors": [
+    {
+      "name": "Cat",
+      "glb": "native/project/cast/cat.glb",
+      "bytes": 4077880,
+      "polygons_in_master": 33483,
+      "degenerate_faces": 0,
+      "animation": "Take",
+      "frames": [
+        1,
+        193
+      ],
+      "fps": 24,
+      "glb_inspection": {
+        "glb_version": 2,
+        "bytes": 4077880,
+        "nodes": 24,
+        "mesh_objects": 1,
+        "draw_primitives": 16,
+        "skins": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "start_seconds": 0.0,
+            "end_seconds": 8.0,
+            "duration_seconds": 8.0,
+            "tracks": 66
+          }
+        ],
+        "rig_roots": [
+          "Cat_Rig"
+        ],
+        "has_camera": false,
+        "materials": 16,
+        "master_triangles": 65810
+      }
+    },
+    {
+      "name": "Tiger",
+      "glb": "native/project/cast/tiger.glb",
+      "bytes": 4244888,
+      "polygons_in_master": 33563,
+      "degenerate_faces": 0,
+      "animation": "Take",
+      "frames": [
+        1,
+        193
+      ],
+      "fps": 24,
+      "glb_inspection": {
+        "glb_version": 2,
+        "bytes": 4244888,
+        "nodes": 24,
+        "mesh_objects": 1,
+        "draw_primitives": 16,
+        "skins": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "start_seconds": 0.0,
+            "end_seconds": 8.0,
+            "duration_seconds": 8.0,
+            "tracks": 66
+          }
+        ],
+        "rig_roots": [
+          "Tiger_Rig"
+        ],
+        "has_camera": false,
+        "materials": 16,
+        "master_triangles": 65970
+      }
+    },
+    {
+      "name": "Leopard",
+      "glb": "native/project/cast/leopard.glb",
+      "bytes": 4267556,
+      "polygons_in_master": 33841,
+      "degenerate_faces": 0,
+      "animation": "Take",
+      "frames": [
+        1,
+        193
+      ],
+      "fps": 24,
+      "glb_inspection": {
+        "glb_version": 2,
+        "bytes": 4267556,
+        "nodes": 24,
+        "mesh_objects": 1,
+        "draw_primitives": 16,
+        "skins": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "start_seconds": 0.0,
+            "end_seconds": 8.0,
+            "duration_seconds": 8.0,
+            "tracks": 66
+          }
+        ],
+        "rig_roots": [
+          "Leopard_Rig"
+        ],
+        "has_camera": false,
+        "materials": 16,
+        "master_triangles": 66354
+      }
+    },
+    {
+      "name": "Lion",
+      "glb": "native/project/cast/lion.glb",
+      "bytes": 4914456,
+      "polygons_in_master": 45653,
+      "degenerate_faces": 0,
+      "animation": "Take",
+      "frames": [
+        1,
+        193
+      ],
+      "fps": 24,
+      "glb_inspection": {
+        "glb_version": 2,
+        "bytes": 4914456,
+        "nodes": 24,
+        "mesh_objects": 1,
+        "draw_primitives": 19,
+        "skins": 1,
+        "animations": [
+          {
+            "name": "Take",
+            "start_seconds": 0.0,
+            "end_seconds": 8.0,
+            "duration_seconds": 8.0,
+            "tracks": 66
+          }
+        ],
+        "rig_roots": [
+          "Lion_Rig"
+        ],
+        "has_camera": false,
+        "materials": 19,
+        "master_triangles": 90714
+      }
+    }
+  ],
+  "source": "native/art/felines/build.py",
+  "render": "Cycles proofs only with --render. The shipping engine consumes the unlit GLB.",
+  "scope": "procedural original mesh and materials; four feline actors only; engine composition is owned by integration lead."
+}

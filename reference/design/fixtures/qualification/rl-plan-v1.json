@@ -1,0 +1,43 @@
+{
+  "plan_id": "NDWC-RL-v1",
+  "status": "proposal",
+  "evidence_status": "UNRUN",
+  "placement": "research/rl/ only; bot research stays outside playable menu and release requirements",
+  "authorization": "The supplied RL review requests owner approval for one synthetic wall experiment only. No integrated-mode training is authorized by this plan.",
+  "cpu_first": true,
+  "experiment": {
+    "id": "parcel-sprint-wall-aware-v1",
+    "environment": "isolated synthetic Parcel Sprint board; no product build or game assets",
+    "variants": ["original tabular Q-learning", "wall-aware action mask applied during selection and next-state maximum", "shortest-route script", "uniform legal-action baseline"],
+    "training_pairs": 20,
+    "training_episodes_each_learner_per_pair": 4000,
+    "matched_test_scenarios_per_pair": 500,
+    "settings": "Freeze code, hyperparameters, scenario generation and analysis before evaluation; use same training scenarios across learned variants, separate exploration streams, and identical held-out test scenarios within a pair.",
+    "splits": {"training": "fresh generated seeds", "development": "parameter selection only", "test": "held-out seeds and layouts; do not reuse after test-guided redesign"},
+    "record_each_run": ["source revision and policy revision", "rules and layout family", "train/test split", "training, scenario, action and exploration seeds", "role and tick limit", "success and final score", "elapsed ticks and timeout reason", "blocked moves", "reward components", "replay digest", "CPU time, peak memory and artifact size"],
+    "primary_metrics": ["delivery/success rate", "blocked moves", "timeouts", "return", "paired success-rate difference vs script", "worst-run success rate", "replay mismatches"],
+    "proposed_acceptance": ["zero blocked moves for wall-aware policy", "worst-run success rate at least 0.90", "lower paired 95 percent confidence bound versus script greater than -0.02", "zero replay mismatches, illegal actions and duplicate awards"],
+    "decision": "If every criterion passes, advance only to a separate design review. Otherwise keep script as reference and inspect failures."
+  },
+  "resource_caps": {
+    "training_actions": 500000,
+    "evaluation_actions": 1500000,
+    "total_actions": 2000000,
+    "single_core_hours": 8,
+    "memory_gib": 2,
+    "saved_artifact_mib": 250,
+    "stop_behavior": "Stop at first cap; mark INCOMPLETE, preserve failed rows, and do not claim pass. Development runs count against training allowance."
+  },
+  "comparison_and_reporting": {
+    "pairing": "Pair by test episode and partner/scenario seed; keep every run and report each mode, role and group before any aggregate.",
+    "uncertainty": "Pre-register one interval method. The supplied RL review's t interval and qualification review's five-group bootstrap are alternatives; do not combine their bounds. For a selected bootstrap, use seed 2901, 10000 draws, resample groups then 200 paired episodes per selected group, report 2.5th/97.5th percentiles and raw numerators/denominators.",
+    "failure_handling": "Any same-seed/same-move nondeterminism, hidden observation, out-of-range action, replay error or missing run blocks advancement.",
+    "baseline_rule": "Prefer the script on a tie; learned player must not use hidden state. Keep terminal success separate from training reward."
+  },
+  "future_product_research": {
+    "status": "separate owner decision required after integrated deterministic adapter and 20 golden traces per mode match",
+    "sequence": ["one mode at a time", "specialist baseline before shared player", "visible state and legal-action mask only", "disjoint train/development/test seeds and layouts", "replay parity before strength claims"],
+    "candidate_modes": ["Zoo Shift", "Portal Arcade discovery", "Camera Tag", "Game Mutation", "Floor Is Lava", "Windowball"],
+    "excluded_from_current_gate": ["full-game training", "hosted inference", "model service calls", "live player data", "release qualification"]
+  }
+}

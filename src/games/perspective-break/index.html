@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Perspective Break · AniAgents</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffd184;--mint:#74ecd5;--cream:#fff5df;--muted:#c2bbdb;--line:#433b60}
+body{margin:0;color:var(--cream);font:16px/1.35 system-ui,sans-serif;background:radial-gradient(ellipse at top,#262042,#100f21 75%);min-height:100vh}
+main{width:min(96%,1220px,calc((100vh - 314px)*2.4));min-width:min(96%,800px);margin:auto;padding:18px 0 10px}
+header,.brand,nav,.top,.status,.pads,.pad,footer,#actions,#panes{display:flex;align-items:center;gap:10px}
+header,.top,#panes{justify-content:space-between}
+header{margin:0 0 16px;flex-wrap:wrap}
+.brand{gap:15px}nav{flex-wrap:wrap;gap:7px}
+h1,h2{margin:0;font: bold 33px/1.14 Georgia,serif;letter-spacing:-.8px}
+small{display:block;font-weight:800;color:var(--gold);letter-spacing:2px;font-size:11px}
+button{touch-action:manipulation;font:inherit;font-size:14px;font-weight:650;background:#27233f;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--cream);cursor:pointer;user-select:none;min-height:44px}
+button:hover,button[aria-pressed=true]{background:#443868;border-color:#bca2fa}
+button:active,button.held{transform:translateY(2px);filter:brightness(1.28)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#stage{position:relative;border-radius:24px;overflow:hidden;border:1px solid #62537c;background:#17132d}
+canvas{width:100%;height:auto;display:block}
+.top{position:absolute;inset:0 0 auto;padding:18px 25px 28px;background:linear-gradient(#17132ddd,transparent);pointer-events:none;text-shadow:0 2px 5px #100c23}
+.top h2{font-size:27px;margin-top:4px}.score{text-align:right}.score strong{font:bold 26px/1.3 ui-monospace,monospace;letter-spacing:.06em}
+#panes{position:absolute;inset:auto 0 12px;pointer-events:none}#panes span{width:50%;text-align:center;font-weight:750;font-size:14px}
+#stops{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#120f25dc;border:1px solid #716091;border-radius:22px;display:flex;align-items:center;padding:6px 15px;gap:11px;font:bold 13px monospace;white-space:nowrap}
+#stops i{width:9px;height:9px;background:#716b8a;border-radius:50%}
+#stops i.on{background:var(--gold);box-shadow:0 0 9px #ffca65;transform:scale(1.3)}
+.status{min-height:62px;padding:10px 6px;gap:14px}.status b{color:var(--gold);font-size:13px;letter-spacing:1.2px}
+.status.ready b{color:var(--mint)}#guide{flex:1;font-weight:550;font-size:15px}
+.bar{width:16%;height:8px;border-radius:4px;background:#41395b;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}.ready i{background:var(--mint)}
+.pad{width:50%;border-radius:16px;background:linear-gradient(115deg,#30273f,#211e33);border:1px solid #5f4c55;padding:14px;--role:var(--gold);flex-wrap:wrap}
+.pad.walk{--role:var(--mint);border-color:#315360;background:linear-gradient(115deg,#213542,#1b2036)}
+.pad>div{width:32%;padding-left:5px}.pad b{display:block;font-size:19px}.pad small{color:var(--role)}
+.pad button{flex:1;background:var(--role);color:#201833;border:0;padding:10px 4px;min-height:54px;font-size:16px;box-shadow:0 3px 0 #100d20}
+kbd{display:inline-block;background:#16102920;border-radius:6px;padding:3px 7px;margin-right:4px;font: bold 16px monospace}
+footer{color:var(--muted);font-size:13px;padding:5px 0}footer button{background:none;border:none;color:inherit;padding:6px 10px;font-size:13px}footer span{flex:1}
+dialog{width:min(92%,480px);color:inherit;background:#242038;border:1px solid #776895;padding:28px;border-radius:24px;box-shadow:0 20px 80px #0d091f80}
+dialog[data-wc-entry]{position:fixed;inset:0;z-index:3;margin:auto;max-height:90dvh;overflow:auto;box-shadow:0 0 0 120vmax #090618bb}
+dialog::backdrop{background:#090618bb}dialog h2{margin:7px 0 18px}
+#detail{color:#e3dbf3;line-height:1.5}#detail b{color:var(--gold)}#actions{gap:8px;flex-wrap:wrap;margin-top:24px}#actions button:first-child{color:#14142c;background:var(--mint)}
+@media(max-width:920px){header{gap:12px}.brand svg{width:32px}h1{font-size:26px}button{padding:8px;font-size:13px}.pad{padding:10px;gap:6px}.pad>div{width:28%}.pad b{font-size:16px}.pad button{font-size:14px}small{font-size:10px;letter-spacing:1px}main{padding-top:8px}.top{padding:12px 16px}.top h2{font-size:22px}.status{min-height:52px}#guide{font-size:14px}}
+@media(max-width:670px){main{width:95%;min-width:0}.brand{gap:8px}header{gap:6px;margin-bottom:8px}nav{gap:4px;width:100%}nav button{flex:auto;font-size:12px;padding:6px 4px}
+#stage{border-radius:16px}.top{position:relative;padding:10px 14px}.top h2{font-size:19px}.score strong{font-size:20px}#stops,#panes{position:relative;bottom:auto;width:max-content;margin:5px 0 9px}#panes{width:100%}#panes span{font-size:12px}
+.status{min-height:80px;gap:8px;position:relative;padding-bottom:14px}.status b{font-size:11px}.bar{position:absolute;bottom:4px;width:100%;left:0;height:4px}
+.pads{gap:6px;margin-top:6px}.pad{flex-wrap:wrap;padding:9px 6px}.pad>div{width:100%}.pad button{font-size:13px;min-height:62px;padding:3px}.pad kbd{display:block;background:none;margin:0}
+footer,footer button{font-size:11px}footer{gap:2px}footer button{padding:6px}
+}
+@media(max-height:520px) and (min-width:671px){main{width:98%;min-width:0;padding:0}header{margin:2px 0;gap:2px}h1{font-size:19px}.brand small,.brand svg,footer span{display:none}nav button{min-height:32px;font-size:12px;padding:4px 7px}#stage{width:min(100%,calc((100vh - 160px)*2.4));min-width:470px;margin:auto}.top{padding:5px 12px}.top h2,.score strong{font-size:16px}.status{min-height:41px;padding:4px}.pad{padding:5px}.pad button{min-height:43px;padding:3px}#stops{bottom:4px;font-size:11px}footer{justify-content:center;padding:0}footer button{min-height:30px}}
+</style>
+</head><body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true"><path fill="#ffc875" d="M26 0 49 13 26 26 3 13Z"/><path fill="#be9dfc" d="M3 19 23 30 23 52 3 41Z"/><path fill="#65e5cc" d="M49 19 29 30 29 52 49 41Z"/><path fill="#211c39" d="m26 6 12 7-12 7-12-7Z"/></svg><div><small>ANIAGENTS &nbsp; / &nbsp; COUCH CO-OP</small><h1>Perspective Break</h1></div></div>
+<nav aria-label="Game actions">
+<button id="hub" hidden>‹ Back to hub</button>
+<button id="view" aria-pressed="false">◫ Split view</button><button id="swap">⇄ Roles swap on clear</button>
+<button id="retry">↻ Retry</button><button id="help">? &nbsp;Help</button>
+</nav></header>
+<section id="stage" aria-label="Puzzle">
+<div class="top"><div><small id="chapter"></small><h2 id="room"></h2></div>
+<div class="score"><small>TEAM SCORE</small><strong id="score">0000</strong></div></div>
+<canvas width="1200" height="500" id="world" aria-label="Fictional studio with floating platforms. Listen to the bridge status for directions."></canvas>
+<div id="panes" hidden><span id="leftPane"></span><span id="rightPane"></span></div>
+<div id="stops" aria-label="Lens angle"></div>
+</section>
+<section class="status"><b id="state">ALIGN</b><span id="guide" role="status" aria-live="polite"></span><div class="bar"><i id="meter"></i></div></section>
+<section class="pads" aria-label="Player controls">
+<div class="pad" id="p0"><div><small>SEAT 0 · A/D VIEW OR MOVE</small><b></b></div><button id="a"><kbd>A</kbd> <span></span></button><button id="d"><kbd>D</kbd> <span></span></button><button id="p0primary"><kbd>W</kbd> <span>Hold / jump</span></button><button id="p0secondary"><kbd>S</kbd> <span>Ready</span></button></div>
+<div class="pad" id="p1"><div><small>SEAT 1 · ←/→ VIEW OR MOVE</small><b></b></div><button id="left"><kbd>←</kbd> <span></span></button><button id="right"><kbd>→</kbd> <span></span></button><button id="p1primary"><kbd>↑</kbd> <span>Hold / jump</span></button><button id="p1secondary"><kbd>↓</kbd> <span>Ready</span></button></div>
+</section>
+<footer><span>Two players · One device · Fictional studio</span><button id="assist" aria-pressed="false">Hints</button><button id="motion" aria-pressed="false">Reduce motion</button><button id="pause">Pause</button></footer>
+<dialog id="modal" aria-labelledby="headline"><small id="eyebrow"></small><h2 id="headline"></h2><div id="detail"></div><div id="actions"></div></dialog>
+</main>
+<script>/* WC_BRIDGE */</script>
+<script>
+(() => {
+'use strict';
+// Fixed-point camera geometry. Each route edge is authored for one of eight
+// yaw views; rendering and collision both consume these same projected points.
+const views=8, cos=[1000,707,0,-707,-1000,-707,0,707], sin=[0,707,1000,707,0,-707,-1000,-707];
+const edgeViews=[[2],[1,3],[4,6,0],[5,7,3],[6,0,2,4]];
+const variation=(Number(window.WCGame?.seed)||0)&1;
+const routeNames=['Split Leaf','Paper Arch','Long Fold','Mirror Wing','Last Meridian'];
+function routePoints(angles){let out=[{x:0,y:0,z:0}];for(const a of angles){let k=a%8, d=440, dz=Math.round(cos[k]*d/1000),dx=Math.round(sin[k]*d/1000),dy=-Math.round((dz*cos[k]+dx*sin[k])*.5/866);let p=out[out.length-1];out.push({x:p.x+dx,y:p.y+dy,z:p.z+dz});}return out;}
+const rooms = [
+  {name:'The Library Splice',theme:0,start:0,views:edgeViews[0],label:routeNames[0]},
+  {name:'The Hanging Stair',theme:1,start:0,views:edgeViews[1],label:routeNames[1]},
+  {name:'The Relay Turn',theme:2,start:0,views:edgeViews[2],label:routeNames[2]},
+  {name:'The Mirror Wing',theme:0,start:0,views:edgeViews[3],label:routeNames[3]},
+  {name:'The Last Meridian',theme:2,start:0,views:edgeViews[4],label:routeNames[4]}
+].map((r,i)=>{if(i>=3&&variation)r.views=r.views.map(v=>(v+variation)%8);return {...r,ledges:routePoints(r.views)};});
+const settle=30,grace=90,bridgeLife=240,steps=4;
+const $ = id => document.getElementById(id);
+const S = {level:0,bank:0,swap:false,split:false,assist:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,
+           pause:false,won:false,time:0,simTick:0,bridge:0,flash:0,hop:0,seriesAssisted:false,practice:false,held:{0:false,1:false},ready:{0:false,1:false},timeouts:0};
+const room = () => rooms[S.level], direction = () => room().reverse ? -1 : 1;
+const cameraPoint = (i,view=S.tilt) => {const p=room().ledges[i],k=Math.round(view+views)%views;return {x:Math.round((p.x*cos[k]-p.z*sin[k])/1000),y:Math.round((p.y*866+p.x*sin[k]*500/1000+p.z*cos[k]*500/1000)/1000)};};
+const center = () => {const a=cameraPoint(S.at),b=cameraPoint(Math.min(S.at+1,last()));return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
+const height = (i, view) => 256+(cameraPoint(i,view).y-center().y)*.72;
+// Keep the visible walking lane legible while preserving actual camera
+// projection offsets; the 180px lane spacing is a stage diagram, not physics.
+const station = i => 600+(i-S.at)*180+(cameraPoint(i).x-center().x)*.72;
+const last = () => room().ledges.length-1;
+const projectedX = (i,view) => cameraPoint(i,view).x;
+const withinTolerance = (a,b) => Math.abs(a.x-b.x)<=8 && Math.abs(a.y-b.y)<=4;
+const target = () => room().views[S.at];
+const edgeDelta = (view=S.tilt) => {const a=cameraPoint(S.at,view),b=cameraPoint(Math.min(S.at+1,last()),view);return {x:b.x-a.x,y:b.y-a.y};};
+const correct = () => !S.won && withinTolerance({x:0,y:0},edgeDelta());
+const solid = () => S.lock>=settle;
+const angle = a => ((a*45)%360)+'°';
+const role = p => Boolean(p) !== S.swap ? 'Traveller' : 'Lens';
+const total = () => S.bank+S.points;
+const award = (points,seat) => {S.points+=points;window.WCGame?.event?.({type:'score',seat,delta:points});};
+function restart(fresh=true,newSeries=false){
+  if(newSeries){S.level=0;S.bank=0;S.swap=false;S.assist=false;S.seriesAssisted=false;S.practice=false;S.timeouts=0;}
+  Object.assign(S,{tilt:room().start,pitch:room().start,at:0,step:0,lock:0,grace:0,bridge:0,points:0,unstable:false,
+      stride:direction(),hop:0,flash:0,notice:'',won:false,pause:false,roomTicks:0,held:{0:false,1:false},ready:{0:false,1:false},outcome:null});
+  if(fresh && !S.practice) window.WCBridge?.begin();
+  $('modal').close(); sync(); updateText();
+}
+function act(player,sign){
+  if(S.pause||S.won)return;
+  S.notice=''; S.flash=0;
+  if(role(player)==='Lens'){
+    const next=(S.tilt+sign+views)%views;
+    if(next!==S.tilt){
+      S.tilt=next; if(!S.bridge)S.lock=0;
+      if(S.step && !correct()){S.unstable=true;if(!S.grace) S.grace=grace;}
+      if(S.step && correct()){S.grace=0;}
+    }
+  } else {
+    const forward=sign>0;
+    if(!forward && !S.step) tell('Checkpoint saved. Move toward the arch to continue.');
+    else if(!solid() && !S.grace) tell('Lens, line up the edges and hold Primary for SOLID.');
+    else {
+      S.step+=forward?1:-1;
+      S.hop=S.quiet?0:1; S.stride=sign;
+      if(!S.step){S.grace=0;S.unstable=false;}
+      if(S.step===steps){
+        award(100 + (S.unstable?0:25),role(0)==='Traveller'?0:1);
+        S.at++; S.step=0; S.grace=0; S.bridge=0; S.unstable=false; S.lock=0;
+        if(S.at===last()){
+          S.won=true; award(250,role(0)==='Traveller'?0:1); S.hop=0;
+          showWin();
+        }else award(50,role(0)==='Traveller'?0:1);
+      }
+    }
+  }
+  updateText();
+}
+function tell(msg){S.flash=1.45;S.notice=msg;}
+function tick(){
+  if(S.pause||S.won)return;
+  S.simTick++; S.time=S.simTick/60;
+  const dt=1/60;
+  S.flash=Math.max(0,S.flash-dt); S.hop=Math.max(0,S.hop-dt*5);
+  S.pitch=S.quiet?S.tilt:S.tilt+(S.pitch-S.tilt)*Math.exp(-16*dt);
+  let opened=false;
+  if(correct()&&S.held[role(0)==='Lens'?0:1]){
+    S.lock=Math.min(settle,S.lock+1);
+    if(S.lock===settle && !S.bridge){S.bridge=bridgeLife;opened=true;}
+  }else if(!S.bridge)S.lock=0;
+  if(!opened && S.bridge){
+    S.bridge--;
+    if(!S.bridge){if(S.step){S.step=0;S.grace=0;S.unstable=false;S.hop=0;tell('The bridge faded. Back at the last checkpoint. Align and try again.');}S.lock=0;}
+  }
+  if(S.grace){
+    S.grace=Math.max(0,S.grace-1);
+    if(!S.grace){ S.step=0;S.bridge=0;S.unstable=false;S.hop=0;tell('Back at the last checkpoint. Realign to retry.'); }
+  }
+  S.roomTicks=(S.roomTicks||0)+1;
+  if(S.roomTicks>=4500){S.timeouts++;S.roomTicks=0;S.at=0;S.step=0;S.bridge=0;S.lock=0;S.grace=0;S.tilt=room().start;S.points=0;S.held={0:false,1:false};tell(S.timeouts>=3?'Three timeouts. Run failed; choose a fresh run or practice.':'Time ran out. Room restarted at its first island; roles stay the same.');if(S.timeouts>=3){S.won=true;S.outcome='loss';if(!S.practice)window.WCBridge?.finish({outcome:'loss',score:[total(),0],assisted:S.seriesAssisted});popup('RUN ENDED','The fold slipped away','<p>The ranked run is closed. Start a fresh series or replay this room as unranked practice.</p>',[['Play again',()=>{S.won=false;restart(true,true);resume();}],['Practice room',()=>{S.won=false;S.practice=true;restart(false);resume();}]]);}}
+}
+function updateText(){
+  const chapter=(S.practice?'UNRANKED PRACTICE · ':'')+'PUZZLE 0'+(S.level+1)+' / 0'+rooms.length+' · '+room().label+' · '+Math.max(0,Math.ceil((4500-(S.roomTicks||0))/60))+'s';
+  if($('chapter').textContent!==chapter)$('chapter').textContent=chapter;
+  const d=direction()>0?'right':'left';
+  const label=S.won?(S.outcome==='loss'?'MISSED':'CLEAR'):S.grace?'GRACE':S.bridge?'SOLID':correct()?'HOLD':'ALIGN';
+  let guide=S.won?'All bridges crossed.':S.grace?'Finish crossing or return the Lens to '+angle(target())+'.':
+    S.flash?S.notice:solid()?'Traveller, move toward the arch '+(steps-S.step)+' more '+(S.step===3?'time':'times')+'. Lens, keep holding.':
+    correct()?'Lens, hold Primary for 30 ticks. Traveller, wait for SOLID.':(S.assist||S.level===0)?'Lens, rotate to '+angle(target())+' to line up the two marks.':'Lens, match the dotted tips. Turn on Hints for directions.';
+  const badge=label+' · '+Math.min(last(),S.at+1)+'/'+last();
+  if($('state').textContent!==badge)$('state').textContent=badge;
+  if($('guide').textContent!==guide)$('guide').textContent=guide;
+  $('state').parentElement.classList.toggle('ready',solid()||S.won);
+  $('meter').style.width=(100*(S.won?1:S.grace?S.grace/grace:S.lock/settle))+'%';
+  const score=String(total()).padStart(4,'0');
+  if($('score').textContent!==score)$('score').textContent=score;
+  if($('stops').dataset.angle!==angle(S.tilt)){
+    $('stops').dataset.angle=angle(S.tilt);
+    $('stops').innerHTML='VIEW '+Array.from({length:8},(_,t)=>'<i class="'+(t===S.tilt?'on':'')+'"></i>').join('')+' '+angle(S.tilt);
+  }
+  if(S.split){
+    $('leftPane').textContent='Lens · '+angle(S.tilt)+' · '+label;
+    $('rightPane').textContent='Traveller · '+S.step+'/'+steps+' · '+label;
+  }
+}
+function snapshot(){return {game:'G07',phase:S.won?(S.outcome||'win'):(S.pause?'paused':'playing'),level:S.level+1,route:room().label,variation,seed:Number(window.WCGame?.seed)||0,tick:S.simTick,view:S.tilt,targetView:target(),projectedEdges:[edgeDelta().x,edgeDelta().y],roles:[role(0),role(1)],seats:[0,1].map(seat=>({seat,role:role(seat),primaryHeld:Boolean(S.held[seat]),ready:Boolean(S.ready[seat])})),island:S.at,checkpoint:S.at,travellerStep:S.step,lockTicks:S.lock,bridgeTicks:S.bridge,graceTicks:S.grace,roomTicks:S.roomTicks||0,score:total(),assisted:S.seriesAssisted,practice:S.practice,split:S.split,outcome:S.outcome||null};}
+
+// Original 2.5D canvas art. The room moves in parallax behind the active ledges.
+const cv=$('world'), c=cv.getContext('2d'), tau=Math.PI*2;
+const palettes=[
+  ['#19132e','#504480','#a981dd','#ddb3fa','#5a437e','#332d5b'],
+  ['#24172c','#773e54','#ee8b69','#ffc893','#864754','#46283e'],
+  ['#0f203e','#315080','#e48c98','#ffdc92','#4c4b82','#1b3058']
+];
+const gold='#ffce78', mint='#79ffdb', ivory='#fff2cc', ink='#211836';
+function box(x,y,w,h,col,r=0){
+ c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+}
+function oval(x,y,rx,ry,col){
+ c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);c.fill();
+}
+function line(x,y,X,Y,col,w=2){
+ c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
+}
+function poly(points,col){
+ c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=col;c.fill();
+}
+function gradient(y,end,colors){
+ let g=c.createLinearGradient(0,y,0,end);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+}
+function sparkle(x,y,r,color){
+ poly([[x,y-r],[x+.22*r,y-r*.18],[x+r*.73,y],[x+.22*r,y+r*.18],[x,y+r],[x-.22*r,y+r*.18],[x-r*.73,y],[x-.22*r,y-r*.18]],color);
+}
+function arch(x,y,w,h,color){
+ c.beginPath();c.moveTo(x-w/2,y+h);c.lineTo(x-w/2,y+w/2);c.arc(x,y+w/2,w/2,Math.PI,tau);c.lineTo(x+w/2,y+h);c.closePath();c.fillStyle=color;c.fill();
+}
+function scenery(t){
+ const theme=room().theme, p=palettes[theme];
+ box(0,0,1200,500,gradient(0,500,[p[0],p[4],p[0]]));
+ for(let i=-1;i<=1;i++){
+  const x=600+i*380, y=(i===0?-46:3)+S.pitch*3;
+  arch(x,y-8,368,455,'#17152d'); arch(x,y,354,450,p[4]);arch(x,y+6,344,439,'#bd91685c');
+  arch(x,y+13,336,430,p[5]);arch(x,y+24,314,420,gradient(0,365,[p[0],p[1],p[2],p[3]]));
+  c.save();c.clip();
+  for(let j=1;j<50;j++){
+   let k=x-150+(j*47)%310, l=(j*j*19+83*i+90)%315;
+   if(j%7===0)sparkle(k,l,4+j%5,ivory);else oval(k,l,1.15,1.15,'#fff6d7cc');
+  }
+  if(!i){
+   let glow=c.createRadialGradient(x,107,10,x,107,125);
+   glow.addColorStop(0,'#ffe4ac99');glow.addColorStop(1,'#fff0b000');
+   oval(x,107,125,125,glow);oval(x,107,50,50,ivory);
+   if(theme===0){c.globalCompositeOperation='source-over';oval(x+19,92,45,45,gradient(47,147,['#463969','#7764a2']));}
+   for(let j=0;j<6;j++)sparkle(x-88+35*j,162+Math.sin(j)*9,5,ivory);
+  }
+  for(let layer=0;layer<2;layer++){
+   for(let j=0;j<14;j++){
+    let X=x-170+j*27, Y=205+layer*72+(j*73+layer*35+130*i+150)%82+S.pitch*5;
+    const color=layer?p[5]:p[4];
+    box(X,Y,30,225,color);
+    if(theme!==2 && j%3===0){poly([[X-4,Y],[X+15,Y-42],[X+34,Y]],color);line(X+15,Y-50,X+15,Y,color);}
+    for(let u=0;u<3;u++)for(let v=0;v<4;v++)if((u*v+j)%4===0)box(X+5+u*7,Y+9+v*17,3,7,'#ffe8916b');
+   }
+  }
+  for(let side of [-1,1])line(x+side*106,0,x+side*106,450,'#251b4080',8);
+  c.restore();
+ }
+ for(let x of [0,400,800,1200]){
+  c.save();c.translate(x,0);
+  box(-32,0,64,455,p[0]);box(-27,0,54,433,p[5]);box(-17,0,7,400,p[4]);
+  for(let y of [89,100,350,360])box(-34,y,68,6,'#a07b63',2);
+  c.restore();
+ }
+ for(let side of [0,1]){
+  c.save();if(side){c.translate(1200,0);c.scale(-1,1);}
+  box(-20,0,122,440,'#171326');
+  for(let j=0;j<5;j++){
+    let y=95+j*77+S.pitch*4;
+    for(let k=0;k<7;k++){
+      let h=35+(k*19+j*9)%29;
+      box(k*14,y-h,12,h,[p[4],'#905363','#5f618b','#3f646e'][((k+j)*3)%4],2);
+      box(k*14,y-12,12,3,'#c69468');box(k*14,y-h+5,12,2,'#c69468');
+    }
+    box(-10,y,118,12,'#5e4151',3);box(-10,y,118,3,'#bb876c',1);
+  }
+  for(let u of [146,317]){
+   let y=(u===146?119:65)+S.pitch*3;
+   line(u,0,u,y,'#d6ab71',2);
+   oval(u,y+12,17,22,'#ffdd8833');poly([[u-10,y],[u+10,y],[u+7,y+21],[u,y+27],[u-7,y+21]],gold);
+   oval(u,y+11,4,10,ivory);box(u-12,y-4,24,5,'#92604e',1);
+  }
+  c.restore();
+ }
+ box(0,130,1200,370,gradient(130,500,['#16113200','#1a133755','#17112fea','#100f24']));
+ for(let j=0;j<56;j++){
+   let x=(j*177)%1210, y=95+(j*j*47)%411+6*Math.sin(t+j);
+   if(j%5)oval(x,y,1.6,1.6,'#ffe09999');else sparkle(x,y,6,'#fada8ac9');
+ }
+}
+function book(x,y,w,h,cover,offset){
+ c.save();c.translate(x+offset,y);
+ box(-w/2-3,2,w+6,h+4,'#18122c',6);
+ box(-w/2,0,w,h,cover,6);
+ box(-w/2+17,4,w-21,h-8,gradient(4,h,['#fff0bf','#cb946e']),3);
+ line(-w/2+17,h/2,w/2-4,h/2,'#ae7c69',1);
+ box(-w/2+7,2,4,h-4,gold,1);
+ c.restore();
+}
+function ledge(i,x,y){
+ let active=i===S.at,done=i<S.at,finish=i===last(),theme=room().theme;
+ let edge=active?gold:done?mint:'#a28cc3';
+ oval(x,y+110,96,16,'#100a2438');
+ if(theme===0){
+   book(x,y+60,138,22,'#834362',10);
+   book(x,y+36,158,23,'#5655a4',-9);
+   book(x,y+14,146,21,'#266269',6);
+   poly([[x+21,y+42],[x+36,y+42],[x+36,y+86],[x+28,y+80],[x+21,y+86]],'#e45962');
+ }else{
+   for(let k of [-58,58]){
+    if(theme===1){line(x+k,-30,x+k,y,'#442842',4);line(x+k+1,0,x+k+1,y,'#d8a781',1);}
+    box(x+k-5,y+12,10,51,'#be8460',2);
+   }
+   box(x-65,y+22,130,33,'#241e43',6);
+   for(let j=-2;j<=2;j++)box(x+j*21-6,y+32,12,9,done?mint:'#9278ad',3);
+   poly([[x-63,y+58],[x+63,y+58],[x+34,y+77],[x-34,y+77]],'#69496d');
+   sparkle(x,y+75,10,edge);
+ }
+ box(x-89,y,178,24,'#1e1833',7);
+ box(x-85,y+4,170,13,'#6c527b',4);box(x-85,y+14,170,3,edge);
+ poly([[x-88,y+3],[x-69,y-13],[x+69,y-13],[x+88,y+3]],edge);
+ poly([[x-78,y],[x-67,y-10],[x+67,y-10],[x+78,y]],'#f4d8ad');
+ for(let a of [-74,74])oval(x+a,y+11,3,3,gold);
+ if(finish){
+   arch(x,y-104,86,101,'#281e42');arch(x,y-99,76,95,gold);arch(x,y-94,65,90,gradient(y-96,y,['#30265b','#7d63b4','#ffb980']));
+   sparkle(x,y-52,21,ivory);
+   for(let a of [-41,41])box(x+a-6,y-17,12,13,gold,2);
+ }
+ if(done)sparkle(x,y-22,13,mint);
+}
+function owl(x,y,t){
+ c.save();c.translate(x,y);
+ oval(0,0,34,6,'#24112a88');
+ oval(-12,-4,9,5,gold);oval(12,-4,9,5,gold);
+ c.translate(0,-2+Math.sin(t*2)*1.6);
+ oval(0,-28,30,27,ink);oval(0,-26,26,22,'#354982');
+ for(let s of [-1,1]){
+  oval(s*26,-25,10,18,'#1d264e');line(s*22,-21,s*30,-15,gold,3);
+  poly([[0,-32],[s*23,-40],[s*9,-19]],'#7586cb');
+ }
+ oval(0,-25,6,6,gold);line(0,-24,0,-12,gold,3);
+ for(let s of [-1,1]){
+  poly([[s*34,-85],[s*31,-52],[0,-68]],ink);
+  poly([[s*30,-79],[s*25,-63],[s*13,-69]],'#ee9a52');
+ }
+ oval(0,-56,36,29,ink);oval(0,-56,32,26,'#bf6749');
+ for(let s of [-1,1]){
+  oval(s*14,-54,17,18,ivory);oval(s*14,-54,12.8,13.2,'#422441');oval(s*14+2*direction(),-54,9,10,'#19172e');oval(s*14+3,-58,4,4,'white');
+ }
+ poly([[-6,-48],[6,-48],[0,-39]],'#ffac35');
+ sparkle(0,-73,7,gold);c.restore();
+}
+function symbol(x,y,kind,color){
+ c.save(); c.translate(x,y);
+ oval(0,0,21,21,ink);oval(0,0,19,19,color);oval(0,0,15,15,ink);
+ if(kind===0){oval(0,0,10,10,color);oval(4,-3,9,9,ink);}
+ if(kind===1)poly([[-10,8],[0,-10],[10,8]],color);
+ if(kind===2)poly([[0,-11],[11,0],[0,11],[-11,0]],color);
+ if(kind===3)box(-8,-8,16,16,color,1);
+ c.restore();
+}
+function bridge(i,Y,t){
+ const d=direction(), a=station(i)+77*d, b=station(i+1)-77*d;
+ const A=Y(i),B=Y(i+1), live=i===S.at&&!S.won, open=live&&(solid()||S.grace);
+ if(!live)return;
+ let col=S.grace?'#ffa16e':open?mint:gold;
+ const mid=(a+b)/2;
+ if(open){
+   c.save();c.shadowColor=col;c.shadowBlur=S.quiet?0:14;
+   line(a,A,b,B,col,14);c.restore();
+   line(a,A-6,b,B-6,ivory,3);line(a,A+4,b,B+4,'#2c8e89',3);
+   for(let j=1;j<7;j++){
+    let u=j/7, x=a+(b-a)*u,y=A+(B-A)*u;
+    line(x-2*d,y-6,x+3*d,y+4,'#366d75',2);
+   }
+ }else{
+   c.save();c.setLineDash([6,6]);
+   line(a,A,mid,A,col,3);line(b,B,mid,B,col,3);
+   line(mid,A,mid,B,'#fff4d8a0',2);c.restore();
+   for(let y of [A,B]){oval(mid,y,7,7,ink);oval(mid,y,4,4,col);}
+   if(correct())line(mid-(b-a)*Math.min(1,S.lock/settle), A,mid+(b-a)*Math.min(1,S.lock/settle),B,col,6);
+ }
+ for(const [x,y] of [[a,A],[b,B]]){
+   line(x,y,x,y-35,col,3);symbol(x,y-36,(i+S.level)%4,col);
+ }
+}
+function paint(){
+ const t=S.quiet?0:S.time;
+ const Y=i=>height(i,S.pitch);
+ const a=station(S.at), b=station(Math.min(S.at+1,last()));
+ const u=(S.step-S.hop*S.stride*direction())/steps;
+ let x=a+(b-a)*u, y=Y(S.at)+(Y(Math.min(S.at+1,last()))-Y(S.at))*u;
+ const focus=(a+b)/2;
+ function pane(left,width,scale,center,cy){
+   c.save();c.beginPath();c.rect(left,0,width,500);c.clip();
+   c.translate(left+width/2,250);c.scale(scale,scale);c.translate(-center,-cy);
+   for(let i=0;i<=last();i++)ledge(i,station(i),Y(i));
+   if(!S.won)bridge(S.at,Y,t);
+   owl(x,y-6-18*Math.sin(S.hop*Math.PI),t);c.restore();
+ }
+ scenery(t);
+ if(S.split){
+   pane(0,598,.48,600,257);
+   let z=Math.min(1.5,564/(Math.abs(b-a)+188));
+   pane(602,598,z,focus,(Y(S.at)+Y(Math.min(S.at+1,last())))/2-6);
+   box(598,0,4,500,ink);
+ }else pane(0,1200,1,600,250);
+}
+
+
+// DOM bindings, keyboard, touch and pause lifecycle.
+function sync(){
+  $('room').textContent=room().name;
+  $('chapter').textContent=(S.practice?'UNRANKED PRACTICE · ':'')+'PUZZLE 0'+(S.level+1)+' / 0'+rooms.length+' · '+room().label;
+  $('view').setAttribute('aria-pressed',S.split);
+  $('view').textContent=S.split?'◫ Shared view':'◫ Split view';
+  $('assist').setAttribute('aria-pressed',S.assist);
+  $('assist').textContent=S.assist?'Hints on':'Hints';
+  $('motion').setAttribute('aria-pressed',S.quiet);
+  $('motion').textContent=S.quiet?'Reduced motion ✓':'Reduce motion';
+  $('panes').hidden=!S.split; $('stops').hidden=S.split;
+  for(let i=0;i<2;i++){
+    const node=$('p'+i), walker=role(i)==='Traveller';
+    node.classList.toggle('walk',walker);
+    node.querySelector('b').textContent=role(i);
+    node.querySelectorAll('span').forEach((el,j)=>{if(j<2)el.textContent=(walker?['Back','Toward arch']:['View left','View right'])[j];});
+  }
+}
+let choosing=true;
+function popup(tag,headline,body,buttons){
+  S.pause=true; $('eyebrow').textContent=tag;$('headline').textContent=headline;
+  $('detail').innerHTML=body;$('actions').replaceChildren();
+  for(let [label,fn] of buttons){
+    let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('actions').append(b);
+  }
+  if(choosing){
+    // The initial choice must not request focus from an inactive frame.
+    const modal=$('modal');
+    modal.dataset.wcEntry='';modal.setAttribute('aria-modal','true');
+    for(const n of modal.parentElement.children)if(n!==modal)n.inert=true;
+    modal.setAttribute('open','');
+  }else $('modal').showModal();
+}
+function choose(practice){
+  const modal=$('modal');
+  if(!choosing)return;
+  choosing=false;
+  for(const n of modal.parentElement.children)if(n!==modal)n.inert=false;
+  delete modal.dataset.wcEntry;modal.removeAttribute('aria-modal');
+  modal.removeAttribute('open');
+  restart(!practice,true);
+  if(practice){S.practice=true;S.assist=true;S.seriesAssisted=true;sync();updateText();}
+}
+function resume(){if(choosing)return;S.pause=false;$('modal').close();}
+function pause(help){
+  if(S.pause)return;
+  S.held={0:false,1:false};
+  popup('ANIAGENTS / LOCAL PLAY',help?'How to play':'Game paused',
+    help?'<p><b>Lens</b> · Use your seat’s left/right control to rotate through eight camera views. Line up the two glowing platform tips, then hold Primary for half a second to lock a 4 second bridge.</p><p><b>Traveller</b> · Wait for SOLID, then move toward the arch four times. Every island is a checkpoint. Lens can rotate after the bridge locks; if it drifts, return to the shown view within 1.5 seconds.</p><p><b>Seat controls</b> · Seat 0: A/D, W hold, S ready. Seat 1: ←/→, ↑ hold, ↓ ready. Roles swap only after a room clear. P or Escape pauses; R retries this room; H toggles hints.</p><p><b>Route study</b> · Split Leaf 90°; Paper Arch 45° then 135°; Long Fold 180°, 270°, 0°. The last two rooms add longer perspective sequences. Room time limit: 75 seconds.</p>':
+    '<p>Your checkpoint and current bridge are frozen.</p>',[['Resume',resume],['Retry room',restart]]);
+}
+function showWin(){
+  let end=S.level===rooms.length-1;
+  S.swap=!S.swap; sync();
+  if(end && !S.practice) window.WCBridge?.finish({outcome:'win',score:[total(),0],assisted:S.seriesAssisted});
+  let next=()=>{if(end)restart(true,true);else{S.bank+=S.points;S.level++;restart(false);}};
+  let retry=()=>{if(end){S.practice=true;restart(false);}else restart(true);};
+  let headline=end?(S.practice?'Practice complete':'All rooms crossed!'):'Room clear!';
+  let detail=end?'<p>Run complete. Play again to start a fresh series.</p><p>The room replay is unranked practice; it cannot submit another result.</p>':'<p>Up next · '+rooms[S.level+1].name+' · roles have swapped</p>';
+  popup('PUZZLE '+(S.level+1)+' / '+rooms.length,headline,
+    '<p>'+room().name+' &nbsp; <b>+'+S.points+'</b></p><p>Team score &nbsp; <b>'+total()+'</b></p>'+detail,
+    [[end?'Play again':'Next room',next],[end?'Practice this room':'Retry room',retry]]);
+}
+const controls={a:[0,-1],d:[0,1],arrowleft:[1,-1],arrowright:[1,1]};
+for(const [name,[p,d]] of Object.entries(controls)){
+ let btn=$(name.replace('arrow',''));btn.onclick=()=>act(p,d);
+}
+function holdPrimary(seat,on){S.held[seat]=on;if(on&&role(seat)==='Traveller'){S.hop=S.quiet?0:1;tell('Traveller ready. Lens, align and hold to lock.');}}
+for(const [id,seat] of [['p0primary',0],['p1primary',1]]){const b=$(id);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);holdPrimary(seat,true);};b.onpointerup=b.onpointercancel=()=>holdPrimary(seat,false);b.onclick=()=>{holdPrimary(seat,true);window.setTimeout(()=>holdPrimary(seat,false),600);};}
+for(const [id,seat] of [['p0secondary',0],['p1secondary',1]])$(id).onclick=()=>{S.ready[seat]=true;tell(role(seat)==='Traveller'?'Ready at checkpoint.':'Line up the marked tips.');};
+$('assist').onclick=()=>{S.assist=!S.assist;if(S.assist)S.seriesAssisted=true;sync();updateText();};
+$('view').onclick=()=>{S.split=!S.split;sync();updateText();};
+$('motion').onclick=()=>{S.quiet=!S.quiet;sync();};
+$('swap').onclick=()=>tell('Roles change only when both players clear a room.');
+$('retry').onclick=restart;$('pause').onclick=()=>pause(false);$('help').onclick=()=>pause(true);
+$('hub').hidden=window.parent===window;
+$('hub').onclick=()=>{pause(false);if(!S.practice&&!S.won)window.WCBridge?.abandon();window.parent.postMessage({type:'back-to-hub',mode_id:'perspective-break'},'*');};
+$('modal').oncancel=e=>{e.preventDefault();if(!S.won)resume();};
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ let k=e.key.toLowerCase();
+ if(choosing){
+  if(k==='escape'&&window.parent!==window){
+    e.preventDefault();
+    window.parent.postMessage({type:'back-to-hub',mode_id:'perspective-break'},'*');
+  }
+  return;
+ }
+ if(S.pause){if(k==='p'&&!S.won)resume();return;}
+ if(Object.hasOwn(controls,k)){e.preventDefault();act(...controls[k]);}
+ else if(k==='w'||k==='arrowup'){e.preventDefault();holdPrimary(k==='w'?0:1,true);}
+ else if(k==='s'||k==='arrowdown'){e.preventDefault();const seat=k==='s'?0:1;S.ready[seat]=true;tell(role(seat)==='Traveller'?'Ready at checkpoint.':'Line up the marked tips.');}
+ else if(k==='p'||k==='escape'){e.preventDefault();pause(false);}
+ else if(k==='h')$('assist').click();else if(k==='v')$('view').click();else if(k==='r')restart();
+});
+window.addEventListener('keyup',e=>{if(e.key.toLowerCase()==='w')holdPrimary(0,false);if(e.key==='ArrowUp')holdPrimary(1,false);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!S.pause)pause(false);});
+window.addEventListener('blur',()=>{if(!S.pause)pause(false);});
+const gameNow=()=>window.WCGame?.now?.()??performance.now();
+const schedule=fn=>window.WCGame?.raf?window.WCGame.raf(fn):requestAnimationFrame(fn);
+let previous=0, accumulator=0;
+function frame(){
+ const now=gameNow();if(!previous)previous=now;
+ const dt=Math.min(.1,(now-previous)/1000);previous=now;
+ if(!S.pause){accumulator+=dt;while(accumulator>=1/60-1e-9){tick();accumulator-=1/60;}updateText();paint();}
+ schedule(frame);
+}
+restart(false,true);
+popup('TWO PLAYER · ONE VIEW','Find the fold','<p>Lens turns the view until two separated platforms appear to meet. Traveller crosses only when the bridge is SOLID.</p><p>Seat 0 uses <b>A / D</b>, holds <b>W</b>, and signals with <b>S</b>. Seat 1 uses <b>← / →</b>, holds <b>↑</b>, and signals with <b>↓</b>. Rotate until the marks align, then keep the camera steady together.</p><p>Five rooms teach the route from one bridge to four linked bridges. Each room has its own 75 second timer; retries keep the current roles.</p><p>Solo practice lets one person operate both seat controls. It does not submit a ranked result.</p>',[['Start two players',()=>choose(false)],['Solo practice',()=>choose(true)]]);
+window.WCGame?.observe?.(()=>snapshot());
+schedule(frame);
+
+})();
+</script></body></html>
+
+

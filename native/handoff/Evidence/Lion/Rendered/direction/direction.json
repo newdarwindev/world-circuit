@@ -1,0 +1,258 @@
+{
+  "checks": [
+    {
+      "evidence": {
+        "camera": "A",
+        "focus": 2.52,
+        "mm": 45.0,
+        "position": "(-0.42, 1.43, 2.75)"
+      },
+      "name": "camera_0",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "A",
+        "focus": 2.52,
+        "mm": 45.0,
+        "position": "(-0.42, 1.43, 2.75)"
+      },
+      "name": "camera_67",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "B",
+        "focus": 1.19,
+        "mm": 62.0,
+        "position": "(-0.017773, 1.345833, 1.560225)"
+      },
+      "name": "camera_68",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "B",
+        "focus": 1.14061728395062,
+        "mm": 62.0,
+        "position": "(0.065213, 1.340243, 1.525036)"
+      },
+      "name": "camera_88",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "B",
+        "focus": 0.94,
+        "mm": 62.0,
+        "position": "(0.402344, 1.317532, 1.382078)"
+      },
+      "name": "camera_113",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "A",
+        "focus": 2.52,
+        "mm": 45.0,
+        "position": "(-0.42, 1.43, 2.75)"
+      },
+      "name": "camera_114",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "camera": "A",
+        "focus": 2.52,
+        "mm": 45.0,
+        "position": "(-0.42, 1.43, 2.75)"
+      },
+      "name": "camera_191",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "emotion": "concern",
+        "weight": 0.85
+      },
+      "name": "acting_change",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "undo_recovers_pose",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "explicit_local_preview",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "preview_opacity",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "output_still_denied",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "selection_revoked",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "browser_layer",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "second_camera_preview",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "stop_unbinds_pixels",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "new_cut",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "lens_change",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "save_redacts_grants",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reopen_preserves_edit",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_actor",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_emotion",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_intensity",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_camera",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_media",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_clip_time",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_frame",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_blend_frames",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_inset",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_bad_contact",
+      "passed": true
+    },
+    {
+      "evidence": {
+
+      },
+      "name": "reject_without_mutation",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "exchanged_take": "6f9607426441f14e894e8fc749b38dcbd18f7fc0729d391b889721e6326c4df9",
+        "fixture": "618a2e42ce4792c5d4af60f654dea3d633799cef54e384f9c9ad88f64622452d"
+      },
+      "name": "inputs_unchanged",
+      "passed": true
+    }
+  ],
+  "engine": "4.5.1-stable (official)",
+  "failures": [],
+  "interaction": [],
+  "modes": [],
+  "passed": true,
+  "renderer": "forward_plus",
+  "schema": "wc-director-exchange/1"
+}

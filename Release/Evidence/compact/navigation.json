@@ -1,0 +1,152 @@
+{
+  "started": "2026-12-31T09:26:46.349+00:00",
+  "app_sha256": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "name": "navigation",
+  "status": "PASS",
+  "requests": 0,
+  "errors": [],
+  "console_errors": [],
+  "touch": true,
+  "modes": [
+    {
+      "game": "portal-arcade",
+      "paused_tick": 15,
+      "opened": {
+        "tick": 9,
+        "frame": 1,
+        "game": "portal-arcade",
+        "seed": 2941655600,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "zoo-shift",
+      "paused_tick": 9,
+      "opened": {
+        "tick": 3,
+        "frame": 1,
+        "game": "zoo-shift",
+        "seed": 1960167118,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "game-mutation",
+      "paused_tick": 11,
+      "opened": {
+        "tick": 6,
+        "frame": 1,
+        "game": "game-mutation",
+        "seed": 1164636653,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "camera-tag",
+      "paused_tick": 9,
+      "opened": {
+        "tick": 5,
+        "frame": 1,
+        "game": "camera-tag",
+        "seed": 2895718479,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "world-anarchy",
+      "paused_tick": 13,
+      "opened": {
+        "tick": 8,
+        "frame": 1,
+        "game": "world-anarchy",
+        "seed": 3446913801,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "windowball",
+      "paused_tick": 9,
+      "opened": {
+        "tick": 4,
+        "frame": 1,
+        "game": "windowball",
+        "seed": 2572496444,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "perspective-break",
+      "paused_tick": 11,
+      "opened": {
+        "tick": 4,
+        "frame": 1,
+        "game": "perspective-break",
+        "seed": 160022776,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    },
+    {
+      "game": "director-cut",
+      "paused_tick": 13,
+      "opened": {
+        "tick": 7,
+        "frame": 1,
+        "game": "director-cut",
+        "seed": 3681070701,
+        "phase": "live",
+        "replay": false,
+        "changes": 0,
+        "limit": null
+      },
+      "restarted": true,
+      "returned": true
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "geometry": {
+    "css": [
+      360,
+      740
+    ],
+    "outer": [
+      500,
+      910
+    ]
+  },
+  "ended": "2026-12-31T09:26:53.812+00:00"
+}

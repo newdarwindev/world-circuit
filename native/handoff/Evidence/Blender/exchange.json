@@ -1,0 +1,72 @@
+{
+  "suite": "director-exchange/1",
+  "sdk": "mcp==1.30.0",
+  "clients": [
+    "A",
+    "B"
+  ],
+  "protocol_tool_count": 13,
+  "compared_tool_names": true,
+  "tools": [
+    "blender_inspect_actor",
+    "blender_render_proof",
+    "preview_advance",
+    "preview_cancel",
+    "preview_range",
+    "preview_start",
+    "scene_describe",
+    "scene_transaction",
+    "source_permission",
+    "take_export_godot",
+    "take_replay",
+    "take_save",
+    "take_seek"
+  ],
+  "compared_tool_schemas": true,
+  "compared_request_result_pairs": 59,
+  "all_client_results_equivalent": true,
+  "no_output_directory": {
+    "save": "output_dir_required",
+    "export": "output_dir_required",
+    "proof": "output_dir_required"
+  },
+  "preview_cancel": [
+    "queued-before-start",
+    "mid-range",
+    "one-frame-near-end"
+  ],
+  "atomicity": [
+    "valid dry-run",
+    "accepted commit",
+    "rejected batch rollback",
+    "stale revision"
+  ],
+  "permission_exchange": [
+    "no implicit grant",
+    "preview-only",
+    "output-only gate",
+    "revocation"
+  ],
+  "take_exchange": [
+    "immutable local save",
+    "replay",
+    "Godot cue export from saved take"
+  ],
+  "proof_request_validation": [
+    "actor allowlist",
+    "frame range",
+    "bounded azimuth",
+    "proof ID",
+    "explicit output root",
+    "source tree exclusion"
+  ],
+  "output_configuration": [
+    "--output-dir",
+    "DIRECTOR_OUTPUT_DIR"
+  ],
+  "fixture_unchanged": true,
+  "fixture_sha256": {
+    "owl.json": "419ed008af09db31690f71d43376a0494dacfe9f39b5b18307fcfab38cd64dee",
+    "owl.godot-cues.json": "618a2e42ce4792c5d4af60f654dea3d633799cef54e384f9c9ad88f64622452d"
+  }
+}

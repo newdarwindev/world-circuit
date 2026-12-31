@@ -1,0 +1,5 @@
+# Ganesha portrait head
+
+Built offline from the verified owner portrait only. The glTF is head-only and contains the named `CrownHead`, `EyeL`, `EyeR`, and `Curl` nodes. The separately authored eye centers remain at x=±0.135, y=-0.312, z=1.49. Crown, sculpted ears, tusks, tilak, face and trunk are 3D geometry. The silver fur-grain image is generated in the Blender source and packed into the GLB. Audit: 84,394 triangles, 4 mesh nodes, 28 primitives, 18 materials, one packed image and no external URIs. Root transforms are identity. Ear extents are ±0.518 m; the crown apex is z=1.878 m. `Curl` has its origin at (0, 1.405, 0.268) in exported glTF axes (Blender (0, -0.268, 1.405)); its terminal curl reaches the authored x=0.133, z=1.087 point. Eye node origins are (±0.135, 1.49, 0.312) in glTF coordinates (Blender (±0.135, -0.312, 1.49)).
+
+Run from the workspace root: `umask 077 && python3 -B native/tools/blender_job.py native/art/regalia/scribe/build.py`. The Blender master, proof render, GLB and exact audit are under `private/dec31/atelier/regalia/scribe/`.

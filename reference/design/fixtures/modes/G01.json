@@ -1,0 +1,76 @@
+{
+  "architecture_id": "G01",
+  "version": "v1",
+  "title": "Portal Arcade",
+  "package_path": "games/portal-arcade",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: Etc-Proposals-Unverified-Gameplay-R1.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Implement deterministic prompt tokenization and seeded candidate cards, four bounded toy rules, 6x6 yard placement, one published socket, and guest request/return through the registry. Treat unmatched prompt text as inert.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/scene",
+    "packages/asset-catalog",
+    "packages/rules",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype’s manifest names Frogfall, Last Light, Quiet Circuit and Twin Comets; it does not establish the review’s four toys, fixed-seed selection, yard/socket state, 45-second Camera Tag guest contract, or exact award semantics.",
+  "open_decisions": "Review the token whitelist, first-name/challenger behavior, 20-second preview and two-failure preset. Decide retained window limit and optional three-stop tour.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass P01–P04 with exact seeded card order, per-toy goal and sequence reset, idempotent guest token/cancel restoration, inert unmatched prompt, no external execution, and fixed route/exit invariants. Emit event trace and parent snapshot before/after.",
+  "acceptance_gate": "Pass P01–P04 with exact seeded card order, per-toy goal and sequence reset, idempotent guest token/cancel restoration, inert unmatched prompt, no external execution, and fixed route/exit invariants. Emit event trace and parent snapshot before/after.",
+  "cases": [
+    {
+      "case_id": "P01",
+      "mode_id": "G01",
+      "package_path": "games/portal-arcade",
+      "seed": 103,
+      "starting_state": "Moon Pop, 2 baskets, 1 tick left",
+      "actions": "Land a third moon on that tick.",
+      "expected_observation": "One root win and one spring socket.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "P02",
+      "mode_id": "G01",
+      "package_path": "games/portal-arcade",
+      "seed": 103,
+      "starting_state": "Each toy starts at zero",
+      "actions": "Complete 3 baskets, 1 guided flag, 5 drops or 3 ordered pads in separate runs.",
+      "expected_observation": "Only the matching goal completes each toy. Out-of-order pads reset the sequence.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "P03",
+      "mode_id": "G01",
+      "package_path": "games/portal-arcade",
+      "seed": 103,
+      "starting_state": "3 blocks and a paused parent",
+      "actions": "Return the same guest win twice. Then retry with Cancel.",
+      "expected_observation": "4 blocks once on win, 3 on cancel. No G04 badge or lost parent ticks.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "P04",
+      "mode_id": "G01",
+      "package_path": "games/portal-arcade",
+      "seed": 103,
+      "starting_state": "No recognized prompt tokens",
+      "actions": "Submit text outside the token list and confirm a blocked placement.",
+      "expected_observation": "Picker opens. No code runs. Inventory and fixed route stay intact.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/portal-arcade",
+  "proposal_file_references": [
+    "Etc-Proposals-Unverified-Gameplay-R1.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}

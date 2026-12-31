@@ -1,0 +1,87 @@
+{
+  "schema": "director-final-checks/1",
+  "status": "passed",
+  "environment": {
+    "project": "native/director",
+    "sdk": "mcp==1.30.0",
+    "locked_offline": true,
+    "renderer": "Blender 4.5.8 LTS"
+  },
+  "protocol": {
+    "independent_clients": 2,
+    "tool_count": 13,
+    "request_result_pairs_compared": 59,
+    "schemas_and_tool_names_equal": true,
+    "atomic_rollback_stale_revision_preview_cancel_and_permission_checks": "passed"
+  },
+  "blender_proof": {
+    "actor": "owl",
+    "proof_id": "final-owl-frame-048",
+    "take_frame": 48,
+    "azimuth_degrees": 0.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "source_glb_triangles": 80052,
+    "evaluated_render_triangles": 80052,
+    "read_only_inspector_triangles": 80052,
+    "startup_objects_before_import": 0,
+    "ignored_non_source_meshes": [
+      "Icosphere"
+    ],
+    "png_rgba_alpha": true,
+    "duplicate_proof_rejected": true,
+    "visual_review": "full Owl body visible on transparent background"
+  },
+  "full_reports": [
+    "private/dec31/atelier/director/final-checks/exchange-verification.json",
+    "private/dec31/atelier/director/final-checks/blender-proof-verification.json",
+    "private/dec31/atelier/director/final-checks/proof-output/proofs/final-owl-frame-048.json"
+  ],
+  "evidence": [
+    {
+      "path": "native/project/cast/owl.glb",
+      "sha256": "5094abf154289277a5b7e7ee4ba72628da924f92a9928c667d44208e342cb09a",
+      "bytes": 3038748
+    },
+    {
+      "path": "native/director/fixtures/owl.json",
+      "sha256": "419ed008af09db31690f71d43376a0494dacfe9f39b5b18307fcfab38cd64dee",
+      "bytes": 673
+    },
+    {
+      "path": "native/director/fixtures/owl.godot-cues.json",
+      "sha256": "618a2e42ce4792c5d4af60f654dea3d633799cef54e384f9c9ad88f64622452d",
+      "bytes": 91815
+    },
+    {
+      "path": "private/dec31/atelier/director/final-checks/exchange-verification.json",
+      "sha256": "c3f683523bbffbb2b039f90333d1075c94fac50900ac9b78829eb0d1ce5f1332",
+      "bytes": 1647
+    },
+    {
+      "path": "private/dec31/atelier/director/final-checks/blender-proof-verification.json",
+      "sha256": "022363d9e94caa4d96f29475c253a13bf7582fb8727af91c88166d74f7a88c2b",
+      "bytes": 589
+    },
+    {
+      "path": "private/dec31/atelier/director/final-checks/proof-output/proofs/final-owl-frame-048.png",
+      "sha256": "4b0af3f0f9ac4a1c197450354e60469839e67fb48960aeb05a2ee4eb5d77aebe",
+      "bytes": 210055
+    },
+    {
+      "path": "private/dec31/atelier/director/final-checks/proof-output/proofs/final-owl-frame-048.json",
+      "sha256": "260b2294bf433e515c32bcc53e807fa84c9cdb524d972fba5f46867a9b86edce",
+      "bytes": 893
+    }
+  ],
+  "fixture_hashes_unchanged": {
+    "owl.json": "419ed008af09db31690f71d43376a0494dacfe9f39b5b18307fcfab38cd64dee",
+    "owl.godot-cues.json": "618a2e42ce4792c5d4af60f654dea3d633799cef54e384f9c9ad88f64622452d"
+  },
+  "remaining_gaps": [
+    "This final Blender proof verifies Owl at Take frame 48 only; other cast assets were not rendered in this check.",
+    "No live-source media or full room composition was exercised; the proof is an isolated actor render."
+  ]
+}

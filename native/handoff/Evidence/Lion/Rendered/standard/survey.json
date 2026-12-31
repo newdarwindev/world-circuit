@@ -1,0 +1,928 @@
+{
+	"errors": [],
+	"godot": "4.5.1-stable (official)",
+	"gpu": "Apple M1 Pro (Apple7)",
+	"renderer": "forward_plus",
+	"resolution": [
+		1440,
+		900
+	],
+	"schema": "wc-studio-survey/1",
+	"sets": [
+		{
+			"artist": "owl",
+			"load_ms": 77.753,
+			"scene": {
+				"actor": "owl",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 30,
+					"triangles": 40010
+				},
+				"cast_file": "res://lod1/owl.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						63
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 21,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 65036
+				},
+				"tracks": 63
+			},
+			"shots": [
+				{
+					"actor_digest": "78c125308d900bf34ab82cdde2629c5b15b7cf4a3ac9663398f7ddba6671e66a",
+					"cam": "A",
+					"draws": 188,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 228556800,
+					"picture": "owl-room.png",
+					"primitives": 297188,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 113947648
+				},
+				{
+					"actor_digest": "78c125308d900bf34ab82cdde2629c5b15b7cf4a3ac9663398f7ddba6671e66a",
+					"cam": "C",
+					"draws": 168,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 228556800,
+					"picture": "owl-face.png",
+					"primitives": 292898,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 113947648
+				}
+			]
+		},
+		{
+			"artist": "cat",
+			"load_ms": 58.798,
+			"scene": {
+				"actor": "cat",
+				"casement": {
+					"draws": 4,
+					"triangles": 586
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 32904
+				},
+				"cast_file": "res://lod1/cat.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 22,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 22,
+					"triangles": 46508
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "9c409a7ccaf78566db249274274acd042f970977eb15c2bb3a1fa7afdac536ac",
+					"cam": "A",
+					"draws": 164,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 238551040,
+					"picture": "cat-room.png",
+					"primitives": 246068,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 119616512
+				},
+				{
+					"actor_digest": "9c409a7ccaf78566db249274274acd042f970977eb15c2bb3a1fa7afdac536ac",
+					"cam": "C",
+					"draws": 144,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 238551040,
+					"picture": "cat-face.png",
+					"primitives": 241634,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 119616512
+				}
+			]
+		},
+		{
+			"artist": "beetle",
+			"load_ms": 41.504,
+			"scene": {
+				"actor": "beetle",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 17,
+					"surfaces": 17,
+					"triangles": 38664
+				},
+				"cast_file": "res://lod1/beetle.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						120
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 40,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 50108
+				},
+				"tracks": 120
+			},
+			"shots": [
+				{
+					"actor_digest": "778d1689a1d0c4fbbd5dcfb1c4e1b89fa2c6c92561f4730d71d2837074676bf0",
+					"cam": "A",
+					"draws": 195,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 235126784,
+					"picture": "beetle-room.png",
+					"primitives": 194384,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 109540352
+				},
+				{
+					"actor_digest": "778d1689a1d0c4fbbd5dcfb1c4e1b89fa2c6c92561f4730d71d2837074676bf0",
+					"cam": "C",
+					"draws": 163,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 235126784,
+					"picture": "beetle-face.png",
+					"primitives": 188774,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 109540352
+				}
+			]
+		},
+		{
+			"artist": "eagle",
+			"load_ms": 41.561,
+			"scene": {
+				"actor": "eagle",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 27,
+					"triangles": 40380
+				},
+				"cast_file": "res://lod1/eagle.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						63
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 21,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 25,
+					"triangles": 43748
+				},
+				"tracks": 63
+			},
+			"shots": [
+				{
+					"actor_digest": "3dd0ff423146bbc41ac3518468641b57daff2074ced991a99a68c46b1dc4bcc3",
+					"cam": "A",
+					"draws": 192,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 236027904,
+					"picture": "eagle-room.png",
+					"primitives": 255364,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 110621696
+				},
+				{
+					"actor_digest": "3dd0ff423146bbc41ac3518468641b57daff2074ced991a99a68c46b1dc4bcc3",
+					"cam": "C",
+					"draws": 172,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 235896832,
+					"picture": "eagle-face.png",
+					"primitives": 251074,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 110621696
+				}
+			]
+		},
+		{
+			"artist": "ganesha",
+			"load_ms": 38.395,
+			"scene": {
+				"actor": "ganesha",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 47,
+					"surfaces": 47,
+					"triangles": 42094
+				},
+				"cast_file": "res://lod1/ganesha.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						75
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 25,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 61420
+				},
+				"tracks": 75
+			},
+			"shots": [
+				{
+					"actor_digest": "ae96c9c691ace7b5c8a41b65c63c56601311149c83d1b2a7403508c8c749fe0b",
+					"cam": "A",
+					"draws": 203,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 235405312,
+					"picture": "ganesha-room.png",
+					"primitives": 213766,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 111162368
+				},
+				{
+					"actor_digest": "ae96c9c691ace7b5c8a41b65c63c56601311149c83d1b2a7403508c8c749fe0b",
+					"cam": "C",
+					"draws": 183,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 235405312,
+					"picture": "ganesha-face.png",
+					"primitives": 207478,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 111162368
+				}
+			]
+		},
+		{
+			"artist": "lion",
+			"load_ms": 56.837,
+			"scene": {
+				"actor": "lion",
+				"casement": {
+					"draws": 4,
+					"triangles": 586
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 45356
+				},
+				"cast_file": "res://lod1/lion.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 22,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 23,
+					"triangles": 40712
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "dbb0c01825fc5751b70922103dcba7a12468aaa0cdd55a140ae4cf45e8f5cbdc",
+					"cam": "A",
+					"draws": 172,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 242089984,
+					"picture": "lion-room.png",
+					"primitives": 259386,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 117191680
+				},
+				{
+					"actor_digest": "dbb0c01825fc5751b70922103dcba7a12468aaa0cdd55a140ae4cf45e8f5cbdc",
+					"cam": "C",
+					"draws": 152,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 242089984,
+					"picture": "lion-face.png",
+					"primitives": 254952,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 117191680
+				}
+			]
+		},
+		{
+			"artist": "bear",
+			"load_ms": 61.982,
+			"scene": {
+				"actor": "bear",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 18,
+					"triangles": 40550
+				},
+				"cast_file": "res://lod1/bear.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 23,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 58804
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "9d6abb5518a326031560b75cd62bf92975795879b434e3dd63345cc5e0fe8d5c",
+					"cam": "A",
+					"draws": 197,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 243531776,
+					"picture": "bear-room.png",
+					"primitives": 215666,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 112669696
+				},
+				{
+					"actor_digest": "9d6abb5518a326031560b75cd62bf92975795879b434e3dd63345cc5e0fe8d5c",
+					"cam": "C",
+					"draws": 161,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 243531776,
+					"picture": "bear-face.png",
+					"primitives": 209384,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 112669696
+				}
+			]
+		},
+		{
+			"artist": "frog",
+			"load_ms": 34.352,
+			"scene": {
+				"actor": "frog",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 14,
+					"surfaces": 14,
+					"triangles": 38408
+				},
+				"cast_file": "res://lod1/frog.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						108
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 36,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 29764
+				},
+				"tracks": 108
+			},
+			"shots": [
+				{
+					"actor_digest": "0e5bf08ee9109bd6e025e4c3a0f039c0bb856fd428f2ccb82baa1c9326a31d8d",
+					"cam": "A",
+					"draws": 137,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 239714304,
+					"picture": "frog-room.png",
+					"primitives": 143644,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 81114112
+				},
+				{
+					"actor_digest": "0e5bf08ee9109bd6e025e4c3a0f039c0bb856fd428f2ccb82baa1c9326a31d8d",
+					"cam": "C",
+					"draws": 133,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 239714304,
+					"picture": "frog-face.png",
+					"primitives": 143202,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 81114112
+				}
+			]
+		},
+		{
+			"artist": "panda",
+			"load_ms": 51.632,
+			"scene": {
+				"actor": "panda",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 17,
+					"triangles": 31574
+				},
+				"cast_file": "res://lod1/panda.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 23,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 32612
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "d24f6f7b65dec6ec4c7eb0c265dabe88e6dc63b83b83c4397cba15e24a484a8a",
+					"cam": "A",
+					"draws": 145,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245940224,
+					"picture": "panda-room.png",
+					"primitives": 135674,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 65467392
+				},
+				{
+					"actor_digest": "d24f6f7b65dec6ec4c7eb0c265dabe88e6dc63b83b83c4397cba15e24a484a8a",
+					"cam": "C",
+					"draws": 133,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245940224,
+					"picture": "panda-face.png",
+					"primitives": 133656,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 65467392
+				}
+			]
+		},
+		{
+			"artist": "otter",
+			"load_ms": 51.271,
+			"scene": {
+				"actor": "otter",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 18,
+					"triangles": 33428
+				},
+				"cast_file": "res://lod1/otter.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						69
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 23,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 24,
+					"triangles": 25760
+				},
+				"tracks": 69
+			},
+			"shots": [
+				{
+					"actor_digest": "79ac290d23e55c2d194531d97b2a57fd22242edbc70d62ff7e80951ccaebed88",
+					"cam": "A",
+					"draws": 151,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 246218752,
+					"picture": "otter-room.png",
+					"primitives": 125548,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 37270528
+				},
+				{
+					"actor_digest": "79ac290d23e55c2d194531d97b2a57fd22242edbc70d62ff7e80951ccaebed88",
+					"cam": "C",
+					"draws": 147,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 246218752,
+					"picture": "otter-face.png",
+					"primitives": 125106,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 37270528
+				}
+			]
+		},
+		{
+			"artist": "tiger",
+			"load_ms": 53.317,
+			"scene": {
+				"actor": "tiger",
+				"casement": {
+					"draws": 4,
+					"triangles": 586
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 32985
+				},
+				"cast_file": "res://lod1/tiger.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 22,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 41812
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "825eeefc574223a6f4e28c4e68337ece36e9aabbd073c4408263ac9577623698",
+					"cam": "A",
+					"draws": 158,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 242876416,
+					"picture": "tiger-room.png",
+					"primitives": 236838,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 9548800
+				},
+				{
+					"actor_digest": "825eeefc574223a6f4e28c4e68337ece36e9aabbd073c4408263ac9577623698",
+					"cam": "C",
+					"draws": 138,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 242876416,
+					"picture": "tiger-face.png",
+					"primitives": 232404,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 9548800
+				}
+			]
+		},
+		{
+			"artist": "bat",
+			"load_ms": 53.267,
+			"scene": {
+				"actor": "bat",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 29,
+					"triangles": 45259
+				},
+				"cast_file": "res://lod1/bat.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						99
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 33,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 19,
+					"triangles": 44204
+				},
+				"tracks": 99
+			},
+			"shots": [
+				{
+					"actor_digest": "53552d69655c781ed1f1b21f433edba5a3235286accbc37c67ef7a8bbfd59d93",
+					"cam": "A",
+					"draws": 165,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245317632,
+					"picture": "bat-room.png",
+					"primitives": 186234,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 5960704
+				},
+				{
+					"actor_digest": "53552d69655c781ed1f1b21f433edba5a3235286accbc37c67ef7a8bbfd59d93",
+					"cam": "C",
+					"draws": 153,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245186560,
+					"picture": "bat-face.png",
+					"primitives": 184216,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 5960704
+				}
+			]
+		},
+		{
+			"artist": "wolf",
+			"load_ms": 58.629,
+			"scene": {
+				"actor": "wolf",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 30,
+					"triangles": 41838
+				},
+				"cast_file": "res://lod1/wolf.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						87
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 29,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 23,
+					"triangles": 43384
+				},
+				"tracks": 87
+			},
+			"shots": [
+				{
+					"actor_digest": "4f1a07b1d307410885a19fd14230bb8c45482f85c98db0a6fac70a3df3e8a658",
+					"cam": "A",
+					"draws": 227,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245858304,
+					"picture": "wolf-room.png",
+					"primitives": 187404,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 1078272
+				},
+				{
+					"actor_digest": "4f1a07b1d307410885a19fd14230bb8c45482f85c98db0a6fac70a3df3e8a658",
+					"cam": "C",
+					"draws": 193,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 245858304,
+					"picture": "wolf-face.png",
+					"primitives": 181458,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 1078272
+				}
+			]
+		},
+		{
+			"artist": "fox",
+			"load_ms": 67.993,
+			"scene": {
+				"actor": "fox",
+				"casement": {
+					"draws": 4,
+					"triangles": 442
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 34,
+					"triangles": 50093
+				},
+				"cast_file": "res://lod1/fox.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						96
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 32,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 20,
+					"triangles": 50716
+				},
+				"tracks": 96
+			},
+			"shots": [
+				{
+					"actor_digest": "fb4d1f5105a5dd8e2056e534a30a899ed5762f25e25179786d2e6efeae3ce327",
+					"cam": "A",
+					"draws": 177,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 249528320,
+					"picture": "fox-room.png",
+					"primitives": 208916,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "fb4d1f5105a5dd8e2056e534a30a899ed5762f25e25179786d2e6efeae3ce327",
+					"cam": "C",
+					"draws": 165,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 249528320,
+					"picture": "fox-face.png",
+					"primitives": 206898,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		},
+		{
+			"artist": "leopard",
+			"load_ms": 55.217,
+			"scene": {
+				"actor": "leopard",
+				"casement": {
+					"draws": 4,
+					"triangles": 586
+				},
+				"cast": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 16,
+					"triangles": 33177
+				},
+				"cast_file": "res://lod1/leopard.glb",
+				"clips": [
+					[
+						"Take",
+						8.0,
+						66
+					]
+				],
+				"detail": 1,
+				"eye_materials": 0,
+				"joints": 22,
+				"room": {
+					"materials_upgraded": 0,
+					"meshes": 1,
+					"surfaces": 21,
+					"triangles": 28324
+				},
+				"tracks": 66
+			},
+			"shots": [
+				{
+					"actor_digest": "9c409a7ccaf78566db249274274acd042f970977eb15c2bb3a1fa7afdac536ac",
+					"cam": "A",
+					"draws": 160,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 244514816,
+					"picture": "leopard-room.png",
+					"primitives": 210134,
+					"program_fov": 42.9690589904785,
+					"texture_bytes": 9223372036854775807
+				},
+				{
+					"actor_digest": "9c409a7ccaf78566db249274274acd042f970977eb15c2bb3a1fa7afdac536ac",
+					"cam": "C",
+					"draws": 140,
+					"focus_m": 2.52,
+					"frame": 68,
+					"graphics_bytes": 244514816,
+					"picture": "leopard-face.png",
+					"primitives": 205700,
+					"program_fov": 34.6462707519531,
+					"texture_bytes": 9223372036854775807
+				}
+			]
+		}
+	]
+}

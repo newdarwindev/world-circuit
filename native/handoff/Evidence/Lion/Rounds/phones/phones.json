@@ -1,0 +1,234 @@
+{
+	"checks": [
+		{
+			"evidence": {
+
+			},
+			"name": "frog Browser / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "frog Live camera / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"center_alpha": 0.0
+			},
+			"name": "frog Live camera / picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"ignored": true,
+				"uv": "(0.37, 0.620001)"
+			},
+			"name": "frog Live camera / rays",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "panda Browser / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "panda R1 film / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"center_alpha": 0.0
+			},
+			"name": "panda R1 film / picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"ignored": true,
+				"uv": "(0.37, 0.62)"
+			},
+			"name": "panda R1 film / rays",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "otter Browser / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "otter Preview / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"center_alpha": 0.0
+			},
+			"name": "otter Preview / picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"ignored": true,
+				"uv": "(0.37, 0.62)"
+			},
+			"name": "otter Preview / rays",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"focusId": "player",
+				"frame": 2.0,
+				"lastCommand": "open:game-mutation",
+				"mode": "game-mutation",
+				"offline": true,
+				"paused": false,
+				"pid_running": true,
+				"progress": "Circuit · 0 results",
+				"ready": true,
+				"received": 40,
+				"round": {
+					"assisted": null,
+					"mode": "game-mutation",
+					"outcome": null,
+					"score": null,
+					"status": "ready"
+				},
+				"scene_frame": {
+					"caption": "ready",
+					"mode": "game-mutation",
+					"mood": "curious",
+					"point": null,
+					"pose": "think",
+					"readout": "Changed rounds · 0 / 5",
+					"seed": 4104477335.0,
+					"tick": 36.0,
+					"version": 1.0,
+					"visit": 1.0
+				},
+				"writes": 1
+			},
+			"name": "launch_from_picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "otter Game / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"center_alpha": 0.0
+			},
+			"name": "otter Game / picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"ignored": true,
+				"uv": "(0.37, 0.62)"
+			},
+			"name": "otter Game / rays",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "verified_game_on_phone",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "fox Browser / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "fox Portrait / plane",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"center_alpha": 0.0
+			},
+			"name": "fox Portrait / picture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"ignored": true,
+				"uv": "(0.37, 0.62)"
+			},
+			"name": "fox Portrait / rays",
+			"passed": true
+		},
+		{
+			"evidence": {
+
+			},
+			"name": "released_with_phone",
+			"passed": true
+		}
+	],
+	"failures": [],
+	"images": [
+		{
+			"artist": "frog",
+			"path": "frog-program.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "panda",
+			"path": "panda-program.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "otter",
+			"path": "otter-program.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "otter",
+			"path": "otter-game.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		},
+		{
+			"artist": "fox",
+			"path": "fox-program.png",
+			"primary": "desk",
+			"source": "preview",
+			"view": "room"
+		}
+	],
+	"interaction": [],
+	"modes": [],
+	"passed": true,
+	"schema": "wc-projected-phone/1"
+}

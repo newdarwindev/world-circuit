@@ -1,0 +1,172 @@
+{
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "e3a6a12bd5de97050d871617a455f8ed69bc3299ee8eeaa2a53c1c5677ade8a5",
+    "modeId": "windowball",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "windowball",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-11",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-12",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+    "route": "standalone",
+    "seed": 510951658,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 14
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 1878,
+        "score": [
+          5,
+          4
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy",
+    "block": null,
+    "trail": false
+  },
+  "actions": [
+    {
+      "tick": 10,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#mode"
+      },
+      "action": {
+        "type": "select",
+        "value": "two"
+      }
+    },
+    {
+      "tick": 14,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "selector",
+        "selector": "#center"
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 14,
+      "seq": 3,
+      "frame": 1,
+      "seat": 1,
+      "target": {
+        "kind": "selector",
+        "selector": "#court"
+      },
+      "action": {
+        "type": "keydown",
+        "code": "ArrowUp",
+        "key": "ArrowUp"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G06"
+      }
+    },
+    {
+      "tick": 1878,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 5
+      }
+    },
+    {
+      "tick": 1878,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 4
+      }
+    },
+    {
+      "tick": 1878,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-12",
+        "outcome": "win"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "stateChecksum": "eeb20185e6c91a0587f9c6cf908a244e8e87ecc9d03177641adb8d4c89f86034",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 300,
+      "stateChecksum": "2b5a006579317de095354195e20c2f9b0f3b8752da7f0d25fc3a21865a8b7d6c",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 600,
+      "stateChecksum": "5bfaea7bcc0ac6d6bf42c6d042d6d93566dba8989b53968e0326d47332b3adf9",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 900,
+      "stateChecksum": "a3d75f7df0501b568d4fcd3f88117f6f4e2e57a2e0d9322342331975ce46b2dd",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 1200,
+      "stateChecksum": "bfe0b3c6e6255d9405cb6d0b861953f83e40b6768f5d73574dee0e934f292906",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 1500,
+      "stateChecksum": "1cff7d47d5155d8b2b76896ff49a692b71ecea5217f850dd288fd31c3fef7ec5",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 1800,
+      "stateChecksum": "a25b3a6927fb5f750e5aa3a13b9c2e8c8737a50a7bba7cab9ae47333f31e57a9",
+      "eventChecksum": "7426cf69f975224704dd97bb0b267c3ce2f21bc6a84cd441b6fda2f1a137d7fb"
+    },
+    {
+      "tick": 1878,
+      "stateChecksum": "d270aed6faead76ce6439e26611a8a0c303834b3542234d3ae1cf07e7be7f129",
+      "eventChecksum": "c00a6b2e244563011e4770abcad3e6e216425b891b281c8cb877233dcfb59008"
+    }
+  ],
+  "digest": "373fae3efe77b0216b94a396380f1aed96a96af728ce260e88810f96305faf2a"
+}

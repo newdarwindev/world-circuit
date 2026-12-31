@@ -1,0 +1,363 @@
+{
+  "v": 1,
+  "pins": {
+    "v": 1,
+    "build": "wc-rc6",
+    "rulesDigest": "c2671b1a497b38c010f73a89883beaf1dbbd7a4c231db2550f212601bac017ee",
+    "modeId": "portal-arcade",
+    "modeVersion": "v1",
+    "hz": 60,
+    "rng": "lcg32-v1"
+  },
+  "attempt": {
+    "v": 1,
+    "modeId": "portal-arcade",
+    "modeVersion": "v1",
+    "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+    "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+    "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+    "route": "standalone",
+    "seed": 294561541,
+    "attempt": 1,
+    "frame": 1,
+    "tick": 18
+  },
+  "setup": {
+    "ordinal": 1,
+    "terminals": [
+      {
+        "tick": 113,
+        "score": [
+          1,
+          0
+        ],
+        "outcome": "win",
+        "assisted": false
+      }
+    ],
+    "reduced": true,
+    "challenge": false,
+    "venue": "canopy"
+  },
+  "inputs": [
+    {
+      "tick": 7,
+      "seq": 1,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 12,
+      "seq": 2,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 15,
+      "seq": 3,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 18,
+      "seq": 4,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 21,
+      "seq": 5,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 50,
+      "seq": 6,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 79,
+      "seq": 7,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 81,
+      "seq": 8,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 111,
+      "seq": 9,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    },
+    {
+      "tick": 113,
+      "seq": 10,
+      "frame": 1,
+      "seat": 0,
+      "target": {
+        "kind": "path",
+        "path": [
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      "action": {
+        "type": "click"
+      }
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "opened",
+        "caller": 0,
+        "game": "G01"
+      }
+    },
+    {
+      "tick": 113,
+      "order": 1,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 0,
+        "delta": 1
+      }
+    },
+    {
+      "tick": 113,
+      "order": 2,
+      "frame": 1,
+      "body": {
+        "type": "score",
+        "seat": 1,
+        "delta": 0
+      }
+    },
+    {
+      "tick": 113,
+      "order": 3,
+      "frame": 1,
+      "body": {
+        "type": "finished",
+        "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+        "outcome": "win"
+      }
+    }
+  ],
+  "results": [
+    {
+      "v": 1,
+      "modeId": "portal-arcade",
+      "modeVersion": "v1",
+      "entryId": "e-606e91e14e22f4da7440bbcf872fa36f-1",
+      "runId": "r-606e91e14e22f4da7440bbcf872fa36f-2",
+      "resultId": "result-r-606e91e14e22f4da7440bbcf872fa36f-2",
+      "outcome": "win",
+      "reason": "round-complete",
+      "score": [
+        1,
+        0
+      ],
+      "assist": "standard",
+      "qualifying": true,
+      "tick": 113
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 0,
+      "frame": 1,
+      "state": {
+        "seed": 294561541,
+        "actionCount": 0,
+        "phase": 0,
+        "game": {
+          "game": "G01",
+          "mode": "preview",
+          "toy": 0,
+          "seed": 58159,
+          "yard": null,
+          "ballotSource": "none",
+          "outcome": null
+        }
+      },
+      "eventOffset": 1,
+      "stateChecksum": "0c0e6e557c5de54880c3deb3bb5ea42793bd4679403bdae033e0abfb4b8c700e",
+      "eventChecksum": "293c7b538415e411b273d26628c667df5fd74f944a8c532a3c96ed4f9298c63a"
+    },
+    {
+      "tick": 113,
+      "frame": 1,
+      "state": {
+        "seed": 294561541,
+        "actionCount": 10,
+        "phase": 113,
+        "game": {
+          "game": "G01",
+          "mode": "live",
+          "toy": 0,
+          "seed": 58159,
+          "yard": null,
+          "ballotSource": "WCBallot",
+          "outcome": null
+        }
+      },
+      "eventOffset": 4,
+      "stateChecksum": "936cd8b23d649e03afb21aaffcf59ed73ac9e1005f8813124d1afc7f0e21a7a8",
+      "eventChecksum": "0ee1a3a30650e1d5fc503e7ee67b67fa7687a53867ce612877ef0abecc8790e2"
+    }
+  ],
+  "endTick": 113,
+  "checksum": "d40c92e83522e9a43dd390d38d1895ae12086d6cb725c02c07807e3b917df956"
+}

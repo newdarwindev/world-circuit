@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "owner": 1440,
+      "views": 27,
+      "syntheticAlignedOffset": 2.367631443508831e-14
+    },
+    {
+      "session": "A",
+      "width": 1440,
+      "loaded": 15,
+      "draft": true,
+      "syntheticExport": true
+    },
+    {
+      "session": "B",
+      "width": 1440,
+      "loaded": 15,
+      "draft": true,
+      "syntheticExport": true
+    },
+    {
+      "owner": 390,
+      "views": 27,
+      "syntheticAlignedOffset": 0
+    },
+    {
+      "session": "A",
+      "width": 390,
+      "loaded": 15,
+      "draft": true,
+      "syntheticExport": false
+    },
+    {
+      "session": "B",
+      "width": 390,
+      "loaded": 15,
+      "draft": true,
+      "syntheticExport": false
+    }
+  ],
+  "errors": [],
+  "human": "UNKNOWN",
+  "synthetic_only": true
+}

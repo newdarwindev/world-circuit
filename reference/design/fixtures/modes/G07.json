@@ -1,0 +1,75 @@
+{
+  "architecture_id": "G07",
+  "version": "v1",
+  "title": "Perspective Break",
+  "package_path": "games/perspective-break",
+  "simulation_hz": 60,
+  "seats": [
+    0,
+    1
+  ],
+  "design_provenance": "Design provenance: ND-GAME12-Perspective-Break-R1.pdf, AniAgents-World-Circuit-Proposal-06.pdf, ND-WC01-Gameplay-Review.pdf.",
+  "source_contract": "Keep optical projection numeric and authoritative; render consumes bridge state. Model two-seat roles, <=8 horizontal/4 vertical alignment, 30-tick lock, 240-tick bridge, islands/checkpoints, retry and clear-only role swap.",
+  "shared_dependencies": [
+    "packages/contracts",
+    "packages/sim",
+    "packages/ui",
+    "packages/scene",
+    "packages/asset-catalog",
+    "apps/world-circuit",
+    "tests"
+  ],
+  "known_prototype_deltas": "Integrated prototype includes Perspective Break, but prototype evidence does not establish exact fixed-canvas tolerance, 30/240-tick bridge timing, freeze semantics, three puzzle sequence, role swaps or pass/fail cases.",
+  "open_decisions": "Confirm shared-screen default, solo practice badge eligibility, role-swap timing and whether a disconnect freezes bridge duration as stated.",
+  "expected_evidence": "Per-case deterministic event trace at 60 Hz, checkpoint/result record, and relevant state before/after; fixtures are proposed and unrun. Pass B01–B04: threshold boundary tests, no bridge outside tolerance, rotation-independent locked bridge, both clocks frozen on disconnect, fall/retry keeps role and clear causes exactly one swap; trace numeric edges.",
+  "acceptance_gate": "Pass B01–B04: threshold boundary tests, no bridge outside tolerance, rotation-independent locked bridge, both clocks frozen on disconnect, fall/retry keeps role and clear causes exactly one swap; trace numeric edges.",
+  "cases": [
+    {
+      "case_id": "B01",
+      "mode_id": "G07",
+      "package_path": "games/perspective-break",
+      "seed": 109,
+      "starting_state": "Edges differ by exactly 8 and 4 units",
+      "actions": "Hold lock for 29 ticks, then one more.",
+      "expected_observation": "No bridge at tick 29 of the hold. One 240-tick bridge on the 30th.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "B02",
+      "mode_id": "G07",
+      "package_path": "games/perspective-break",
+      "seed": 109,
+      "starting_state": "Horizontal difference 9, vertical difference 4",
+      "actions": "Hold for 60 ticks.",
+      "expected_observation": "No bridge. Progress stays at zero.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "B03",
+      "mode_id": "G07",
+      "package_path": "games/perspective-break",
+      "seed": 109,
+      "starting_state": "Runner stands on a bridge with 40 ticks left",
+      "actions": "Rotate view and disconnect seat 2 for 100 display frames.",
+      "expected_observation": "Bridge stays locked. Both clocks freeze with 40 ticks left.",
+      "source_evidence_status": "Proposed, unrun"
+    },
+    {
+      "case_id": "B04",
+      "mode_id": "G07",
+      "package_path": "games/perspective-break",
+      "seed": 109,
+      "starting_state": "Puzzle 2 with reversed roles",
+      "actions": "Fall on bridge 2. Retry and finish the puzzle.",
+      "expected_observation": "Respawn on the middle island. No role change on fall. Exactly one swap on clear.",
+      "source_evidence_status": "Proposed, unrun"
+    }
+  ],
+  "target_tree_root": "review/",
+  "target_package_path": "games/perspective-break",
+  "proposal_file_references": [
+    "ND-GAME12-Perspective-Break-R1.pdf",
+    "AniAgents-World-Circuit-Proposal-06.pdf",
+    "ND-WC01-Gameplay-Review.pdf"
+  ]
+}
