@@ -1,0 +1,301 @@
+{
+	"rows": [
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230000,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230001,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230002,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230003,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230004,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": true,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 2,
+			"public_confirmation_offered": true,
+			"reason_code": "public_confirmation_accepted",
+			"seed": 230005,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230006,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230007,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230008,
+			"task": 0
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230009,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230010,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230011,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": true,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 0,
+			"public_confirmation_offered": true,
+			"reason_code": "public_confirmation_accepted",
+			"seed": 230012,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230013,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230014,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230015,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230016,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230017,
+			"task": 1
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230018,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230019,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": true,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 0,
+			"pair_b": 2,
+			"public_confirmation_offered": true,
+			"reason_code": "route_complete",
+			"seed": 230020,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230021,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230022,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 1,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230023,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 0,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230024,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 1,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230025,
+			"task": 2
+		},
+		{
+			"confirm_action_accepted": false,
+			"confirm_receipt_delta": 0,
+			"confirm_score_delta": 0,
+			"pair_a": 2,
+			"pair_b": 2,
+			"public_confirmation_offered": false,
+			"reason_code": "public_game_rejected_pair",
+			"seed": 230026,
+			"task": 2
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"schema": "wc-desk-q/1",
+	"task_pair_values": [
+		{
+			"best_value": 1.0,
+			"positive_feedback": 1,
+			"selected_a_slot": 1,
+			"selected_b_slot": 2,
+			"task": 0,
+			"tested_pairs": 9
+		},
+		{
+			"best_value": 1.0,
+			"positive_feedback": 1,
+			"selected_a_slot": 1,
+			"selected_b_slot": 0,
+			"task": 1,
+			"tested_pairs": 9
+		},
+		{
+			"best_value": 1.0,
+			"positive_feedback": 1,
+			"selected_a_slot": 0,
+			"selected_b_slot": 2,
+			"task": 2,
+			"tested_pairs": 9
+		}
+	]
+}

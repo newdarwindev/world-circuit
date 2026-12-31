@@ -1,0 +1,136 @@
+{
+	"checks": [
+		{
+			"case": "each_workstation_task_has_one_game_confirmed_training_pair",
+			"detail": {
+				"learned_task_count": 3,
+				"numeric_pair_slots": [
+					[
+						1,
+						2
+					],
+					[
+						1,
+						0
+					],
+					[
+						0,
+						2
+					]
+				],
+				"one_game_confirmed_pair_per_task": true
+			},
+			"passed": true
+		},
+		{
+			"case": "learned_policy_completes_all_fresh_desk_routes",
+			"detail": {
+				"complete": 20,
+				"total": 20
+			},
+			"passed": true
+		},
+		{
+			"case": "fixture_confirmations_are_normal_buttons_without_game_reward",
+			"detail": {
+				"confirmation_events": 60,
+				"points_after_confirmation": 0,
+				"receipts_after_confirmation": 0
+			},
+			"passed": true
+		},
+		{
+			"case": "heldout_seed_cohort_is_separate",
+			"detail": {
+				"heldout_first": 980000,
+				"training_first": 230000
+			},
+			"passed": true
+		},
+		{
+			"case": "heldout_learned_route_replays_deterministically",
+			"detail": {
+				"complete": true,
+				"legal_action_count": 23,
+				"policy": "learned",
+				"seed": 980000,
+				"summary_equal": true
+			},
+			"passed": true
+		}
+	],
+	"environment": "actual Session/Shift local rehearsal with legal public actions",
+	"failures": [],
+	"fixture": "approved synthetic/offline game fixture; no external workspace",
+	"fixture_source_dependency": "Optional dependency: approved local PB-01 synthetic/offline fixture generator. Without it, the in-game portable fixture fallback is used.",
+	"heldout_policy_results": {
+		"learned": {
+			"complete": 20,
+			"earned_game_points": 0,
+			"game_errors": 0,
+			"practice_confirmations": 60,
+			"total": 20
+		},
+		"random": {
+			"complete": 0,
+			"earned_game_points": 0,
+			"game_errors": 60,
+			"practice_confirmations": 0,
+			"total": 20
+		},
+		"scripted": {
+			"complete": 20,
+			"earned_game_points": 0,
+			"game_errors": 0,
+			"practice_confirmations": 60,
+			"total": 20
+		}
+	},
+	"learned_policy_size": 27,
+	"learned_workstation_pairs_numeric_slots": [
+		[
+			1,
+			2
+		],
+		[
+			1,
+			0
+		],
+		[
+			0,
+			2
+		]
+	],
+	"limits": [
+		"Scripted rig matching follows the visible two-seat prompt; learned reward-table policy is for workstation slot pairs.",
+		"All measurements are synthetic local game rehearsals and make no real PB-01, browser, workspace, approval, or human-acceptance claim.",
+		"The local synthetic fixture is used only through the game UI; no fixture payload is included in evidence."
+	],
+	"positional_perturbation": {
+		"limitation": "The numeric slot policy is validated only against the existing displayed option order and may not transfer to a reordered display.",
+		"performed": false,
+		"reason": "The supported public rehearsal API has no workstation-option order override."
+	},
+	"practice_confirmation": "Adapter invokes only the visible ordinary practice-confirmation button. It does not call an internal handler directly; each accepted confirmation is checked for zero Session score and zero stage receipt delta.",
+	"replay_verification": {
+		"complete": true,
+		"legal_action_count": 23,
+		"policy": "learned",
+		"seed": 980000,
+		"summary_equal": true
+	},
+	"schema": "wc-desk-policy-study/1",
+	"seed_split": {
+		"heldout_seeds": [
+			980000,
+			980019
+		],
+		"training_probe_seeds": [
+			230000,
+			230026
+		]
+	},
+	"training_method": "For each public task turn, enumerate the 3×3 legal button-slot pairs in fresh actual Sessions. The public practice-cue choice becoming available is the only positive label. A 27-entry numeric reward table selects the best pair; held-out labels are never queried during training.",
+	"training_probe_count": 27,
+	"training_public_confirmations": 3
+}
