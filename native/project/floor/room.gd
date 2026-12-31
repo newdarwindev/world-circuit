@@ -2,6 +2,13 @@ extends "res://floor/studio.gd"
 ## The public-facing scene coordinates independent actors. State belongs to the
 ## game, the approved local chair or the private mailbox, never all three.
 const Seat = preload("res://floor/workstation.gd")
+const Gallery=preload("res://floor/gallery.gd")
+var gallery:Gallery
+var relay:=preload("res://floor/public_relay.gd").new()
+var tape:=preload("res://floor/relay_tape.gd").new()
+var relay_count:=0
+var relay_tick:=-1
+var _rendering_modes:=[]
 const Journal = preload("res://floor/ledger.gd")
 const Voice = preload("res://floor/voice.gd")
 const Speech = preload("res://floor/speech.gd")
@@ -122,6 +129,7 @@ func _ready() -> void:
 	permissioned_voice = not verification and not demo and bool(ProjectSettings.get_setting("audio/driver/enable_input",false))
 	build_set("--lite" in args or "--low" in args)
 	ledger.setup(verification or demo)
+	relay.setup(verification)
 	add_child(seat)
 	seat.setup(self)
 	add_child(voice)
@@ -154,6 +162,7 @@ func _ready() -> void:
 	else: enter("opening")
 	if demo: set_demo(true)
 	update_set(.016)
+	if args.has("--observer") and not demo:open_gallery(true)
 
 func _install_ui() -> void:
 	var Switcher:Script = load("res://floor/switcher.gd")
@@ -170,6 +179,11 @@ func notice(label:String,seconds:float=2.8) -> void:
 	message_time=seconds
 
 func enter(which:String,carry:bool=false) -> void:
+	if tape.active:tape.finish()
+	rushes.reset(board)
+	desk.online_evidence.clear()
+	relay_count=0
+	relay_tick=-1
 	screens.end()
 	if private_active(): close_private()
 	if not verification and not demo and ledger.enabled: ledger.finish(s)
@@ -257,6 +271,14 @@ func save_controls() -> void:
 
 func _process(delta:float) -> void:
 	if not running:return
+	if gallery:
+		gallery.advance(delta)
+		if gallery.left:close_gallery()
+		return
+	if panel=="duel-brief":
+		message_time=0.
+		hud.queue_redraw()
+		return
 	desk_input.frame(self)
 	message_time=maxf(0,message_time-delta)
 	screens.hold(s.paused)
@@ -290,6 +312,11 @@ func _process(delta:float) -> void:
 	_aim_input(delta)
 	mouth_sample=speech.mouth_cue()
 	update_set(delta)
+	if tape.active:
+		if not permit_tape():tape.finish()
+		elif not s.paused:
+			tape.advance(s)
+			if tape.issue:notice(tape.issue,4.)
 	if demo and not s.paused: _showcase(delta)
 	if auto_detail and not verification: _budget(delta)
 	if hud: hud.queue_redraw()
@@ -333,6 +360,7 @@ func _run_story(dt:float) -> void:
 			command(next,focus_seat,"queue")
 
 func open_take(type:String) -> bool:
+	if tape.active:tape.finish()
 	screens.end()
 	if demo:return false
 	if private_active(): close_private()
@@ -500,6 +528,7 @@ func _end_bridge() -> void:
 	_back_to_room()
 
 func open_mail() -> bool:
+	if tape.active:tape.finish()
 	if demo:return false
 	if private_active(): close_private()
 	_end_bridge()
@@ -559,6 +588,7 @@ func close_private() -> void:
 	_speaker_line=""
 
 func open_seat() -> bool:
+	if tape.active:tape.finish()
 	screens.end()
 	if private_active(): close_private()
 	if s.mode!="stage" or in_booth:
@@ -718,6 +748,17 @@ func choices() -> Array:
 
 func command(id:String,who:int=0,source:String="player") -> bool:
 	if id.is_empty() or not running: return false
+	if gallery:
+		if id in ["close","back"]:return gallery.direct("close")
+		return false
+	if panel=="duel-brief":
+		if id in ["inspect","back","resume","menu"]:
+			panel="menu" if id=="menu" else ""
+			return true
+		return false
+	if id=="relay-go":return toggle_tape()
+	if id=="relay-share":return save_relay()
+	if id in ["relay-audience","relay-view"]:return open_gallery(id=="relay-audience")
 	if demo and source not in ["demo","fixture","queue"]:
 		set_demo(false)
 		if id=="demo":return true
@@ -933,6 +974,10 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		if id=="write" and s.act=="write" and s.cast[0]=="ganesha" and not private_active() and not demo and not s.replaying:speech.say("ganesha",LineActing.NOTES)
 		if id=="compare" and s.scene=="ask-dot":panel="compare"
 		if id=="inspect-log":panel="log"
+		if id=="inspect" and s.mode=="zoo-shift" and s.scene=="duel" and not s.replaying and not demo:
+			panel="duel-brief"
+			voice.stop()
+			held_keys.clear()
 		if id in ["pause","resume"]:panel=""
 		_last_cmd=id
 	elif s.blocked():notice("Let the current gesture finish.",1.1)
@@ -946,6 +991,9 @@ func _allowed(id:String,who:int,source:String) -> bool:
 	if coop==2 and who==1:
 		if id in ["confirm","read-depart","read-early","caption-depart","caption-early","receiver","continue"]:return true
 		notice("Seat B is witnessing the take. Use the camera or confirm evidence.")
+		return false
+	if coop==1 and s.mode=="zoo-shift" and s.scene in ["conceal","answer"] and id in ["receiver","s0","s1","s2","s3"] and who!=s.owner:
+		notice("The receiving seat must acknowledge the device and repeat the signs.")
 		return false
 	if coop==1 and s.scene=="raid":
 		if (id in ["other-left","other-right","lock-b"] and who!=1) or (id in ["left","right","lock-a"] and who!=0):
@@ -1071,6 +1119,10 @@ func _aim_input(dt:float) -> void:
 
 func _input(ev:InputEvent) -> void:
 	if not running or not hud: return
+	if gallery:
+		gallery.process_input(ev)
+		get_viewport().set_input_as_handled()
+		return
 	if ev is InputEventMouseMotion:
 		hud.hover=ev.position
 		if ev.device!=InputEvent.DEVICE_ID_EMULATION:desk_input.hover(self,ev.position)
@@ -1201,6 +1253,10 @@ func _pad(device:int) -> int:
 
 func _notification(what:int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and running and not verification and not demo:
+		if gallery:
+			gallery.held=true
+			gallery.queue_redraw()
+			return
 		held_keys.clear()
 		voice.stop()
 		cues.reset(self)
@@ -1218,6 +1274,7 @@ func _go_arcade() -> void:
 	get_tree().change_scene_to_file("res://app/stage.tscn")
 
 func _exit_tree() -> void:
+	if tape.active:tape.finish()
 	if running:
 		screens.end()
 		voice.stop()
@@ -1282,6 +1339,7 @@ func suspend_layer() -> Dictionary:
 	s=Session.new()
 	ledger=Journal.new()
 	ledger.setup(verification or demo)
+	relay.setup(verification)
 	return layer
 
 func resume_layer(layer:Dictionary) -> void:
@@ -1362,3 +1420,84 @@ func review_action(action:String) -> bool:
 
 func handoff_size() -> Vector2i:
 	return monitor_vp.size if is_instance_valid(monitor_vp) else Vector2i.ZERO
+
+## The gallery reads only reviewed public event IDs. File transport is external
+## to the game. These slots have no path selector, network client or command API.
+func permit_tape()->bool:
+	return not (private_active() or gallery or in_booth or demo or _linked or ledger.playback or s.replaying or s.shift.rehearsal_mode or screens.opened) and s.mode in relay.MODES and s.instant<Gallery.MAX_VIEW_TICKS/60.
+
+func toggle_tape()->bool:
+	if tape.active:
+		if permit_tape():tape.advance(s,true)
+		if tape.active:tape.finish()
+		notice(tape.issue if tape.issue else "Local screening closed. %d updates saved."%tape.written)
+		return true
+	if not permit_tape():return false
+	tape.start(relay.slot_dir)
+	tape.advance(s,true)
+	if not tape.active:
+		notice(tape.issue)
+		return false
+	panel=""
+	notice("Public game cues only. Saving updates to the local screening file.")
+	return true
+
+func save_relay(next_update:=false)->bool:
+	if gallery or private_active() or in_booth or demo or _linked or ledger.playback or s.replaying or s.shift.rehearsal_mode:return false
+	if s.mode not in relay.MODES or s.instant>Gallery.MAX_VIEW_TICKS/60.:
+		notice("Choose a short public Director or Zoo Shift rehearsal.")
+		return false
+	var serial:int=relay_count+1 if next_update else 1
+	var packet:=relay.packet_from_session(s,serial)
+	if not packet.has("schema") or (next_update and int(packet.end_tick)<=relay_tick) or not relay.write_slot("outbox",packet):
+		notice("This take needs evidence outside the public replay. The previous take is safe.",4.)
+		return false
+	relay_count=serial
+	relay_tick=int(packet.end_tick)
+	notice("Public take saved locally. %d cues. No delivery claim."%packet.count,2.5)
+	return true
+
+func open_gallery(inbox:bool)->bool:
+	if gallery or private_active() or demo or _linked or browser.online or ledger.playback or s.replaying or screens.opened:
+		notice("Return to the public room and close the workspace to screen a take.")
+		return false
+	var packet:Dictionary={}
+	if not inbox:
+		var saved:=relay.read_slot("outbox")
+		if not saved.get("accepted",false):
+			notice("Save a public take first.")
+			return false
+		packet=saved.packet.duplicate(true)
+		packet.serial=1
+	speech.stop()
+	voice.stop()
+	cues.reset(self)
+	desk_input.cancel(self)
+	held_keys.clear()
+	if tape.active:tape.finish()
+	gallery=Gallery.new()
+	gallery.relay.slot_dir=relay.slot_dir
+	_rendering_modes.clear()
+	for target in find_children("*","SubViewport",true,false):
+		_rendering_modes.append([target,target.render_target_update_mode])
+		target.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	add_child(gallery)
+	gallery.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.hide()
+	if not gallery.open_stage(packet,lite,inbox):
+		close_gallery()
+		notice("That public take does not play on this edition.")
+		return false
+	return true
+
+func close_gallery()->void:
+	if not gallery:return
+	gallery.hide()
+	gallery.queue_free()
+	gallery=null
+	for row in _rendering_modes:
+		if is_instance_valid(row[0]):row[0].render_target_update_mode=row[1]
+	_rendering_modes.clear()
+	panel="review"
+	hud.show()
+	hud.queue_redraw()

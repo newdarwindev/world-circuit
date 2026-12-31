@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "case": "start two seats",
+      "passed": true
+    },
+    {
+      "case": "select Signal Jam",
+      "passed": true
+    },
+    {
+      "case": "visible three marks",
+      "passed": true
+    },
+    {
+      "case": "source 1",
+      "passed": true
+    },
+    {
+      "case": "wrong hand denied",
+      "passed": true
+    },
+    {
+      "case": "A passes to B",
+      "passed": true
+    },
+    {
+      "case": "source 2",
+      "passed": true
+    },
+    {
+      "case": "B receives",
+      "passed": true
+    },
+    {
+      "case": "A cannot claim",
+      "passed": true
+    },
+    {
+      "case": "B confirms",
+      "passed": true
+    },
+    {
+      "case": "source 3",
+      "passed": true
+    },
+    {
+      "case": "A cannot answer for B",
+      "passed": true
+    },
+    {
+      "case": "B repeats the sign",
+      "passed": true
+    },
+    {
+      "case": "A cannot answer for B",
+      "passed": true
+    },
+    {
+      "case": "B repeats the sign",
+      "passed": true
+    },
+    {
+      "case": "A cannot answer for B",
+      "passed": true
+    },
+    {
+      "case": "B repeats the sign",
+      "passed": true
+    },
+    {
+      "case": "sequence and celebration",
+      "passed": true
+    },
+    {
+      "case": "source 4",
+      "passed": true
+    },
+    {
+      "case": "new pattern without duplicate points",
+      "passed": true
+    },
+    {
+      "case": "source 5",
+      "passed": true
+    },
+    {
+      "case": "one result in the rehearsal, no durable score",
+      "passed": true
+    },
+    {
+      "case": "sent five updates",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "packets": [
+    {
+      "at_ms": 2404,
+      "bytes": 189,
+      "end_tick": 133.0,
+      "events": 1.0,
+      "owner": 0,
+      "points": 0,
+      "scene": "reveal",
+      "serial": 1.0,
+      "sha256": "f2df2f0054efeff1e1386ca411a6cd2fe78df954881f6bf8b63ee224a9c05ec2",
+      "transfers": 0
+    },
+    {
+      "at_ms": 4207,
+      "bytes": 263,
+      "end_tick": 242.0,
+      "events": 2.0,
+      "owner": 0,
+      "points": 0,
+      "scene": "conceal",
+      "serial": 2.0,
+      "sha256": "4fa63a281e7a9255275f53d420a9021b2ddb94124689a47e37dfc723b399fbb6",
+      "transfers": 0
+    },
+    {
+      "at_ms": 5655,
+      "bytes": 336,
+      "end_tick": 328.0,
+      "events": 3.0,
+      "owner": 1,
+      "points": 0,
+      "scene": "answer",
+      "serial": 3.0,
+      "sha256": "4301f6dad71bad5fb4e118276e143f24564e3ad63f6a9c7792cd472b7582fcca",
+      "transfers": 1
+    },
+    {
+      "at_ms": 7778,
+      "bytes": 534,
+      "end_tick": 456.0,
+      "events": 6.0,
+      "owner": 1,
+      "points": 125,
+      "scene": "answer",
+      "serial": 4.0,
+      "sha256": "bc4695d05b0e85012e54261c697f6edd9a9dee961a1914b75a6bc892e1abc1f3",
+      "transfers": 1
+    },
+    {
+      "at_ms": 10830,
+      "bytes": 534,
+      "end_tick": 639.0,
+      "events": 6.0,
+      "owner": 0,
+      "points": 125,
+      "scene": "reveal",
+      "serial": 5.0,
+      "sha256": "e1d57d4f548c4ff713db167694439b0dca7b0ca6e941893a24d52709f5c40863",
+      "transfers": 1
+    }
+  ],
+  "schema": "wc-public-rehearsal-source/1"
+}

@@ -45,7 +45,7 @@ case "${1:-}" in
 esac
 if [ "$#" -eq 0 ]; then set -- --meeting; fi
 case "$1" in
-  --meeting|--director|--shift|--open-studio|--stean|--showcase)
+  --meeting|--director|--shift|--open-studio|--stean|--showcase|--observer)
     exec "$engine" --path "$tree/project" res://floor/room.tscn -- "$@" ;;
 esac
 exec "$engine" --path "$tree/project" -- "$@"

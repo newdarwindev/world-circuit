@@ -80,6 +80,13 @@ LOGIC_CASES = (
         "synthetic speaker-cue, exact-turn, omission, and pagination state machine",
     ),
     QaCase(
+        "line-acting",
+        "line_acting.gd",
+        r'LINE_ACTING\s+\{"angle_degrees":.*?"checks":[1-9]\d*,"issues":\[\]\}',
+        "deterministic character line-acting response and quiet-mode checks",
+        timeout_s=75,
+    ),
+    QaCase(
         "ensemble-smoke",
         "ensemble_smoke.gd",
         r"ensemble smoke: low=false frames=120 actors=2 .* beads=27",
@@ -99,11 +106,60 @@ LOGIC_CASES = (
         "typed and synthetic recognizer-intent routing, seat ownership, and confirmation expiry",
     ),
     QaCase(
+        "voice-targets",
+        "voice_targets.gd",
+        r'(?=.*"audio_driver":"Dummy")(?=.*"failures":\[\])(?=.*"microphone_used":false)',
+        "synthetic voice target binding, station selection, and scored-action confirmation",
+    ),
+    QaCase(
+        "speech-level",
+        "speech_level.gd",
+        r"SPEECH_LEVEL_QA_OK",
+        "synthetic PCM and WAV speech-energy meter checks without playback or microphone capture",
+    ),
+    QaCase(
+        "gnus-challenge",
+        "gnus_challenge.gd",
+        r"GNUS_CHALLENGE\s+\d+\s+checks passed, 0 failed",
+        "synthetic reviewed-excerpt challenge through the local offline Gnus service",
+        timeout_s=150,
+    ),
+    QaCase(
         "shift-replay",
         "shift_replay.gd",
         r"SHIFT REPLAY\s+\d+\s+checks\s+\[\]",
         "deterministic Zoo Shift state-machine and durable replay reconstruction",
         timeout_s=60,
+    ),
+    QaCase(
+        "public-relay",
+        "public_relay.gd",
+        r'"status":"PASS"',
+        "bounded public rehearsal packet schema, shadow replay, and slot replacement",
+    ),
+    QaCase(
+        "relay-tape",
+        "relay_tape.gd",
+        r"RELAY_TAPE\s+37\s+checks\s+/\s+\[\]",
+        "late joins, ordered cuts, interrupted copies and closed takes",
+    ),
+    QaCase(
+        "duel-slip",
+        "duel_slip.gd",
+        r"DUEL_SLIP_DONE\s+failures=\[\]",
+        "active and blocked evidence inspection through the session handler",
+    ),
+    QaCase(
+        "partner-set",
+        "partner_set.gd",
+        r"PARTNER_SET_DONE\s+palettes=4\s+errors=0",
+        "bounded geometry and two palette variants for each participant camera",
+    ),
+    QaCase(
+        "duel-comparison",
+        "duel_comparison.gd",
+        r"DUEL_COMPARE_DONE\s+failures=\[\]",
+        "headless camera-comparison panel contract with generated in-memory textures",
     ),
     QaCase(
         "script-director",
@@ -214,7 +270,17 @@ def _project_shadow(run_dir: Path, run_id: str) -> Path:
     shadow_native = shadow_root / "native"
     shadow_project = shadow_native / "project"
     shadow_project.mkdir(parents=True)
-    shadow_native.joinpath("partners").symlink_to(NATIVE / "partners", target_is_directory=True)
+    shadow_partners = shadow_native / "partners"
+    shadow_partners.mkdir()
+    for partner_path in (NATIVE / "partners").iterdir():
+        destination = shadow_partners / partner_path.name
+        if partner_path.name == "gnus":
+            # The local service derives its output root from __file__. Keep a
+            # private copy in the shadow so its synthetic sessions and fixture
+            # files stay under this run directory instead of the owner's tree.
+            shutil.copytree(partner_path, destination, symlinks=True)
+        else:
+            destination.symlink_to(partner_path, target_is_directory=partner_path.is_dir())
     shadow_native.joinpath("models").symlink_to(NATIVE / "models", target_is_directory=True)
     shadow_root.joinpath("src").symlink_to(REPO / "src", target_is_directory=True)
 

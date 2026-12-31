@@ -22,6 +22,10 @@ var live_label_a := "View A"
 var live_label_b := "View B"
 var has_live_views := false
 var local_gnus_label := "REAL LOCAL GNUS · SEPARATE WORKSPACE"
+var duel_credit:=""
+var duel_sender: Texture2D
+var duel_receiver: Texture2D
+var duel_frozen_partner: Texture2D
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(1024, 576)
@@ -58,6 +62,21 @@ func clear_live_views() -> void:
 	live_view_a = null
 	live_view_b = null
 	has_live_views = false
+	queue_redraw()
+
+## Supply real participant viewport frames for the three Duel visual checks.
+## The optional frozen frame is only displayed when explicitly supplied.
+## This panel never reads back from itself or from the projected wall.
+func set_duel_views(sender_texture: Texture2D, receiver_texture: Texture2D, frozen_partner: Texture2D = null) -> void:
+	duel_sender = sender_texture
+	duel_receiver = receiver_texture
+	duel_frozen_partner = frozen_partner
+	queue_redraw()
+
+func clear_duel_views() -> void:
+	duel_sender = null
+	duel_receiver = null
+	duel_frozen_partner = null
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -104,12 +123,52 @@ func view_model() -> Dictionary:
 		"local_gnus": local_gnus_label,
 		"fictional_mail": in_game_mail,
 		"live_views": has_live_views,
-		"live_labels": [live_label_a, live_label_b]
+		"live_labels": [live_label_a, live_label_b],
+		"duel_comparison": duel_comparison_model()
+	}
+
+## Neutral objective contract: gives the requested view pair and supplied frames,
+## never a winning side, classification, score, or inferred evidence result.
+func duel_comparison_model() -> Dictionary:
+	var active:bool = str(state.get("scene",""))=="duel" and state.get("task","")=="Deadline Duel" and int(state.get("turn",-1)) in [3,4,5] and state.get("variant","")=="camera-ready demonstration"
+	var step := clampi(int(state.get("turn", 3))-3, 0, 2)
+	var objectives := [
+		"Compare the sender angle with the receiving-seat view.",
+		"Compare the untitled view with the R18-labeled view.",
+		"Compare the partner in motion with the frozen partner view."
+	]
+	var left_labels := ["RECEIVING SEAT", "UNTITLED VIEW", "PARTNER IN MOTION"]
+	var right_labels := ["SENDER ANGLE", "R18-LABELED VIEW", "FROZEN PARTNER"]
+	var left_texture: Texture2D = duel_sender if duel_sender != null else live_view_a
+	var right_texture: Texture2D = duel_receiver if duel_receiver != null else live_view_b
+	if step == 0:
+		var tmp:=left_texture
+		left_texture=right_texture
+		right_texture=tmp
+	if step == 2:
+		left_texture = duel_receiver if duel_receiver != null else live_view_b
+		right_texture = duel_frozen_partner
+	return {
+		"active": active,
+		"step": step,
+		"step_label": "DEMO %02d / 03" % (step+1),
+		"objective": objectives[step],
+		"left_label": left_labels[step],
+		"right_label": right_labels[step],
+		"left_texture": left_texture,
+		"right_texture": right_texture,
+		"left_supplied": left_texture != null,
+		"right_supplied": right_texture != null,
+		"frozen_partner_supplied": duel_frozen_partner != null
 	}
 
 func _draw() -> void:
 	var model := view_model()
 	var accent: Color = model.accent
+	var duel: Dictionary = model.duel_comparison
+	if duel.active:
+		_draw_duel_comparison(model, duel)
+		return
 	if trace.symbol >= 0:
 		trace.paint(self)
 		_draw_live_pair(Rect2(700, 365, 278, 164))
@@ -122,6 +181,44 @@ func _draw() -> void:
 	_draw_identity(model, accent)
 	_draw_timing(model, accent)
 	_draw_status(model, accent)
+
+func _draw_duel_comparison(model: Dictionary, duel: Dictionary) -> void:
+	draw_rect(Rect2(0,0,1024,576), BG)
+	draw_rect(Rect2(0,0,1024,88), Color("#111c25"))
+	var accent: Color = model.accent
+	_draw_text("DEADLINE DUEL  /  CAMERA-READY COMPARISON", Vector2(38,30), 12, MUTED)
+	_draw_text(str(duel.step_label), Vector2(38,62), 23, TEXT)
+	_draw_text("PRACTICE REHEARSAL" if bool(model.rehearsal_mode) else "DEMO VIEW PAIR", Vector2(791,42), 12, Color("#f0d184") if bool(model.rehearsal_mode) else accent)
+	_draw_wrapped(str(duel.objective), Rect2(40,99,944,36), 18, TEXT, 1)
+	var left_rect := Rect2(36,148,464,342)
+	var right_rect := Rect2(524,148,464,342)
+	_draw_comparison_frame(left_rect, duel.left_texture, str(duel.left_label), "VIEW A")
+	_draw_comparison_frame(right_rect, duel.right_texture, str(duel.right_label), "VIEW B")
+	draw_rect(Rect2(36,507,952,1), Color("#34434c"))
+	var note := duel_credit if duel_credit else "Choose the matching take when the dot enters the green zone."
+	if not bool(duel.left_supplied) or not bool(duel.right_supplied):
+		note = "Waiting for a camera frame."
+	_draw_text(note, Vector2(40,537), 12, MUTED)
+	_draw_text("REHEARSAL" if bool(model.rehearsal_mode) else "WATCH THE MARK", Vector2(794,537), 11, accent)
+
+func _draw_comparison_frame(rect: Rect2, texture: Texture2D, label: String, view_tag: String) -> void:
+	_round_rect(rect, SURFACE, 10)
+	_draw_text(view_tag, Vector2(rect.position.x+18,rect.position.y+25), 10, MUTED)
+	_draw_text(label, Vector2(rect.position.x+18,rect.position.y+53), 17, TEXT)
+	var viewport := Rect2(rect.position+Vector2(16,67), Vector2(rect.size.x-32,rect.size.y-83))
+	_round_rect(viewport, Color("#091017"), 6)
+	if texture == null:
+		_draw_text("NO FRAME SUPPLIED", Vector2(viewport.position.x+20,viewport.position.y+viewport.size.y*.53), 14, MUTED)
+		return
+	_draw_fit_texture(texture, viewport.grow(-6))
+
+func _draw_fit_texture(texture: Texture2D, area: Rect2) -> void:
+	var source_size := texture.get_size()
+	if source_size.x <= 0. or source_size.y <= 0.: return
+	var scale := minf(area.size.x/source_size.x, area.size.y/source_size.y)
+	var fit_size := source_size*scale
+	var fit_rect := Rect2(area.position+(area.size-fit_size)*.5,fit_size)
+	draw_texture_rect(texture,fit_rect,false)
 
 func _draw_header(model: Dictionary, accent: Color) -> void:
 	draw_rect(Rect2(0, 0, 1024, 86), Color("#111c25"))

@@ -25,6 +25,10 @@ func layout() -> void:
 	await tap("play-shift")
 	if not check("venue",s.mode=="zoo-shift" and s.scene=="shift"):return
 	if args.has("--native"): room.surface_kind=2
+	if args.has("--duel-only"):
+		await tap("deadline")
+		await deadline(true)
+		return
 	if args.has("--desk-only"): await tap("desk-raid")
 	else:
 		await tap("all")
@@ -102,9 +106,49 @@ func signal_jam() -> void:
 		await idle()
 	if not check("Signal Jam completed",s.scene=="break" and sh.success[2]):return
 	await tap("further")
+	await deadline(false)
+
+func deadline(single:bool)->void:
+	var s=room.s
+	var sh=s.shift
 	for i in 6:
 		if not check("duel "+str(i),s.scene=="duel" and sh.turn==i):return
-		if i in [0,3]:await snap("08-evidence-"+str(i))
+		if i in [0,4]:
+			var shot:int=s.shot
+			var old_score:int=s.score
+			await tap("inspect")
+			var remaining:float=sh.seconds
+			if not check("view source "+str(i),room.panel=="duel-brief" and s.scene=="duel" and sh.turn==i and not sh.inspection().is_empty()):return
+			await settle(.33)
+			check("read without losing time "+str(i),is_equal_approx(remaining,sh.seconds) and not room.command("stamp") and s.shot==shot and s.score==old_score)
+			await snap("08-slip-"+str(i))
+			await tap("back")
+			if not check("resume duel "+str(i),room.panel.is_empty() and s.scene=="duel" and sh.turn==i):return
+		if i>=3:
+			if not check("two inserts prepared "+str(i),await wait_until(func():return room.rushes.ready and room.rushes.step==i-3,4600),{"step":room.rushes.step,"generation":room.rushes.exposure_generation,"end":room.rushes.written,"scene":s.scene,"turn":sh.turn,"pending":room.rushes.pending.size()}):return
+			await settle(.15)
+			var pair:Dictionary=room.board.duel_comparison_model()
+			var a:Texture2D=pair.left_texture
+			var b:Texture2D=pair.right_texture
+			if not check("inserts "+str(i),pair.left_supplied and pair.right_supplied and a!=null and b!=null,{"source":room.rushes.source,"label_a":pair.left_label,"label_b":pair.right_label}):return
+			if i==3:
+				check("paired camera positions",a==room.rushes.held[1] and b==room.rushes.held[0] and a.get_image().get_data()!=b.get_image().get_data() and room.rushes.pending.is_empty())
+			if i==4:
+				check("two physical displays differ",b==room.rushes.held[1] and a.get_image().get_data()!=b.get_image().get_data() and room.portrait_phone.label=="R18" and room.device_texture()==room.portrait_vp.get_texture())
+				if room.desk.online_evidence.is_empty():check("rehearsal slate",room.rushes.build_image==null and room.rushes.source.begins_with("Rehearsal"))
+				else:check("Desk Raid still",room.portrait_phone.has_source and room.rushes.source.contains("PB-01") and room.rushes.build_image.get_width()<=960)
+			if i==5:
+				var moving:=a.get_image().get_data()
+				var held:=b.get_image().get_data()
+				await settle(.36)
+				check("independent frozen partner",a==room.feeds[1].texture() and b==room.rushes.frozen and held==b.get_image().get_data() and moving!=a.get_image().get_data() and room.feeds[1].sequence-room.rushes.frozen_seq>2)
+				if single:
+					root.size=Vector2i(480,882)
+					await frame(12)
+					await snap("08-portrait")
+					root.size=Vector2i(1440,900)
+					await frame(8)
+		if i==0 or i>=3:await snap("08-evidence-"+str(i))
 		var choice:String
 		if i<3:
 			choice="stamp" if sh.receipt()[1] in TRUE_SLIPS else "withhold"
@@ -114,6 +158,10 @@ func signal_jam() -> void:
 		if not await idle():failures.append("presentation timeout");return
 	await frame(5)
 	await snap("09-shift-end")
+	check("comparison released",room.rushes.pending.is_empty() and room.rushes.held.is_empty() and room.rushes.build_image==null and room.rushes.frozen==null and room.board.duel_sender==null)
+	if single:
+		check("independent duel",sh.success[3] and sh.stage_receipts.size()==6 and s.errors==0,{"score":s.score,"scene":s.scene})
+		return
 	var summary:Dictionary={"score":s.score,"passes":s.handover_count,"awards":s.wins.size(),"errors":s.errors,"events":room.ledger.record.events.size(),"live_slips":room.desk.online_evidence}
 	if not check("all four contests",s.scene=="shift-end" and s.score==2350 and s.handover_count==9 and s.errors==1 and sh.stage_receipts.size()==17 and sh.success.count(true)==4,summary):return
 	check("one local result",room.ledger.history.size()==1 and not room.ledger.finish(s))

@@ -29,6 +29,7 @@ func run() -> void:
 		if not source is Dictionary:
 			check(name+" local source",false)
 			continue
+		check(name+" public relay refused",not room.save_relay() and not room.open_gallery(true) and room.gallery==null)
 		check(name+" ordered hash check",room.checked_take)
 		check(name+" private",room.private_take and room.browser.pid<0 and not room.ledger.enabled and not room.speech.enabled)
 		room.command("begin")
@@ -75,6 +76,7 @@ func run() -> void:
 		room.command("home")
 		check(name+" duet released",not room.private_active() and not controller.snapshot().ready and not room.take.duet_mode)
 	check("mail opened",room.open_mail())
+	check("private Gnus relay refused",not room.save_relay() and not room.open_gallery(true) and room.gallery==null)
 	var loaded:=await wait_mail()
 	check("Emacs Gnus ready",loaded)
 	if loaded:

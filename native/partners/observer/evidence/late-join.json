@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "public scoring stage",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arm before first action",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "wait for marks",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "hand passes",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "one turn",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "stop and preserve",
+      "observed": {
+        "n": 6,
+        "reason": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "complete single copy",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "only bounded public choices",
+      "observed": {
+        "bytes": 674,
+        "cuts": 6
+      },
+      "passed": true
+    },
+    {
+      "case": "single local take saved",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "screening opens",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "single take closes",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "observer opens",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "in motion",
+      "observed": {
+        "issue": "",
+        "updates": 6
+      },
+      "passed": true
+    },
+    {
+      "case": "late copy catches up",
+      "observed": {
+        "issue": "",
+        "updates": 6
+      },
+      "passed": true
+    },
+    {
+      "case": "visible replay result",
+      "observed": {
+        "events": 6,
+        "frames": 464,
+        "passes": 1,
+        "score": 125,
+        "stepped": 6
+      },
+      "passed": true
+    },
+    {
+      "case": "original untouched",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "studio resumed",
+      "observed": {},
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 20836,
+  "errors": [],
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

@@ -26,6 +26,9 @@ var cards := Cards.new()
 var scribe := InkPen.new()
 var feeds := [Partner.new(),Partner.new()]
 var browser := Workspace.new()
+var portrait_phone:=preload("res://floor/phone_camera.gd").new()
+var portrait_vp:SubViewport
+var rushes:=preload("res://floor/duel_rushes.gd").new()
 var board := ShiftBoard.new()
 var board_vp:SubViewport
 var program:SubViewport
@@ -63,6 +66,7 @@ var cut_now := true
 var mail_face:Texture2D
 var browser_focused := false
 var live_frames := 0
+var allow_witness:=true
 var _feed_beat:=""
 var _voice_cue:=-1
 var shot_names := ["Two shot","Receiver","Device","Speaker"]
@@ -99,7 +103,14 @@ func build_set(low:bool) -> void:
 	for i in 2:
 		add_child(feeds[i])
 		feeds[i].setup(["lion","eagle"][i],low,384 if low else 576,216 if low else 324)
+	feeds[1].viewport.get_node("Room/PartnerSet").set_palette("study")
 	add_child(browser)
+	portrait_phone.show=self
+	portrait_phone.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	portrait_vp=_viewport(Vector2i(324,576),false)
+	portrait_phone.size=Vector2(324,576)
+	portrait_vp.add_child(portrait_phone)
+	portrait_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	board_vp = _panel(board)
 	monitor.show = self
 	monitor_vp = _panel(monitor)
@@ -156,6 +167,8 @@ func freeze_browser() -> void:
 		saved_view = ImageTexture.create_from_image(browser.pixels.get_image())
 
 func device_texture() -> Texture2D:
+	if s.mode=="zoo-shift" and s.scene=="duel" and s.shift.turn>=3:
+		return portrait_vp.get_texture()
 	if projection_desk and projection_desk.opened:
 		var screen:Texture2D=projection_desk.picture(false)
 		if screen:return screen
@@ -312,7 +325,7 @@ func update_set(delta:float) -> void:
 			feeds[i].line_pose=packet
 			feeds[i].line_progress=spoken_fraction
 			feeds[i].advance(live_time,act,active==i and (talking or act=="read" or act=="show-screen" and s.caption!=""),freeze_motion)
-		if DisplayServer.get_name() != "headless" and live_frames>1 and is_visible_in_tree():
+		if allow_witness and DisplayServer.get_name() != "headless" and live_frames>1 and is_visible_in_tree():
 			s.observe(feeds[0].sequence-1,feeds[1].sequence-1)
 	salon.advance(live_time,s.beat,s.paused)
 	if s.mode=="zoo-shift":
@@ -320,6 +333,9 @@ func update_set(delta:float) -> void:
 		board.set_live_views(feeds[0].texture(),feeds[1].texture(),str(s.cast[0]).capitalize(),str(s.cast[1]).capitalize())
 		board.present(s)
 	else: board_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var present_phone:bool=s.mode=="zoo-shift" and s.scene=="duel" and s.shift.turn>=3
+	portrait_vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS if present_phone else SubViewport.UPDATE_DISABLED
+	if present_phone:portrait_phone.queue_redraw()
 	monitor.queue_redraw()
 	if route()=="call" or nested_return or in_booth:call.queue_redraw()
 	paper_page = ""
@@ -344,6 +360,7 @@ func update_set(delta:float) -> void:
 	cards.present(paper_page,deck,false)
 	if paper_page: deck.hide()
 	camera_update(delta)
+	rushes.advance(self)
 	live_frames += 1
 
 func world_click(uv:Vector2,from_receiver:bool=false) -> Dictionary:

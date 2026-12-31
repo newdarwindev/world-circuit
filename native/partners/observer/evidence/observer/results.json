@@ -1,0 +1,393 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "read-only room",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "live inputs refused",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "no parent tick",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arrived 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "bounded event file 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "staged 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "accepted in order 1",
+      "observed": {
+        "note": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "exact end tick 1",
+      "observed": {
+        "note": "",
+        "stop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reconstructed scene 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed prop 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed act 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed owner 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed handover_count 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed score 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "source cannot write to observer 1",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "duplicate held",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "gap held",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arrived 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "bounded event file 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "staged 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "accepted in order 2",
+      "observed": {
+        "note": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "exact end tick 2",
+      "observed": {
+        "note": "",
+        "stop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reconstructed scene 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed prop 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed act 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed owner 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed handover_count 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed score 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "source cannot write to observer 2",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "mid-pass",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arrived 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "bounded event file 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "staged 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "accepted in order 3",
+      "observed": {
+        "note": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "exact end tick 3",
+      "observed": {
+        "note": "",
+        "stop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reconstructed scene 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed prop 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed act 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed owner 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed handover_count 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed score 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "source cannot write to observer 3",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "recipient view",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arrived 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "bounded event file 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "staged 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "accepted in order 4",
+      "observed": {
+        "note": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "exact end tick 4",
+      "observed": {
+        "note": "",
+        "stop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reconstructed scene 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed prop 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed act 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed owner 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed handover_count 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed score 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "source cannot write to observer 4",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "arrived 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "bounded event file 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "staged 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "accepted in order 5",
+      "observed": {
+        "note": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "exact end tick 5",
+      "observed": {
+        "note": "",
+        "stop": false
+      },
+      "passed": true
+    },
+    {
+      "case": "reconstructed scene 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed prop 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed act 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed owner 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed handover_count 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "reconstructed score 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "source cannot write to observer 5",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "read-only round",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "transport restart and pause",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "independent lens",
+      "observed": {},
+      "passed": true
+    },
+    {
+      "case": "controlled return to original room",
+      "observed": {},
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 16708,
+  "errors": [],
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

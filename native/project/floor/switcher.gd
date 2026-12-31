@@ -137,7 +137,9 @@ func _draw() -> void:
 	_picture(viewport)
 	if not room.presenter:_header(top)
 	_strip(height-foot,foot)
-	if room.magnify:_lens(viewport)
+	if room.s.mode=="zoo-shift" and room.s.scene=="duel" and room.s.shift.turn>=3 and not room.presenter:
+		if not room.magnify:_takes(viewport)
+	elif room.magnify:_lens(viewport)
 	if room.panel:
 		keys.clear();targets.clear();rows.clear()
 		direct=Rect2()
@@ -181,6 +183,7 @@ func _header(h:float) -> void:
 		txt(room.subtitle_text(),302,y+5,15,BRASS,true,right-332)
 		if right>780:
 			var state:="PRIVATE" if room.private_active() else ("SHOWCASE" if room.demo else ("REPLAY" if room.ledger.playback else "ON SET"))
+			if room.tape.active:state="LOCAL RELAY"
 			var active:=LIME if not room.private_active() else SPARK
 			draw_circle(Vector2(right-127,y),5,active)
 			txt(state,right-110,y+5,14,active,true)
@@ -283,7 +286,9 @@ func _strip(y:float,h:float) -> void:
 		var span:=width-pad*2
 		if not mobile and width>1000:
 			span-=251.
-			btn("lens","Enlarge",Rect2(width-pad-228,y+45,108,46),room.magnify,false,-1,false,16)
+			var lens_label:="Enlarge"
+			if room.s.scene=="duel" and room.s.shift.turn>=3:lens_label="Compare" if room.magnify else "Studio"
+			btn("lens",lens_label,Rect2(width-pad-228,y+45,108,46),room.magnify,false,-1,false,16)
 			var voice:String="Speak" if room.permissioned_voice else "Commands"
 			if room.voice.snapshot().state=="listening":voice="Listening"
 			btn("voice",voice,Rect2(width-pad-113,y+45,113,46),false,false,-1,false,16)
@@ -302,6 +307,7 @@ func _strip(y:float,h:float) -> void:
 		var seat_id:=-1
 		if room.in_booth and room.take.duet_mode and room.coop==1 and str(item[0]).begins_with("duet-") and item[0]!="duet-normal":
 			seat_id=int(room.take.duet.snapshot().actor)
+		if room.coop==1 and room.s.mode=="zoo-shift" and room.s.scene in ["conceal","answer"]:seat_id=room.s.owner
 		if room.s.scene=="raid" and room.coop==1:
 			seat_id=1 if item[0] in ["lock-b","other-left","other-right"] else 0
 		btn(item[0],str(item[1]).replace("\n"," "),r,i==0,true,seat_id,true,18 if not mobile else 19)
@@ -333,6 +339,43 @@ func _contest(r:Rect2) -> void:
 		row.size.y-=23
 	paragraph(text,row,20,FOAM,true,3)
 
+func _takes(area:Rect2)->void:
+	var board=room.board
+	var pair:Dictionary=board.duel_comparison_model()
+	if not pair.active:return
+	# Keep the studio visible around the inserts. The timing strip stays playable.
+	box(area,Color("030b14c4"))
+	var both:=area.grow(-13.)
+	var portrait:=both.size.y>both.size.x*.98
+	var total:=aspect(both, .82 if portrait else 2.19)
+	var pad:=10.
+	var w:=total.size.x if portrait else (total.size.x-pad)*.5
+	var h:=(total.size.y-pad)*.5 if portrait else total.size.y
+	main_view=Rect2()
+	second_view=Rect2()
+	direct=Rect2()
+	for i in 2:
+		var start:=total.position+Vector2(0 if portrait else i*(w+pad),i*(h+pad) if portrait else 0)
+		var bg:=Rect2(start,Vector2(w,h))
+		var label:=str(pair.left_label if i==0 else pair.right_label)
+		var tex:Texture2D=pair.left_texture if i==0 else pair.right_texture
+		box(bg,INK,11,HAIR)
+		var title_h:=minf(48.,h*.17)
+		var fs:=clampi(floori(title_h*.45),12,20)
+		center(("A    /    " if i==0 else "B    /    ")+label,Rect2(start,Vector2(w,title_h)),fs,FOAM)
+		var body:=Rect2(start+Vector2(10,title_h),Vector2(w-20,h-title_h-30))
+		if room.rushes.ready and tex and body.size.y>4:photo(tex,body)
+		else:center("Waiting for camera",body,14,ASH)
+		var credit:String=board.duel_credit
+		if pair.step==1:
+			if i==0:credit="No build label"
+			elif not room.rushes.build_image:credit="R18   /   local rehearsal slate"
+		if pair.step==2:credit=("Live   /   "+str(room.feeds[1].sequence) if i==0 else "Still   /   "+str(room.rushes.frozen_seq))
+		if h>150:center(credit,Rect2(Vector2(start.x,start.y+h-29),Vector2(w,29)),13,ASH)
+	if room.rushes.ready and not portrait and not mobile:
+		var rim:=Rect2(area.position.x+8,area.position.y+10,area.size.x-16,5)
+		if room.s.blocked():meter(rim,room.s.amount(),BRASS)
+
 func _lens(area:Rect2) -> void:
 	box(area,Color("060e18e5"))
 	var tex:Texture2D=room.device_texture()
@@ -363,7 +406,7 @@ func _panel() -> void:
 		return
 	var heading:String={
 		"menu":"Choose a scene","proposals":"Proposal review","screen-room":"Projection desk","conduit":"Handoff inspector","more":"Direct a gesture","settings":"Control room","inputs":"Key bindings",
-		"view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Local library",
+		"duel-brief":"Deadline Duel     /     Evidence","view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Local library",
 		"prologue":"Before the interview","epilogue":"After the interview","shield":"Private library paused",
 		"co-op":"Two seats","review":"Screening room","palette":"Command panel","voice-type":"Type a cue","voice-groups":"Choose a command","voice-target":"Choose a target","voice-yes":"Confirm a cue","tools":"Stean controls",
 		"extras":"More from the workshop","caption":"Caption desk"}.get(name,"World Circuit")
@@ -373,6 +416,9 @@ func _panel() -> void:
 	if not shield:
 		btn("back","Back",Rect2(plate.end.x-117,top,92,44),false,false,-1,false)
 	var body:=Rect2(left,top+74,w-52,h-114)
+	if name=="duel-brief":
+		_duel_brief(body)
+		return
 	if name=="compare":
 		var r:=Rect2(body.position,Vector2(body.size.x,body.size.y-86))
 		if mobile:
@@ -432,6 +478,12 @@ func _panel() -> void:
 			var results:Array=room.ledger.history
 			lead="Complete a full episode to keep its replay." if not results else "Most recent take    /    %d points    ·    %d handoffs    ·    %d attempts to correct"%[results[0].points,results[0].handoffs,results[0].errors]
 			items=[["replay","Play last take","Reconstruct the recorded actions"],["checkpoint","Last checkpoint","Resume near the end"],["demo","Director’s reel","Silent showcase"],["proposals","Proposal review","Check source and stage a card"]]
+			if not room.private_active() and not room.demo and not room._linked:
+				if room.s.mode in room.relay.MODES and not room.s.shift.rehearsal_mode:items.append(["relay-share","Save public take","Export game cues to the local outbox"])
+				if room.permit_tape() or room.tape.active:
+					items.append(["relay-go","End relay" if room.tape.active else "Start relay","Local choice updates   /   public scenes only"])
+				items.append(["relay-view","View public take","Watch a detached rehearsal"])
+				items.append(["relay-audience","Observer","Read incoming public cues"])
 		"library":
 			lead="For the owner’s screen only. Reviewed words stay on this computer. These sessions cannot appear in a showcase or replay."
 			items=[["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"],["dispatch-0","Bear  /  Lion","Check input evidence"],["dispatch-1","Eagle  /  Lion","Relay an offline result"],["dispatch-2","Lion  /  Cat","Show display evidence"]]
@@ -542,3 +594,27 @@ func _work(which:String) -> void:
 	for i in controls.size():
 		var r:=Rect2(20+(i%cols)*(w+9),y+floorf(i/float(cols))*55,w,47)
 		btn(controls[i][0],controls[i][1],r,i==0,true,-1,true,16)
+
+func _duel_brief(body:Rect2)->void:
+	var card:Dictionary=room.s.shift.inspection()
+	if card.is_empty():return
+	var tight:=body.size.y<440
+	var x:=body.position.x+20
+	var w:=body.size.x-40
+	var y:=body.position.y
+	var fs:=17 if tight else (20 if mobile else 24)
+	var margin:=14. if tight else 24.
+	var part:=body.size.y-70
+	var brief:bool=room.s.shift.turn>=3
+	var band:=Rect2(body.position.x,y,body.size.x,part*.35)
+	box(band,INK,12,HAIR)
+	txt(("CAMERA REQUEST" if brief else "CLAIM IN THE REPLY")+"     /     "+str(card.id),x,y+margin+10,14,BRASS,true,w)
+	paragraph(str(card.claim),Rect2(x,y+margin+20,w,band.size.y-margin-20),fs+3,FOAM,true,2)
+	y=band.end.y+10
+	var note:=Rect2(body.position.x,y,body.size.x,part*.65-10)
+	box(note,DUSK,12,HAIR)
+	var revision:String=str(card.revision)
+	txt(("TAKE NOTES" if brief else "SOURCE SLIP")+("     /     "+revision if revision else ""),x,y+margin+12,14,LIME,true,w)
+	paragraph(str(card.detail),Rect2(x,y+margin+25,w,note.size.y-margin-63),fs,FOAM,false,5)
+	txt(fit(str(card.source),15,w),x,note.end.y-18,15,ASH,false,w)
+	btn("back","Return to the mark    ·    timer paused",Rect2(body.position.x,body.end.y-54,body.size.x,52),true,true)

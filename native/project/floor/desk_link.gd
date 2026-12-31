@@ -37,7 +37,9 @@ func tick(room) -> void:
 	if previous!=sh.turn:
 		reset(room)
 		previous=sh.turn
-		if sh.turn==0:online_evidence.clear()
+		if sh.turn==0:
+			online_evidence.clear()
+			room.rushes.build_image=null
 		if source(room)=="paper-bay-live":
 			if link.pid<=0:link.start()
 			elif link.online:link.send({"op":"resume"})
@@ -92,5 +94,6 @@ func tick(room) -> void:
 	if receipt.is_empty() or (row.slip.result!=receipt):return
 	if room.ledger.receive(s,cue,revision,slip,route):
 		online_evidence.append({"fixture":"PB-01","cue":cue,"at":int(visible.time_seconds),"revision":revision,"slip":slip,"result":receipt,"video_frame":link.received})
+		if cue==34:room.rushes.remember_slip(link.pixels,online_evidence.back())
 		room.notice("Paper Bay   ·   "+slip+"   /   "+receipt+"   ·   "+revision)
 		reset(room)
