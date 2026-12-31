@@ -22,6 +22,11 @@ var selected := [-1,-1]
 var main_view := Rect2()
 var second_view := Rect2()
 var glass := Rect2()
+var card_views := {}
+var card_region := Rect2(0,0,1,1)
+var card_zoomed := false
+var credit_text := ""
+var credit_rect := Rect2()
 var game_region := Rect2(0,0,1,1)
 var _game_close := false
 var _game_center := Vector2(.5,.5)
@@ -46,7 +51,7 @@ func scaled(r:Rect2) -> Rect2:
 func compact_actions() -> bool:
 	# Logical width grows as the studio scales down on a landscape phone.
 	return mobile or width<=1000 or room.presenter \
-		or ((narrow or size.y<540) and room.screens.kind in ["arcade","take"])
+		or ((narrow or size.y<540) and (room.screens.kind in ["arcade","take"] or room.panel=="compare"))
 
 func hit(pt:Vector2) -> String:
 	for i in range(targets.size()-1,-1,-1):
@@ -168,6 +173,10 @@ func _draw() -> void:
 	source_uv=Rect2(0,0,1,1)
 	article=Rect2()
 	glass=Rect2()
+	card_views.clear()
+	if room.panel!="compare":card_zoomed=false
+	credit_text=""
+	credit_rect=Rect2()
 	game_region=Rect2(0,0,1,1)
 	if not _can_read_game():_game_close=false
 	if _last_panel!=room.panel:scroll=0;page_text=0;_last_panel=room.panel
@@ -319,6 +328,8 @@ func _picture(area:Rect2) -> void:
 	box(left_box,CINEMA,7)
 	box(Rect2(20,left_box.position.y+5,4,30),BRASS,2)
 	txt(room.title_text(),39,left_box.end.y-13,21,FOAM,true,left_box.size.x-25)
+	if room.credit and not room.private_active() and not room.panel:
+		_cast_credit(left_box.position)
 	if room.s.blocked():
 		meter(Rect2(0,area.end.y-5,width,5),room.s.amount(),BRASS)
 	if room.aim_mode==2:
@@ -328,6 +339,33 @@ func _picture(area:Rect2) -> void:
 			draw_circle(p,14.,Color("0811248a"))
 			draw_arc(p,14.,0.,TAU,48,AZURE if seat else BRASS,2.,true)
 			draw_circle(p,3.,FOAM)
+
+func _cast_credit(anchor:Vector2) -> void:
+	var first:=str(room.s.cast[0]).capitalize()
+	var second:=str(room.s.cast[1]).capitalize()
+	if room.in_booth:
+		first+=" · Interviewer"
+		second+=" · Interviewee"
+	elif room.s.mode=="director-cut" and room.s.cast.slice(0,2)==["lion","eagle"]:
+		first+=" · Requester"
+		second+=" · Board owner"
+	credit_text="CAST    "+first+"    /    "+second
+	var fs:=maxi(15,ceili(13./k))
+	var w:=minf(width-anchor.x*2,length_of(credit_text,fs,true)+28)
+	var h:=maxf(34.,30./k)
+	if length_of(credit_text,fs,true)>w-12:h*=1.6
+	var plate:=Rect2(anchor.x,anchor.y-h-6,w,h)
+	credit_rect=scaled(plate)
+	box(plate,CINEMA,7)
+	if h>maxf(34.,30./k):paragraph(credit_text,plate.grow(-5),fs,BRASS,true,2)
+	else:center(credit_text,plate,fs,BRASS)
+
+func _speaker_label() -> String:
+	var label:String=room.role_label()
+	if label=="DIRECTOR" and room.s.mode=="director-cut" and room.s.cast.slice(0,2)==["lion","eagle"]:
+		if room.s.scene in room.REVEAL or room.s.active_role==1:return "BOARD OWNER   /   EAGLE"
+		return "REQUESTER   /   LION"
+	return label
 
 func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 	var pad:=20. if mobile else 31.
@@ -349,7 +387,7 @@ func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 	box(Rect2(0,y,width,h),PANEL)
 	draw_line(Vector2(0,y),Vector2(width,y),HAIR,1.)
 	if not room.presenter:
-		var label:=str(room.role_label())
+		var label:=_speaker_label()
 		var compact:bool=compact_actions() and room.screens.kind in ["arcade","take"]
 		var baseline:=y+18./k if compact else y+32.
 		txt(label,pad,baseline,ceili(13./k) if compact else 16,BRASS,true,width-pad*2 if compact else width-225)
@@ -533,6 +571,56 @@ func _game_detail(tex:Texture2D,area:Rect2) -> void:
 	box(Rect2(track.position.x,track.position.y+track.size.y*game_region.position.y,
 		track.size.x,track.size.y*game_region.size.y),BRASS,2)
 
+func toggle_card_zoom() -> bool:
+	if room.panel!="compare":return false
+	card_zoomed=not card_zoomed
+	queue_redraw()
+	return true
+
+func _compare_cards() -> void:
+	# Both views sample the printed tickets. Use the same crop on A and B so
+	# magnifying the evidence never invents a label for the unmarked copy.
+	card_region=Rect2(.062,.278,.876,.476) if card_zoomed else Rect2(0,0,1,1)
+	var paper:Texture2D=room.cards.texture("A")
+	var pixels:=paper.get_size()*card_region.size
+	var ratio:=pixels.aspect()
+	var margin:=(6. if card_zoomed else 16.)/k
+	var pad:=(8. if card_zoomed else 16.)/k
+	var gap:=12./k
+	var bh:=maxf(TOUCH_HEIGHT/k,48.)
+	var label_h:=maxf(27./k,34.)
+	var chrome:=2.*(bh+pad+gap)
+	var w:=width-margin*2
+	if not card_zoomed:w=minf(w,1120.)
+	var h:=height-margin*2
+	if mobile:h=minf(h,chrome+gap+2.*(label_h+(w-pad*2)/ratio))
+	var panel:=Rect2((width-w)*.5,(height-h)*.5,w,h)
+	box(panel,PANEL,16,HAIR)
+	var inner:=panel.grow(-pad)
+	var back_w:=maxf(72./k,92.)
+	var heading:="Ferry 7" if size.x<520 else "Ferry 7    /    Compare the printouts"
+	var title_size:=maxi(25,ceili(19./k))
+	txt(heading,inner.position.x,inner.position.y+bh*.5+title_size*.34,title_size,FOAM,true,inner.size.x-back_w-gap)
+	btn("back","Back",Rect2(inner.end.x-back_w,inner.position.y,back_w,bh),false,false,-1,false)
+	var body:=Rect2(inner.position+Vector2(0,bh+gap),Vector2(inner.size.x,h-chrome))
+	var column:=(body.size.x-gap)*.5
+	var row:=(body.size.y-gap)*.5
+	var stacked:=size.x<size.y and minf(body.size.x,(row-label_h)*ratio)>minf(column,(body.size.y-label_h)*ratio)
+	var slot:=Vector2(body.size.x,row) if stacked else Vector2(column,body.size.y)
+	for i in 2:
+		var id:="A" if i==0 else "B"
+		var pos:=body.position+(Vector2(0,row+gap) if stacked else Vector2(column+gap,0))*i
+		var window:=aspect(Rect2(pos+Vector2(0,label_h),slot-Vector2(0,label_h)),ratio)
+		var caption:=Rect2(window.position-Vector2(0,label_h),Vector2(window.size.x,label_h))
+		center("CARD    "+id,caption,maxi(16,ceili(14./k)),BRASS)
+		var tex:Texture2D=room.cards.texture(id)
+		draw_texture_rect_region(tex,window,Rect2(card_region.position*tex.get_size(),card_region.size*tex.get_size()))
+		card_views[id]=scaled(window)
+	var zoom_w:=minf(inner.size.x*.44,190./k)
+	var y:=inner.end.y-bh
+	btn("card-zoom","Fit cards" if card_zoomed else "Zoom print",Rect2(inner.position.x,y,zoom_w,bh),false,true)
+	btn("quiet","Use Card B" if mobile else "Frame the labeled copy",Rect2(inner.position.x+zoom_w+gap,y,inner.size.x-zoom_w-gap,bh),true,true)
+
 func _panel() -> void:
 	var name:String=room.panel
 	var shield:=name=="shield"
@@ -540,8 +628,10 @@ func _panel() -> void:
 	if name in ["stean","mail"]:
 		_work(name)
 		return
+	if name=="compare":
+		_compare_cards()
+		return
 	var w:=minf(width-32,980.)
-	if name=="compare":w=minf(width-32,1120.)
 	var min_y:=14. if mobile else 23.
 	var h:=minf(height-min_y*2,748.)
 	var plate:=Rect2((width-w)*.5,(height-h)*.5,w,h)
@@ -563,16 +653,6 @@ func _panel() -> void:
 	var body:=Rect2(left,top+74,w-52,h-114)
 	if name=="duel-brief":
 		_duel_brief(body)
-		return
-	if name=="compare":
-		var r:=Rect2(body.position,Vector2(body.size.x,body.size.y-86))
-		if mobile:
-			r.size.y=r.size.y*.5-8.
-		else:r.size.x=r.size.x*.5-10.
-		photo(room.cards.texture("A"),r)
-		r.position+=Vector2(0,r.size.y+12) if mobile else Vector2(r.size.x+20,0)
-		photo(room.cards.texture("B"),r)
-		btn("quiet","Frame the labeled copy",Rect2(body.position.x,body.end.y-55,body.size.x,55),true,true)
 		return
 	var lead:=""
 	var items:=[]

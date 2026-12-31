@@ -98,7 +98,8 @@ var round_started := false
 var returned := false
 var library_path := ""
 var captions := true
-var credit := true
+var credit := false
+var air:=preload("res://floor/air_check.gd").new()
 var action_mode := "stage"
 var entered_from := ""
 var gates:Dictionary = {}
@@ -189,6 +190,7 @@ func notice(label:String,seconds:float=2.8) -> void:
 	message_time=seconds
 
 func enter(which:String,carry:bool=false) -> void:
+	air.reset()
 	circuit_input.clear(self)
 	if tape.active:tape.finish()
 	rushes.reset(board)
@@ -269,6 +271,7 @@ func _load_controls() -> void:
 		for cmd in binding:
 			var key:Variant=config.get_value("keys",cmd,binding[cmd])
 			if key is int and key>0: binding[cmd]=key
+		credit=config.get_value("access","credit",false)==true
 		captions=config.get_value("access","captions",true)==true
 		freeze_motion=config.get_value("access","quiet",false)==true
 
@@ -276,6 +279,7 @@ func save_controls() -> void:
 	if verification or demo:return
 	var config:=ConfigFile.new()
 	for cmd in binding:config.set_value("keys",cmd,binding[cmd])
+	config.set_value("access","credit",credit)
 	config.set_value("access","captions",captions)
 	config.set_value("access","quiet",freeze_motion)
 	config.save("user://meeting-controls.cfg")
@@ -532,6 +536,7 @@ func _perform_line(action:String) -> bool:
 	return true
 
 func _end_bridge() -> void:
+	air.reset()
 	screens.end()
 	if browser.pid>0: browser.stop()
 	seat.active=seat.BAY
@@ -724,6 +729,7 @@ func cue_text() -> String:
 		if fleet.active():return fleet.fault if fleet.fault else fleet.caption
 		if not mail or not mail.desk.io:return "This exercise needs the local Gnus Workbench."
 		return mail.desk.io.status
+	if air.on_set(self):return air.prompt(self)
 	if s.response_time>0 and s.caption:return s.caption
 	if s.scene=="quiet-take" and s.caption:return s.caption
 	if activity=="stean":
@@ -769,8 +775,11 @@ func choices() -> Array:
 		elif t.index+1<t.total:items.append(["take-choose","Pick a line"])
 		if not t.speaking and not _interview_opening and not t.index:items.append(["duet-open","Two roles"])
 		return items
+	if air.returned(self):return [["air-bay","Check Paper Bay"],["home","Finish exercise"]]
 	if private_mail and fleet.active():return fleet.controls(self,false)
 	if private_mail:return [["mail","Open inbox"],["show-screen","Show tablet"],["hand-over","Pass tablet"],["home","Close private desk"]]
+	if air.offered(self):return s.choices()+[["air-mail","Next · Gnus relay"]]
+	if air.on_set(self) and not seat.awaiting:return air.controls(self)
 	if _linked and s.scene in ["result","shift-end"]:return [["seat-return","Return to Stean"]]+s.choices()
 	if activity=="stean":
 		if not browser.online:return [["workspace","Retry Stean"],["free-studio","Studio"]]
@@ -863,6 +872,8 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		if not teammate.is_current(s,proposal) or proposal.action_id!=id.trim_prefix("assist-"):return false
 		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
 	if not _allowed(id,who,source):return false
+	if id=="card-zoom" and panel=="compare":return hud.toggle_card_zoom()
+	if id.begins_with("air-"):return air.act(self,id,who,source)
 	if id.begins_with("game-lens-"):
 		if screens.kind!="arcade" or not magnify or panel:return false
 		return hud.game_lens_action(id)

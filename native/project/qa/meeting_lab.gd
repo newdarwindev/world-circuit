@@ -226,6 +226,9 @@ func story() -> void:
 				if not journal.playback:break
 				journal.advance(sim,1./60.)
 			check("rebuild "+str(checkpoint),valid and not journal.playback and not journal.last_error and sim.scene=="result" and sim.score==score,{"error":journal.last_error,"points":sim.score,"scene":sim.scene})
+	if args.has("--mail-next"):
+		await second_call()
+		return
 	await tap("play-shift")
 	check("carry into Zoo Shift",room.s.mode=="zoo-shift" and room._shared_prop.id==held and room.s.flags.get("carried_handoffs")==1)
 	await snap("18-shift")
@@ -234,3 +237,38 @@ func reel() -> void:
 	room.set_demo(true)
 	await settle(4.)
 	await snap("reel01")
+
+# Optional full fictional route. Use only the pinned, delivery-disabled sampler.
+func second_call() -> void:
+	var io=load("res://partners/mail_io.gd")
+	var disabled:=ProjectSettings.globalize_path(io.REHEARSAL)+".disabled"
+	if not check("pinned public exercise",not FileAccess.file_exists(disabled) and FileAccess.get_sha256(io.REHEARSAL)==io.REHEARSAL_HASH):return
+	OS.set_environment("WC_GNUS_EXCERPTS",disabled)
+	if not check("visible relay choice",room.air.offered(room) and await tap("air-mail")):return
+	if not check("fictional thread only",await wait_until(func():return room.synthetic_mail and room.mail and room.mail.challenge_step=="receive_device",27000) and room.mail.desk.io.synthetic and room.mail.challenge_thread_id=="sample-relay"):return
+	if not check("no premature desk",not room.command("air-bay") and room.command("dispatch-step",0)):return
+	if not check("Lion has it",await wait_until(func():return room.s.owner==1 and room.mail.challenge_step=="read_messages",18000)):return
+	for i in 3:
+		if not check("article "+str(i+1),room.command("dispatch-step",1) and await wait_until(func():return not room.mail.pending and not room.s.blocked() and room.mail.challenge_read_ids.size()==i+1,14000)):return
+	if not check("local submission",room.mail.challenge_step=="local_reply" and not room.mail.challenge_progress().receipt_verified and room.command("dispatch-step",1)):return
+	if not check("local receipt",await wait_until(func():return room.mail.challenge_step=="handoff" and room.mail.challenge_progress().receipt_verified,24000)):return
+	if not check("physical return",room.command("dispatch-step",1) and await wait_until(func():return room.air.returned(room),16000)):return
+	if not await tap("air-bay"):return
+	var ready:=await wait_until(func():return (not room.private_active() and not room.mail and room.air.on_set(room)
+		and room.seat.last_confirmed==0 and room.browser.received>0 and room.device_texture()!=null
+		and room.device_texture()==room.browser.pixels and not room.seat._need_init and room.browser.ack>=room.browser.input_seq
+		and not room.seat.lock_pending and room.paper.get("fixture")=="PB-01"),24000)
+	if not check("fresh PB-01 on the prop",ready,{"frames":room.browser.received,"live":room.browser.online,"no_mail":not room.private_active(),"bay":room.air.active,"first":room.seat.last_confirmed,"lock":room.seat.lock_pending,"init":room.seat._need_init}):return
+	for cue in ["preview","accept","reject","discard","restore"]:
+		if not await tap("seat-"+cue):return
+		if not check("confirmed "+cue,await wait_until(func():return room.seat.last_confirmed==room.seat.BUTTONS[cue] and room.seat.request<0 and room.seat.queue.is_empty() and not room.s.blocked(),9500)):return
+	await snap("18-restored")
+	if not await tap("air-1840"):return
+	check("old answer held",not room.air.complete)
+	if not await tap("air-1810"):return
+	check("signed new answer",room.air.accepted(room) and room.s.act=="show-screen" and not room.command("air-1810"))
+	await settle(.7)
+	await snap("19-on-air")
+	if not await tap("air-replay"):return
+	check("returned to public 3D film",await wait_until(func():return room.screens.kind=="take" and room.screens.screening.picture()!=null,7000) and room.browser.pid<=0 and not room.private_active())
+	await snap("20-after-show")
