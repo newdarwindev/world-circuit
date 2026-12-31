@@ -1,0 +1,342 @@
+{
+	"schema": "wc-grounded-q/1",
+	"states": {
+		"camera-checkpoint|3|0|0|1": {
+			"wait": 0.188689202184553
+		},
+		"camera-checkpoint|3|0|1|1": {
+			"wait": 0.0184414033573088
+		},
+		"camera-checkpoint|3|10|1|1": {
+			"demo-a": 0.26,
+			"wait": -0.00312
+		},
+		"camera-checkpoint|3|1|0|1": {
+			"wait": 0.289698321440162
+		},
+		"camera-checkpoint|3|1|1|1": {
+			"wait": 0.300614575066654
+		},
+		"camera-checkpoint|3|2|0|1": {
+			"wait": 0.371262344852991
+		},
+		"camera-checkpoint|3|2|1|1": {
+			"wait": 0.363721134539229
+		},
+		"camera-checkpoint|3|3|0|1": {
+			"wait": 0.430765443480192
+		},
+		"camera-checkpoint|3|3|1|1": {
+			"wait": 0.465239305657843
+		},
+		"camera-checkpoint|3|4|0|1": {
+			"wait": 0.457423931307517
+		},
+		"camera-checkpoint|3|4|1|1": {
+			"wait": 0.519363743542857
+		},
+		"camera-checkpoint|3|5|1|1": {
+			"wait": 0.607639223710645
+		},
+		"camera-checkpoint|3|6|1|1": {
+			"wait": 0.761230219735177
+		},
+		"camera-checkpoint|3|7|1|1": {
+			"wait": 0.833462539322765
+		},
+		"camera-checkpoint|3|8|1|1": {
+			"demo-a": 0.999999980739327,
+			"demo-b": -0.105069940413979,
+			"wait": 0.867964775043126
+		},
+		"camera-checkpoint|3|9|1|1": {
+			"demo-a": 0.999973508277902,
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|0|0|1": {
+			"wait": 0.300823842931041
+		},
+		"camera-checkpoint|4|0|1|1": {
+			"wait": 0.303472729185249
+		},
+		"camera-checkpoint|4|10|-1|1": {
+			"wait": -0.6
+		},
+		"camera-checkpoint|4|10|1|1": {
+			"demo-a": -0.4524,
+			"demo-b": 0.4524,
+			"wait": -0.007137312
+		},
+		"camera-checkpoint|4|11|-1|1": {
+			"demo-a": -0.78,
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|11|1|1": {
+			"demo-a": -0.26,
+			"demo-b": 0.26,
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|12|-1|1": {
+			"demo-a": -0.26,
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|12|1|1": {
+			"demo-a": -0.78,
+			"wait": -0.60312
+		},
+		"camera-checkpoint|4|13|1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|14|-1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|14|1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|15|-1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|15|1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|16|1|1": {
+			"wait": -0.00312
+		},
+		"camera-checkpoint|4|1|0|1": {
+			"wait": 0.353051608686727
+		},
+		"camera-checkpoint|4|1|1|1": {
+			"wait": 0.381888679678774
+		},
+		"camera-checkpoint|4|2|0|1": {
+			"wait": 0.425789719843727
+		},
+		"camera-checkpoint|4|2|1|1": {
+			"wait": 0.444428187108595
+		},
+		"camera-checkpoint|4|3|0|1": {
+			"wait": 0.462968020124227
+		},
+		"camera-checkpoint|4|3|1|1": {
+			"wait": 0.494668457523096
+		},
+		"camera-checkpoint|4|4|1|1": {
+			"wait": 0.56485517058074
+		},
+		"camera-checkpoint|4|5|1|1": {
+			"wait": 0.647570788015536
+		},
+		"camera-checkpoint|4|6|1|1": {
+			"wait": 0.742796491197228
+		},
+		"camera-checkpoint|4|7|1|1": {
+			"wait": 0.835707125645863
+		},
+		"camera-checkpoint|4|8|1|1": {
+			"demo-a": -0.314017339932932,
+			"demo-b": 0.999999785800868,
+			"wait": 0.867968700667884
+		},
+		"camera-checkpoint|4|9|1|1": {
+			"demo-a": -0.427321310954076,
+			"demo-b": 0.999998237229929,
+			"wait": -0.0054288
+		},
+		"camera-checkpoint|5|0|0|1": {
+			"wait": 0.313770239214695
+		},
+		"camera-checkpoint|5|0|1|1": {
+			"wait": 0.326972212360982
+		},
+		"camera-checkpoint|5|10|1|1": {
+			"demo-a": 0.999985493132979
+		},
+		"camera-checkpoint|5|1|0|1": {
+			"wait": 0.306243717354409
+		},
+		"camera-checkpoint|5|1|1|1": {
+			"wait": 0.376296067381325
+		},
+		"camera-checkpoint|5|2|0|1": {
+			"wait": 0.440303615031912
+		},
+		"camera-checkpoint|5|2|1|1": {
+			"wait": 0.429471703551458
+		},
+		"camera-checkpoint|5|3|1|1": {
+			"wait": 0.506326198118373
+		},
+		"camera-checkpoint|5|4|1|1": {
+			"wait": 0.544766684748798
+		},
+		"camera-checkpoint|5|5|1|1": {
+			"wait": 0.622716758235674
+		},
+		"camera-checkpoint|5|6|1|1": {
+			"wait": 0.695895911439237
+		},
+		"camera-checkpoint|5|7|1|1": {
+			"wait": 0.791836312923768
+		},
+		"camera-checkpoint|5|8|1|1": {
+			"wait": 0.86630511863437
+		},
+		"camera-checkpoint|5|9|1|1": {
+			"demo-a": 0.999999998718387,
+			"demo-b": -0.25568924577622,
+			"wait": 0.382305424259911
+		},
+		"pipeline|0|3|0|1": {
+			"wait": 0.282981343908128
+		},
+		"pipeline|0|4|1|1": {
+			"wait": 0.337599495280872
+		},
+		"pipeline|0|5|1|1": {
+			"wait": 0.437866223180039
+		},
+		"pipeline|0|6|1|1": {
+			"wait": 0.541905189170643
+		},
+		"pipeline|0|7|1|1": {
+			"wait": 0.758411520315232
+		},
+		"pipeline|0|8|1|1": {
+			"hand-over": 0.999999999914721,
+			"wait": 0.84742641736919
+		},
+		"pipeline|0|9|1|1": {
+			"hand-over": 0.4524,
+			"wait": -0.00312
+		},
+		"pipeline|1|7|0|1": {
+			"wait": 0.835492064290231
+		},
+		"pipeline|1|7|1|1": {
+			"wait": 0.867949436691175
+		},
+		"pipeline|1|8|1|1": {
+			"hand-over": 0.999999952469071,
+			"show-screen": 0.361904638763534,
+			"wait": 0.867149581355625
+		},
+		"pipeline|1|9|1|1": {
+			"hand-over": 0.998205819573939,
+			"wait": 0.0540592
+		},
+		"pipeline|2|10|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|2|11|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|2|12|1|1": {
+			"hand-over": 0.26
+		},
+		"pipeline|2|1|0|1": {
+			"wait": 0.223027153258435
+		},
+		"pipeline|2|1|1|1": {
+			"wait": 0.263533927104511
+		},
+		"pipeline|2|2|1|1": {
+			"wait": 0.320032261283348
+		},
+		"pipeline|2|3|1|1": {
+			"wait": 0.404794190028778
+		},
+		"pipeline|2|4|1|1": {
+			"wait": 0.488560790417596
+		},
+		"pipeline|2|5|1|1": {
+			"wait": 0.581680176954204
+		},
+		"pipeline|2|6|1|1": {
+			"wait": 0.689567898429952
+		},
+		"pipeline|2|7|1|1": {
+			"wait": 0.817642736579651
+		},
+		"pipeline|2|8|1|1": {
+			"hand-over": 0.999999710541714,
+			"show-screen": 0.416663738502181,
+			"wait": 0.866953089552508
+		},
+		"pipeline|2|9|1|1": {
+			"hand-over": 0.99927295503103,
+			"show-screen": 0.192775554014662,
+			"wait": -0.00312
+		},
+		"pipeline|3|10|1|1": {
+			"hand-over": 0.835793509824,
+			"wait": -0.0054288
+		},
+		"pipeline|3|11|1|1": {
+			"hand-over": 0.4524,
+			"wait": -0.00312
+		},
+		"pipeline|3|12|-1|1": {
+			"hand-over": 0.26
+		},
+		"pipeline|3|12|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|13|-1|1": {
+			"wait": -0.0054288
+		},
+		"pipeline|3|13|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|14|-1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|14|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|15|-1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|15|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|16|-1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|16|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|17|-1|1": {
+			"wait": -0.0054288
+		},
+		"pipeline|3|17|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|18|-1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|19|1|1": {
+			"wait": -0.00312
+		},
+		"pipeline|3|4|0|1": {
+			"wait": 0.4682731491756
+		},
+		"pipeline|3|5|1|1": {
+			"wait": 0.549202364349289
+		},
+		"pipeline|3|6|1|1": {
+			"wait": 0.639377825642683
+		},
+		"pipeline|3|7|1|1": {
+			"wait": 0.732351031236717
+		},
+		"pipeline|3|8|1|1": {
+			"hand-over": 0.26,
+			"wait": 0.839168154463916
+		},
+		"pipeline|3|9|1|1": {
+			"hand-over": 0.999999980739327,
+			"show-screen": 0.360065549531855,
+			"wait": 0.1729685568
+		}
+	}
+}

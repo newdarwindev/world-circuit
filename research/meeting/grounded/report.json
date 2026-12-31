@@ -1,0 +1,203 @@
+{
+	"checks": [
+		{
+			"case": "pipeline_observation_comes_from_shift_snapshot",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "pipeline_pass_is_an_offered_command",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "early_pass_rejected_by_actual_session",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "on_mark_pass_uses_actual_session_reward",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "pass_journaled_by_actual_session",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "blocked_animation_rejects_duplicate",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "coach_stays_quiet_outside_public_band",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "coach_hints_current_legal_pass_only",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "coach_hint_is_non_mutating_and_current",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "coach_hint_expires_when_marker_leaves_band",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "camera_checkpoint_uses_public_shift_view",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "camera_actions_are_live_choices",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "camera_wrong_choice_is_real_game_failure",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "same_seed_policy_replays_identically",
+			"detail": {
+
+			},
+			"passed": true
+		}
+	],
+	"environment": "actual Session/Shift, headless only",
+	"failures": [],
+	"held_out_seeds": {
+		"camera-checkpoint": [
+			950000,
+			950119
+		],
+		"pipeline": [
+			900000,
+			900119
+		]
+	},
+	"human_acceptance_tested": false,
+	"metrics": {
+		"camera-checkpoint": {
+			"learned": {
+				"completed_routes": 120,
+				"earned_game_points": 45000,
+				"episodes": 120,
+				"game_errors": 0,
+				"observations": 3071,
+				"rejected_attempts": 0,
+				"retry_or_stuck_routes": 0,
+				"stuck_turns": 0,
+				"verified_turns": 360
+			},
+			"random": {
+				"completed_routes": 0,
+				"earned_game_points": 125,
+				"episodes": 120,
+				"game_errors": 360,
+				"observations": 534,
+				"rejected_attempts": 360,
+				"retry_or_stuck_routes": 120,
+				"stuck_turns": 120,
+				"verified_turns": 1
+			},
+			"script": {
+				"completed_routes": 120,
+				"earned_game_points": 45000,
+				"episodes": 120,
+				"game_errors": 0,
+				"observations": 3212,
+				"rejected_attempts": 0,
+				"retry_or_stuck_routes": 0,
+				"stuck_turns": 0,
+				"verified_turns": 360
+			}
+		},
+		"pipeline": {
+			"learned": {
+				"completed_routes": 120,
+				"earned_game_points": 48000,
+				"episodes": 120,
+				"game_errors": 0,
+				"observations": 4044,
+				"rejected_attempts": 0,
+				"retry_or_stuck_routes": 0,
+				"stuck_turns": 0,
+				"verified_turns": 480
+			},
+			"random": {
+				"completed_routes": 0,
+				"earned_game_points": 1600,
+				"episodes": 120,
+				"game_errors": 360,
+				"observations": 1203,
+				"rejected_attempts": 360,
+				"retry_or_stuck_routes": 120,
+				"stuck_turns": 120,
+				"verified_turns": 16
+			},
+			"script": {
+				"completed_routes": 120,
+				"earned_game_points": 48000,
+				"episodes": 120,
+				"game_errors": 0,
+				"observations": 4428,
+				"rejected_attempts": 0,
+				"retry_or_stuck_routes": 0,
+				"stuck_turns": 0,
+				"verified_turns": 480
+			}
+		}
+	},
+	"observation_schema": "public Shift.board_snapshot + Session.choices + visible Shift.line for camera script",
+	"policies": [
+		"random",
+		"script",
+		"learned"
+	],
+	"poll_schedule": "seeded 3-7 frame waits; accepted command delay seeded 1-3 frames; shared per scenario seed",
+	"private_or_external_data": false,
+	"q_states": 102,
+	"release_gate_waived": false,
+	"schema": "wc-grounded-agent-study/1",
+	"training_episodes": 600,
+	"training_seeds": [
+		100000,
+		100599
+	]
+}

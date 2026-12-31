@@ -1,0 +1,209 @@
+{
+	"evaluation_seeds": 240,
+	"failures": [],
+	"held_out_seed_range": [
+		900000,
+		900239
+	],
+	"human_acceptance_tested": false,
+	"metrics": {
+		"learned": {
+			"complete_shifts": 240,
+			"deadlines": 0,
+			"duplicates": 240,
+			"episodes": 1440,
+			"false_completions": 0,
+			"held_out_shifts": 240,
+			"recovered_success": 240,
+			"recovery_opportunities": 240,
+			"returns": 1200.0,
+			"steps": 5760,
+			"verified": 1200
+		},
+		"random": {
+			"complete_shifts": 4,
+			"deadlines": 328,
+			"duplicates": 189,
+			"episodes": 1440,
+			"false_completions": 859,
+			"held_out_shifts": 240,
+			"recovered_success": 8,
+			"recovery_opportunities": 240,
+			"returns": -795.0,
+			"steps": 7592,
+			"verified": 64
+		},
+		"script": {
+			"complete_shifts": 0,
+			"deadlines": 0,
+			"duplicates": 240,
+			"episodes": 1440,
+			"false_completions": 480,
+			"held_out_shifts": 240,
+			"recovered_success": 0,
+			"recovery_opportunities": 240,
+			"returns": 240.0,
+			"steps": 5760,
+			"verified": 720
+		}
+	},
+	"regressions": [
+		{
+			"case": "observation_has_schema",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "observation_hides_label",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "offered_actions_are_discrete",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "premature_submit_rejected",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "seed_replay_starts_identically",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "duplicate_cannot_award",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "seeded_deadline_terminates",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "old_revision_blocks_completion",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "recovery_restores_confirmed_revision",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "transfer_requires_request_then_point",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "interrupted_transfer_stays_blocked",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "explicit_recovery_then_transfer",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "script_no_more_false_completions_than_script",
+			"detail": {
+				"false_completions": 480,
+				"mode": "script",
+				"script": 480
+			},
+			"passed": true
+		},
+		{
+			"case": "learned_no_more_false_completions_than_script",
+			"detail": {
+				"false_completions": 0,
+				"mode": "learned",
+				"script": 480
+			},
+			"passed": true
+		},
+		{
+			"case": "learned_recovers_more_than_script",
+			"detail": {
+				"learned": 240,
+				"script": 0
+			},
+			"passed": true
+		},
+		{
+			"case": "learned_completes_more_shifts_than_script",
+			"detail": {
+				"learned": 240,
+				"script": 0
+			},
+			"passed": true
+		},
+		{
+			"case": "all_modes_same_seed_budget",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "frozen_port_differential_zero",
+			"detail": {
+				"differences": 0
+			},
+			"passed": true
+		},
+		{
+			"case": "frozen_artifact_load_parity",
+			"detail": {
+				"differences": 0,
+				"loaded": true,
+				"states": 207
+			},
+			"passed": true
+		}
+	],
+	"release_gate_waived": false,
+	"schema": "wc-companion-study/1",
+	"synthetic_only": true,
+	"tasks": [
+		"deadline",
+		"hidden_label",
+		"transfer",
+		"recovery",
+		"visible_revision",
+		"duplicate"
+	],
+	"training_episodes": 2400,
+	"training_seed_range": [
+		10000,
+		12399
+	]
+}
