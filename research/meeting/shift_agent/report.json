@@ -1,0 +1,222 @@
+{
+	"checks": [
+		{
+			"case": "all_route_starts_through_session_handler",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "offered_actions_are_session_choices",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "bad_pipeline_pass_is_real_error",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "deadline_view_cue_is_offered",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "global_inspect_does_not_reach_shift_slip",
+			"detail": {
+				"caption_changed": false,
+				"choices": [
+					"stamp",
+					"withhold",
+					"inspect"
+				],
+				"shot": 1
+			},
+			"passed": true
+		},
+		{
+			"case": "desk_wait_has_no_session_proof_action",
+			"detail": {
+				"choices": [
+					"cancel"
+				]
+			},
+			"passed": true
+		},
+		{
+			"case": "rehearsal_defaults_off",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "visible_practice_cue_uses_public_session_action_without_receipt_or_points",
+			"detail": {
+				"board_visible": true,
+				"choice_ok": true,
+				"cue": {
+					"cue": 34,
+					"revision": "R18",
+					"slip": "F1",
+					"source": "local practice fixture"
+				},
+				"line": "Try amber on a copy. Match the edit with its result.",
+				"options": {
+					"a": [
+						"R17 original",
+						"R18 draft",
+						"R19 draft"
+					],
+					"b": [
+						"Red",
+						"Blue",
+						"Amber"
+					]
+				},
+				"receipts_after": 0,
+				"receipts_before": 0,
+				"rig_ok": true,
+				"score_after": 0,
+				"score_before": 0,
+				"started": true,
+				"station_ok": true
+			},
+			"passed": true
+		},
+		{
+			"case": "signal_order_is_public_during_reveal",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "signal_pattern_is_hidden_after_pass",
+			"detail": {
+
+			},
+			"passed": true
+		},
+		{
+			"case": "random_policy_seed_replays_same_decisions",
+			"detail": {
+
+			},
+			"passed": true
+		}
+	],
+	"curriculum": "ordinary control: 500 full-route Q rollouts, no demonstrations or isolated-contest curriculum.",
+	"deadline_public_truth_observations": {
+		"training_false": 0,
+		"training_true": 0,
+		"used_hidden_slips": false
+	},
+	"environment": "actual Session + Shift, headless game-only",
+	"evaluation_seeds": [
+		880000,
+		880019
+	],
+	"external_or_private_data": false,
+	"failures": [],
+	"full_route_success_claimed": false,
+	"human_acceptance_tested": false,
+	"lane": "ordinary route; rehearsal off",
+	"metrics": {
+		"random": {
+			"accepted_practice_cue_actions": 0,
+			"blocker_counts": {
+				"left-full-route": 10,
+				"retry-cap-after-game-errors": 10
+			},
+			"complete_routes": 0,
+			"decisions": 250,
+			"earned_game_points": 0,
+			"episodes": 20,
+			"failed_actions": 90,
+			"max_contest_index_reached": 0,
+			"routes_reaching_contest_index": {
+				"0": 20
+			},
+			"stuck_turns": 20,
+			"verified_events": 0
+		},
+		"script": {
+			"accepted_practice_cue_actions": 0,
+			"blocker_counts": {
+				"retry-cap-after-game-errors": 20
+			},
+			"complete_routes": 0,
+			"decisions": 18338,
+			"earned_game_points": 8000,
+			"episodes": 20,
+			"failed_actions": 60,
+			"max_contest_index_reached": 1,
+			"routes_reaching_contest_index": {
+				"0": 20,
+				"1": 20
+			},
+			"stuck_turns": 20,
+			"verified_events": 80
+		},
+		"trained": {
+			"accepted_practice_cue_actions": 0,
+			"blocker_counts": {
+				"decision-budget-exhausted": 20
+			},
+			"complete_routes": 0,
+			"decisions": 28000,
+			"earned_game_points": 8000,
+			"episodes": 20,
+			"failed_actions": 0,
+			"max_contest_index_reached": 1,
+			"routes_reaching_contest_index": {
+				"0": 20,
+				"1": 20
+			},
+			"stuck_turns": 20,
+			"verified_events": 80
+		}
+	},
+	"observation_contract": {
+		"excluded": [
+			"Shift.JOBS expected cursor values",
+			"Shift.SLIPS truth before feedback",
+			"Shift.sequence before it is revealed",
+			"Shift.demo_choice",
+			"harbor source receipts"
+		],
+		"legal_actions": "Session.choices() IDs plus an explicit wait/no-input action",
+		"line": "Session.line()",
+		"memory": "only publicly observed Signal Jam symbols and this agent's own accepted Desk Raid cursor inputs",
+		"snapshot": "Shift.board_snapshot()"
+	},
+	"policies": [
+		"random",
+		"script",
+		"trained"
+	],
+	"public_demonstration_steps": 0,
+	"q_states": 1759,
+	"reproducible": true,
+	"reward": "actual Session score delta / 100, -1 per actual game error, -0.01 per wait, -0.06 per input, -2 for retry or abandoning the active full route; shaped +0.10 for public turn/scene progress and +0.20 for public Desk transition. In rehearsal only, accepting practice-cue adds +0.25 learner shaping while the game awards no points or receipt.",
+	"schema": "wc-shift-agent-study/2",
+	"synthetic_fixture_lane": {
+		"board_audit": "shift_board.gd exposes option labels during explicit rehearsal and the currently requested local cue/revision/slip at confirmation. The normal route retains the old cancel-only waiting choices.",
+		"room_api": "After Session.setup(), call session.shift.set_rehearsal_mode(true) before starting. Session.choices() then exposes practice-cue only while an eligible local cue is visibly displayed; the normal route remains rehearsal-off.",
+		"status": "disabled-by-default",
+		"validation": "Session.handle(practice-cue) resolves the displayed cue against the current local graph and from_stean() validator; practice source records no Session score or stage receipt."
+	},
+	"training_episodes": 500,
+	"training_seed_range": [
+		120000,
+		120499
+	]
+}

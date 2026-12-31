@@ -70,3 +70,5 @@ scratch/
 /roleplay-proof/
 /research/meeting/companion-replays.json
 /research/meeting/grounded/evaluation-replays.json
+/research/meeting/shift_agent/evaluation-replays.json
+/research/meeting/shift_agent/synthetic_rehearsal/evaluation-replays.json

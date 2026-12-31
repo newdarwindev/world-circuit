@@ -1,4 +1,4 @@
-"""Check or refresh compressed replay evidence from the two local studies."""
+"""Check or refresh compressed replay evidence from the local studies."""
 import argparse
 import gzip
 import hashlib
@@ -6,7 +6,11 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RUNS = ("companion-replays.json", "grounded/evaluation-replays.json")
+RUNS = (
+    "companion-replays.json", "grounded/evaluation-replays.json",
+    "shift_agent/evaluation-replays.json",
+    "shift_agent/synthetic_rehearsal/evaluation-replays.json",
+)
 
 
 def check_run(source, refresh=False):
