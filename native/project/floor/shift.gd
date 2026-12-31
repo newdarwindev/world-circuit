@@ -87,6 +87,8 @@ var sequence_visible:=false
 var fixture_kind:="unavailable"
 var demo_choice:=0
 var desk_phase:=0
+## Explicit local rehearsal only. Session.setup/reset leaves this off.
+var rehearsal_mode:=false
 
 func _init()->void:
 	var source:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://partners/paper-bay.json")) if FileAccess.file_exists("res://partners/paper-bay.json") else null
@@ -110,6 +112,11 @@ func make_portable_fixture()->void:
 
 func reset(seed_number:int)->void:
 	seed_id=seed_number
+	rehearsal_mode=false
+	proof_source=""
+	turn=0
+	step=0
+	desk_phase=0
 	track=0
 	success=[false,false,false,false]
 	clear.clear()
@@ -123,6 +130,10 @@ func reset(seed_number:int)->void:
 	stopped=false
 	misses=0
 	streak=0
+
+func set_rehearsal_mode(enabled:bool)->void:
+	## Room may opt in after Session.setup and before starting a route.
+	rehearsal_mode=enabled
 
 func cancel()->void:
 	stopped=true
@@ -312,7 +323,13 @@ func choices(s)->Array:
 		"shift":return [["all","Full shift"],["pipeline","Pipeline"],["desk-raid","Desk Raid"],["signal","Signal Jam"],["deadline","Deadline Duel"]]
 		"relay":return [["hand-over","Pass on the mark"],["show-screen","Check screen"]]
 		"raid":
-			if waiting:return [["cancel","Cancel"]]
+			if waiting:
+				var waiting_choices:Array=[["cancel","Cancel"]]
+				if rehearsal_mode:
+					var request:Dictionary=board_snapshot().get("practice_cue",{})
+					if not request.is_empty():
+						waiting_choices.append(["practice-cue","Use %s · %s · %s"%[request.cue,request.revision,request.slip]])
+				return waiting_choices
 			return [["left","A   ‹"],["right","A   ›"],["lock-a","A ready" if not ready[0] else "Change A"],["other-left","B   ‹"],["other-right","B   ›"],["lock-b","B ready" if not ready[1] else "Change B"]]
 		"reveal":return [["hand-over","Hide & pass"]]
 		"conceal":return [["receiver","I have the Deck"]]
@@ -388,7 +405,18 @@ func board_snapshot()->Dictionary:
 	if track==0: owner_name="courier" if handoff_owner==0 else "receiver"
 	var source_label:="Local cues" if fixture_kind.begins_with("pinned") else "Practice"
 	if proof_source=="paper-bay-live":source_label="PB-01 · confirmed"
-	return {"title":"ZOO SHIFT / "+task.to_upper(),"task":task,"variant":clue,"turn":turn,"total":total,"progress":float(turn)/float(maxi(1,total)),"step":step,"step_total":sequence.size() if track==2 else 0,"ordered":ordered,"gate":gate,"target":target,"marker":now,"seconds":seconds,"owner":owner_name,"submitted":submitted,"delivered":delivered,"acknowledged":acknowledged,"cooldown":cooldown,"waiting":waiting,"recovery":recovery_step,"note":note,"source":source_label}
+	var public_practice_cue:Dictionary={}
+	var public_station_options:Dictionary={}
+	if rehearsal_mode and track==1 and turn<JOBS.size() and desk_phase==1 and not waiting:
+		public_station_options={"a":JOBS[turn][2].duplicate(),"b":JOBS[turn][3].duplicate()}
+	if rehearsal_mode and waiting:
+		var local_row:=harbor_node(expected_node)
+		var active:Variant=local_row.get("active",{})
+		var slip_row:Variant=local_row.get("slip",{})
+		if active is Dictionary and slip_row is Dictionary and not str(slip_row.get("id","")).is_empty():
+			public_practice_cue={"cue":expected_node,"revision":str(active.get("revision","")),"slip":str(slip_row.get("id","")),"source":"local practice fixture"}
+	if rehearsal_mode:source_label="REHEARSAL · local fixture · no production receipt"
+	return {"title":"ZOO SHIFT / "+task.to_upper(),"task":task,"variant":clue,"turn":turn,"total":total,"progress":float(turn)/float(maxi(1,total)),"step":step,"step_total":sequence.size() if track==2 else 0,"ordered":ordered,"gate":gate,"target":target,"marker":now,"seconds":seconds,"owner":owner_name,"submitted":submitted,"delivered":delivered,"acknowledged":acknowledged,"cooldown":cooldown,"waiting":waiting,"recovery":recovery_step,"note":note,"source":source_label,"rehearsal_mode":rehearsal_mode,"practice_cue":public_practice_cue,"station_options":public_station_options}
 
 func after(s,_act:String,next:String)->void:
 	if _act=="hand-over": handoff_owner=s.owner
@@ -489,6 +517,12 @@ func handle(s,id:String)->bool:
 
 func desk_pick(s,id:String)->bool:
 	if waiting:
+		if id=="practice-cue" and rehearsal_mode:
+			var row:=harbor_node(expected_node)
+			var active:Variant=row.get("active",{})
+			var slip_row:Variant=row.get("slip",{})
+			if not active is Dictionary or not slip_row is Dictionary:return false
+			return from_stean(s,expected_node,str(active.get("revision","")),str(slip_row.get("id","")),"practice")
 		if id!="cancel":return false
 		expected_node=0
 		waiting=false
@@ -529,6 +563,7 @@ func desk_pick(s,id:String)->bool:
 func from_stean(s,cue:int,revision:String,slip:String,source:String)->bool:
 	if stopped or not waiting or s.scene!="raid" or cue!=expected_node:return false
 	if source not in ["paper-bay-live","graph-offline","practice"]:return false
+	if (source=="practice")!=rehearsal_mode:return false
 	if source=="paper-bay-live" and not fixture_kind.begins_with("pinned"):return false
 	var row:=harbor_node(cue)
 	if not row or not row.get("slip") is Dictionary or revision!=row.active.revision or slip!=row.slip.id:return false
@@ -537,7 +572,11 @@ func from_stean(s,cue:int,revision:String,slip:String,source:String)->bool:
 	waiting=false
 	s.stean_active=revision
 	s.stean_cue=cue
-	signed(s,slip+"/"+revision+"/"+source,175)
-	s.message("%s    ·    %s    ·    %s"%[slip,revision,{"practice":"Practice cue","graph-offline":"Local cue sheet","paper-bay-live":"Stean player"}[source]])
+	if source=="practice":
+		s.flags["practice_cue_verified"]=true
+		s.message("Practice cue verified · %s / %s · no production receipt or points."%[slip,revision])
+	else:
+		signed(s,slip+"/"+revision+"/"+source,175)
+		s.message("%s    ·    %s    ·    %s"%[slip,revision,{"graph-offline":"Local cue sheet","paper-bay-live":"Stean player"}[source]])
 	expected_node=0
 	return s.animate("show-screen","next-step",0)

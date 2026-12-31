@@ -30,6 +30,7 @@ const Inbound=preload("res://partners/inbound.gd")
 var inbound:Dictionary={}
 var _seat_timeout:=0.
 var desk := preload("res://floor/desk_link.gd").new()
+var coach:=preload("res://floor/rehearsal_coach.gd").new()
 var ledger := Journal.new()
 var voice := Voice.new()
 var cues:=preload("res://floor/cue_desk.gd").new()
@@ -279,7 +280,7 @@ func _process(delta:float) -> void:
 			if _seat_timeout>15 or browser.problem:
 				notice("The local fixture could not launch. Choose the scene to rehearse here.",4.)
 				inbound={}
-		desk.tick(self)
+		if not s.shift.rehearsal_mode:desk.tick(self)
 	nested_return=_linked
 	split=feed_layout==2 or coop==1 or paired_window()
 	voice.set_focus(focus_seat,"deck" if route()=="stean" else "screen",seat.season==2 or s.mode in ["director-cut","zoo-shift"])
@@ -626,10 +627,15 @@ func subtitle_text() -> String:
 	if private_mail:return "FLEET MAIL   /   LOCAL"
 	if activity=="stean":return "STEAN   /   PB-01"
 	if s.mode=="director-cut":return "DIRECTOR’S CUT   /   %02d"%[s.beat+1]
+	if s.mode=="zoo-shift" and s.shift.rehearsal_mode:return "ZOO SHIFT   /   PRACTICE"
 	if s.mode=="zoo-shift":return "ZOO SHIFT   /   %02d"%[s.shift.track+1]
 	return "DIRECTOR’S CUT   /   PRACTICE"
 
 func cue_text() -> String:
+	if s.mode=="zoo-shift" and s.shift.rehearsal_mode:
+		if s.scene=="shift":return "Unscored rehearsal. Use local cues without the browser. Progress stays here."
+		if s.scene=="raid" and s.shift.waiting:return "Confirm the practice cue before the three-second timer runs out."
+		if s.scene=="shift-end":return "Practice complete. No results or receipts were saved."
 	if s.flags.has("bead_count"):
 		return "A quiet count   ·   %d of 27. No score or time limit."%int(s.flags.bead_count)
 	if s.act=="write" and s.cast[0]=="ganesha":return "Ganesha   ·   "+LineActing.notes_caption(s.amount())
@@ -692,6 +698,14 @@ func choices() -> Array:
 		return [["film-hold","Play" if screens.paused else "Hold frame"],["hand-over","Pass device"],["show-screen","Show screen"],["camera","Next camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
 	if s.mode=="stage":return [["wave","Wave"],["hand-over","Pass Deck"],["show-page","Printout"],["write","Write"],["beads","Japa"],["more","More"]]
 	var offered := s.choices()
+	if s.mode=="zoo-shift" and not _linked and not demo:
+		if s.scene=="shift":
+			offered.append(["training-shift","Play for score" if s.shift.rehearsal_mode else "Rehearse"])
+		elif s.scene=="shift-end" and s.shift.rehearsal_mode:
+			return [["training-reset","Rehearse again"],["play-shift","Play for score"],["home","Home"]]
+		elif s.scene=="relay" and s.shift.rehearsal_mode:
+			var hint:=coach.hint(s)
+			offered[0]=["coach-pass","Pass now" if not hint.is_empty() else "Wait for green"]
 	if teammate.enabled and coop==0 and not private_active() and not s.blocked():
 		var token := "%s/%d/%s/%d/%s/%d"%[s.mode,s.visit,s.scene,s.owner,s.witness>=40,s.shift.turn]
 		if partner_context!=token:
@@ -755,6 +769,30 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		return _perform_line(selected_line) if selected_line else true
 	if id.begins_with("take-"): return _perform_line(id.trim_prefix("take-"))
 	if id.begins_with("exact-"):return _perform_line(id)
+	if id in ["training-shift","training-reset"]:
+		if s.mode!="zoo-shift" or s.paused or private_active() or _linked or demo or s.replaying or ledger.playback:return false
+		if id=="training-reset":
+			if s.scene!="shift-end" or not s.shift.rehearsal_mode:return false
+		elif s.scene!="shift":return false
+		var practice:bool=id=="training-reset" or not s.shift.rehearsal_mode
+		# Discard transient rehearsal counters before the next scored route.
+		enter("zoo-shift")
+		desk.reset(self)
+		desk.previous=-1
+		desk.online_evidence.clear()
+		s.shift.set_rehearsal_mode(practice)
+		ledger.begin(s,not practice)
+		if practice:
+			notice("Local practice. No scores, unlocks or receipts will be saved.",3.)
+		else:notice("Scored shift. Check the source on the board.")
+		return true
+	if id=="coach-pass":
+		if s.scene!="relay" or not s.shift.rehearsal_mode or not _allowed("hand-over",who,source):return false
+		var confirmation:=coach.hint(s)
+		if confirmation.is_empty() or not coach.is_current(s,confirmation):
+			notice("Wait for the marker to enter the green band.",.6)
+			return false
+		return command("hand-over",who,"rehearsal")
 	if id=="dispatch-step":return fleet.step(self,who)
 	if id in ["dispatch-0","dispatch-1","dispatch-2"]:return fleet.start(self,int(id.right(1)))
 	if private_mail and fleet.active() and (id in ["hand-over","show-page","swap-cast","write","next","beads","bead-open","cue"] or id.begins_with("gesture-")):return false

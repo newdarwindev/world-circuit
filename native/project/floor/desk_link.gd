@@ -19,7 +19,7 @@ func reset(room) -> void:
 	cue=0
 
 func source(room) -> String:
-	if not room.s.shift.fixture_kind.begins_with("pinned"):return "practice"
+	if not room.s.shift.fixture_kind.begins_with("pinned"):return "graph-offline"
 	if room.surface_kind==2 or room.seat.season==2 or room.seat.active!=room.seat.BAY:return "graph-offline"
 	if room.browser.problem:return "graph-offline"
 	return "paper-bay-live"

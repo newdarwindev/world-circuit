@@ -78,6 +78,9 @@ func view_model() -> Dictionary:
 		in_game_mail = "FICTIONAL IN-GAME MAIL · SIMULATED SUBMISSION"
 	return {
 		"task": task,
+		"rehearsal_mode": bool(state.get("rehearsal_mode", false)),
+		"practice_cue": state.get("practice_cue", {}),
+		"station_options": state.get("station_options", {}),
 		"short": SHORT[index],
 		"accent": ACCENTS[index],
 		"turn": int(state.get("turn", 0)),
@@ -168,7 +171,14 @@ func _task_sequence_text(task: String, turn: int) -> String:
 	return "Step %d" % (turn+1)
 
 func _draw_task_badge(model: Dictionary, r: Rect2, accent: Color) -> void:
-	if model.task == "Deadline Duel":
+	if model.station_options is Dictionary and not model.station_options.is_empty():
+		var opts:Dictionary=model.station_options
+		_round_rect(r, Color("#23362f"), 5)
+		_draw_text("A [%s]   B [%s]"%[" · ".join(opts.get("a",[]))," · ".join(opts.get("b",[]))], Vector2(r.position.x+9, r.position.y+16), 10, GOOD)
+	elif bool(model.rehearsal_mode):
+		_round_rect(r, Color("#3c3323"), 5)
+		_draw_text("PRACTICE REHEARSAL · NO PRODUCTION RECEIPTS OR POINTS", Vector2(r.position.x+9, r.position.y+16), 10, Color("#f0d184"))
+	elif model.task == "Deadline Duel":
 		_round_rect(r, Color("#302a3f"), 5)
 		_draw_text("GAME LANE · " + str(model.fictional_mail), Vector2(r.position.x+9, r.position.y+16), 11, Color("#dbceff"))
 	elif model.task == "Desk Raid":
@@ -220,13 +230,16 @@ func _draw_timing(model: Dictionary, accent: Color) -> void:
 func _draw_status(model: Dictionary, accent: Color) -> void:
 	var r := Rect2(654, 419, 334, 94)
 	_round_rect(r, SURFACE, 8)
-	_draw_text("RESULT TRACKING", Vector2(676, 445), 11, MUTED)
+	_draw_text("PRACTICE REHEARSAL · NO PRODUCTION RECEIPTS / POINTS" if bool(model.rehearsal_mode) else "RESULT TRACKING", Vector2(676, 445), 10 if bool(model.rehearsal_mode) else 11, Color("#f0d184") if bool(model.rehearsal_mode) else MUTED)
 	var submission := "SUBMITTED" if model.submission else "NOT SUBMITTED"
 	var delivery := "DELIVERED" if model.delivery else "DELIVERY PENDING"
 	var ack := "ACKNOWLEDGED" if model.acknowledgment else "ACK PENDING"
 	_draw_text(submission, Vector2(676, 472), 12, accent if model.submission else MUTED)
 	_draw_text(delivery, Vector2(676, 492), 11, GOOD if model.delivery else MUTED)
 	_draw_text(ack, Vector2(834, 492), 11, GOOD if model.acknowledgment else MUTED)
+	if bool(model.rehearsal_mode) and model.practice_cue is Dictionary and not model.practice_cue.is_empty():
+		var cue:Dictionary=model.practice_cue
+		_draw_text("PRACTICE CUE %s · %s · %s"%[cue.get("cue","?"),cue.get("revision","?"),cue.get("slip","?")], Vector2(676, 512), 10, Color("#f0d184"))
 	if has_live_views:
 		_draw_live_pair(Rect2(654, 523, 334, 49))
 	else:

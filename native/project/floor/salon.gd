@@ -7,6 +7,9 @@ var low := false
 var practicals: Array[OmniLight3D] = []
 var lamp_glass: Array[MeshInstance3D] = []
 var time_phase := 0.0
+var batch_static := true
+var batch_stats: Dictionary = {}
+var _static_mesh_rows: Array[Dictionary] = []
 
 const WALNUT := Color("4c291c")
 const WALNUT_L := Color("73432a")
@@ -15,10 +18,14 @@ const GOLD := Color("d69a4b")
 const IVORY := Color("f1d7a3")
 const TEAL := Color("315b61")
 const NIGHT := Color("18243b")
+const STATIC_CLUSTER := Vector3(4.5, 3.5, 4.5)
 
-func setup(host:Node, lite:bool) -> void:
+func setup(host:Node, lite:bool, batch_fixed_geometry:bool=true) -> void:
 	kit = host
 	low = lite
+	batch_static = batch_fixed_geometry
+	_static_mesh_rows.clear()
+	batch_stats = {"enabled": batch_static, "queued_instances": 0, "material_groups": 0, "saved_draw_surfaces": 0}
 	_build_room()
 
 func advance(time:float, kind:int, hold:bool) -> void:
@@ -30,14 +37,70 @@ func advance(time:float, kind:int, hold:bool) -> void:
 		if glass.material_override is StandardMaterial3D:
 			glass.material_override.emission_energy_multiplier = 1.25 * flutter
 
-func _box(p:Vector3, size:Vector3, color:Color, metal:=0.0, glow:=0.0, bevel:=0.025) -> MeshInstance3D:
+
+func _box(p:Vector3, size:Vector3, color:Color, metal:=0.0, glow:=0.0, bevel:=0.025, fixed:=true) -> MeshInstance3D:
+	if batch_static and fixed:
+		var dims := size.abs().max(Vector3.ONE * .0008)
+		var edge := minf(bevel, .45 * minf(dims.x, minf(dims.y, dims.z)))
+		var shape: Mesh
+		var transform := Transform3D(Basis.IDENTITY, p)
+		if edge < .002 or (low and edge < .015):
+			if not kit.shapes.has("unit"): kit.shapes.unit = BoxMesh.new()
+			shape = kit.shapes.unit
+			transform.basis = Basis.IDENTITY.scaled(dims)
+		else:
+			var key := str(dims.snapped(Vector3.ONE * .0001)) + "/" + str(snappedf(edge, .0001))
+			if not kit.shapes.has(key): kit.shapes[key] = kit.chamfer(dims, edge)
+			shape = kit.shapes[key]
+		_queue_static_mesh(shape, transform, color, metal, glow)
+		return null
 	return kit.box(self,p,size,color,metal,glow,bevel)
 
 func _bar(a:Vector3,b:Vector3,r:float,color:Color,metal:=0.0) -> MeshInstance3D:
+	if batch_static:
+		var axis := b - a
+		if not kit.shapes.has("cylinder"):
+			var cylinder := CylinderMesh.new()
+			cylinder.top_radius = .5
+			cylinder.bottom_radius = .5
+			cylinder.height = 1.0
+			cylinder.radial_segments = 16 if low else 28
+			kit.shapes.cylinder = cylinder
+		var basis := Basis.IDENTITY.scaled(Vector3(2.0 * r, maxf(axis.length(), .0001), 2.0 * r))
+		if axis.length_squared() > .00000001: basis = Basis(Quaternion(Vector3.UP, axis.normalized())) * basis
+		_queue_static_mesh(kit.shapes.cylinder, Transform3D(basis, (a + b) * .5), color, metal, 0.0)
+		return null
 	return kit.bar(self,a,b,r,color,metal)
 
-func _ellipsoid(p:Vector3,size:Vector3,color:Color,metal:=0.0,glow:=0.0) -> MeshInstance3D:
+func _ellipsoid(p:Vector3,size:Vector3,color:Color,metal:=0.0,glow:=0.0,fixed:=true) -> MeshInstance3D:
+	if batch_static and fixed:
+		if not kit.shapes.has("sphere"):
+			var sphere := SphereMesh.new()
+			sphere.radius = .5
+			sphere.height = 1.0
+			sphere.radial_segments = 18 if low else 30
+			sphere.rings = 9 if low else 15
+			kit.shapes.sphere = sphere
+		_queue_static_mesh(kit.shapes.sphere, Transform3D(Basis.IDENTITY.scaled(size), p), color, metal, glow)
+		return null
 	return kit.orb(self,p,size,color,metal,glow)
+
+func _hoop(p:Vector3, radius:float, tube:float, color:Color, metal:=0.0) -> void:
+	if not batch_static:
+		kit.hoop(self, p, radius, tube, color, metal)
+		return
+	var key := "hoop-%f/%f" % [radius, tube]
+	if not kit.shapes.has(key):
+		var shape := TorusMesh.new()
+		shape.inner_radius = maxf(.001, radius - tube)
+		shape.outer_radius = radius + tube
+		shape.rings = (24 if low else 48) if radius < 1.0 else (40 if low else 72)
+		shape.ring_segments = 6 if low else 9
+		kit.shapes[key] = shape
+	_queue_static_mesh(kit.shapes[key], Transform3D(Basis.IDENTITY, p), color, metal, 0.0)
+
+func _queue_static_mesh(shape:Mesh, transform:Transform3D, color:Color, metal:float, glow:float) -> void:
+	_static_mesh_rows.append({"mesh": shape, "transform": transform, "color": color, "metal": metal, "glow": glow})
 
 func _woodgrain() -> ShaderMaterial:
 	var s := Shader.new()
@@ -75,7 +138,7 @@ func _build_room() -> void:
 			floor_items.append({"p":Vector3(x,-.018,z),"s":Vector3(1.58,.12,.52),"c":[WALNUT,WALNUT_L,Color("603523")][(row+plank)%3]})
 	_batch_boxes(floor_items,0.42)
 	# A polished, broad walnut table; the exact top is y=1.00, with a bullnose edge.
-	var top := _box(Vector3(0,.90,1.46),Vector3(6.48,.20,1.02),WALNUT_H,0.08,0,.06)
+	var top := _box(Vector3(0,.90,1.46),Vector3(6.48,.20,1.02),WALNUT_H,0.08,0,.06,false)
 	top.material_override = _woodgrain()
 	_box(Vector3(0,.782,1.46),Vector3(6.22,.12,.82),WALNUT,0.0,0,.035)
 	_box(Vector3(0,.76,1.46),Vector3(6.34,.055,.90),GOLD,.72,0,.018)
@@ -106,10 +169,11 @@ func _build_room() -> void:
 	# Small rosette carvings at corners: carved rings and a copper center.
 	for x in [-1.76,1.76]:
 		for y in [.94,3.02]:
-			kit.hoop(self,Vector3(x,y,-1.263),.061,.010,GOLD,.64)
+			_hoop(Vector3(x,y,-1.263),.061,.010,GOLD,.64)
 			_ellipsoid(Vector3(x,y,-1.254),Vector3(.04,.04,.018),Color("bd6943"),.38)
 	if low:
 		_build_low_sides()
+		_flush_static()
 		return
 	# Tall, fitted bookcases flank the aperture. Individual spines, gilt rules and shelf lips.
 	for side in [-1.0,1.0]:
@@ -169,7 +233,7 @@ func _build_room() -> void:
 			_box(Vector3(cx,yy,-1.89),Vector3(1.72,.14,.22),WALNUT_L,0,0,.04)
 		for dx in [-.27,.27]: _box(Vector3(cx+dx,2.35,-1.86),Vector3(.055,2.52,.14),WALNUT_H,0,0,.018)
 		# Brass escutcheon above the window and a dark teal velvet reveal.
-		kit.hoop(self,Vector3(cx,3.92,-1.80),.18,.022,GOLD,.72)
+		_hoop(Vector3(cx,3.92,-1.80),.18,.022,GOLD,.72)
 		_ellipsoid(Vector3(cx,3.92,-1.78),Vector3(.11,.11,.03),Color("bd6943"),.4)
 	_batch_triangles(ridge_items)
 	_batch_orbs(town_items,.7)
@@ -179,7 +243,7 @@ func _build_room() -> void:
 	for x in [-3.30,3.30]:
 		_bar(Vector3(x,4.55,-1.71),Vector3(x,3.73,-1.71),.014,GOLD,.75)
 		_ellipsoid(Vector3(x,3.66,-1.71),Vector3(.25,.17,.25),Color("e7a75b"),.18,.8)
-		var bulb := _ellipsoid(Vector3(x,3.74,-1.71),Vector3(.11,.10,.11),IVORY,.02,1.2)
+		var bulb := _ellipsoid(Vector3(x,3.74,-1.71),Vector3(.11,.10,.11),IVORY,.02,1.2,false)
 		lamp_glass.append(bulb)
 		var l:OmniLight3D = kit.light(self,Vector3(x,3.61,-1.58),Color("ffb45f"),1.45 if not low else 1.15,4.8)
 		practicals.append(l)
@@ -211,6 +275,80 @@ func _build_room() -> void:
 			_bar(Vector3(ax,yy,-1.79),Vector3(ax+side*.13,yy+.22,-1.78),.018,Color("79905d"))
 			wall_leaf_items.append({"p":Vector3(ax+side*.12,yy+.23,-1.77),"s":Vector3(.14,.07,.04),"c":Color("d28855" if k%2 else "738347")})
 	_batch_orbs(wall_leaf_items,.75)
+	_flush_static()
+
+func _flush_static() -> void:
+	if _static_mesh_rows.is_empty(): return
+	var groups: Dictionary = {}
+	for row in _static_mesh_rows:
+		var color: Color = row.color
+		var metal: float = row.metal
+		var glow: float = row.glow
+		var color_key := color.to_html(true)
+		var shadow_mode := GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if color.a < .999 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		var cell := Vector3i(floori(row.transform.origin.x / STATIC_CLUSTER.x), floori(row.transform.origin.y / STATIC_CLUSTER.y), floori(row.transform.origin.z / STATIC_CLUSTER.z))
+		var cluster_origin := Vector3(cell.x * STATIC_CLUSTER.x, cell.y * STATIC_CLUSTER.y, cell.z * STATIC_CLUSTER.z)
+		var key := "%d,%d,%d/%s/%.4f/%.4f/shadow-%d" % [cell.x, cell.y, cell.z, color_key, metal, glow, shadow_mode]
+		if not groups.has(key):
+			groups[key] = {"vertices": PackedVector3Array(), "normals": PackedVector3Array(), "uvs": PackedVector2Array(), "indices": PackedInt32Array(), "color": color, "metal": metal, "glow": glow, "shadow": shadow_mode, "origin": cluster_origin}
+		var group: Dictionary = groups[key]
+		var source: Mesh = row.mesh
+		var transform: Transform3D = row.transform
+		transform.origin -= cluster_origin
+		for surface_index in source.get_surface_count():
+			var arrays: Array = source.surface_get_arrays(surface_index)
+			var source_vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var source_normals := PackedVector3Array()
+			var source_uvs := PackedVector2Array()
+			var source_indices := PackedInt32Array()
+			if arrays[Mesh.ARRAY_NORMAL] is PackedVector3Array: source_normals = arrays[Mesh.ARRAY_NORMAL]
+			if arrays[Mesh.ARRAY_TEX_UV] is PackedVector2Array: source_uvs = arrays[Mesh.ARRAY_TEX_UV]
+			if arrays[Mesh.ARRAY_INDEX] is PackedInt32Array: source_indices = arrays[Mesh.ARRAY_INDEX]
+			var vertices: PackedVector3Array = group.vertices
+			var normals: PackedVector3Array = group.normals
+			var uvs: PackedVector2Array = group.uvs
+			var indices: PackedInt32Array = group.indices
+			var offset := vertices.size()
+			var normal_basis := transform.basis.inverse().transposed()
+			for vertex_index in source_vertices.size():
+				vertices.append(transform * source_vertices[vertex_index])
+				if vertex_index < source_normals.size(): normals.append((normal_basis * source_normals[vertex_index]).normalized())
+				else: normals.append(Vector3.UP)
+				if vertex_index < source_uvs.size(): uvs.append(source_uvs[vertex_index])
+				else: uvs.append(Vector2.ZERO)
+			if source_indices.is_empty():
+				for vertex_index in source_vertices.size(): indices.append(offset + vertex_index)
+			else:
+				for source_index in source_indices: indices.append(offset + source_index)
+			group.vertices = vertices
+			group.normals = normals
+			group.uvs = uvs
+			group.indices = indices
+		groups[key] = group
+	var total_vertices := 0
+	for key in groups:
+		var group: Dictionary = groups[key]
+		var merged := ArrayMesh.new()
+		var arrays: Array = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = group.vertices
+		arrays[Mesh.ARRAY_NORMAL] = group.normals
+		arrays[Mesh.ARRAY_TEX_UV] = group.uvs
+		arrays[Mesh.ARRAY_INDEX] = group.indices
+		merged.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		merged.surface_set_material(merged.get_surface_count() - 1, kit.mat(group.color, float(group.metal), float(group.glow)))
+		var instance := MeshInstance3D.new()
+		instance.name = "Merged Salon Cluster " + str(key)
+		instance.mesh = merged
+		instance.position = group.origin
+		instance.cast_shadow = int(group.shadow)
+		add_child(instance)
+		total_vertices += merged.surface_get_array_len(0)
+	batch_stats.queued_instances = _static_mesh_rows.size()
+	batch_stats.material_groups = groups.size()
+	batch_stats.saved_draw_surfaces = maxi(0, _static_mesh_rows.size() - groups.size())
+	batch_stats.merged_vertices = total_vertices
+	_static_mesh_rows.clear()
 
 func _build_low_sides() -> void:
 	var compact_books:Array[Dictionary] = []
@@ -229,13 +367,13 @@ func _build_low_sides() -> void:
 		for y in [1.00,2.20,3.55]:
 			_box(Vector3(cx,y,-1.88),Vector3(1.68,.13,.21),WALNUT_L,0,0,.035)
 		for dx in [-.27,.27]: _box(Vector3(cx+dx,2.35,-1.86),Vector3(.05,2.50,.12),WALNUT_H,0,0,.015)
-		kit.hoop(self,Vector3(cx,3.92,-1.80),.15,.018,GOLD,.65)
+		_hoop(Vector3(cx,3.92,-1.80),.15,.018,GOLD,.65)
 	_batch_boxes(compact_books,.43)
 	_box(Vector3(0,4.84,-1.73),Vector3(9.1,.16,.42),WALNUT,0,0,.06)
 	for x in [-3.30,3.30]:
 		_bar(Vector3(x,4.60,-1.71),Vector3(x,3.73,-1.71),.012,GOLD,.7)
 		_ellipsoid(Vector3(x,3.66,-1.71),Vector3(.21,.14,.21),Color("e7a75b"),.15,.65)
-		var bulb := _ellipsoid(Vector3(x,3.73,-1.71),Vector3(.10,.09,.10),IVORY,.02,1.0)
+		var bulb := _ellipsoid(Vector3(x,3.73,-1.71),Vector3(.10,.09,.10),IVORY,.02,1.0,false)
 		lamp_glass.append(bulb)
 		var l:OmniLight3D = kit.light(self,Vector3(x,3.61,-1.58),Color("ffb45f"),1.1,4.0)
 		practicals.append(l)
