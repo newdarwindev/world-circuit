@@ -1,0 +1,22 @@
+{
+  "arc-time-04": {
+    "arcade-cadence.csv": "d133c4016fa8c6a68cd2d569a451692209de04e325b11aa5916fb1dd2f4d87fe",
+    "arcade-cadence.json": "ac400c79107468779fc69ff5875d5fdd6b1764df7707483046d95b131f38d42d",
+    "results.json": "bdb8cbfddf97a22177a0c2ed5d54a3b7360b59e5941dc9d4199318cbf1dcbddb"
+  },
+  "arc-time-05": {
+    "arcade-cadence.csv": "c5e8b587e47e61101d094ba24fec53b55876976924d69eb263593bd4d3e924f7",
+    "arcade-cadence.json": "5081abacb96e1bb85ea769059068bf4cbbae719742bf332b39c18bdb109818c0",
+    "results.json": "9314e63fd4ebdb63b7a819e1e0ceaac9573262abf9ba13040ab82f729651aec8"
+  },
+  "arc-time-06": {
+    "arcade-cadence.csv": "e79a4dee5b3c41e1769cc535fca4e0ef7220753b291ecc84cb669d9851c5b12a",
+    "arcade-cadence.json": "e602308fb277588d1db9b3b556786c5a1e89993ea58600d87e1d07a599ba9fee",
+    "results.json": "fe12d804fc79df593286d644d6c5a460df61d55e114cc56090e635b572e5709a"
+  },
+  "arc-time-07": {
+    "arcade-cadence.csv": "b01d1e08792905cd806dffb0bc943445be841afd06460d3013f654e4410e1c73",
+    "arcade-cadence.json": "078e63195995da17cca640ebb1711e8314df1819c80cb07896668c86064a42ce",
+    "results.json": "9f414a49a59e218b45b2e0a7908c070d205e6c6901cc3915d86158d97a1ba247"
+  }
+}

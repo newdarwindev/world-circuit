@@ -20,7 +20,9 @@ func layout() -> void:
 
 	# Use the original source mode and real lens/key input to reach Windowball play.
 	if room.panel != "menu": await tap("menu")
-	check("projection source desk opened", await tap("screen-room"), {"opened": room.screens.opened})
+	var desk_tapped:=await tap("screen-room")
+	check("projection source desk opened", desk_tapped and room.panel=="screen-room",
+		{"panel":room.panel,"source_active":room.screens.opened})
 	check("Windowball selected", await select_mode("windowball"), {"mode": room.screens.mode_id()})
 	var arcade = room.screens.arcade
 	check("Windowball browser source started", await tap("film-arcade"), {"status": arcade.status()})
@@ -150,6 +152,11 @@ func game_state(arcade) -> Dictionary:
 func measure_case(label: String, source_expected: bool, board_expected: bool) -> Dictionary:
 	var arcade = room.screens.arcade
 	var frame_start: int = arcade.game.received if arcade.active else 0
+	var skipped_start: int = arcade.game.dropped if arcade.active else 0
+	var decode_times: Array[float] = []
+	var publish_times: Array[float] = []
+	var source_ages: Array[float] = []
+	var decoded_bytes := 0
 	var view_start: int = arcade.tabletop.count
 	var state_start: Dictionary = game_state(arcade) if arcade.active else {}
 	var camera_start: Transform3D = room.lens.global_transform
@@ -183,6 +190,12 @@ func measure_case(label: String, source_expected: bool, board_expected: bool) ->
 		var view_delta := maxi(0, view_count - prior_view_count)
 		var browser_interval := -1.0
 		var view_interval := -1.0
+		var info:Dictionary = arcade.game.receipt if browser_delta>0 else {}
+		if not info.is_empty():
+			decode_times.append(info.decode_us/1000.)
+			publish_times.append(info.publish_us/1000.)
+			source_ages.append(info.arrival_to_texture_us/1000.)
+			decoded_bytes+=int(info.bytes)
 		if browser_delta > 0:
 			if prior_browser_usec > 0:
 				browser_interval = float(before_draw_usec - prior_browser_usec) / 1000.0
@@ -223,6 +236,8 @@ func measure_case(label: String, source_expected: bool, board_expected: bool) ->
 			"native_view_interval_ms": view_interval,
 			"game_tick": int(state.get("tick", -1)), "game_phase": str(state.get("board", {}).get("phase", "")),
 			"projection_path_ok": sample_projection_ok,
+			"decode_us":info.get("decode_us",-1),"publish_us":info.get("publish_us",-1),
+			"arrival_to_texture_us":info.get("arrival_to_texture_us",-1),"jpeg_bytes":info.get("bytes",0),
 			"device_is_browser": arcade.active and room.device_texture() == arcade.game.pixels,
 			"wall_is_browser": arcade.active and room.screens.picture(true) == arcade.game.pixels,
 			"device_is_native_board": arcade.active and room.device_texture() == arcade.tabletop.get_texture(),
@@ -257,6 +272,10 @@ func measure_case(label: String, source_expected: bool, board_expected: bool) ->
 		"native_view_count_interval_ms": interval_stats(view_intervals),
 		"browser_frames_received": received_delta_total, "unobserved_browser_frame_increments": unobserved_browser,
 		"projection_sample_mismatches": projection_mismatches,
+		"decode_ms":interval_stats(decode_times),"publish_ms":interval_stats(publish_times),
+		"parse_to_texture_ms":interval_stats(source_ages),"displayed_jpeg_bytes":decoded_bytes,
+		"decode_worker":arcade.active and arcade.game.pictures!=null,
+		"discarded_pictures":arcade.game.dropped-skipped_start if arcade.active else 0,
 		"native_view_count_start": view_start, "native_view_count_end": arcade.tabletop.count,
 		"native_view_count_delta": view_delta_total, "unobserved_native_view_count_increments": unobserved_view,
 		"fixed_camera": {"position": vector3_array(camera_start.origin), "fov_degrees": fov_start,
@@ -295,7 +314,7 @@ func count_over(values: Array[float], threshold: float) -> int:
 
 func nearest_rank(values: Array, fraction: float) -> Variant:
 	if values.is_empty(): return null
-	return float(values[mini(values.size() - 1, int(ceil(values.size() * fraction)))])
+	return float(values[clampi(ceili(values.size() * fraction) - 1, 0, values.size() - 1)])
 
 func vector3_array(value: Vector3) -> Array[float]:
 	return [value.x, value.y, value.z]
@@ -305,13 +324,14 @@ func write_cadence_outputs() -> void:
 	if csv == null:
 		failures.append("cannot write arcade-cadence.csv")
 	else:
-		csv.store_line("case,sample,process_observed_usec,post_draw_usec,process_interval_us,post_draw_interval_us,browser_received,browser_received_delta,browser_receipt_interval_ms,native_view_count,native_view_count_delta,native_view_interval_ms,game_tick,game_phase,device_is_browser,wall_is_browser,device_is_native_board,wall_is_native_board,projection_path_ok")
+		csv.store_line("case,sample,process_observed_usec,post_draw_usec,process_interval_us,post_draw_interval_us,browser_received,browser_received_delta,browser_receipt_interval_ms,native_view_count,native_view_count_delta,native_view_interval_ms,game_tick,game_phase,device_is_browser,wall_is_browser,device_is_native_board,wall_is_native_board,projection_path_ok,decode_us,publish_us,arrival_to_texture_us,jpeg_bytes")
 		for row in cadence_rows:
-			csv.store_csv_line(PackedStringArray([row.case, str(row.sample), str(row.process_observed_usec), str(row.post_draw_usec), str(row.process_interval_us), str(row.post_draw_interval_us), str(row.browser_received), str(row.browser_received_delta), str(row.browser_receipt_interval_ms), str(row.native_view_count), str(row.native_view_count_delta), str(row.native_view_interval_ms), str(row.game_tick), row.game_phase, str(row.device_is_browser), str(row.wall_is_browser), str(row.device_is_native_board), str(row.wall_is_native_board), str(row.projection_path_ok)]))
+			csv.store_csv_line(PackedStringArray([row.case, str(row.sample), str(row.process_observed_usec), str(row.post_draw_usec), str(row.process_interval_us), str(row.post_draw_interval_us), str(row.browser_received), str(row.browser_received_delta), str(row.browser_receipt_interval_ms), str(row.native_view_count), str(row.native_view_count_delta), str(row.native_view_interval_ms), str(row.game_tick), row.game_phase, str(row.device_is_browser), str(row.wall_is_browser), str(row.device_is_native_board), str(row.wall_is_native_board), str(row.projection_path_ok),str(row.decode_us),str(row.publish_us),str(row.arrival_to_texture_us),str(row.jpeg_bytes)]))
 		csv.close()
 	var output := {"schema": "wc-arcade-cadence/1", "mode": "windowball", "duration_target_s": CASE_SECONDS,
 		"cadence_target_ms": CADENCE_TARGET_MS, "twice_target_ms": TWICE_TARGET_MS,
 		"renderer": RenderingServer.get_current_rendering_method(), "fps_cap": Engine.max_fps,
+		"percentile_method":"nearest-rank", "lite":room.lite,
 		"vsync_mode": DisplayServer.window_get_vsync_mode(), "window_size": [root.size.x, root.size.y],
 		"measurement_boundary": "Godot process observation of decoded browser frames and RenderingServer.frame_post_draw completion; not physical scanout",
 		"browser_interval_note": "receiver-observed interval between changes to game.received, not a browser compositor timestamp",

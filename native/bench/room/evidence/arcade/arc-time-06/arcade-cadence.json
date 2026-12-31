@@ -1,0 +1,383 @@
+{
+	"browser_interval_note": "receiver-observed interval between changes to game.received, not a browser compositor timestamp",
+	"cadence_target_ms": 16.667,
+	"duration_target_s": 15.0,
+	"failures": [],
+	"fps_cap": 120,
+	"measurement_boundary": "Godot process observation of decoded browser frames and RenderingServer.frame_post_draw completion; not physical scanout",
+	"mode": "windowball",
+	"projection_cases": [
+		{
+			"browser_frames_received": 0,
+			"browser_receiver_observed_interval_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"case": "room-only-control",
+			"decode_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"decode_worker": false,
+			"discarded_pictures": 0,
+			"displayed_jpeg_bytes": 0,
+			"duration_s": 15.00741,
+			"fixed_camera": {
+				"angle_drift_radians": 0.0,
+				"end_fov_degrees": 33.5,
+				"end_position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"fov_degrees": 33.5,
+				"position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"position_drift_m": 0.0,
+				"stable": true
+			},
+			"native_view_count_delta": 0,
+			"native_view_count_end": 0,
+			"native_view_count_interval_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"native_view_count_start": 0,
+			"parse_to_texture_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"post_draw_interval_ms": {
+				"over_16_667_ms": 1,
+				"over_33_334_ms": 0,
+				"p50_ms": 8.508,
+				"p95_ms": 11.463,
+				"p99_ms": 12.952,
+				"samples": 1691
+			},
+			"process_interval_ms": {
+				"over_16_667_ms": 2,
+				"over_33_334_ms": 0,
+				"p50_ms": 8.378,
+				"p95_ms": 11.439,
+				"p99_ms": 12.883,
+				"samples": 1691
+			},
+			"projection_sample_mismatches": 0,
+			"publish_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"samples": 1691,
+			"textures": {
+				"browser_texture_available": false,
+				"device_is_browser": false,
+				"device_is_native_board": false,
+				"native_board_active": false,
+				"source_active": false,
+				"wall_is_browser": false,
+				"wall_is_native_board": false
+			},
+			"timing_threshold_failures": {
+				"browser_receipt_over_16_667_ms": 0,
+				"browser_receipt_over_33_334_ms": 0,
+				"native_view_over_16_667_ms": 0,
+				"native_view_over_33_334_ms": 0,
+				"post_draw_over_16_667_ms": 1,
+				"post_draw_over_33_334_ms": 0,
+				"reported_separately_from_projection_checks": true
+			},
+			"unobserved_browser_frame_increments": 0,
+			"unobserved_native_view_count_increments": 0,
+			"visible_game_state_end": {
+
+			},
+			"visible_game_state_start": {
+
+			}
+		},
+		{
+			"browser_frames_received": 890,
+			"browser_receiver_observed_interval_ms": {
+				"over_16_667_ms": 341,
+				"over_33_334_ms": 4,
+				"p50_ms": 14.89,
+				"p95_ms": 26.271,
+				"p99_ms": 31.409,
+				"samples": 888
+			},
+			"case": "windowball-original-browser",
+			"decode_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": 4.519,
+				"p95_ms": 7.234,
+				"p99_ms": 7.764,
+				"samples": 889
+			},
+			"decode_worker": true,
+			"discarded_pictures": 5,
+			"displayed_jpeg_bytes": 94956793,
+			"duration_s": 15.004254,
+			"fixed_camera": {
+				"angle_drift_radians": 0.0,
+				"end_fov_degrees": 33.5,
+				"end_position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"fov_degrees": 33.5,
+				"position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"position_drift_m": 0.0,
+				"stable": true
+			},
+			"native_view_count_delta": 0,
+			"native_view_count_end": 0,
+			"native_view_count_interval_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": null,
+				"p95_ms": null,
+				"p99_ms": null,
+				"samples": 0
+			},
+			"native_view_count_start": 0,
+			"parse_to_texture_ms": {
+				"over_16_667_ms": 131,
+				"over_33_334_ms": 0,
+				"p50_ms": 12.314,
+				"p95_ms": 18.526,
+				"p99_ms": 22.095,
+				"samples": 889
+			},
+			"post_draw_interval_ms": {
+				"over_16_667_ms": 27,
+				"over_33_334_ms": 0,
+				"p50_ms": 12.005,
+				"p95_ms": 16.178,
+				"p99_ms": 17.416,
+				"samples": 1219
+			},
+			"process_interval_ms": {
+				"over_16_667_ms": 27,
+				"over_33_334_ms": 0,
+				"p50_ms": 12.0,
+				"p95_ms": 16.145,
+				"p99_ms": 17.416,
+				"samples": 1219
+			},
+			"projection_sample_mismatches": 0,
+			"publish_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": 1.939,
+				"p95_ms": 2.769,
+				"p99_ms": 2.98,
+				"samples": 889
+			},
+			"samples": 1219,
+			"textures": {
+				"browser_texture_available": true,
+				"device_is_browser": true,
+				"device_is_native_board": false,
+				"native_board_active": false,
+				"source_active": true,
+				"wall_is_browser": true,
+				"wall_is_native_board": false
+			},
+			"timing_threshold_failures": {
+				"browser_receipt_over_16_667_ms": 341,
+				"browser_receipt_over_33_334_ms": 4,
+				"native_view_over_16_667_ms": 0,
+				"native_view_over_33_334_ms": 0,
+				"post_draw_over_16_667_ms": 27,
+				"post_draw_over_33_334_ms": 0,
+				"reported_separately_from_projection_checks": true
+			},
+			"unobserved_browser_frame_increments": 0,
+			"unobserved_native_view_count_increments": 0,
+			"visible_game_state_end": {
+				"board_items": 10,
+				"board_version": 1.0,
+				"mode": "windowball",
+				"offline": true,
+				"paused": false,
+				"phase": "play",
+				"round_status": "playing",
+				"tick": 977.0
+			},
+			"visible_game_state_start": {
+				"board_items": 10,
+				"board_version": 1.0,
+				"mode": "windowball",
+				"offline": true,
+				"paused": false,
+				"phase": "play",
+				"round_status": "playing",
+				"tick": 78.0
+			}
+		},
+		{
+			"browser_frames_received": 853,
+			"browser_receiver_observed_interval_ms": {
+				"over_16_667_ms": 378,
+				"over_33_334_ms": 8,
+				"p50_ms": 16.145,
+				"p95_ms": 29.197,
+				"p99_ms": 33.607,
+				"samples": 851
+			},
+			"case": "windowball-native-3d-board",
+			"decode_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": 4.582,
+				"p95_ms": 7.183,
+				"p99_ms": 7.873,
+				"samples": 852
+			},
+			"decode_worker": true,
+			"discarded_pictures": 42,
+			"displayed_jpeg_bytes": 90883159,
+			"duration_s": 15.002631,
+			"fixed_camera": {
+				"angle_drift_radians": 0.0,
+				"end_fov_degrees": 33.5,
+				"end_position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"fov_degrees": 33.5,
+				"position": [
+					0.0,
+					1.9099999666214,
+					5.34999990463257
+				],
+				"position_drift_m": 0.0,
+				"stable": true
+			},
+			"native_view_count_delta": 710,
+			"native_view_count_end": 768,
+			"native_view_count_interval_ms": {
+				"over_16_667_ms": 469,
+				"over_33_334_ms": 35,
+				"p50_ms": 18.973,
+				"p95_ms": 33.378,
+				"p99_ms": 35.734,
+				"samples": 708
+			},
+			"native_view_count_start": 58,
+			"parse_to_texture_ms": {
+				"over_16_667_ms": 224,
+				"over_33_334_ms": 0,
+				"p50_ms": 13.5,
+				"p95_ms": 21.496,
+				"p99_ms": 25.954,
+				"samples": 852
+			},
+			"post_draw_interval_ms": {
+				"over_16_667_ms": 256,
+				"over_33_334_ms": 0,
+				"p50_ms": 14.559,
+				"p95_ms": 19.364,
+				"p99_ms": 21.676,
+				"samples": 1004
+			},
+			"process_interval_ms": {
+				"over_16_667_ms": 257,
+				"over_33_334_ms": 0,
+				"p50_ms": 14.565,
+				"p95_ms": 19.345,
+				"p99_ms": 21.585,
+				"samples": 1004
+			},
+			"projection_sample_mismatches": 0,
+			"publish_ms": {
+				"over_16_667_ms": 0,
+				"over_33_334_ms": 0,
+				"p50_ms": 1.971,
+				"p95_ms": 2.82,
+				"p99_ms": 3.09,
+				"samples": 852
+			},
+			"samples": 1004,
+			"textures": {
+				"browser_texture_available": true,
+				"device_is_browser": false,
+				"device_is_native_board": true,
+				"native_board_active": true,
+				"source_active": true,
+				"wall_is_browser": false,
+				"wall_is_native_board": true
+			},
+			"timing_threshold_failures": {
+				"browser_receipt_over_16_667_ms": 378,
+				"browser_receipt_over_33_334_ms": 8,
+				"native_view_over_16_667_ms": 469,
+				"native_view_over_33_334_ms": 35,
+				"post_draw_over_16_667_ms": 256,
+				"post_draw_over_33_334_ms": 0,
+				"reported_separately_from_projection_checks": true
+			},
+			"unobserved_browser_frame_increments": 0,
+			"unobserved_native_view_count_increments": 0,
+			"visible_game_state_end": {
+				"board_items": 10,
+				"board_version": 1.0,
+				"mode": "windowball",
+				"offline": true,
+				"paused": false,
+				"phase": "play",
+				"round_status": "playing",
+				"tick": 1045.0
+			},
+			"visible_game_state_start": {
+				"board_items": 10,
+				"board_version": 1.0,
+				"mode": "windowball",
+				"offline": true,
+				"paused": false,
+				"phase": "play",
+				"round_status": "playing",
+				"tick": 145.0
+			}
+		}
+	],
+	"renderer": "mobile",
+	"schema": "wc-arcade-cadence/1",
+	"twice_target_ms": 33.334,
+	"vsync_mode": 0,
+	"window_size": [
+		1440,
+		900
+	]
+}

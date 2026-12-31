@@ -16,7 +16,10 @@ var pending := PackedByteArray()
 var output: FileAccess
 var errors: FileAccess
 const Transport=preload("res://app/transport.gd")
+const Pictures=preload("res://app/picture_queue.gd")
 var stream: Transport
+var pictures: Pictures
+var receipt := {}
 var transport_report: Dictionary={}
 var problem := ""
 var received := 0
@@ -41,10 +44,15 @@ func _ready() -> void:
 
 func connect_game(mode: String, testing := false) -> void:
 	if mode not in Catalog.MODES and mode != "hub": return
+	# A child can exit between a paused viewport and the next game selection.
+	# Join both workers before replacing their handles or loading a new image.
+	var live_child:=pid>0 and OS.is_process_running(pid)
+	if not live_child and (pid > 0 or output or stream or pictures):
+		close()
 	waiting = mode
 	shot.clear()
 	sensed_at = 0
-	if pid > 0 and OS.is_process_running(pid):
+	if live_child:
 		if last.get("ready",false): _select()
 		return
 	var project := ProjectSettings.globalize_path("res://").trim_suffix("/")
@@ -75,14 +83,22 @@ func connect_game(mode: String, testing := false) -> void:
 	output = child.stdio
 	errors = child.stderr
 	if not "--sync-bridge" in OS.get_cmdline_user_args():
+		if not "--sync-images" in OS.get_cmdline_user_args():
+			pictures=Pictures.new()
+			if not pictures.start(LIMIT,RESOLUTION):pictures=null
 		stream=Transport.new()
-		if not stream.start(output,errors): stream=null
+		if not stream.start(output,errors,pictures):
+			stream=null
+			if pictures:pictures.stop()
+			pictures=null
 	pending.clear()
 	last.clear()
 	problem = ""
 	started_at = Time.get_ticks_msec()
 	last_frame_at = 0
 	received = 0
+	dropped = 0
+	receipt.clear()
 	set_process(true)
 
 func _select() -> void:
@@ -173,6 +189,13 @@ func pump() -> void:
 		if cursor > 0: pending = pending.slice(cursor)
 		_decode(jpg)
 	elif cursor > 0: pending = pending.slice(cursor)
+	if pictures:
+		var ready:=pictures.take()
+		if ready.has("error"):
+			_fault(ready.error)
+		elif ready.has("image"):
+			dropped+=int(ready.skipped)
+			_publish(ready.image,ready.bytes,ready.arrival_us,ready.decode_us)
 
 func scene_frame() -> Dictionary:
 	if not shot.is_empty() and shot.mode==last.get("mode","") and Time.get_ticks_msec()-sensed_at<700:
@@ -180,10 +203,15 @@ func scene_frame() -> Dictionary:
 	return {}
 
 func _decode(jpg: PackedByteArray) -> void:
+	var started:=Time.get_ticks_usec()
 	var img := Image.new()
 	if img.load_jpg_from_buffer(jpg) != OK or img.get_size() != RESOLUTION:
 		_fault("Unsupported arcade picture.")
 		return
+	_publish(img,jpg.size(),started,Time.get_ticks_usec()-started)
+
+func _publish(img:Image, size_in:int, arrival:int, decode:int) -> void:
+	var start_upload:=Time.get_ticks_usec()
 	last_frame_at = Time.get_ticks_msec()
 	received += 1
 	if pixels == null:
@@ -191,6 +219,9 @@ func _decode(jpg: PackedByteArray) -> void:
 		first_frame.emit(pixels)
 	else:
 		pixels.update(img)
+	var finish:=Time.get_ticks_usec()
+	receipt={"decode_us":decode,"publish_us":finish-start_upload,"bytes":size_in,
+		"arrival_to_texture_us":finish-arrival,"worker":pictures!=null}
 
 func pointer(op: String, p: Vector2) -> bool:
 	if op not in ["down","up","move","click"]: return false
@@ -248,10 +279,18 @@ func close() -> void:
 	if stream:
 		transport_report=stream.stop()
 		stream=null
+	if pictures:
+		pictures.stop()
+		pictures=null
 	if output: output.close()
 	if errors: errors.close()
 	errors = null
 	output = null
+	down.clear()
+	dragging = false
+	target = Vector2(-1,-1)
+	previous_target = Vector2(-1,-1)
+	waiting = ""
 	pixels = null
 	pid = -1
 	pending.clear()

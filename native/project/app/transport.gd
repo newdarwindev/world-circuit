@@ -1,11 +1,13 @@
 extends RefCounted
 ## A single I/O owner for both non-blocking ends of the arcade pipe.
-## All decoding, GPU work and game observations remain on the main thread.
+## GPU work and game observations stay on the main thread. An optional
+## framed picture queue handles JPEGs for the arcade only.
 const MAX_IN:=1440000
 const MAX_SEND:=128
 var channel: FileAccess
 var diagnostics: FileAccess
 var worker:=Thread.new()
+var pictures: RefCounted
 var gate:=Mutex.new()
 var halt:=false
 var incoming:=PackedByteArray()
@@ -15,7 +17,8 @@ var highwater:=0
 var writes:=0
 var received_bytes:=0
 
-func start(pipe: FileAccess, other: FileAccess) -> bool:
+func start(pipe: FileAccess, other: FileAccess, framing:RefCounted=null) -> bool:
+	pictures=framing
 	channel=pipe
 	diagnostics=other
 	return worker.start(_drain)==OK
@@ -52,10 +55,12 @@ func _drain() -> void:
 			rest=mini(rest+200,1150)
 			continue
 		rest=155
+		var size_in:=bytes.size()
+		if pictures:bytes=pictures.split(bytes)
 		gate.lock()
 		incoming.append_array(bytes)
 		highwater=maxi(highwater,incoming.size())
-		received_bytes+=bytes.size()
+		received_bytes+=size_in
 		gate.unlock()
 
 func take() -> PackedByteArray:
@@ -83,6 +88,7 @@ func stop() -> Dictionary:
 	halt=true
 	gate.unlock()
 	if worker.is_started(): worker.wait_to_finish()
+	pictures=null
 	channel=null
 	diagnostics=null
 	return {"highwater":highwater,"received_bytes":received_bytes,"writes":writes,"unsent":outgoing.size(),"write_error":broken}

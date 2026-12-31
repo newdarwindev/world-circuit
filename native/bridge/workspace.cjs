@@ -353,7 +353,7 @@ function createRuntime() {
     if (chromeOverride && (!path.isAbsolute(chromeOverride) || !fs.existsSync(chromeOverride) ||
         !fs.statSync(chromeOverride).isFile() || !(fs.statSync(chromeOverride).mode & 0o111)))
       throw new Error('WC_CHROME must name an executable browser file');
-    browser = await chromium.launch({ ...(chromeOverride ? { executablePath: chromeOverride } : { channel: 'chrome' }), headless: true, args: [
+    browser = await require('./owned-browser.cjs').ownedLaunch(chromium, { ...(chromeOverride ? { executablePath: chromeOverride } : { channel: 'chrome' }), headless: true, args: [
       '--enable-gpu', '--ignore-gpu-blocklist', '--disable-background-networking', '--disable-sync',
       '--metrics-recording-only', '--disable-component-update', '--no-first-run', '--no-default-browser-check', '--mute-audio',
     ] });
@@ -433,9 +433,9 @@ function createRuntime() {
     stopPolling();
     await stopPush();
     await context?.close().catch(() => {});
-    await browser?.close().catch(() => {});
+    await require('./owned-browser.cjs').closeOwned(browser).catch(() => { process.exitCode = 1; });
     if (!process.stdin.destroyed) process.stdin.pause();
-    setImmediate(() => process.exit(0));
+    setImmediate(() => process.exit(process.exitCode ?? 0));
   }
 
   function input(text) {
@@ -472,8 +472,8 @@ function createRuntime() {
     try { await open(); }
     catch (error) {
       packet('error', { detail: String(error?.message || error).slice(0, 240) });
-      await shutdown();
       process.exitCode = 1;
+      await shutdown();
     }
   }
 

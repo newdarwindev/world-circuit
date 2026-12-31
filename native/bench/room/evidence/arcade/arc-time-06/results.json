@@ -1,0 +1,275 @@
+{
+  "checks": [
+    {
+      "case": "room rendered",
+      "observed": {
+
+      },
+      "passed": true
+    },
+    {
+      "case": "meeting room ready",
+      "observed": {
+        "running": true
+      },
+      "passed": true
+    },
+    {
+      "case": "room-only-control fixed camera",
+      "observed": {
+        "angle_drift_radians": 0.0,
+        "end_fov_degrees": 33.5,
+        "end_position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "fov_degrees": 33.5,
+        "position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "position_drift_m": 0.0,
+        "stable": true
+      },
+      "passed": true
+    },
+    {
+      "case": "room-only-control expected projection path",
+      "observed": {
+        "mismatched_samples": 0,
+        "sample_count": 1692,
+        "textures": {
+          "browser_texture_available": false,
+          "device_is_browser": false,
+          "device_is_native_board": false,
+          "native_board_active": false,
+          "source_active": false,
+          "wall_is_browser": false,
+          "wall_is_native_board": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "projection source desk opened",
+      "observed": {
+        "opened": false
+      },
+      "passed": true
+    },
+    {
+      "case": "Windowball selected",
+      "observed": {
+        "mode": "windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "Windowball browser source started",
+      "observed": {
+        "status": "Starting Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "four original browser frames arrived before play",
+      "observed": {
+        "received": 5,
+        "status": "Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "lens opened for live input",
+      "observed": {
+        "magnify": true
+      },
+      "passed": true
+    },
+    {
+      "case": "Windowball play state advanced",
+      "observed": {
+        "board_items": 10,
+        "board_version": 1.0,
+        "mode": "windowball",
+        "offline": true,
+        "paused": false,
+        "phase": "play",
+        "round_status": "playing",
+        "tick": 12.0
+      },
+      "passed": true
+    },
+    {
+      "case": "original browser is the room and wall texture",
+      "observed": {
+        "device_matches_browser": true,
+        "wall_matches_browser": true
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-original-browser fixed camera",
+      "observed": {
+        "angle_drift_radians": 0.0,
+        "end_fov_degrees": 33.5,
+        "end_position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "fov_degrees": 33.5,
+        "position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "position_drift_m": 0.0,
+        "stable": true
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-original-browser expected projection path",
+      "observed": {
+        "mismatched_samples": 0,
+        "sample_count": 1220,
+        "textures": {
+          "browser_texture_available": true,
+          "device_is_browser": true,
+          "device_is_native_board": false,
+          "native_board_active": false,
+          "source_active": true,
+          "wall_is_browser": true,
+          "wall_is_native_board": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-original-browser live Windowball tick advanced",
+      "observed": {
+        "end": 977.0,
+        "start": 78.0
+      },
+      "passed": true
+    },
+    {
+      "case": "native 3D board toggle accepted",
+      "observed": {
+        "wanted": true
+      },
+      "passed": true
+    },
+    {
+      "case": "native 3D board reaches device and wall",
+      "observed": {
+        "active": true,
+        "device_matches_board": true,
+        "view_count": 3,
+        "wall_matches_board": true
+      },
+      "passed": true
+    },
+    {
+      "case": "fresh Windowball source before native timing",
+      "observed": {
+        "fresh_ready": true,
+        "fresh_received": 5,
+        "old_source_stopped": true,
+        "status": "Windowball"
+      },
+      "passed": true
+    },
+    {
+      "case": "fresh Windowball advanced for native board",
+      "observed": {
+        "board_items": 10,
+        "board_version": 1.0,
+        "mode": "windowball",
+        "offline": true,
+        "paused": false,
+        "phase": "play",
+        "round_status": "playing",
+        "tick": 11.0
+      },
+      "passed": true
+    },
+    {
+      "case": "fresh native board projected before timing",
+      "observed": {
+        "active": true,
+        "view_count": 8
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-native-3d-board fixed camera",
+      "observed": {
+        "angle_drift_radians": 0.0,
+        "end_fov_degrees": 33.5,
+        "end_position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "fov_degrees": 33.5,
+        "position": [
+          0.0,
+          1.9099999666214,
+          5.34999990463257
+        ],
+        "position_drift_m": 0.0,
+        "stable": true
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-native-3d-board expected projection path",
+      "observed": {
+        "mismatched_samples": 0,
+        "sample_count": 1005,
+        "textures": {
+          "browser_texture_available": true,
+          "device_is_browser": false,
+          "device_is_native_board": true,
+          "native_board_active": true,
+          "source_active": true,
+          "wall_is_browser": false,
+          "wall_is_native_board": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "windowball-native-3d-board live Windowball tick advanced",
+      "observed": {
+        "end": 1045.0,
+        "start": 145.0
+      },
+      "passed": true
+    },
+    {
+      "case": "browser original toggle restored",
+      "observed": {
+        "device_matches_browser": true,
+        "view_count": 769
+      },
+      "passed": true
+    },
+    {
+      "case": "all cadence cases recorded",
+      "observed": {
+        "cases": 3
+      },
+      "passed": true
+    }
+  ],
+  "elapsed_ms": 53840,
+  "errors": [],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "renderer": "mobile",
+  "schema": "wc-studio-checks/1"
+}

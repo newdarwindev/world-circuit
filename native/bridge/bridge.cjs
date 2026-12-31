@@ -7,6 +7,7 @@ const readline = require('node:readline');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
+const { ownedLaunch, closeOwned } = require('./owned-browser.cjs');
 
 const PRODUCT = path.join(__dirname, process.argv.includes('--studio') ? 'Studio.html' : 'World-Circuit.html');
 const PRODUCT_URL = pathToFileURL(PRODUCT).href;
@@ -198,7 +199,11 @@ function safeRound(value, fallbackMode = null) {
 }
 
 function pickExecutable() {
-  if (process.env.CHROMIUM) return process.env.CHROMIUM;
+  const override = process.env.WC_CHROME || process.env.CHROMIUM;
+  if (override) {
+    if (!path.isAbsolute(override) || !fs.existsSync(override) || !fs.statSync(override).isFile()) return null;
+    return override;
+  }
   const candidates = process.platform === 'darwin'
     ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
     : ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium',
@@ -364,7 +369,8 @@ function main() {
   }
 
   async function runCommand(command) {
-    if (closed && command?.op !== 'close') return;
+    // EOF/SIGTERM may already own shutdown and be waiting for this queue.
+    if (closed) return;
     if (!command || typeof command !== 'object' || Array.isArray(command) || typeof command.op !== 'string') {
       lastError = { code: 'invalid-command' }; await status(); return;
     }
@@ -592,7 +598,7 @@ function main() {
     if (shutdownPromise) return shutdownPromise;
     shutdownPromise = (async () => {
       closed = true;
-      process.stdin.destroy();
+      process.stdin.pause();
       await bootPromise.catch(() => {});
       timers.forEach(clearInterval);
       for (const name of held) {
@@ -609,8 +615,19 @@ function main() {
         try { await cdpSession.detach(); } catch { /* Chrome closes the session with its context. */ }
         cdpSession = null;
       }
-      await browser?.close().catch(() => {});
-      if (process.exitCode === undefined) process.exitCode = 0;
+      await context?.close().catch(() => {});
+      await closeOwned(browser).catch(() => { process.exitCode = 1; });
+      // All game saves, status acknowledgements and browser teardown have
+      // completed. Some host pipe handles outlive the browser on macOS.
+      // Allow the final status to drain, then leave this dedicated child.
+      const code = process.exitCode ?? 0;
+      const exit = () => process.exit(code);
+      const deadline = setTimeout(exit, 220);
+      if (process.stdout.destroyed || !process.stdout.writable) setImmediate(exit);
+      else process.stdout.write('', () => {
+        clearTimeout(deadline);
+        setImmediate(exit);
+      });
     })();
     return shutdownPromise;
   }
@@ -624,7 +641,10 @@ function main() {
     loadedReset = saved['ndwc.c1.reset.v2'] ?? null;
     if (!loaded.ok) { saveBlocked = true; saveInfo = { state: 'load-failed', issue: loaded.code }; }
     else saveInfo = { state: loaded.code ? 'recovered' : (Object.keys(saved).length ? 'loaded' : 'new'), issue: loaded.code };
-    browser = await chromium.launch({ headless: true, executablePath });
+    browser = await ownedLaunch(chromium, { headless: true, executablePath,
+      args: ['--disable-background-networking', '--disable-sync', '--disable-component-update',
+        '--no-first-run', '--no-default-browser-check', '--mute-audio'],
+    });
     context = await browser.newContext({ viewport: { width: 1200, height: 720 }, serviceWorkers: 'block' });
     await context.setOffline(true);
     await context.addInitScript(({ expectedURL, initial, modeIds, keys, patterns }) => {
