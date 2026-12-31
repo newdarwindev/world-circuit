@@ -69,6 +69,7 @@ var private_take := false
 var checked_take := false
 const TakeReader = preload("res://partners/take_reader.gd")
 var private_mail := false
+var synthetic_mail := false
 var fleet:=preload("res://floor/fleet_exercise.gd").new()
 var aim_mode := 0
 var control_mode := 0
@@ -537,10 +538,13 @@ func _end_bridge() -> void:
 	saved_view=null
 	_back_to_room()
 
-func open_mail() -> bool:
+func open_mail(rehearsal:=false) -> bool:
 	if tape.active:tape.finish()
 	if demo:return false
 	if private_active(): close_private()
+	circuit_input.clear(self)
+	magnify=false
+	screens.end()
 	_end_bridge()
 	speech.stop()
 	s.setup("stage")
@@ -550,13 +554,14 @@ func open_mail() -> bool:
 	in_booth=false
 	ledger.begin(s,false)
 	private_mail=true
+	synthetic_mail=rehearsal
 	mail=MailPanel.new()
 	mailbox=_panel(mail)
 	mail_face=mailbox.get_texture()
 	backing="mail"
 	activity="mail"
 	mail.settled.connect(_mail_updated)
-	mail.start()
+	mail.start(rehearsal)
 	panel="mail"
 	return true
 
@@ -585,6 +590,7 @@ func close_private() -> void:
 			mailbox=null
 		mail=null
 	private_mail=false
+	synthetic_mail=false
 	if private_take:
 		take.duet.clear()
 		take=Interview.new()
@@ -667,6 +673,7 @@ func subtitle_text() -> String:
 	if s.mode=="stage" and activity=="stage":return "MEETINGS LAB   /   OPEN STUDIO"
 	if in_booth and take.duet_mode:return ("ROLEPLAY DESK" if private_take else "REHEARSAL")+"   /   TWO ROLES"
 	if in_booth:return "ROLEPLAY DESK" if private_take else "MEETINGS LAB   /   04"
+	if synthetic_mail:return "GNUS   /   FICTIONAL EXERCISE"
 	if private_mail:return "FLEET MAIL   /   LOCAL"
 	if activity=="stean":return "STEAN   /   PB-01"
 	if s.mode=="director-cut":return "DIRECTOR’S CUT   /   %02d"%[s.beat+1]
@@ -675,6 +682,13 @@ func subtitle_text() -> String:
 	return "DIRECTOR’S CUT   /   PRACTICE"
 
 func cue_text() -> String:
+	if seat.interruption:
+		if seat.hold_changed():return "The held view changed. Continue with the current Paper Bay view or return Home."
+		if seat.interruption.get("phase","")!="held":return "Waiting for Paper Bay to confirm the player state."
+		return "The player and the cast are on hold. Resume the confirmed take when ready."
+	if screens.kind=="take":
+		if screens.screening.ended():return "Take complete. Watch again, pass the recording or choose another scene."
+		return screens.status()+"   /   The inner camera follows the recorded performance."
 	if screens.kind=="arcade":
 		if screens.arcade.trouble:return screens.arcade.trouble
 		if s.act=="hand-over":return "Game paused for the pass. The new player can take over when the device lands."
@@ -682,6 +696,7 @@ func cue_text() -> String:
 		if screens.arcade.complete():return screens.arcade.outcome()+"   /   Try again or choose a game in Sources."
 		if not screens.arcade.ready_for_input():return screens.status()
 		if circuit_input.focused:return "You control the game. Press Esc, F2 or pad Back to return to the studio."
+		if magnify:return "Tap the game to play. Reduce returns to the set."
 		return "Tap the game to play. Enlarge the view to see small controls."
 	if s.mode=="zoo-shift" and s.shift.rehearsal_mode:
 		if s.scene=="shift":return "Unscored rehearsal. Use local cues without the browser. Progress stays here."
@@ -714,13 +729,18 @@ func role_label() -> String:
 	if s.scene=="witness":return "EAGLE   /   %d OF 40"%mini(40,s.witness)
 	if s.scene in ["quiet-take","read-card"]:return "BOARD OWNER   /   EAGLE"
 	if s.scene=="invite":return "LION   /   REQUESTER"
+	if s.mode=="zoo-shift" and teammate.enabled and coop==0 and not private_active() and not demo and not ledger.playback and not s.replaying and not _linked and not panel:
+		var hint:String=teammate.intent(s)
+		if hint:return str(s.cast[teammate.seat]).capitalize()+"   ·   "+hint
 	if s.mode=="zoo-shift":return s.shift.variant.to_upper() if s.shift.variant else "FLOOR MANAGER"
 	if activity=="stean":return "CUE  %02d / 96     %s"%[s.stean_cue,s.stean_active]
 	return "DIRECTOR"
 
 func choices() -> Array:
 	if ledger.playback or s.replaying:return [["end-replay","Leave playback"]]
-	if seat.interruption:return [["seat-recover","Resume confirmed take"],["home","Home"]]
+	if seat.interruption:
+		if seat.hold_changed():return [["seat-release","Use current view"],["home","Home"]]
+		return [["seat-recover","Resume confirmed take"],["home","Home"]]
 	if s.paused:return [["resume","Resume"],["settings","Controls"],["home","Back to opening"]]
 	if s.flags.has("bead_count"):
 		return [["bead-next","Next bead"] if int(s.flags.bead_count)<27 else ["bead-again","Begin again"],["shot-1","Close view"],["shot-0","Two shot"],["bead-end","End practice"]]
@@ -750,7 +770,7 @@ func choices() -> Array:
 		if not screens.arcade.active:
 			return [["film-retry","Retry"],["screen-room","Sources"],["film-stop","Live cameras"]]
 		var lens:=["lens","Reduce" if magnify else "Enlarge"]
-		var small:bool=hud.mobile or hud.width<=1000
+		var small:bool=hud.compact_actions()
 		if screens.arcade.complete():
 			var final:=[["film-retry","Try again"],["hand-over","Pass result"],["camera","Camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
 			if small:final.insert(2,lens)
@@ -760,6 +780,11 @@ func choices() -> Array:
 			["film-native","Original view" if screens.arcade.wanted_board else "3D board"],
 			["film-slope","Turn board"] if screens.arcade.wanted_board else ["camera","Camera"],["screen-room","Sources"]]
 		return live
+	if s.mode=="stage" and screens.kind=="take":
+		var repeat:bool=screens.screening.ended()
+		return [["film-replay","Watch again"] if repeat else ["film-hold","Play" if screens.manual_hold else "Pause"],
+			["hand-over","Pass device"],["film-lens","Inner camera"],["lens","Reduce" if magnify else "Enlarge"] if hud.compact_actions() else ["camera","Outer camera"],
+			["screen-room","Sources"],["film-stop","Live cameras"]]
 	if s.mode=="stage" and screens.opened:
 		return [["film-hold","Play" if screens.paused else "Hold frame"],["hand-over","Pass device"],["show-screen","Show screen"],["camera","Next camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
 	if s.mode=="stage":return [["wave","Wave"],["hand-over","Pass Deck"],["show-page","Printout"],["write","Write"],["beads","Japa"],["more","More"]]
@@ -772,9 +797,9 @@ func choices() -> Array:
 		elif s.scene=="relay" and s.shift.rehearsal_mode:
 			var hint:=coach.hint(s)
 			offered[0]=["coach-pass","Pass now" if not hint.is_empty() else "Wait for green"]
-	if teammate.enabled and coop==0 and not private_active() and not s.blocked():
+	if teammate.enabled and coop==0 and not private_active() and not s.blocked() and not demo and not ledger.playback and not s.replaying and not _linked:
 		var token := "%s/%d/%s/%d/%s/%d"%[s.mode,s.visit,s.scene,s.owner,s.witness>=40,s.shift.turn]
-		if partner_context!=token:
+		if partner_context!=token or (not assisted.is_empty() and not teammate.is_current(s,assisted)):
 			assisted=teammate.propose(s)
 			partner_context=token
 		if not assisted.is_empty():
@@ -792,6 +817,9 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			panel="menu" if id=="menu" else ""
 			return true
 		return false
+	if seat.interruption and id in ["pause","resume"]:
+		if not _allowed("seat-recover",who,source):return false
+		return seat.action("recover")
 	if id=="relay-go":return toggle_tape()
 	if id=="relay-share":return save_relay()
 	if id in ["relay-audience","relay-view"]:return open_gallery(id=="relay-audience")
@@ -804,15 +832,17 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		cues.cancel(self)
 		return true
 	if id.begins_with("assist-"):
-		if not teammate.enabled or coop!=0 or private_active() or s.replaying or demo:return false
-		var proposal:=teammate.propose(s)
-		if not teammate.is_current(s,proposal) or proposal.action_id!=id.trim_prefix("assist-"):return false
+		if not teammate.enabled or coop!=0 or private_active() or s.replaying or ledger.playback or _linked or demo:return false
+		var proposal:=assisted
 		partner_context=""
+		assisted={}
+		if not teammate.is_current(s,proposal) or proposal.action_id!=id.trim_prefix("assist-"):return false
 		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
 	if not _allowed(id,who,source):return false
 	if screens.kind=="arcade" and id in ["hand-over","pause","menu","settings","screen-room","lens","film-native","film-slope","film-hold"]:
 		circuit_input.clear(self)
 		if id=="hand-over":magnify=false
+	if screens.kind=="take" and id=="hand-over":magnify=false
 	focus_seat=clampi(who,0,1)
 	if id=="palette":
 		if panel=="palette":cues.cancel(self)
@@ -841,7 +871,14 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		var ok:=seat.writers.refresh(focus_seat)
 		notice("Synced the new screen for seat "+("A." if focus_seat==0 else "B.") if ok else "Wait for the active edit to finish.",1.45)
 		return ok
-	if id.begins_with("seat-"): return seat.action(id.trim_prefix("seat-"))
+	if id.begins_with("seat-"):
+		if id=="seat-break":
+			desk_input.cancel(self)
+			direct_focus=false
+			magnify=false
+		var handled:bool=seat.action(id.trim_prefix("seat-"))
+		if handled and id in ["seat-break","seat-release","seat-recover"]:panel=""
+		return handled
 	if id.begins_with("duet-"):return duet_action(id.trim_prefix("duet-"),who)
 	if id.begins_with("line-"):
 		if panel!="lines" or not choice_mode or not in_booth:return false
@@ -874,6 +911,13 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			return false
 		return command("hand-over",who,"rehearsal")
 	if id=="dispatch-step":return fleet.step(self,who)
+	if id=="sample-library":
+		if private_active() or s.replaying or ledger.playback or demo:return false
+		panel="sample-library"
+		return true
+	if id in ["sample-0","sample-1","sample-2"]:
+		if ledger.playback or s.replaying or private_active() or demo:return false
+		return fleet.start(self,int(id.right(1)),true)
 	if id in ["dispatch-0","dispatch-1","dispatch-2"]:return fleet.start(self,int(id.right(1)))
 	if private_mail and fleet.active() and (id in ["hand-over","show-page","swap-cast","write","next","beads","bead-open","cue"] or id.begins_with("gesture-")):return false
 	if id.begins_with("mail-") and id!="mail-question":return mail.select(id.trim_prefix("mail-")) if private_mail else false
@@ -904,6 +948,8 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			return conduit.inspect_room(self)
 		"begin":panel="";return true
 		"back":
+			if panel=="rehearsals":panel="screen-room";return true
+			if panel=="sample-library":panel="library";return true
 			if panel=="prologue":enter("opening");return true
 			if panel=="epilogue":enter("director-cut");return true
 			if panel or magnify:
@@ -1023,6 +1069,7 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 	return ok
 
 func _allowed(id:String,who:int,source:String) -> bool:
+	if seat.interruption and id in ["work-input","aim","hand-over","apply-18","discard-19","restore-17"]:return false
 	if who<0 or who>1:return false
 	if source in ["demo","fixture","queue"]:return true
 	if coop==0:return true
@@ -1091,6 +1138,7 @@ func listen(mode:String,enabled:bool) -> bool:
 		if enabled:
 			cues.open(self)
 		return false
+	if enabled and voice.snapshot().state in ["listening","processing","confirming"]:return false
 	if enabled and speech.speaking:
 		notice("Let the animal finish speaking first.")
 		return false
@@ -1170,7 +1218,7 @@ func _input(ev:InputEvent) -> void:
 		return
 	if ev is InputEventMouseMotion:
 		hud.hover=ev.position
-		if ev.device!=InputEvent.DEVICE_ID_EMULATION:desk_input.hover(self,ev.position)
+		if not seat.interruption and ev.device!=InputEvent.DEVICE_ID_EMULATION:desk_input.hover(self,ev.position)
 		return
 	if ev is InputEventScreenDrag:
 		desk_input.drag(self,ev)
@@ -1429,6 +1477,17 @@ func resume_layer(layer:Dictionary) -> void:
 func screen_action(action:String) -> bool:
 	if private_active() or s.replaying or ledger.playback or demo:return false
 	match action:
+		"takes":
+			panel="rehearsals"
+		"signal","saved","inbox":
+			return play_on_set(action)
+		"lens","replay":
+			if screens.kind!="take" or not screens.opened:return false
+			if action=="lens":screens.screening.turn()
+			else:
+				screens.screening.restart()
+				if screens.manual_hold:screens.toggle()
+			message_time=0.
 		"input":
 			if circuit_input.focused:circuit_input.clear(self)
 			else:return circuit_input.place(self,focus_seat)
@@ -1451,7 +1510,7 @@ func screen_action(action:String) -> bool:
 		"hold":
 			if not screens.toggle():return false
 			panel=""
-			if screens.kind!="arcade":notice(screens.status())
+			if screens.kind not in ["arcade","take"]:notice(screens.status())
 			else:message_time=0.
 		"retry":
 			if screens.kind!="arcade":return false
@@ -1474,9 +1533,53 @@ func screen_action(action:String) -> bool:
 			s.prop="handheld"
 			s.shot=0
 			cut_now=true
-			if screens.kind!="arcade":notice(screens.status())
+			if screens.kind not in ["arcade","take"]:notice(screens.status())
 			else:message_time=0.
 		_:return false
+	return true
+
+func play_on_set(source:String) -> bool:
+	if source not in ["signal","saved","inbox"] or private_active() or demo or gallery or s.replaying or ledger.playback or _linked:return false
+	if s.mode!="stage" and s.scene not in ["result","shift-end"]:
+		notice("Finish the current take or return to Open studio first.")
+		return false
+	var saved:Dictionary
+	var label:="Signal Jam"
+	if source=="signal":
+		const BUILT_IN:="res://cinema/signal-jam.json"
+		if FileAccess.get_sha256(BUILT_IN)!="e1d57d4f548c4ff713db167694439b0dca7b0ca6e941893a24d52709f5c40863":
+			notice("The original Signal Jam recording is unavailable.")
+			return false
+		var packet:Variant=JSON.parse_string(FileAccess.get_file_as_string(BUILT_IN))
+		if not packet is Dictionary:return false
+		saved=relay.validate_packet(packet)
+	else:
+		saved=relay.read_slot("outbox" if source=="saved" else "inbox")
+		label="Your take" if source=="saved" else "Received take"
+	if not saved.get("accepted",false) or int(saved.packet.end_tick)>Gallery.MAX_VIEW_TICKS:
+		notice("Choose a public take under five minutes. Signal Jam is included.",3.2)
+		return false
+	# Validate against a fresh shadow before releasing the current screen.
+	var proof:=saved.packet.duplicate(true) as Dictionary
+	proof.serial=1
+	var validator:=preload("res://floor/public_relay.gd").new()
+	if not validator.receive(proof).get("accepted",false):
+		notice("This take cannot be replayed here. The current screen is unchanged.")
+		return false
+	if in_booth or s.mode!="stage" or activity!="stage":enter("stage")
+	circuit_input.clear(self)
+	magnify=false
+	if browser.pid>0:_end_bridge()
+	if not screens.project(proof,label):
+		panel="screen-room"
+		notice(screens.fault,3.4)
+		return false
+	panel=""
+	backing="call"
+	s.prop="tablet"
+	s.shot=0
+	cut_now=true
+	message_time=0.
 	return true
 
 func review_action(action:String) -> bool:

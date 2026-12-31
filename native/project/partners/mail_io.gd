@@ -3,6 +3,9 @@ extends Node
 
 signal updated
 
+const REHEARSAL := "res://partners/gnus-rehearsal.json"
+const REHEARSAL_HASH := "4e0288ebd4c4572d3f9a12d34571fddd63d370423991c6514b9982d1f907b158"
+var synthetic := false
 var latest: Dictionary = {}
 var ready_for_use := false
 var status := "Not started"
@@ -18,7 +21,7 @@ var _busy := false
 var _closing := false
 var _queue: Array[Dictionary] = []
 
-func begin() -> void:
+func begin(rehearsal := false) -> void:
 	if _busy or ready_for_use:
 		return
 	set_process(true)
@@ -30,9 +33,18 @@ func begin() -> void:
 		status = "Local Python service is unavailable"
 		updated.emit()
 		return
-	var input := OS.get_environment("WC_GNUS_EXCERPTS")
-	if input.is_empty():
-		input = root.path_join("../../local-inputs/gnus/reviewed-excerpts.json")
+	var input := ""
+	if rehearsal:
+		if FileAccess.get_sha256(REHEARSAL) != REHEARSAL_HASH:
+			status = "The fictional Gnus pack is missing or changed."
+			updated.emit()
+			return
+		input = ProjectSettings.globalize_path(REHEARSAL)
+	else:
+		input = OS.get_environment("WC_GNUS_EXCERPTS")
+		if input.is_empty():
+			input = root.path_join("../../local-inputs/gnus/reviewed-excerpts.json")
+	synthetic = rehearsal
 	_excerpts = input.simplify_path()
 	var out_root := root.path_join("../out/gnus").simplify_path()
 	DirAccess.make_dir_recursive_absolute(out_root)

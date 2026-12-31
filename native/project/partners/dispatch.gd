@@ -25,7 +25,7 @@ var _action_ids: Array[String] = []
 var _state_rects: Array[Rect2] = []
 var _row_rects: Array[Rect2] = []
 
-func setup(target: Control) -> void:
+func setup(target: Control, rehearsal := false) -> void:
     host = target
     var script := load("res://partners/mail_io.gd") as Script
     if script == null:
@@ -36,7 +36,7 @@ func setup(target: Control) -> void:
     # the room closes the containing SubViewport during a Gnus operation.
     host.get_tree().root.add_child(io)
     io.updated.connect(_on_mail_updated)
-    io.begin()
+    io.begin(rehearsal)
 
 func _on_mail_updated() -> void:
     if io == null:

@@ -6,6 +6,8 @@ const DIM := Color("758d9c")
 const HAIR := Color("304454")
 const HOVER := Color("2c4453")
 const CINEMA := Color("07101bd0")
+const TOUCH_HEIGHT := 44.
+const TOUCH_GAP := 7.
 var room
 var k := 1.
 var width := 1440.
@@ -37,6 +39,11 @@ func _ready():
 
 func scaled(r:Rect2) -> Rect2:
 	return Rect2(r.position*k,r.size*k)
+
+func compact_actions() -> bool:
+	# Logical width grows as the studio scales down on a landscape phone.
+	return mobile or width<=1000 or room.presenter \
+		or ((narrow or size.y<540) and room.screens.kind in ["arcade","take"])
 
 func hit(pt:Vector2) -> String:
 	for i in range(targets.size()-1,-1,-1):
@@ -86,14 +93,15 @@ func btn(id:String,label:String,r:Rect2,selected_now:bool=false,numbered:bool=fa
 	var fg := INK if selected_now else FOAM
 	box(r,face,9,BRASS if selected_now else (ASH if is_hot(r) else HAIR),1)
 	var body:=r
-	if numbered and not mobile and r.size.x>112:
+	if numbered and not compact_actions() and r.size.x>112:
 		var key := Rect2(r.position.x+12,r.get_center().y-13,26,26)
 		box(key,Color("0000001c"),5,Color("0d253749") if selected_now else Color("e4fff148"))
 		center(str(rows.size()+1),key,14,INK if selected_now else ASH)
 		body.position.x+=37
 		body.size.x-=44
-	var fsize:=sz
-	while length_of(label,fsize,true)>body.size.x-14 and fsize>14:fsize-=1
+	var minimum:=ceili(14./k) if compact_actions() else 14
+	var fsize:=maxi(sz,minimum)
+	while length_of(label,fsize,true)>body.size.x-14 and fsize>minimum:fsize-=1
 	center(label,body,fsize,fg)
 	add_target(id,r,seat,numbered,pad)
 
@@ -116,6 +124,10 @@ func _draw() -> void:
 	k=clampf(minf(size.x/1350.,size.y/850.),.72,2.0)
 	if mobile:k=clampf(size.x/554.,.655,1.85)
 	if size.y<460 and not mobile:k=maxf(.51,size.y/690.)
+	var side_controls:bool=room.magnify and not room.presenter and room.panel.is_empty() \
+		and room.screens.kind in ["arcade","take"] and not room.s.paused and not room._linked \
+		and size.x>=690 and size.y>=320 and size.y<540
+	if side_controls:k=1.
 	width=size.x/k
 	height=size.y/k
 	draw_set_transform(Vector2.ZERO,0,Vector2(k,k))
@@ -133,13 +145,27 @@ func _draw() -> void:
 	var foot:=215. if not mobile else clampf(height*.33,280.,386.)
 	if height<727. and not mobile:top=54;foot=179
 	if room.presenter:foot=83.;top=0.
-	var viewport := Rect2(0,top,width,maxf(152,height-top-foot))
-	_picture(viewport)
-	if not room.presenter:_header(top)
-	_strip(height-foot,foot)
-	if room.s.mode=="zoo-shift" and room.s.scene=="duel" and room.s.shift.turn>=3 and not room.presenter:
-		if not room.magnify:_takes(viewport)
-	elif room.magnify:_lens(viewport)
+	var choices:Array=room.choices()
+	var columns:=maxi(1,choices.size())
+	if mobile:columns=mini(2,columns)
+	elif (width<990 or size.x<690) and columns>4:columns=3
+	var lines:=maxi(1,ceili(float(choices.size())/columns))
+	if compact_actions():
+		# Reserve space in actual pixels for every row, including in presenter mode.
+		if not room.presenter:top=maxf(top,54./k)
+		var cue_space:=0. if room.presenter else (105. if mobile else 60.)
+		foot=maxf(foot,(cue_space+lines*(TOUCH_HEIGHT+TOUCH_GAP)+9.)/k)
+	if side_controls:
+		top=0.
+		_landscape_lens(choices)
+	else:
+		var viewport := Rect2(0,top,width,maxf(152,height-top-foot))
+		_picture(viewport)
+		if not room.presenter:_header(top)
+		_strip(height-foot,foot,choices,columns,lines)
+		if room.s.mode=="zoo-shift" and room.s.scene=="duel" and room.s.shift.turn>=3 and not room.presenter:
+			if not room.magnify:_takes(viewport)
+		elif room.magnify:_lens(viewport)
 	if room.panel:
 		keys.clear();targets.clear();rows.clear()
 		direct=Rect2()
@@ -161,23 +187,35 @@ func _draw() -> void:
 			var r:Rect2=keys[selected[i]].r
 			box(Rect2(r.position/k,r.size/k).grow(3),Color.TRANSPARENT,11,LIME if i==0 else AZURE,3)
 
-func _header(h:float) -> void:
-	var y:=h*.5
-	box(Rect2(0,0,width,h),PANEL)
-	logo(Vector2(44,y),13.)
-	txt("WORLD CIRCUIT",83,y+7,19,FOAM,true)
-	var right:=width-18.
+func _header_actions() -> Array:
 	var names:=[["menu","Scenes",96],["settings","Controls",108],["view","Cameras",116],["pause","Resume" if room.s.paused else "Pause",94]]
 	if mobile:names=[["menu","Scenes",100],["pause","Play" if room.s.paused else "Pause",95]]
 	elif narrow:names=[names[0],names[1],names[2]]
 	if room._linked:
 		if mobile:names[1]=["stean","Stean",94]
 		else:names.append(["stean","Task" if room.entered_from=="task" else "Stean",83])
-	for item in names:
-		right-=item[2]
-		var rect:=Rect2(right,y-22,item[2],44)
+	if compact_actions() and room.screens.kind in ["arcade","take"]:
+		if mobile and not room._linked:names[1]=["pause","Resume set" if room.s.paused else "Pause set",125]
+		if not mobile and size.x>=720:
+			names.append(["voice","Speak" if room.permissioned_voice else "Commands",165])
+			if room.screens.kind=="arcade" and room.screens.arcade.ready_for_input():
+				names.append(["film-input","Release keys" if room.circuit_input.focused else "Game keys",175])
+	return names
+
+func _header(h:float) -> void:
+	var y:=h*.5
+	box(Rect2(0,0,width,h),PANEL)
+	var right:=width-18.
+	var bh:=maxf(44.,TOUCH_HEIGHT/k) if compact_actions() else 44.
+	for item in _header_actions():
+		var bw:=float(item[2])
+		if compact_actions():bw=maxf(bw,length_of(item[1],ceili(14./k),true)+24.)
+		right-=bw
+		var rect:=Rect2(right,y-bh*.5,bw,bh)
 		btn(item[0],item[1],rect,item[0]=="menu",false,-1,false,16)
 		right-=9.
+	if right>76:logo(Vector2(44,y),13.)
+	if right>245:txt("WORLD CIRCUIT",83,y+7,19,FOAM,true)
 	if right>590:
 		draw_line(Vector2(275,17),Vector2(275,h-17),HAIR,1.5)
 		txt(room.subtitle_text(),302,y+5,15,BRASS,true,right-332)
@@ -187,7 +225,6 @@ func _header(h:float) -> void:
 			var active:=LIME if not room.private_active() else SPARK
 			draw_circle(Vector2(right-127,y),5,active)
 			txt(state,right-110,y+5,14,active,true)
-	add_target("menu",Rect2(0,0,264,h),-1,false,false)
 
 func _picture(area:Rect2) -> void:
 	var bounds:=area
@@ -232,7 +269,7 @@ func _picture(area:Rect2) -> void:
 		var tag:=Rect2(view.position.x,view.position.y-28,view.size.x,25)
 		box(tag,CINEMA,6)
 		txt("RECIPIENT    /    LIVE",tag.position.x+10,tag.position.y+18,13,LIME,true)
-	if room.presenter:return
+	if room.presenter or room.magnify:return
 	var top:=area.position.y+18
 	var gutter:=20.
 	if not mobile:
@@ -240,7 +277,6 @@ func _picture(area:Rect2) -> void:
 		box(cam,CINEMA,7)
 		draw_circle(cam.position+Vector2(17,17),4.5,SPARK)
 		txt("%02d    %s"%[room.current_shot+1,room.shot_names[room.current_shot].to_upper()],gutter+32,top+22,14,FOAM,true,144)
-		add_target("view",cam,-1,false,false)
 		if room.s.scene not in ["welcome","studio","shift"] and not split:
 			var points:=Rect2(width-186,top,164,34)
 			box(points,CINEMA,7)
@@ -259,22 +295,28 @@ func _picture(area:Rect2) -> void:
 			draw_arc(p,14.,0.,TAU,48,AZURE if seat else BRASS,2.,true)
 			draw_circle(p,3.,FOAM)
 
-func _strip(y:float,h:float) -> void:
-	var choices:Array=room.choices()
-	var columns:int=mini(2,choices.size()) if mobile else choices.size()
-	if not mobile and width<990 and columns>4:columns=3
-	columns=maxi(1,columns)
-	var lines:=maxi(1,ceili(float(choices.size())/columns))
+func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 	var pad:=20. if mobile else 31.
 	var bh:=62. if mobile else 54.
 	if h<192:bh=47.
 	if lines>=3:bh=52. if mobile else 43.
-	var base:=height-(bh+9.)*lines-(12. if mobile else 15.)
+	var gap:=10.
+	var row_gap:=9.
+	var bottom:=12. if mobile else 15.
+	if compact_actions():
+		pad=12./k
+		bh=TOUCH_HEIGHT/k
+		gap=TOUCH_GAP/k
+		row_gap=gap
+		bottom=2./k
+	var base:=height-(bh+row_gap)*lines-bottom
 	box(Rect2(0,y,width,h),PANEL)
 	draw_line(Vector2(0,y),Vector2(width,y),HAIR,1.)
 	if not room.presenter:
 		var label:=str(room.role_label())
-		txt(label,pad,y+32,16,BRASS,true,width-225)
+		var compact:bool=compact_actions() and room.screens.kind in ["arcade","take"]
+		var baseline:=y+18./k if compact else y+32.
+		txt(label,pad,baseline,ceili(13./k) if compact else 16,BRASS,true,width-pad*2 if compact else width-225)
 		if room.in_booth and not room._outro:
 			var turn:Dictionary = room.take.snapshot()
 			var count:="%02d  /  %02d"%[turn.index+1,turn.total]
@@ -284,7 +326,7 @@ func _strip(y:float,h:float) -> void:
 			for n in 7:
 				box(Rect2(width-pad-(7-n)*23.,y+21.,17.,6.),BRASS if n<=room.s.beat else HAIR,3)
 		var span:=width-pad*2
-		if not mobile and width>1000:
+		if not compact_actions():
 			span-=251.
 			var lens_label:="Reduce" if room.magnify else "Enlarge"
 			if room.s.scene=="duel" and room.s.shift.turn>=3:lens_label="Compare" if room.magnify else "Studio"
@@ -293,17 +335,19 @@ func _strip(y:float,h:float) -> void:
 			if room.voice.snapshot().state=="listening":voice="Listening"
 			btn("voice",voice,Rect2(width-pad-113,y+45,113,46),false,false,-1,false,16)
 		var area:=Rect2(pad,y+44,span,maxf(40,base-y-52))
-		if room.s.mode=="zoo-shift" and room.s.scene in ["relay","raid","answer","reveal","duel","conceal"]:
+		if compact:
+			area=Rect2(pad,baseline+4./k,span,base-baseline-9./k)
+			paragraph(room.cue_text(),area,ceili(16./k) if mobile else ceili(14./k),FOAM,false,4 if mobile else 2)
+		elif room.s.mode=="zoo-shift" and room.s.scene in ["relay","raid","answer","reveal","duel","conceal"]:
 			_contest(area)
 		elif room.captions or not room.in_booth or room.private_take:
 			paragraph(room.cue_text(),area,23 if mobile or h<196 else 26,FOAM,false,5 if mobile else 3)
 		else:paragraph("Cue the next animal when ready.",area,23,ASH)
-	var gap:=10.
 	var item_w:=(width-pad*2-(columns-1)*gap)/columns
 	for i in choices.size():
 		var item:Array=choices[i]
 		var row_index:=int(i/float(columns))
-		var r:=Rect2(pad+(i%columns)*(item_w+gap),base+row_index*(bh+9),item_w,bh)
+		var r:=Rect2(pad+(i%columns)*(item_w+gap),base+row_index*(bh+row_gap),item_w,bh)
 		var seat_id:=-1
 		if room.in_booth and room.take.duet_mode and room.coop==1 and str(item[0]).begins_with("duet-") and item[0]!="duet-normal":
 			seat_id=int(room.take.duet.snapshot().actor)
@@ -376,19 +420,46 @@ func _takes(area:Rect2)->void:
 		var rim:=Rect2(area.position.x+8,area.position.y+10,area.size.x-16,5)
 		if room.s.blocked():meter(rim,room.s.amount(),BRASS)
 
-func _lens(area:Rect2) -> void:
+func _landscape_lens(choices:Array) -> void:
+	# Keep the short axis available to the game. The controls occupy the margins
+	# beside the picture, in the same order as the header and numbered actions.
+	var side:=clampf((width-(height-60.)*5./3.)*.5,128.,168.)
+	var pitch:=minf(60.,(height-10.)/6.)
+	var first:=(height-pitch*6.+TOUCH_GAP)*.5
+	var names:=_header_actions()
+	var skip:=6-names.size()
+	box(Rect2(0,0,side,height),PANEL)
+	box(Rect2(width-side,0,side,height),PANEL)
+	if skip>0:logo(Vector2(side*.5,first+(pitch*skip-TOUCH_GAP)*.5),12.)
+	for i in names.size():
+		var r:=Rect2(8,first+(i+skip)*pitch,side-16,pitch-TOUCH_GAP)
+		btn(names[i][0],names[i][1],r,false,false,-1,false,15)
+	for i in choices.size():
+		var r:=Rect2(width-side+8,first+i*pitch,side-16,pitch-TOUCH_GAP)
+		btn(choices[i][0],choices[i][1],r,i==0,true,-1,true,15)
+	var area:=Rect2(side,0,width-2*side,height-60)
+	_picture(area)
+	_lens(area,8.)
+	txt(room.role_label(),side+10,area.end.y+16,13,BRASS,true,area.size.x-20)
+	paragraph(room.cue_text(),Rect2(side+10,area.end.y+20,area.size.x-20,38),14,FOAM,false,2)
+
+func _lens(area:Rect2,inset:float=18.) -> void:
 	box(area,Color("060e18e5"))
 	var tex:Texture2D=room.device_texture()
-	if room.screens and room.screens.kind=="arcade":
+	if room.screens and room.screens.kind=="take":
+		tex=room.screens.screening.picture()
+	elif room.screens and room.screens.kind=="arcade":
 		tex=room.screens.arcade.picture()
 	elif room.paper_page:tex=room.cards.texture(room.paper_page)
 	if not tex:return
-	var bounds:=aspect(area.grow(-18),float(tex.get_width())/tex.get_height())
+	var bounds:=aspect(area.grow(-inset),float(tex.get_width())/tex.get_height())
 	glass=scaled(bounds)
 	if room.route()=="stean" and room.browser.online and room.surface_kind!=2:direct=glass
 	box(bounds.grow(6),DUSK,10,BRASS)
 	photo(tex,bounds)
-	btn("lens","Close",Rect2(area.end.x-112,area.position.y+14,96,46),false,false,-1,false)
+	# A second lens target over the image steals input from the game.
+	if compact_actions() and not rows.has("lens"):
+		btn("lens","Close",Rect2(area.end.x-88./k,area.position.y+6./k,80./k,44./k),false,false,-1,false)
 
 func _panel() -> void:
 	var name:String=room.panel
@@ -407,8 +478,8 @@ func _panel() -> void:
 		room.line_panel.paint(self,plate.grow(-10))
 		return
 	var heading:String={
-		"menu":"Choose a scene","proposals":"Proposal review","screen-room":"Projection desk","conduit":"Handoff inspector","more":"Direct a gesture","settings":"Control room","inputs":"Key bindings",
-		"duel-brief":"Deadline Duel     /     Evidence","view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Local library",
+		"menu":"Choose a scene","proposals":"Proposal review","screen-room":"Projection desk","rehearsals":"On-set replays","conduit":"Handoff inspector","more":"Direct a gesture","settings":"Control room","inputs":"Key bindings",
+		"duel-brief":"Deadline Duel     /     Evidence","view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Interview and mail","sample-library":"Gnus rehearsal",
 		"prologue":"Before the interview","epilogue":"After the interview","shield":"Private library paused",
 		"co-op":"Two seats","review":"Screening room","palette":"Command panel","voice-type":"Type a cue","voice-groups":"Choose a command","voice-target":"Choose a target","voice-yes":"Confirm a cue","tools":"Stean controls",
 		"extras":"More from the workshop","caption":"Caption desk"}.get(name,"World Circuit")
@@ -436,11 +507,14 @@ func _panel() -> void:
 	match name:
 		"menu":
 			lead="Start with the interview. The same device carries your evidence into the next scene."
-			items=[["home","Meeting 04","Lion interviews Eagle"],["start-meeting","Director’s Cut","Direct a review and prove the departure"],["play-shift","Zoo Shift","Four linked, two-seat contests"],["free-studio","Open studio","Cast, prop and movement rehearsal"],["workspace","Stean","Operate the original Paper Bay player"],["library","Private library","Reviewed takes and Fleet Gnus"],["review","Screening room","Replay, checkpoints and results"],["open-circuit","Arcade wing",str(Engine.get_meta("wc_badges",{}).get("count","Eight original games"))],["demo","Watch a shift","Silent, fictional scenes"],["settings","Controls","Input, audio and accessibility"],["screen-room","Projection desk","Play live or project a film"],["conduit","Conduit","Check a handoff in Wasm"]]
+			items=[["home","Meeting 04","Lion interviews Eagle"],["start-meeting","Director’s Cut","Direct a review and prove the departure"],["play-shift","Zoo Shift","Four linked, two-seat contests"],["free-studio","Open studio","Cast, prop and movement rehearsal"],["workspace","Stean","Operate the original Paper Bay player"],["library","Interviews & mail","Gnus rehearsal and private takes"],["review","Screening room","Replay, checkpoints and results"],["open-circuit","Arcade wing",str(Engine.get_meta("wc_badges",{}).get("count","Eight original games"))],["demo","Watch a shift","Silent, fictional scenes"],["settings","Controls","Input, audio and accessibility"],["screen-room","Projection desk","Play live or project a film"],["conduit","Conduit","Check a handoff in Wasm"]]
 		"screen-room":
 			var feed=room.screens
 			lead=feed.status()
-			items=[["film-mode","Next game",feed.title()],["film-arcade","Play live",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"]]
+			items=[["film-mode","Next game",feed.title()],["film-arcade","Play live",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"],["film-signal","Signal Jam","Replay a 3D handoff"],["film-takes","Your takes","Saved and received scenes"]]
+		"rehearsals":
+			lead="Rebuild a scene from public game cues. Nothing is recorded from your display. The cast can pass the replay without changing either score."
+			items=[["film-signal","Signal Jam","Watch both sides of a handoff"],["film-saved","Saved here","From the screening room"],["film-inbox","Received","From the local inbox"],["screen-room","Sources","Return to the projection desk"]]
 		"proposals":
 			var control_h:=minf(192.,body.size.y*.38)
 			room.proposals.paint(Rect2(body.position,Vector2(body.size.x,body.size.y-control_h-12)))
@@ -487,8 +561,11 @@ func _panel() -> void:
 				items.append(["relay-view","View public take","Watch a detached rehearsal"])
 				items.append(["relay-audience","Observer","Read incoming public cues"])
 		"library":
-			lead="For the owner’s screen only. Reviewed words stay on this computer. These sessions cannot appear in a showcase or replay."
-			items=[["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"],["dispatch-0","Bear  /  Lion","Check input evidence"],["dispatch-1","Eagle  /  Lion","Relay an offline result"],["dispatch-2","Lion  /  Cat","Show display evidence"]]
+			lead="Gnus rehearsal uses fictional messages. The other mail and interview exercises use the owner’s reviewed local library. None can be recorded."
+			items=[["sample-library","Gnus rehearsal","Five fictional dispatches"],["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"],["dispatch-0","Bear  /  Lion","Check input evidence"],["dispatch-1","Eagle  /  Lion","Relay an offline result"],["dispatch-2","Lion  /  Cat","Show display evidence"]]
+		"sample-library":
+			lead="Pass the tablet, read the evidence and return the receipt. The real local Gnus Workbench uses five fictional messages. Nothing leaves this computer."
+			items=[["sample-0","Bear  /  Lion","Two hands on one court"],["sample-1","Eagle  /  Lion","Paper Bay goes on air"],["sample-2","Lion  /  Cat","What reached the second screen?"]]
 		"prologue":
 			lead="New prologue   /   Lion and Eagle are about to rehearse a reviewed interview. The next scene uses the words of the original speakers in order. The material is private."
 			items=[["begin","Open this take","Cue the original lines"],["duet-open","Two roles","Perform each turn in order"],["home","Return to public rehearsal"]]

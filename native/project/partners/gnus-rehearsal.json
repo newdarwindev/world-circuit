@@ -1,0 +1,53 @@
+{
+  "schema": "wc-reviewed-excerpts/1",
+  "threads": [
+    {
+      "id": "sample-evidence",
+      "subject": "Two hands on one court",
+      "messages": [
+        {
+          "id": "sample-evidence-1",
+          "from": "Bear",
+          "body": "Lion, please take the left paddle. Hold Up while I move the right paddle down. On the return, let go of yours first. We need to see whether mine keeps moving. Mark the two directions on the tablet and pass it back.",
+          "read": false
+        }
+      ]
+    },
+    {
+      "id": "sample-relay",
+      "subject": "Paper Bay goes on air",
+      "messages": [
+        {
+          "id": "sample-relay-1",
+          "from": "Eagle",
+          "body": "Lion, I am passing you the Paper Bay take. The blue copy is R17. Please hold the picture while I show the printed departure time.",
+          "read": false
+        },
+        {
+          "id": "sample-relay-2",
+          "from": "Lion",
+          "body": "I see R18 in amber. The boarding card says 17:40. The departure line says 18:10. I will keep the departure in the caption and leave the draft unconfirmed.",
+          "read": false
+        },
+        {
+          "id": "sample-relay-3",
+          "from": "Eagle",
+          "body": "Restore the blue copy, then show me the result offline. Please include the confirmed revision and the departure time in the handoff. A preview alone does not prove the edit.",
+          "read": false
+        }
+      ]
+    },
+    {
+      "id": "sample-display",
+      "subject": "What reached the second screen?",
+      "messages": [
+        {
+          "id": "sample-display-1",
+          "from": "Lion",
+          "body": "Cat, please take the tablet while I close the left window. Keep your eye on the other speaker. If the bird is still moving there, show me the tablet before we switch the camera back.",
+          "read": false
+        }
+      ]
+    }
+  ]
+}

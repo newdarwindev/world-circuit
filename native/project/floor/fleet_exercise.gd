@@ -16,9 +16,11 @@ var fault:=""
 var caption:=""
 var page_offered:=false
 
-func start(room,index:int)->bool:
+func start(room,index:int,rehearsal:=false)->bool:
 	if index<0 or index>=EPISODES.size() or room.private_active() or room.demo:return false
-	if not room.open_mail():return false
+	if rehearsal:
+		if not room.open_mail(true):return false
+	elif not room.open_mail():return false
 	slot=index
 	var ep:Dictionary=EPISODES[slot]
 	room.s.cast=ep.cast.duplicate()
@@ -28,7 +30,7 @@ func start(room,index:int)->bool:
 	room.mail.challenge_tapped.connect(func():step(room,room.focus_seat))
 	room.mail.challenge_progressed.connect(func(state):_update(room,state))
 	room.panel=""
-	caption="Opening the reviewed Gnus exercise."
+	caption="Opening the fictional Gnus exercise." if rehearsal else "Opening the reviewed Gnus exercise."
 	return true
 
 func active()->bool:

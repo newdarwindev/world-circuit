@@ -7,6 +7,8 @@ const PORTS := ["Wall + device", "Wall only", "Device only"]
 var movie := Insert.new()
 var stream := Film.new()
 var arcade := preload("res://floor/pocket_circuit.gd").new()
+var screening := preload("res://floor/screen_take.gd").new()
+var _low := false
 var output := 0
 var kind := ""
 var headline := ""
@@ -24,6 +26,8 @@ var seen := 0
 func setup(host:Node, low:bool) -> void:
 	host.add_child(self)
 	movie.setup(self,low)
+	_low=low
+	add_child(screening)
 	add_child(arcade)
 	arcade.setup(low, host.verification)
 	arcade.original_pause.connect(_original_pause)
@@ -47,6 +51,7 @@ func end() -> void:
 	epoch+=1
 	opened=false
 	if arcade.active or kind=="arcade":arcade.stop()
+	if kind=="take":screening.stop()
 	kind=""
 	headline=""
 	manual_hold=false
@@ -83,6 +88,22 @@ func start(source:String) -> bool:
 		return false
 	return true
 
+func project(packet:Dictionary, title_text:String) -> bool:
+	# Normalize the sequence number only in the detached playback copy.
+	# A received snapshot already includes all the earlier events.
+	var local:=packet.duplicate(true)
+	local.serial=1
+	end()
+	fault=""
+	opened=screening.start(local,_low)
+	if not opened:
+		fault=screening.fault
+		screening.stop()
+		return false
+	kind="take"
+	headline=title_text
+	return true
+
 func _cinema() -> bool:
 	const CLIP="res://cinema/relay.ogv"
 	const INDEX="res://cinema/relay.json"
@@ -102,7 +123,7 @@ func mode_id() -> String:
 	return Insert.HIGHLIGHTS[target_mode]
 
 func title() -> String:
-	return {"world-anarchy":"Floor Is Lava","windowball":"Window Ball"}.get(mode_id(),mode_id().replace("-"," ").capitalize())
+	return {"world-anarchy":"Floor Is Lava","windowball":"Window Ball","director-cut":"Director’s Cut"}.get(mode_id(),mode_id().replace("-"," ").capitalize())
 
 func next_actor() -> void:
 	target_actor=(target_actor+1)%Insert.CANONICAL_ACTORS.size()
@@ -129,7 +150,8 @@ func hold(is_paused:bool) -> void:
 	if stop_now==paused:return
 	if kind=="arcade" and arcade.complete():return
 	paused=stop_now
-	if kind=="arcade":arcade.set_hold(paused)
+	if kind=="take":screening.hold(paused)
+	elif kind=="arcade":arcade.set_hold(paused)
 	elif kind=="stream":
 		if paused:stream.suspend_stream()
 		else:stream.resume_stream()
@@ -140,6 +162,7 @@ func hold(is_paused:bool) -> void:
 
 func picture(wall:bool) -> Texture2D:
 	if not opened or (output==1 and not wall) or (output==2 and wall):return null
+	if kind=="take":return screening.picture()
 	if kind=="arcade":return arcade.picture()
 	if kind=="stream":return stream.pixels if seen>0 else null
 	if movie.fade_alpha<.01:return null
@@ -155,9 +178,10 @@ func arcade_wall_uv(uv:Vector2) -> Vector2:
 	return (uv-Vector2(.5,.5))/size+Vector2(.5,.5)
 
 func status() -> String:
+	if kind=="take":return screening.status()
 	if kind=="arcade":return arcade.status()
 	if fault:return fault
-	if not opened:return "Live cameras. Choose a local film to route onto the set."
+	if not opened:return "Choose a live game, a recorded scene or a local film. Both cameras stay on the set."
 	if paused:return headline+"   /   held"
 	if kind=="stream":
 		if stream.warning:return "Reconnecting to the local film"
