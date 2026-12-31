@@ -2,6 +2,7 @@ extends Node
 ## Self-contained live portrait feed for projected meeting screens.
 ## Owns its SubViewport and World3D; it does not touch the host viewport or globals.
 
+const RestHands=preload("res://floor/listening_pose.gd")
 const Acting=preload("res://floor/line_acting.gd")
 var line_speaker:=-1
 var line_side:=0
@@ -91,46 +92,36 @@ func _cue_state(t: float) -> Dictionary:
 func _build_scene() -> void:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("312a30")
+	environment.background_color = Color("243744")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("c5a889")
-	environment.ambient_light_energy = 0.9
+	environment.ambient_light_color = Color("b6a18a")
+	environment.ambient_light_energy = .72
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world.environment = environment
 	var room := Node3D.new()
 	room.name = "Room"
 	viewport.add_child(room)
-	_box(room, Vector3(0, 1.85, -1.55), Vector3(6.4, 3.7, .16), MAT.wall)
-	_box(room, Vector3(0, .06, -.45), Vector3(6.4, .12, 3.5), Color("302722"))
-	# Framed warm window and a lamp establish a readable room at this small scale.
-	_box(room, Vector3(-1.83, 2.03, -1.44), Vector3(1.22, 1.67, .05), Color("536b79"))
-	_box(room, Vector3(-1.83, 2.03, -1.39), Vector3(1.30, .07, .09), MAT.trim)
-	_box(room, Vector3(-1.83, 2.03, -1.39), Vector3(.07, 1.75, .09), MAT.trim)
-	_box(room, Vector3(-1.83, 2.03, -1.34), Vector3(.035, 1.57, .035), MAT.gold)
-	_box(room, Vector3(-1.83, 2.03, -1.34), Vector3(1.10, .035, .035), MAT.gold)
-	_box(room, Vector3(1.76, 1.91, -1.42), Vector3(.82, 1.37, .06), Color("34464c"))
-	_box(room, Vector3(1.76, 2.63, -1.37), Vector3(.72, .05, .035), MAT.gold)
-	_box(room, Vector3(2.20, 1.94, -1.39), Vector3(.07, 1.38, .05), MAT.trim)
-	var lamp := _sphere(room, Vector3(1.13, 2.48, -1.34), Vector3(.12, .20, .12), Color("edbd74"), 10)
-	_box(room, Vector3(1.13, 2.18, -1.34), Vector3(.035, .43, .035), MAT.gold)
-	for i in 3:
-		_box(room, Vector3(-.42 + i * .42, .82, -1.38), Vector3(.34, .67 + .09 * float(i % 2), .12), [Color("527176"), Color("9c6646"), Color("b18c5d")][i])
+	var partner_set_script = preload("res://floor/partner_set.gd")
+	var partner_set: Node3D = partner_set_script.new()
+	partner_set.name = "PartnerSet"
+	room.add_child(partner_set)
+	partner_set.setup("evening", low_detail)
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-26, -18, 0)
 	key.light_color = Color("ffe2bb")
-	key.light_energy = 1.65
+	key.light_energy = 1.35
 	key.shadow_enabled = false
 	room.add_child(key)
 	var fill := OmniLight3D.new()
 	fill.position = Vector3(2.2, 2.55, 1.0)
 	fill.light_color = Color("e0c9a5")
-	fill.light_energy = 1.15
+	fill.light_energy = .62
 	fill.omni_range = 7.0
 	room.add_child(fill)
 	var bounce := OmniLight3D.new()
 	bounce.position = Vector3(-2.2, 1.75, 1.2)
 	bounce.light_color = Color("b1c6cf")
-	bounce.light_energy = .68
+	bounce.light_energy = .38
 	bounce.omni_range = 5.2
 	room.add_child(bounce)
 	camera = Camera3D.new()
@@ -295,6 +286,8 @@ func advance(t: float, act: String, speaking: bool, hold: bool) -> void:
 		if _mouth_edited:Acting.reset_mouth(runner)
 		_mouth_edited=speaking
 		runner.perform(Vector3.ZERO, Vector3(0, 0, 1), 2.48, mode, action_time, strength)
+		if act not in ["wave","greet","pass","hand-over","present","show-deck","show-screen","show-page","write","beads"] and (event.is_empty() or str(event.name).begins_with("listen")):
+			RestHands.apply(runner,line_side,line_speaker==line_side,line_progress,t,hold)
 		var glance_yaw := 0.0
 		if act.to_lower() in ["guest", "listener", "listen"]: glance_yaw = -6.0
 		elif act.to_lower() in ["screen", "projected"]: glance_yaw = 3.5

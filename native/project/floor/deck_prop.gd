@@ -166,7 +166,8 @@ func _build_phone() -> void:
 	screen_width = 0.30
 	screen_height = 0.533333
 	screen_center = Vector2(0.0, -0.006)
-	grip_points = [Vector3(-0.162, -0.035, -0.002), Vector3(0.162, -0.035, -0.002)]
+	# Nest the wrist behind the lower rim to clear the narrow display.
+	grip_points = [Vector3(-.215, -.195, -.074), Vector3(.215, -.195, -.074)]
 	_box(device_root, "Forged mail-phone frame", Vector3.ZERO, Vector3(0.354, 0.604, 0.08), Color("282d3b"), 0.72, 0.0, 0.038)
 	_box(device_root, "Midnight glass surround", Vector3(0, 0, 0.034), Vector3(0.342, 0.592, 0.010), Color("111925"), 0.38, 0.0, 0.032)
 	_box(device_root, "Bezel copper hairline", Vector3(0, 0, 0.041), Vector3(0.332, 0.582, 0.004), Color("a88359"), 0.80, 0.04, 0.028)

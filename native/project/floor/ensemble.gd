@@ -2,6 +2,7 @@ extends Node3D
 ## Two live performers, directed from the actual imported cast rigs.
 ## All poses are recomputed from the authored clip each frame, so seeking is deterministic.
 
+const RestHands=preload("res://floor/listening_pose.gd")
 const Acting = preload("res://floor/line_acting.gd")
 var speaker:=-1
 var articulation:=Vector4.ZERO
@@ -178,11 +179,38 @@ func perform(cast: Array, owner: int, active: int, act: String, progress: float,
 		if action == "write" and actor.artist == "ganesha":
 			if _stylus: _stylus.visible = false
 			continue
+		if (seat!=owner or not holding) and action not in ["write","beads","hand-over"] and not (seat==active and action in ["wave","raise"]):
+			RestHands.apply(actor,seat,speaker==seat,line_progress,t,quiet_line)
 		_apply_attention(actor, seat, owner, active, action, p, t, gaze, device_center, device_live)
 		_update_grip(actor, seat, owner, receiver, action, p, prop, device_live, holding, grip_targets, t)
-		if trunks[seat]:trunks[seat].refresh()
+		if trunks[seat]:
+			if device_live and action not in ["write","beads"]:
+				_fold_trunk(actor,trunks[seat],seat,prop,t)
+			trunks[seat].refresh()
 	_update_mala(owner, action, p, t, held_z)
 
+
+func _fold_trunk(actor,skin,seat:int,deck,t:float)->void:
+	# Bend articulated joints along a curl above the screen. Keep every
+	# segment at its measured rest length and preserve the writing pose.
+	var rig:Skeleton3D=actor.rig
+	var joints:PackedInt32Array=skin.joints
+	rig.force_update_all_bone_transforms()
+	var at:=rig.to_global(rig.get_bone_global_pose(joints[0]).origin)
+	var reach:=absf(deck.global_position.x-at.x)
+	var weight:=1.-smoothstep(.4,1.38,reach)
+	if weight<.001:return
+	var outer:=-1. if seat==0 else 1.
+	for i in joints.size()-1:
+		var origin:=rig.get_bone_global_pose(joints[i]).origin
+		var old:=rig.get_bone_global_pose(joints[i+1]).origin
+		var a:=float(i)/float(joints.size()-2)
+		var wave:=.115*sin(2.4*t+a*1.24)
+		var curl:=lerpf(.02,2.13,a)+wave
+		var heading:=Vector3(outer*sin(curl),-cos(curl),.06-.54*a+.09*sin(t*1.8+a)).normalized()
+		var target:=origin+rig.global_basis.inverse()*heading
+		actor.aim.aim_joint(joints[i],joints[i+1],old.lerp(target,weight))
+		rig.force_update_all_bone_transforms()
 
 func _replace_actor(seat: int, name_id: String) -> void:
 	if name_id.is_empty():
@@ -311,12 +339,39 @@ func _update_grip(actor: Node3D, seat: int, owner: int, receiver: int, action: S
 		var target:Vector3 = goals[side][0]
 		var reach:float = goals[side][1]
 		_solve_hand(actor,side,target,reach)
+		if device_live and prop.get("device_kind") in ["phone","handheld","tablet"] and action!="show-page":
+			_cradle(actor,side,prop,reach)
 		if reach >= .90:
 			_expected_hand_targets[seat][side] = target
 	if action in ["wave","raise"] and seat==_active_seat:
 		_lift_palm(actor,seat,p,grip_targets[seat],action=="wave",should_hold and owner==seat)
 	_last_targets[seat] = (grip_targets[0] + grip_targets[1]) * 0.5
 
+
+func _cradle(actor:Node3D,side:String,prop:Node3D,weight:float)->void:
+	# Orient the weighted palm surface around its own joint. Verify bind
+	# directions with qa/grip_axes.gd in both levels of detail.
+	if actor.artist=="eagle":return
+	var hand:=_limb(actor.aim,side).z
+	if hand<0:return
+	var rig:Skeleton3D=actor.rig
+	var axis:=Vector3.UP
+	if actor.artist=="owl":axis=Vector3(.28,.93,.25) if side=="l" else Vector3(.45,.84,.29)
+	if actor.artist=="panda" and side=="r":axis=Vector3(-.88,.18,.28)
+	if actor.artist in ["cat","leopard"] and side=="l":axis=Vector3(-.79,.58,.2)
+	if actor.artist in ["fox","wolf"] and side=="r":axis=Vector3(.13,.99,-.09)
+	var toward:=-1. if side=="l" else 1.
+	var desired:=Vector3(toward*.36,-.64,-.72)
+	if prop.device_kind=="phone":desired=Vector3(-toward*.24,-.45,-.80)
+	if actor.artist=="owl":desired=Vector3(toward*.35,-.35,-.85)
+	rig.force_update_all_bone_transforms()
+	var basis:=rig.global_basis*rig.get_bone_global_pose(hand).basis
+	var offset:=Quaternion((basis*axis).normalized(),(prop.global_basis*desired).normalized())
+	var parent:=rig.global_basis*rig.get_bone_global_pose(rig.get_bone_parent(hand)).basis
+	var pivot:=parent.orthonormalized().get_rotation_quaternion()
+	var turn:=pivot.inverse()*offset*pivot
+	var before:=rig.get_bone_pose_rotation(hand)
+	rig.set_bone_pose_rotation(hand,before.slerp((turn*before).normalized(),smoothstep(.04,.91,weight)))
 
 func _turn_palm(actor:Node3D,side:String,rotation:Vector3)->void:
 	var hand:=_limb(actor.aim,side).z
@@ -352,14 +407,8 @@ func _lift_palm(actor:Node3D,seat:int,p:float,grip:Vector3,wave:bool,from_grip:b
 	rig.force_update_all_bone_transforms()
 	_palm_height=rig.to_global(rig.get_bone_global_pose(bones.z).origin).y-shoulder.y
 
-func _limb(aim: Variant, side: String) -> Vector3i:
-	var suffix := "."+side
-	return Vector3i(
-		_bone(aim, ["arm.upper"+suffix,"armupper"+suffix,"armup"+suffix,"upperarm"+suffix,"shoulder"+suffix,"wing"+suffix]),
-		_bone(aim, ["arm.fore"+suffix,"armfore"+suffix,"armlow"+suffix,"forearm"+suffix,"wrist"+suffix,"wingtip"+suffix]),
-		_bone(aim, ["hand"+suffix,"wingtip"+suffix,"wrist"+suffix,"finger"+suffix])
-	)
-
+func _limb(aim:Variant,side:String)->Vector3i:
+	return RestHands.limb(aim,side)
 
 func _balance(actor: Node3D, goals: Dictionary) -> void:
 	# Step forward only as far as the current grips require. This keeps
@@ -384,7 +433,32 @@ func _balance(actor: Node3D, goals: Dictionary) -> void:
 		step.z = maxf(step.z,(difference.z-forward)*factor)
 	# The short supporting wing needs a deeper lean when the other one waves.
 	var reach_limit:=.72 if _last_action in ["wave","raise"] and goals.size()==1 else .55
-	actor.position += Vector3(clampf(step.x,-.41,.41),0.,clampf(step.z,0.,reach_limit))
+	if actor.artist=="eagle" and _last_action!="beads" and goals.size()==2:
+		# A short wing has very little reserve at the far edge. Reconcile
+		# both reach spheres before solving either elbow.
+		# Prefer stepping along the desk to leaning a coat through the glass.
+		var cap:=.49
+		step.z=minf(cap,step.z)
+		for pass_id in 4:
+			for side in goals:
+				var ids:=_limb(actor.aim,side)
+				var a:=rig.to_global(rig.get_bone_global_pose(ids.x).origin)
+				var b:=rig.to_global(rig.get_bone_global_pose(ids.y).origin)
+				var c:=rig.to_global(rig.get_bone_global_pose(ids.z).origin)
+				var reach:=a.distance_to(b)+b.distance_to(c)-.004
+				var v:Vector3=goals[side][0]-a-step
+				var distance:=v.length()
+				if distance<=reach:continue
+				var mix:=smoothstep(.35,.93,goals[side][1])
+				var allowance:=sqrt(maxf(0.,reach*reach-v.y*v.y-v.z*v.z))
+				var move_x:=v.x-clampf(v.x,-allowance,allowance)
+				step.x+=clampf(move_x,-.23,.23)*mix
+				v=goals[side][0]-a-step
+				if v.length()>reach:step+=v.normalized()*(v.length()-reach)*mix
+		step.y=clampf(step.y,-.05,.05)
+		reach_limit=.72
+	var max_shift:=.78 if actor.artist=="eagle" and goals.size()==2 and _last_action!="beads" else .41
+	actor.position+=Vector3(clampf(step.x,-max_shift,max_shift),step.y,clampf(step.z,0.,reach_limit))
 
 
 func _solve_hand(actor: Node3D, side: String, world_target: Vector3, weight: float) -> void:
