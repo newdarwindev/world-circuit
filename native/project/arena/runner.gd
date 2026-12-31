@@ -74,7 +74,15 @@ func prepare(name_id: String, low: bool) -> bool:
 	var frame := unit.puppet.global_transform.affine_inverse()
 	for mesh_node in unit.puppet.find_children("*", "MeshInstance3D", true, false):
 		var item := mesh_node as MeshInstance3D
-		if not item.visible or not item.skin or not item.mesh:
+		if not item.visible or not item.mesh:
+			continue
+		# Ganesha has a skinned trunk and a rigid, bone-parented body.
+		# Measuring the skin alone makes a seated performer three times too tall.
+		if not item.skin:
+			if artist == "ganesha":
+				var rigid := frame * item.global_transform * item.get_aabb()
+				bounds = bounds.merge(rigid) if found else rigid
+				found = true
 			continue
 		for surface in item.mesh.get_surface_count():
 			var arrays: Array = item.mesh.surface_get_arrays(surface)

@@ -1,0 +1,507 @@
+extends "res://floor/ink.gd"
+## UI uses the same measured rectangles for rendering, focus and touch.
+const PANEL := Color("101d28")
+const LIGHT := Color("d9e4e3")
+const DIM := Color("758d9c")
+const HAIR := Color("304454")
+const HOVER := Color("2c4453")
+const CINEMA := Color("07101bd0")
+var room
+var k := 1.
+var width := 1440.
+var height := 900.
+var mobile := false
+var narrow := false
+var hover := Vector2(-1,-1)
+var targets := []
+var keys := []
+var rows := []
+var selected := [-1,-1]
+var main_view := Rect2()
+var second_view := Rect2()
+var glass := Rect2()
+var article := Rect2()
+var direct := Rect2()
+var selected_signature := ""
+var saved_uv := Vector2.ZERO
+var scroll := 0
+var page_text := 0
+var _last_panel := ""
+var _capture := false
+var _origin := Vector2.ZERO
+
+func _ready():
+	mouse_filter=Control.MOUSE_FILTER_IGNORE
+
+func scaled(r:Rect2) -> Rect2:
+	return Rect2(r.position*k,r.size*k)
+
+func hit(pt:Vector2) -> String:
+	for i in range(targets.size()-1,-1,-1):
+		if targets[i].r.has_point(pt):return targets[i].id
+	return ""
+
+func seat_for(pt:Vector2) -> int:
+	for i in range(targets.size()-1,-1,-1):
+		if targets[i].r.has_point(pt) and targets[i].seat>=0:return targets[i].seat
+	if second_view.has_point(pt) and room.split:return 1
+	if main_view.has_point(pt) and room.split:return 0
+	return room.focus_seat
+
+func browser_at(pt:Vector2) -> Vector2:
+	if direct.has_area() and direct.has_point(pt):return (pt-direct.position)/direct.size
+	return Vector2(-1,-1)
+
+func move(direction:int,seat:int) -> void:
+	if keys.is_empty():return
+	var index:int = selected[seat]
+	for n in keys.size():
+		index=posmod(index+direction,keys.size())
+		if keys[index].seat in [-1,seat] or room.coop==0:
+			selected[seat]=index
+			return
+
+func choose(seat:int) -> void:
+	if keys.is_empty():return
+	if selected[seat]<0 or selected[seat]>=keys.size(): move(1,seat)
+	if selected[seat]>=0:room.command(keys[selected[seat]].id,seat)
+
+func number(index:int,seat:int) -> void:
+	if index>=0 and index<rows.size(): room.command(rows[index],seat,"keyboard")
+
+func add_target(id:String,r:Rect2,seat:int=-1,numbered:bool=false,pad:bool=true) -> void:
+	var info := {"id":id,"r":scaled(r),"seat":seat}
+	targets.append(info)
+	if pad: keys.append(info)
+	if numbered: rows.append(id)
+
+func is_hot(r:Rect2) -> bool:
+	return scaled(r).has_point(hover)
+
+func btn(id:String,label:String,r:Rect2,selected_now:bool=false,numbered:bool=false,seat:int=-1,pad:bool=true,sz:int=17) -> void:
+	var face := BRASS if selected_now else (HOVER if is_hot(r) else DUSK)
+	var fg := INK if selected_now else FOAM
+	box(r,face,9,BRASS if selected_now else (ASH if is_hot(r) else HAIR),1)
+	var body:=r
+	if numbered and not mobile and r.size.x>112:
+		var key := Rect2(r.position.x+12,r.get_center().y-13,26,26)
+		box(key,Color("0000001c"),5,Color("0d253749") if selected_now else Color("e4fff148"))
+		center(str(rows.size()+1),key,14,INK if selected_now else ASH)
+		body.position.x+=37
+		body.size.x-=44
+	var fsize:=sz
+	while length_of(label,fsize,true)>body.size.x-14 and fsize>14:fsize-=1
+	center(label,body,fsize,fg)
+	add_target(id,r,seat,numbered,pad)
+
+func paragraph(value:String,r:Rect2,sz:int,c:Color=FOAM,heavy:bool=false,max_rows:int=2) -> void:
+	var f:=bold if heavy else regular
+	var px:=sz
+	var text:=value.replace("\n"," ")
+	while px>15 and f.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,r.size.x,px).y>r.size.y+2: px-=1
+	draw_multiline_string(f,Vector2(r.position.x,r.position.y+px),text,HORIZONTAL_ALIGNMENT_LEFT,r.size.x,px,max_rows,c)
+
+func logo(at:Vector2,r:float) -> void:
+	for i in 3:
+		draw_arc(at+Vector2((i-1)*r*.78,0),r,deg_to_rad(-52.),deg_to_rad(222.),38,[BRASS,FOAM,LIME][i],r*.245,true)
+		draw_arc(at+Vector2((i-1)*r*.78,0),r,deg_to_rad(249.),deg_to_rad(277.),8,[BRASS,FOAM,LIME][i],r*.245,true)
+
+func _draw() -> void:
+	if not room or not room.running or size.x<16 or size.y<16:return
+	mobile=size.x<size.y*.99
+	narrow=size.x<930 or mobile
+	k=clampf(minf(size.x/1350.,size.y/850.),.72,2.0)
+	if mobile:k=clampf(size.x/554.,.655,1.85)
+	if size.y<460 and not mobile:k=maxf(.51,size.y/690.)
+	width=size.x/k
+	height=size.y/k
+	draw_set_transform(Vector2.ZERO,0,Vector2(k,k))
+	targets.clear()
+	keys.clear()
+	rows.clear()
+	second_view=Rect2()
+	direct=Rect2()
+	article=Rect2()
+	glass=Rect2()
+	if _last_panel!=room.panel:scroll=0;page_text=0;_last_panel=room.panel
+	box(Rect2(0,0,width,height),INK)
+	var top:=66. if not mobile else 72.
+	var foot:=215. if not mobile else clampf(height*.33,280.,386.)
+	if height<727. and not mobile:top=54;foot=179
+	if room.presenter:foot=83.;top=0.
+	var viewport := Rect2(0,top,width,maxf(152,height-top-foot))
+	_picture(viewport)
+	if not room.presenter:_header(top)
+	_strip(height-foot,foot)
+	if room.magnify:_lens(viewport)
+	if room.panel:
+		keys.clear();targets.clear();rows.clear()
+		_panel()
+	if room.message_time>0 and room.panel not in ["shield","prologue","epilogue"]:
+		var w:=minf(width-42,maxf(275.,length_of(room.message,16,true)+44))
+		var h:=64. if length_of(room.message,16,true)>w-24 else 45.
+		var rect:=Rect2((width-w)*.5,top+14,w,h)
+		box(rect,Color("0b1724f5"),14,Color("977747"))
+		if h>46:paragraph(room.message,rect.grow(-10),16,BRASS,true,2)
+		else:center(room.message,rect,16,BRASS)
+	var signature:=str(room.panel)+"/"+str(room.s.scene)+str(keys.map(func(x):return x.id))
+	if selected_signature!=signature:
+		selected=[-1,-1]
+		selected_signature=signature
+	for i in 2:
+		if selected[i]>=0 and selected[i]<keys.size():
+			var r:Rect2=keys[selected[i]].r
+			box(Rect2(r.position/k,r.size/k).grow(3),Color.TRANSPARENT,11,LIME if i==0 else AZURE,3)
+
+func _header(h:float) -> void:
+	var y:=h*.5
+	box(Rect2(0,0,width,h),PANEL)
+	logo(Vector2(44,y),13.)
+	txt("WORLD CIRCUIT",83,y+7,19,FOAM,true)
+	var right:=width-18.
+	var names:=[["menu","Scenes",96],["settings","Controls",108],["view","Cameras",116],["pause","Resume" if room.s.paused else "Pause",94]]
+	if mobile:names=[["menu","Scenes",100],["pause","Play" if room.s.paused else "Pause",95]]
+	elif narrow:names=[names[0],names[1],names[2]]
+	if room._linked:
+		if mobile:names[1]=["stean","Stean",94]
+		else:names.append(["stean","Task" if room.entered_from=="task" else "Stean",83])
+	for item in names:
+		right-=item[2]
+		var rect:=Rect2(right,y-22,item[2],44)
+		btn(item[0],item[1],rect,item[0]=="menu",false,-1,false,16)
+		right-=9.
+	if right>590:
+		draw_line(Vector2(275,17),Vector2(275,h-17),HAIR,1.5)
+		txt(room.subtitle_text(),302,y+5,15,BRASS,true,right-332)
+		if right>780:
+			var state:="PRIVATE" if room.private_active() else ("SHOWCASE" if room.demo else ("REPLAY" if room.ledger.playback else "ON SET"))
+			var active:=LIME if not room.private_active() else SPARK
+			draw_circle(Vector2(right-127,y),5,active)
+			txt(state,right-110,y+5,14,active,true)
+	add_target("menu",Rect2(0,0,264,h),-1,false,false)
+
+func _picture(area:Rect2) -> void:
+	var bounds:=area
+	var split:bool=room.split
+	var other:=Rect2()
+	if split:
+		if mobile:
+			bounds.size.y*=.60
+			other=Rect2(area.position.x,bounds.end.y+2,area.size.x,area.size.y-bounds.size.y-2)
+		else:
+			bounds.size.x=area.size.x*.625-2
+			other=Rect2(bounds.end.x+3,area.position.y,area.size.x-bounds.size.x-3,area.size.y)
+	var target_aspect:=clampf(bounds.size.x/bounds.size.y,.84,2.8)
+	var phy:=scaled(bounds)
+	var fit_w:=minf(1280. if room.lite else 1780.,maxf(460,phy.size.x))
+	var dims:=Vector2i(roundi(fit_w*.5)*2,roundi(fit_w/target_aspect*.5)*2)
+	if room.program.size!=dims:room.program.size=dims
+	main_view=phy
+	draw_texture_rect(room.program.get_texture(),bounds,false)
+	if split and room.paired_window() and room.browser.pixels:
+		box(other,Color("07111b"))
+		var window:=aspect(other.grow(-5),16./9.)
+		photo(room.browser.pixels,window)
+		direct=scaled(window)
+		if window.position.y>other.position.y+46:
+			txt("STEAN    /    PINNED",other.position.x+22,window.position.y-16,15,LIME,true)
+			btn("stean","Expand",Rect2(other.end.x-122,window.position.y-49,110,40),false,false,-1,false)
+	elif split:
+		second_view=scaled(aspect(other))
+		box(other,Color("07111b"))
+		photo(room.receiver.get_texture(),other)
+		var label:="B    /    "+str(room.s.cast[1]).to_upper() if room.feed_layout==2 else "B    /    RECEIVER"
+		var tag:=Rect2(other.position.x+14,other.position.y+15,197,34)
+		box(tag,CINEMA,7)
+		center(label,tag,14,AZURE)
+	elif not room.presenter and not mobile and bounds.size.x>930 and room.s.scene not in ["invite","ask"] and bounds.size.y>=370:
+		var w:=clampf(bounds.size.x*.193,194.,308.)
+		var view:=Rect2(bounds.end.x-w-22,bounds.end.y-w*.5625-25,w,w*.5625)
+		box(view.grow(4),CINEMA,8,Color("f5e6c384"))
+		photo(room.receiver.get_texture(),view)
+		second_view=scaled(view)
+		var tag:=Rect2(view.position.x,view.position.y-28,view.size.x,25)
+		box(tag,CINEMA,6)
+		txt("RECIPIENT    /    LIVE",tag.position.x+10,tag.position.y+18,13,LIME,true)
+	if room.presenter:return
+	var top:=area.position.y+18
+	var gutter:=20.
+	if not mobile:
+		var cam:=Rect2(gutter,top,188,34)
+		box(cam,CINEMA,7)
+		draw_circle(cam.position+Vector2(17,17),4.5,SPARK)
+		txt("%02d    %s"%[room.current_shot+1,room.shot_names[room.current_shot].to_upper()],gutter+32,top+22,14,FOAM,true,144)
+		add_target("view",cam,-1,false,false)
+		if room.s.scene not in ["welcome","studio","shift"] and not split:
+			var points:=Rect2(width-186,top,164,34)
+			box(points,CINEMA,7)
+			center("%04d    /    T A K E   %02d"%[room.s.score,room.s.takes],points,13,FOAM)
+	var left_box:=Rect2(20,area.end.y-54,clampf(length_of(room.title_text(),21,true)+48,174,area.size.x*.8),40)
+	box(left_box,CINEMA,7)
+	box(Rect2(20,left_box.position.y+5,4,30),BRASS,2)
+	txt(room.title_text(),39,left_box.end.y-13,21,FOAM,true,left_box.size.x-25)
+	if room.s.blocked():
+		meter(Rect2(0,area.end.y-5,width,5),room.s.amount(),BRASS)
+	if room.aim_mode==2:
+		for seat in (2 if split else 1):
+			var boxview:=second_view if seat==1 else main_view
+			var p:Vector2=(boxview.position+boxview.size*room.aim[seat])/k
+			draw_circle(p,14.,Color("0811248a"))
+			draw_arc(p,14.,0.,TAU,48,AZURE if seat else BRASS,2.,true)
+			draw_circle(p,3.,FOAM)
+
+func _strip(y:float,h:float) -> void:
+	var choices:Array=room.choices()
+	var columns:int=mini(2,choices.size()) if mobile else choices.size()
+	if not mobile and width<990 and columns>4:columns=3
+	columns=maxi(1,columns)
+	var lines:=maxi(1,ceili(float(choices.size())/columns))
+	var pad:=20. if mobile else 31.
+	var bh:=62. if mobile else 54.
+	if h<192:bh=47.
+	if lines>=3:bh=52. if mobile else 43.
+	var base:=height-(bh+9.)*lines-(12. if mobile else 15.)
+	box(Rect2(0,y,width,h),PANEL)
+	draw_line(Vector2(0,y),Vector2(width,y),HAIR,1.)
+	if not room.presenter:
+		var label:=str(room.role_label())
+		txt(label,pad,y+32,16,BRASS,true,width-225)
+		if room.in_booth and not room._outro:
+			var turn:Dictionary = room.take.snapshot()
+			var count:="%02d  /  %02d"%[turn.index+1,turn.total]
+			txt(count,width-pad-86,y+32,17,ASH,true,86,HORIZONTAL_ALIGNMENT_RIGHT)
+			meter(Rect2(width-pad-223,y+22,117,6),float(turn.index+1)/maxi(1,turn.total),LIME)
+		elif room.s.mode=="director-cut":
+			for n in 7:
+				box(Rect2(width-pad-(7-n)*23.,y+21.,17.,6.),BRASS if n<=room.s.beat else HAIR,3)
+		var span:=width-pad*2
+		if not mobile and width>1000:
+			span-=251.
+			btn("lens","Enlarge",Rect2(width-pad-228,y+45,108,46),room.magnify,false,-1,false,16)
+			var voice:String="Speak" if room.permissioned_voice else "Commands"
+			if room.voice.snapshot().state=="listening":voice="Listening"
+			btn("voice",voice,Rect2(width-pad-113,y+45,113,46),false,false,-1,false,16)
+		var area:=Rect2(pad,y+44,span,maxf(40,base-y-52))
+		if room.s.mode=="zoo-shift" and room.s.scene in ["relay","raid","answer","reveal","duel","conceal"]:
+			_contest(area)
+		elif room.captions or not room.in_booth or room.private_take:
+			paragraph(room.cue_text(),area,23 if mobile or h<196 else 26,FOAM,false,5 if mobile else 3)
+		else:paragraph("Cue the next animal when ready.",area,23,ASH)
+	var gap:=10.
+	var item_w:=(width-pad*2-(columns-1)*gap)/columns
+	for i in choices.size():
+		var item:Array=choices[i]
+		var row_index:=int(i/float(columns))
+		var r:=Rect2(pad+(i%columns)*(item_w+gap),base+row_index*(bh+9),item_w,bh)
+		var seat_id:=-1
+		if room.s.scene=="raid" and room.coop==1:
+			seat_id=1 if item[0] in ["lock-b","other-left","other-right"] else 0
+		btn(item[0],str(item[1]).replace("\n"," "),r,i==0,true,seat_id,true,18 if not mobile else 19)
+
+func _contest(r:Rect2) -> void:
+	var s=room.s
+	var sh=s.shift
+	var text:String=room.cue_text()
+	var row:=Rect2(r.position,r.size)
+	if s.scene in ["reveal","answer"]:
+		text+="   "+("   ".join(sh.board_snapshot().ordered.map(func(n):return sh.SHAPES[n])))
+	if s.scene=="raid":
+		var job:Array=sh.JOBS[sh.turn]
+		if not sh.waiting:
+			var a:String=str(job[2][sh.cursor[0]])
+			var b:String=str(job[3][sh.cursor[1]])
+			if sh.desk_phase==0:
+				a=sh.RIG_NAMES[sh.cursor[0]]
+				b=sh.RIG_NAMES[sh.cursor[1]]
+			text+= "    A   "+a+("  ✓" if sh.ready[0] else "")+"    /    B   "+b+("  ✓" if sh.ready[1] else "")
+	if s.scene=="duel" and sh.turn>=3:text=s.line()
+	if s.scene=="duel" and sh.turn<3: text=str(sh.receipt()[1])+"    "+str(sh.receipt()[2])+"   /   "+str(sh.receipt()[3])
+	if s.scene in ["duel","relay"]:
+		var track:=Rect2(r.position.x,r.end.y-13,r.size.x,10)
+		box(track,HAIR,5)
+		var zone:=Rect2(track.position.x+track.size.x*clampf(sh.target-sh.threshold,0,1),track.position.y,track.size.x*minf(sh.threshold*2,1.-maxf(0.,sh.target-sh.threshold)),track.size.y)
+		box(zone,Color("4fad82"),5)
+		draw_circle(Vector2(track.position.x+sh.marker*track.size.x,track.get_center().y),9,BRASS)
+		row.size.y-=23
+	paragraph(text,row,20,FOAM,true,3)
+
+func _lens(area:Rect2) -> void:
+	box(area,Color("060e18e5"))
+	var tex:Texture2D=room.device_texture()
+	if room.paper_page:tex=room.cards.texture(room.paper_page)
+	if not tex:return
+	var bounds:=aspect(area.grow(-18),float(tex.get_width())/tex.get_height())
+	glass=scaled(bounds)
+	if room.route()=="stean" and room.browser.online and room.surface_kind!=2:direct=glass
+	box(bounds.grow(6),DUSK,10,BRASS)
+	photo(tex,bounds)
+	btn("lens","Close",Rect2(area.end.x-112,area.position.y+14,96,46),false,false,-1,false)
+
+func _panel() -> void:
+	var name:String=room.panel
+	var shield:=name=="shield"
+	box(Rect2(0,0,width,height),INK if shield else Color("020810ca"))
+	if name in ["stean","mail"]:
+		_work(name)
+		return
+	var w:=minf(width-32,980.)
+	if name=="compare":w=minf(width-32,1120.)
+	var min_y:=14. if mobile else 23.
+	var h:=minf(height-min_y*2,748.)
+	var plate:=Rect2((width-w)*.5,(height-h)*.5,w,h)
+	box(plate,PANEL,23,HAIR)
+	if name=="lines":
+		room.line_panel.paint(self,plate.grow(-10))
+		return
+	var heading:String={
+		"menu":"Choose a scene","proposals":"Proposal review","screen-room":"Projection desk","conduit":"Handoff inspector","more":"Direct a gesture","settings":"Control room","inputs":"Key bindings",
+		"view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Local library",
+		"prologue":"Before the interview","epilogue":"After the interview","shield":"Private library paused",
+		"co-op":"Two seats","review":"Screening room","palette":"Command panel","tools":"Stean controls",
+		"extras":"More from the workshop","caption":"Caption desk"}.get(name,"World Circuit")
+	var left:=plate.position.x+26
+	var top:=plate.position.y+24
+	txt(heading,left,top+32,27 if mobile else 32,FOAM,true,w-170)
+	if not shield:
+		btn("back","Back",Rect2(plate.end.x-117,top,92,44),false,false,-1,false)
+	var body:=Rect2(left,top+74,w-52,h-114)
+	if name=="compare":
+		var r:=Rect2(body.position,Vector2(body.size.x,body.size.y-86))
+		if mobile:
+			r.size.y=r.size.y*.5-8.
+		else:r.size.x=r.size.x*.5-10.
+		photo(room.cards.texture("A"),r)
+		r.position+=Vector2(0,r.size.y+12) if mobile else Vector2(r.size.x+20,0)
+		photo(room.cards.texture("B"),r)
+		btn("quiet","Frame the labeled copy",Rect2(body.position.x,body.end.y-55,body.size.x,55),true,true)
+		return
+	var lead:=""
+	var items:=[]
+	match name:
+		"menu":
+			lead="Start with the interview. The same device carries your evidence into the next scene."
+			items=[["home","Meeting 04","Lion interviews Eagle"],["start-meeting","Director’s Cut","Direct a review and prove the departure"],["play-shift","Zoo Shift","Four linked, two-seat contests"],["free-studio","Open studio","Cast, prop and movement rehearsal"],["workspace","Stean","Operate the original Paper Bay player"],["library","Private library","Reviewed takes and Fleet Gnus"],["review","Screening room","Replay, checkpoints and results"],["open-circuit","Arcade wing",str(Engine.get_meta("wc_badges",{}).get("count","Eight original games"))],["demo","Watch a shift","Silent, fictional scenes"],["settings","Controls","Input, audio and accessibility"],["screen-room","Projection desk","Place a film on the shared screen"],["conduit","Conduit","Check a handoff in Wasm"]]
+		"screen-room":
+			var feed=room.screens
+			lead=feed.status()
+			items=[["film-mode","Next game",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"]]
+		"proposals":
+			var control_h:=minf(192.,body.size.y*.38)
+			room.proposals.paint(Rect2(body.position,Vector2(body.size.x,body.size.y-control_h-12)))
+			_grid([["card-review-next","Next mode"],["card-review-compare","Compare revisions"],["card-review-stage","Stage P02"],["card-review-open","Enter take"],["card-review-observe","Observe scene"],["card-review-clear","Clear staging"]],Rect2(body.position.x,body.end.y-control_h,body.size.x,control_h))
+			return
+		"conduit":
+			room.conduit.paint(Rect2(body.position,Vector2(body.size.x,body.size.y-78)))
+			btn("inspect-handoff","Inspect current take",Rect2(body.position.x,body.end.y-58,body.size.x,56),true,true)
+			return
+		"more":
+			lead="Choose a gesture. The camera, screen and device stay live during the take."
+			for id in ["wave","bow","show-screen","hand-over","show-page","write","beads","raise","nod","read"]:
+				items.append(["gesture-"+id,id.replace("-"," ").capitalize()])
+			items.append(["swap-cast","Next pair"])
+			items.append(["switch-board","Switch surface"])
+		"view":
+			lead="The receiver has a second camera. Use it to verify what can actually be read."
+			for i in 4:items.append(["shot-"+str(i),room.shot_names[i],"Camera %02d"%(i+1)])
+			items.append_array([["set-feed","Feed layout",room.VIEW[room.feed_layout]],["set-cover","When A closes",room.COVER[room.cover_mode]],["set-touch","Screen input",room.TOUCH[room.aim_mode]],["set-compact","Minimal controls","On" if room.presenter else "Off"],["set-quality","Scene detail",_quality()],["set-motion","Camera cuts","Instant" if room.freeze_motion else "Smooth"]])
+		"settings":
+			lead="Choose a button to cycle its setting. Keyboard and controllers can also navigate every panel."
+			items=[["view","Cameras",room.VIEW[room.feed_layout]],["co-op","Players",room.COUCH[room.coop]],["tools","Stean controls",room.DEVICE[room.surface_kind]],["inputs","Keyboard","Remap actions"],["set-sound","Character voices","Speaking" if room.speech.enabled else "Muted"],["set-captions","Dialogue captions","On" if room.captions else "Off"],["palette","Voice and actions","Command panel"],["set-motion","Camera cuts","Instant" if room.freeze_motion else "Smooth"],["set-quality","Scene detail",_quality()],["set-credit","Cast credit","On" if room.credit else "Off"]]
+		"inputs":
+			lead="Select a control, then press a new key. Escape cancels. One key has one assignment."
+			for key in room.binding:items.append(["bind-"+key,str(key).capitalize(),OS.get_keycode_string(room.binding[key])])
+		"tools":
+			lead="Choose a control policy. The original Stean player supplies every cue and revision."
+			items=[["workspace","Open Stean","Paper Bay  /  96 cues"],["set-surface","Device content",room.DEVICE[room.surface_kind]],["set-touch","Small screen",room.TOUCH[room.aim_mode]],["set-control","Device ownership",room.CONTROL[room.control_mode]],["set-depth","Nested views",room.DEPTH[room.seat.recursion]],["seat-cue","Animation trigger",room.TRIGGERS[room.seat.trigger]],["seat-scoring","Timeline",room.SEEK[room.seat.season]],["seat-entry","Launch from",room.seat.entries[room.seat.current_entry].capitalize()]]
+		"co-op":
+			lead="Seat A uses A S D. Seat B uses J K L. Q switches the keyboard seat. Two gamepads can work independently."
+			items=[["solo","Solo"],["duet","Two players"],["witness","Player + witness"],["partner","Solo partner","Suggestions on" if room.teammate.enabled else "Offer an action"],["set-control","Who controls the prop",room.CONTROL[room.control_mode]],["set-seat","Fixed operator",["Seat A","Seat B"][room.operator_seat]],["set-target","Voice target",room.TARGET[room.speech_target]]]
+		"log":
+			lead="Turn 1   /   Lion requested a change. Eagle, the board owner, chose amber. Two later views do not establish an action count. That count remains unknown."
+			items=[["mail-question","Submit the question","Fictional follow-up only"],["close-board","Return to the board"]]
+		"review":
+			var results:Array=room.ledger.history
+			lead="Complete a full episode to keep its replay." if not results else "Most recent take    /    %d points    ·    %d handoffs    ·    %d attempts to correct"%[results[0].points,results[0].handoffs,results[0].errors]
+			items=[["replay","Play last take","Reconstruct the recorded actions"],["checkpoint","Last checkpoint","Resume near the end"],["demo","Director’s reel","Silent showcase"],["proposals","Proposal review","Check source and stage a card"]]
+		"library":
+			lead="For the owner’s screen only. Reviewed words stay on this computer. These sessions cannot appear in a showcase or replay."
+			items=[["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"]]
+		"prologue":
+			lead="New prologue   /   Lion and Eagle are about to rehearse a reviewed interview. The next scene uses the words of the original speakers in order. The material is private."
+			items=[["begin","Open this take","Cue the original lines"],["home","Return to public rehearsal"]]
+		"epilogue":
+			lead="New epilogue   /   The exact conversation has ended. You can now return to the fictional board review. No private lines will follow you."
+			items=[["start-meeting","Open the fictional scene"],["home","Return to the opening"]]
+		"shield":
+			lead="Private material hidden. Choose whether to resume or leave the desk."
+			items=[["resume","Resume privately"],["home","Close the private scene"]]
+		"palette":
+			lead="Hold V to speak or tap once for four seconds. Audio capture is off unless you started Studio with voice input."
+			items=[["voice","Listen once"],["show-screen","Show screen"],["show-page","Show printout"],["hand-over","Pass device"],["wave","Wave"],["beads","Japa"],["workspace","Show Stean"],["set-target","Voice target",room.TARGET[room.speech_target]],["pause","Pause or resume"],["menu","Scenes"]]
+	if lead:
+		var lh:=minf(body.size.y*.3,122. if mobile else 86.)
+		paragraph(lead,Rect2(body.position,Vector2(body.size.x,lh)),20,LIGHT,false,5 if mobile else 3)
+		body.position.y+=lh+8
+		body.size.y-=lh+8
+	_grid(items,body)
+
+func _quality() -> String:
+	return ("Auto  /  " if room.auto_detail else "")+["Full","Soft light","Low detail"][room.level]
+
+func _grid(items:Array,bounds:Rect2) -> void:
+	if not items:return
+	var cols:=1 if items.size()<4 else 2
+	if items.size()>10 and not narrow:cols=3
+	var count:=ceili(float(items.size())/cols)
+	var gap:=11.
+	var bh:=minf(103.,(bounds.size.y-gap*(count-1))/count)
+	var bw:=(bounds.size.x-gap*(cols-1))/cols
+	for i in items.size():
+		var entry:Array=items[i]
+		var r:=Rect2(bounds.position.x+(i%cols)*(bw+gap),bounds.position.y+floorf(i/float(cols))*(bh+gap),bw,bh)
+		var active:=is_hot(r)
+		box(r,HOVER if active else DUSK,13,BRASS if active else HAIR)
+		if entry.size()>2 and bh>=60.:
+			txt(fit(str(entry[1]),18,bw-36,true),r.position.x+16,r.get_center().y-2,18,FOAM,true)
+			txt(fit(str(entry[2]),15,bw-35),r.position.x+16,r.get_center().y+21,15,LIME if active else ASH)
+		else:center(str(entry[1]),r,18)
+		add_target(entry[0],r,-1,true)
+
+func _work(which:String) -> void:
+	var desk:bool=which=="stean"
+	var head:=Rect2(20,16,width-40,58)
+	box(head,PANEL,13,HAIR)
+	txt("Stean" if desk else "Gnus",42,52,24,BRASS,true)
+	if not mobile:
+		var detail:String=("Paper Bay    /    "+room.s.stean_active+"     "+room.seat.observed) if desk else "Private exercise    /    No live delivery"
+		txt(detail,165,51,17,FOAM,true)
+		if desk:btn("tools","Options",Rect2(head.end.x-260,23,124,44),false,false,-1,true)
+	btn("back","To set",Rect2(head.end.x-128,23,115,44),true,false,-1,true)
+	var controls:=[]
+	if desk:
+		if room.seat.active!=room.seat.BAY:
+			controls=[["seat-return","Go back" if room.seat.back_stack else "Back to PB-01"],["set-depth",room.DEPTH[room.seat.recursion]]]
+			if room.seat.recursion==1:
+				controls.append(["seat-studio","Open studio"] if room.seat.active==room.seat.SHIFT else ["seat-shift","Open Zoo Shift"])
+		else:
+			controls=[["seat-toggle","Play / pause"],["seat-step","Next"],["seat-preview","Preview"],["seat-accept","Accept"],["seat-reject","Reject R19"],["seat-discard","Discard"],["seat-restore","Restore"],["seat-slips","Receipts"],["seat-entry",room.seat.entries[room.seat.current_entry].capitalize()],["seat-shift","Zoo Shift"],["seat-studio","Open studio"],["tools","Options"]]
+	else:
+		controls=[["mail-task-0","Evidence"],["mail-task-1","Relay"],["mail-task-2","Display"],["mail-focus","Focus"],["mail-submit","Submit local"],["mail-receipts","Receipts"]]
+	var cols:=3 if mobile else mini(6,controls.size())
+	var num:=ceili(float(controls.size())/cols)
+	var y:=height-18-num*55
+	var area:=Rect2(20,89,width-40,maxf(108,y-102))
+	var fit_rect:=aspect(area)
+	box(fit_rect.grow(4),PANEL,8,Color("587485"))
+	if desk:
+		if room.browser.pixels:
+			photo(room.browser.pixels,fit_rect)
+			direct=scaled(fit_rect)
+		else:center(room.cue_text(),fit_rect,19,ASH)
+	else:
+		if room.mail_face:photo(room.mail_face,fit_rect)
+		article=scaled(fit_rect)
+	var w:=(width-40-(cols-1)*9)/cols
+	for i in controls.size():
+		var r:=Rect2(20+(i%cols)*(w+9),y+floorf(i/float(cols))*55,w,47)
+		btn(controls[i][0],controls[i][1],r,i==0,true,-1,true,16)

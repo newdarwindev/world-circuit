@@ -77,3 +77,42 @@ arbitrary content injection or game mutation method.
 
 The app package and its source remain installed locally. Only the generated
 game-facing HTML and manifest belong in the private project output.
+
+## Verbatim local interview playback
+
+`native/project/floor/interview.gd` is a read-only playback model for a
+user-selected `wc-private-take/1` JSON file. The default location is
+`user://local-inputs/roleplay/take.json`; callers may pass another explicit
+path to `setup(path)`. A take contains an id and ordered `{role, text, ms}`
+turns. Supported roles are `INTERVIEWER`, `YOU`, and an optional text-free
+`OMITTED` marker. The model keeps each original turn available as
+`snapshot().original_lines`; adjacent turns from one speaker can be cued as a
+breath group. An omission remains a visible whole-turn marker.
+
+The source-side opt-in selector is `source_extension.py`. It opens the local
+SQLite database in `mode=ro`, displays completed short/longer row ids and
+metadata only, then asks the owner to select one row. It reads that selected
+record's turns and writes only to an explicitly named private output path. The
+`take` kind passes exact `INTERVIEWER` and `YOU` turns in source order, plus
+explicit empty `OMITTED` markers. The `question` kind passes selected
+`INTERVIEWER` turns and explicit omission markers. Other roles such as prompts,
+samples and answer hints are excluded. The helper never writes turn text to
+stdout. Existing output is protected unless `--replace` is explicitly given.
+
+Example: `python3 -B native/partners/roleplay/source_extension.py --kind take
+--out /path/to/private/local-inputs/roleplay/take.json`. Add `--db` to select a
+non-default local database. Use `--kind question` and an output named
+`question.json` for the separate interviewer-only exercise. Each output uses
+`wc-private-take/1` and includes a SHA-256 digest of ordered roles, times and
+exact UTF-8 lines. The Godot `take_reader.gd` helper accepts only the matching
+`take.json` or `question.json` kind and checks this digest before delegating
+playback to `interview.gd`.
+
+The game also includes authored fictional tutorial and solo interviewer
+exercise modes. Their copy is marked separately from any transcript prologue
+or epilogue. The portable selftests use only synthetic fixture data:
+
+```sh
+python3 -B -m unittest discover -s native/partners/roleplay -p 'test_private_library.py' -v
+"${WC_GODOT:-godot}" --headless --audio-driver Dummy --path native/project -s res://qa/interview_playback.gd
+```

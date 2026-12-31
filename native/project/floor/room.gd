@@ -1,0 +1,1236 @@
+extends "res://floor/studio.gd"
+## The public-facing scene coordinates independent actors. State belongs to the
+## game, the approved local chair or the private mailbox, never all three.
+const Seat = preload("res://floor/workstation.gd")
+const Journal = preload("res://floor/ledger.gd")
+const Voice = preload("res://floor/voice.gd")
+const Speech = preload("res://floor/speech.gd")
+const MailPanel = preload("res://floor/mail_panel.gd")
+const Pair := ["lion","eagle","fox","cat"]
+const TRIGGERS := ["Confirmed","Cue script","Gesture"]
+const SEEK := ["Rehearsal","Free seek","Scored"]
+const VIEW := ["Separate","Picture in picture","Two seats"]
+const COVER := ["Cover A","Enlarge B","Receiver"]
+const DEVICE := ["Live","Still when away","Native"]
+const TOUCH := ["Tap + lens","Front view","Point + press"]
+const CONTROL := ["Pass control","One operator","Two operators"]
+const DEPTH := ["Thumbnail","Back stack","Two levels"]
+const COUCH := ["Solo","Two seats","Witness"]
+const TARGET := ["Focused","Named","Seat"]
+const PATH_ROOT := "local-inputs/"
+const REVEAL := ["card-a","ask-dot","explain-card","paper","read-card","quiet-take"]
+var seat := Seat.new()
+var screens := preload("res://floor/screen_room.gd").new()
+var conduit := preload("res://partners/conduit_desk.gd").new()
+var proposals := preload("res://partners/proposal_desk.gd").new()
+var teammate := preload("res://floor/solo_partner.gd").new()
+var assisted := {}
+var partner_context := ""
+const Inbound=preload("res://partners/inbound.gd")
+var inbound:Dictionary={}
+var _seat_timeout:=0.
+var desk := preload("res://floor/desk_link.gd").new()
+var ledger := Journal.new()
+var voice := Voice.new()
+var speech := Speech.new()
+var mail:MailPanel
+var mailbox:SubViewport
+var hud
+var panel := ""
+var activity := ""
+var origin_data := ""
+const Lines = preload("res://floor/line_cards.gd")
+var line_panel:=Lines.new()
+var choice_mode := false
+var take_page := 0
+var permissioned_voice := false
+var message := ""
+var message_time := 0.
+var message_hue := 0
+var notes := []
+var scheduled := ""
+var wait_for := 0.
+var demo := false
+var demo_clock := 0.
+var demo_step := -1
+var demo_cycle := 0
+var demo_seen := {}
+var private_take := false
+var checked_take := false
+const TakeReader = preload("res://partners/take_reader.gd")
+var private_mail := false
+var aim_mode := 0
+var control_mode := 0
+var coop := 0
+var speech_target := 0
+var operator_seat := 0
+var focus_seat := 0
+var input_device := {}
+var pending_confirm := ""
+var target_stage := ""
+var options := []
+var held_keys := {}
+var aim := [Vector2(.5,.5),Vector2(.61,.5)]
+var magnify := false
+var direct_focus := false
+var presenter := false
+var verification := false
+var stage_age := 0.
+var current_event := 0
+var round_started := false
+var returned := false
+var library_path := ""
+var captions := true
+var credit := true
+var action_mode := "stage"
+var entered_from := ""
+var gates:Dictionary = {}
+var _crew := false
+var _busy_move := false
+var _linked := false
+var _frame_budget := 0.
+var _overruns := 0
+var level := 0
+var auto_detail := true
+var _last_cmd := ""
+var _prior_mode := ""
+var _shared_prop := {}
+var lines:Dictionary = {}
+var _outro := false
+var _interview_opening := false
+var _activity_age := 0.
+var _known_scene := ""
+var _queued_scene := ""
+var _scene_label := ""
+var _track := "first"
+var _speaker_line := ""
+var _drag_screen := ""
+var _last_uv := Vector2(-1,-1)
+var _played_score := false
+var _joystick := [Vector2.ZERO,Vector2.ZERO]
+var _focus_key := ""
+var _rebinding := ""
+var binding := {"camera":KEY_C,"pause":KEY_P,"workspace":KEY_W,"lens":KEY_F,"mic":KEY_V,"panel":KEY_TAB,"confirm":KEY_ENTER}
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	verification = "--qa" in args
+	demo = "--showcase" in args
+	library_path=ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir().get_base_dir().path_join(PATH_ROOT)
+	permissioned_voice = not verification and not demo and bool(ProjectSettings.get_setting("audio/driver/enable_input",false))
+	build_set("--lite" in args or "--low" in args)
+	ledger.setup(verification or demo)
+	add_child(seat)
+	seat.setup(self)
+	add_child(voice)
+	add_child(speech)
+	speech.output_muted = true
+	voice.command.connect(spoken)
+	voice.recovery.connect(_recovery)
+	voice.confirmation_required.connect(_confirmation)
+	_install_ui()
+	conduit.setup(hud)
+	proposals.setup(hud)
+	screens.setup(self,lite)
+	projection_desk=screens
+	_load_controls()
+	if Engine.has_meta("wc_back_from_arcade"):
+		Engine.remove_meta("wc_back_from_arcade")
+		enter("opening")
+		panel="menu"
+	elif "--shift" in args: enter("zoo-shift")
+	elif "--open-studio" in args: enter("stage")
+	elif "--stean" in args:
+		enter("stage")
+		open_seat()
+		if args.has("--stean-entry") or args.has("--stean-fixture"):
+			inbound=Inbound.parse(args)
+			if not inbound.accepted:
+				notice("Workshop selection was invalid. Choose a local fixture.",4.)
+				inbound={}
+	elif "--director" in args: enter("director-cut")
+	else: enter("opening")
+	if demo: set_demo(true)
+	update_set(.016)
+
+func _install_ui() -> void:
+	var Switcher:Script = load("res://floor/switcher.gd")
+	hud=Switcher.new()
+	add_child(hud)
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.room=self
+
+func private_active() -> bool:
+	return private_take or private_mail
+
+func notice(label:String,seconds:float=2.8) -> void:
+	message=label
+	message_time=seconds
+
+func enter(which:String,carry:bool=false) -> void:
+	screens.end()
+	if private_active(): close_private()
+	if not verification and not demo and ledger.enabled: ledger.finish(s)
+	if not carry:
+		_shared_prop.clear()
+		seat.interruption.clear()
+	else:
+		_shared_prop={"id":original_deck_id,"owner":str(s.cast[s.owner]),"revision":s.stean_active,"handoffs":s.handover_count,"kind":s.prop,"angle":s.shot}
+	seat.queue.clear()
+	seat.awaiting=""
+	seat.request=-1
+	if not _linked: seat.back_stack.clear()
+	_back_to_room()
+	speech.stop()
+	voice.stop()
+	s.replaying=false
+	s.setup("stage" if which=="opening" else which,314159)
+	if s.mode=="stage": s.cast=Pair.duplicate()
+	if carry:
+		s.prop=_shared_prop.kind
+		s.owner=clampi(s.cast.find(_shared_prop.owner),0,1)
+		s.stean_active=_shared_prop.revision
+		s.flags["carried_revision"]=_shared_prop.revision
+		s.flags["carried_handoffs"]=_shared_prop.handoffs
+	backing=""
+	written=false
+	cut_now=true
+	in_booth=false
+	choice_mode=false
+	_interview_opening=false
+	_outro=false
+	activity=which
+	stage_age=0.
+	_activity_age=0.
+	_known_scene=""
+	partner_context=""
+	assisted={}
+	message_time=0.
+	_played_score=false
+	if which=="opening":
+		in_booth=true
+		take.start_meeting()
+		_interview_opening=true
+		s.cast=Pair.duplicate()
+		s.prop="tablet"
+		s.owner=0
+		s.active_role=0
+		s.animate("nod","",0)
+	if which=="director-cut" and ledger.friendship:
+		s.flags["recognition"]=true
+	ledger.begin(s,not demo and not in_booth and not _linked)
+	if ledger.recovered: notice("Restored the previous local copy.")
+
+func _back_to_room() -> void:
+	line_panel=Lines.new()
+	choice_mode=false
+	panel=""
+	magnify=false
+	direct_focus=false
+	browser_focused=false
+	take_page=0
+	pending_confirm=""
+	options=[]
+	target_stage=""
+	_rebinding=""
+
+func _load_controls() -> void:
+	if verification or demo:return
+	var config := ConfigFile.new()
+	if config.load("user://meeting-controls.cfg")==OK:
+		for cmd in binding:
+			var key:Variant=config.get_value("keys",cmd,binding[cmd])
+			if key is int and key>0: binding[cmd]=key
+		captions=config.get_value("access","captions",true)==true
+		freeze_motion=config.get_value("access","quiet",false)==true
+
+func save_controls() -> void:
+	if verification or demo:return
+	var config:=ConfigFile.new()
+	for cmd in binding:config.set_value("keys",cmd,binding[cmd])
+	config.set_value("access","captions",captions)
+	config.set_value("access","quiet",freeze_motion)
+	config.save("user://meeting-controls.cfg")
+
+func _process(delta:float) -> void:
+	if not running:return
+	message_time=maxf(0,message_time-delta)
+	screens.hold(s.paused)
+	if not s.paused:
+		stage_age+=delta
+		_activity_age+=delta
+	if in_booth and not s.paused: take.advance(delta)
+	var viewing := ledger.playback
+	ledger.advance(s,delta)
+	if viewing and not ledger.playback:
+		notice(ledger.last_error if ledger.last_error else "Playback complete. No extra result awarded.")
+	if not s.paused and not s.replaying: _run_story(delta)
+	if not private_active() and not s.replaying:
+		seat.tick(delta)
+		if inbound:
+			_seat_timeout+=delta
+			if browser.online and panel=="stean" and browser.received>0 and not browser.problem:
+				seat.current_entry=seat.entries.find(inbound.entry)
+				if seat.action(inbound.fixture):inbound={}
+			if _seat_timeout>15 or browser.problem:
+				notice("The local fixture could not launch. Choose the scene to rehearse here.",4.)
+				inbound={}
+		desk.tick(self)
+	nested_return=_linked
+	split=feed_layout==2 or coop==1 or paired_window()
+	voice.set_focus(focus_seat,"deck" if route()=="stean" else "screen",seat.season==2 or s.mode in ["director-cut","zoo-shift"])
+	voice.set_suppressed(speech.speaking or (s.act=="beads") or demo)
+	voice.step(delta)
+	_aim_input(delta)
+	update_set(delta)
+	if demo and not s.paused: _showcase(delta)
+	if auto_detail and not verification: _budget(delta)
+	if hud: hud.queue_redraw()
+
+func _budget(dt:float) -> void:
+	if stage_age<2.:return
+	_frame_budget+=dt
+	if dt>.016667: _overruns+=1
+	if _frame_budget>=3.:
+		# Change quality only for sustained pressure. This is not an FPS waiver.
+		if _overruns>=105 and level<2:
+			level+=1
+			set_detail(level)
+		_overruns=0
+		_frame_budget=0.
+
+func _run_story(dt:float) -> void:
+	if _known_scene!=s.scene:
+		_known_scene=s.scene
+		_activity_age=0.
+		if not panel and s.scene=="ask-dot" and s.card_compare: panel="compare"
+		if s.scene in ["read-card","notes-show"] and not demo: s.shot=0
+		if s.scene in ["last","prayer"]: speech.stop()
+		if s.scene=="first-look" and cover_mode==2: s.shot=0
+		if s.scene=="quiet-take" and s.spoken: speech.say("eagle",s.spoken.get_slice("): ",1))
+		if s.scene=="witness":cut_now=true
+		if s.scene=="result" or s.scene=="shift-end":
+			if ledger.finish(s):
+				_played_score=true
+				if ledger.last_error: notice(ledger.last_error,4.)
+			if _linked: seat.receipt("completed")
+		if s.scene=="relay" and s.shift.track==0:
+			returned=false
+	if s.mode=="director-cut" and s.flags.get("recognition") and s.scene=="invite" and s.takes==0:
+		s.animate("wave","",1)
+	if scheduled:
+		wait_for-=dt
+		if wait_for<=0. and not s.blocked():
+			var next:=scheduled
+			scheduled=""
+			command(next,focus_seat,"queue")
+
+func open_take(type:String) -> bool:
+	screens.end()
+	if demo:return false
+	if private_active(): close_private()
+	if type in ["practice","question"]:
+		var candidate:=Interview.new()
+		var kind:="take" if type=="practice" else "question"
+		var shelf:=library_path.path_join("roleplay")
+		var checked:=shelf.path_join("verified")
+		checked_take=false
+		if DirAccess.dir_exists_absolute(checked):
+			var reader:=TakeReader.new()
+			if not reader.setup(checked.path_join(kind+".json"),kind):
+				notice("Local review required. "+reader.status.capitalize(),4.)
+				return false
+			candidate=reader.interview
+			checked_take=reader.integrity_ok
+		elif not candidate.setup(shelf.path_join(kind+".json")):
+			notice("That reviewed take is available only in its local library.",4.)
+			return false
+		_end_bridge()
+		take=candidate
+		private_take=true
+	else:
+		if type=="tutorial": take.start_tutorial()
+		else: take.start_meeting()
+	s.setup("stage")
+	s.cast=Pair.duplicate()
+	s.prop="tablet"
+	s.owner=0
+	s.active_role=0
+	ledger.begin(s,false)
+	in_booth=true
+	_interview_opening=type=="meeting"
+	activity=type
+	choice_mode=false
+	take_page=0
+	panel="prologue" if private_take else ""
+	backing=""
+	_outro=false
+	_speaker_line=""
+	return true
+
+func _perform_line(action:String) -> bool:
+	if not in_booth:return false
+	if action=="choose":
+		if panel=="lines" or choice_mode:
+			_back_to_room()
+			return true
+		if take.snapshot().speaking:return false
+		line_panel=Lines.new()
+		if not line_panel.setup(take.alternatives(),760.,510.,hud.regular):
+			notice("There is no following turn to choose.")
+			return false
+		choice_mode=true
+		panel="lines"
+		return true
+	if action=="more":
+		var view:=take.line_page(take_page,188)
+		take_page=maxi(0,int(view.next_offset))
+		return true
+	if action=="next" and take.snapshot().speaking:
+		take.handle("pause")
+	if action.begins_with("exact-"):
+		if not take.select_line(action):
+			notice("That line belongs to a different turn. Try the other reply.")
+			return false
+		_back_to_room()
+	elif not take.handle(action):return false
+	var turn:=take.snapshot()
+	if action=="pause":
+		speech.stop()
+		return true
+	if turn.finished:
+		speech.stop()
+		_outro=true
+		panel="epilogue" if private_take else ""
+		return true
+	if action!="cue":
+		take_page=0
+		speech.stop()
+	if action in ["next","select-next","previous","restart"] or action.begins_with("exact-"): take.handle("cue")
+	var role:=int(turn.actor)
+	s.active_role=role
+	if turn.role!="OMITTED":
+		if not s.blocked(): s.animate("nod","",role)
+		speech.say(s.cast[role],turn.line,private_take)
+	return true
+
+func _end_bridge() -> void:
+	screens.end()
+	if browser.pid>0: browser.stop()
+	seat.active=seat.BAY
+	seat.queue.clear()
+	seat.awaiting=""
+	seat.back_stack.clear()
+	seat.returning={}
+	_linked=false
+	seat.last_picture=-1
+	seat.interruption.clear()
+	seat.request=-1
+	seat.latest=-1
+	seat.last_revision=""
+	saved_view=null
+	_back_to_room()
+
+func open_mail() -> bool:
+	if demo:return false
+	if private_active(): close_private()
+	_end_bridge()
+	speech.stop()
+	s.setup("stage")
+	s.cast=Pair.duplicate()
+	s.owner=0
+	s.prop="tablet"
+	in_booth=false
+	ledger.begin(s,false)
+	private_mail=true
+	mail=MailPanel.new()
+	mailbox=_panel(mail)
+	mail_face=mailbox.get_texture()
+	backing="mail"
+	activity="mail"
+	mail.settled.connect(_mail_updated)
+	mail.start()
+	panel="mail"
+	return true
+
+func _mail_updated(op:String,ok:bool) -> void:
+	if not private_mail or not ok: return
+	if op=="submit":
+		notice("Reply submitted to the exercise mailbox. Delivery and receipt remain unknown.",5.)
+		if not s.blocked(): s.animate("hand-over")
+	elif op=="select" and not s.blocked(): s.animate("show-screen")
+	elif op=="focus" and not s.blocked(): s.animate("read")
+
+func close_private() -> void:
+	voice.stop()
+	speech.stop()
+	if mail:
+		mail.close()
+		mail_face=null
+		if mailbox:
+			mailbox.render_target_update_mode=SubViewport.UPDATE_DISABLED
+			mailbox.queue_free()
+			mailbox=null
+		mail=null
+	private_mail=false
+	if private_take: take=Interview.new()
+	private_take=false
+	checked_take=false
+	in_booth=false
+	_back_to_room()
+	backing=""
+	_last_cmd=""
+	options=[]
+	_speaker_line=""
+
+func open_seat() -> bool:
+	screens.end()
+	if private_active(): close_private()
+	if s.mode!="stage" or in_booth:
+		enter("stage",true)
+	panel="stean"
+	activity="stean"
+	return seat.open()
+
+func from_seat(action:String) -> void:
+	if private_active() or action not in seat.COMMANDS:return
+	if action in ["start-meeting","play-shift","free-studio"]:
+		_linked=true
+		entered_from=seat.entries[seat.current_entry]
+		enter({"start-meeting":"director-cut","play-shift":"zoo-shift","free-studio":"stage"}[action],true)
+		backing=""
+		panel=""
+		if action=="free-studio":
+			s.cast=Pair.duplicate()
+			s.prop="handheld"
+			s.owner=0
+			s.animate("wave","",0)
+		notice("Launched via "+entered_from+". Open Stean or use Back to return.")
+	elif action=="next" and s.mode!="stage":
+		var row:=s.choices()
+		if row:command(row[0][0],focus_seat,"fixture")
+	else:
+		command(action,focus_seat,"fixture")
+
+func paired_window() -> bool:
+	return _linked and entered_from=="workspace" and browser.online and not private_active()
+
+func return_from_seat() -> void:
+	_linked=false
+	enter("stage",true)
+	open_seat()
+	notice("Back in Stean. The original fixture is still here.")
+
+func return_tap(uv:Vector2,depth:int) -> void:
+	if private_active() or depth==0:return
+	var hit:=world_click(uv)
+	if hit.get("where")=="deck" and route()=="stean":
+		notice("End of live view. Return one level to operate this screen.")
+	elif hit.get("where") in ["deck","wall"]:
+		command("inspect",focus_seat,"return")
+	else:
+		command("camera",focus_seat,"return")
+
+func title_text() -> String:
+	if in_booth:
+		if activity=="question":return "One question"
+		if private_take:return "Interview room"
+		if activity=="tutorial":return "Cue practice"
+		return "The amber edit"
+	if private_mail:return "Fleet Workbench"
+	if activity=="stean":return "Paper Bay"
+	if s.scene=="result":return "That’s a wrap"
+	if s.mode=="director-cut":return ["On the record","The amber edit","Stay on air","The handoff","Ferry 7","Field notes","Final take"][s.beat]
+	return s.title()
+
+func subtitle_text() -> String:
+	if in_booth:return "ROLEPLAY DESK" if private_take else "MEETINGS LAB   /   04"
+	if private_mail:return "FLEET MAIL   /   LOCAL"
+	if activity=="stean":return "STEAN   /   PB-01"
+	if s.mode=="director-cut":return "DIRECTOR’S CUT   /   %02d"%[s.beat+1]
+	if s.mode=="zoo-shift":return "ZOO SHIFT   /   %02d"%[s.shift.track+1]
+	return "DIRECTOR’S CUT   /   PRACTICE"
+
+func cue_text() -> String:
+	if in_booth:
+		if _outro:return "Now check the evidence in the meeting log."
+		return take.line_page(take_page,188).text
+	if private_mail:
+		if not mail or not mail.desk.io:return "This exercise needs the local Gnus Workbench."
+		return mail.desk.io.status
+	if s.response_time>0 and s.caption:return s.caption
+	if s.scene=="quiet-take" and s.caption:return s.caption
+	if activity=="stean":
+		if not browser.online: return browser.problem if browser.problem else "Opening the local Paper Bay player…"
+		if seat.awaiting: return "Perform “"+seat.awaiting.replace("-"," ")+"” to match the fixture."
+		if paper:return str(paper.get("caption","Choose a cue in Paper Bay."))
+		return "Select the first cue to begin."
+	return s.line()
+
+func role_label() -> String:
+	if in_booth:return "DIRECTOR" if _outro else str(take.snapshot().speaker).to_upper()
+	if s.scene=="witness":return "EAGLE   /   %d OF 40"%mini(40,s.witness)
+	if s.scene in ["quiet-take","read-card"]:return "BOARD OWNER   /   EAGLE"
+	if s.scene=="invite":return "LION   /   REQUESTER"
+	if s.mode=="zoo-shift":return s.shift.variant.to_upper() if s.shift.variant else "FLOOR MANAGER"
+	if activity=="stean":return "CUE  %02d / 96     %s"%[s.stean_cue,s.stean_active]
+	return "DIRECTOR"
+
+func choices() -> Array:
+	if ledger.playback or s.replaying:return [["end-replay","Leave playback"]]
+	if seat.interruption:return [["seat-recover","Resume confirmed take"],["home","Home"]]
+	if s.paused:return [["resume","Resume"],["settings","Controls"],["home","Back to opening"]]
+	if pending_confirm:return [["confirm-voice","Confirm"],["cancel-voice","Cancel"]]
+	if in_booth:
+		if _outro:return [["start-meeting","Check evidence"],["take-restart","Replay interview"]]
+		var t:=take.snapshot()
+		var items:=[]
+		if choice_mode and not t.speaking:return [["take-choose","Cue mode"]]
+		items.append(["take-pause","Pause cue"] if t.speaking else ["take-cue","Cue "+str(s.cast[t.actor]).capitalize()])
+		items.append(["take-next","Next turn" if t.index+1<t.total else "Finish"])
+		if take.line_page(take_page,188).next_offset>=0 or take_page: items.append(["take-more","More text"])
+		if t.index:items.append(["take-previous","Previous"])
+		if _interview_opening:items.append(["start-meeting","Find the log"])
+		elif t.index+1<t.total:items.append(["take-choose","Pick a line"])
+		return items
+	if private_mail:return [["mail","Open inbox"],["show-screen","Show tablet"],["hand-over","Pass tablet"],["home","Close private desk"]]
+	if _linked and s.scene in ["result","shift-end"]:return [["seat-return","Return to Stean"]]+s.choices()
+	if activity=="stean":
+		if not browser.online:return [["workspace","Retry Stean"],["free-studio","Studio"]]
+		if seat.awaiting:return [["seat-match","Match "+seat.awaiting.replace("-"," ")],["stean","Workspace"]]
+		return [["stean","Workspace"],["seat-toggle","Play / pause"],["seat-step","Next cue"],["hand-over","Pass Deck"],["seat-break","Hold take"]]
+	if s.mode=="stage" and screens.opened:
+		return [["film-hold","Play" if screens.paused else "Hold frame"],["hand-over","Pass device"],["show-screen","Show screen"],["camera","Next camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
+	if s.mode=="stage":return [["wave","Wave"],["hand-over","Pass Deck"],["show-page","Printout"],["write","Write"],["beads","Japa"],["more","More"]]
+	var offered := s.choices()
+	if teammate.enabled and coop==0 and not private_active() and not s.blocked():
+		var token := "%s/%d/%s/%d/%s/%d"%[s.mode,s.visit,s.scene,s.owner,s.witness>=40,s.shift.turn]
+		if partner_context!=token:
+			assisted=teammate.propose(s)
+			partner_context=token
+		if not assisted.is_empty():
+			offered=offered.duplicate(true)
+			offered.append(["assist-"+str(assisted.action_id),str(s.cast[1]).capitalize()+"   ·   "+str(assisted.label)])
+	return offered
+
+func command(id:String,who:int=0,source:String="player") -> bool:
+	if id.is_empty() or not running: return false
+	if demo and source not in ["demo","fixture","queue"]:
+		set_demo(false)
+		if id=="demo":return true
+	if id.begins_with("assist-"):
+		if not teammate.enabled or coop!=0 or private_active() or s.replaying or demo:return false
+		var proposal:=teammate.propose(s)
+		if not teammate.is_current(s,proposal) or proposal.action_id!=id.trim_prefix("assist-"):return false
+		partner_context=""
+		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
+	if not _allowed(id,who,source):return false
+	focus_seat=clampi(who,0,1)
+	if id.begins_with("film-"):return screen_action(id.trim_prefix("film-"))
+	if id.begins_with("card-review-"):return review_action(id.trim_prefix("card-review-"))
+	if id.begins_with("seat-"): return seat.action(id.trim_prefix("seat-"))
+	if id.begins_with("line-"):
+		if panel!="lines" or not choice_mode or not in_booth:return false
+		var selected_line:=line_panel.activate(id)
+		return _perform_line(selected_line) if selected_line else true
+	if id.begins_with("take-"): return _perform_line(id.trim_prefix("take-"))
+	if id.begins_with("exact-"):return _perform_line(id)
+	if id.begins_with("mail-") and id!="mail-question":return mail.select(id.trim_prefix("mail-")) if private_mail else false
+	if id.begins_with("set-"):return _configure(id.trim_prefix("set-"))
+	if id.begins_with("bind-"):
+		_rebinding=id.trim_prefix("bind-")
+		notice("Press a replacement key. Escape cancels.")
+		return true
+	if id.begins_with("shot-"):
+		var slot:=int(id.trim_prefix("shot-"))
+		if slot<0 or slot>3:return false
+		for i in posmod(slot-s.shot,4):ledger.perform(s,"camera","camera")
+		cut_now=true
+		return true
+	if id.begins_with("gesture-"):
+		var gesture:=id.trim_prefix("gesture-")
+		panel=""
+		if not seat.awaiting.is_empty(): return seat.perform(gesture)
+		if s.mode!="stage":enter("stage")
+		return ledger.perform(s,gesture,source)
+	match id:
+		"screen-room","conduit","proposals":
+			if private_active() or s.replaying:return false
+			panel=id
+			return true
+		"inspect-handoff":
+			if private_active() or panel!="conduit":return false
+			return conduit.inspect_room(self)
+		"begin":panel="";return true
+		"back":
+			if panel=="prologue":enter("opening");return true
+			if panel=="epilogue":enter("director-cut");return true
+			if panel or magnify:
+				if panel=="stean":freeze_browser()
+				_back_to_room()
+			elif _linked:
+				return seat.action("return")
+			elif private_active():enter("opening")
+			else:panel="menu"
+			return true
+		"menu","more","view","settings","inputs","library","log","extras","palette","review","caption","tools","co-op":
+			panel="" if panel==id else id
+			return true
+		"mail":
+			if private_mail:panel="mail";return true
+			return open_mail()
+		"stean":
+			if _linked: panel="stean";browser_focused=true;return true
+			if activity!="stean":return open_seat()
+			panel="stean"
+			browser_focused=true
+			return true
+		"workspace":
+			if _linked:panel="stean";browser_focused=true;return true
+			return open_seat()
+		"lens":
+			magnify=not magnify
+			if magnify:
+				browser_focused=true
+				panel=""
+				if surface_kind==1:browser.send({"op":"resume"})
+			else:
+				freeze_browser()
+				browser_focused=false
+			return true
+		"home":
+			_end_bridge()
+			enter("opening")
+			return true
+		"start-meeting","play-shift","free-studio":
+			var next_mode:String={"start-meeting":"director-cut","play-shift":"zoo-shift","free-studio":"stage"}[id]
+			enter(next_mode,not private_active())
+			return true
+		"practice","question","tutorial":return open_take(id)
+		"open-circuit":
+			_go_arcade()
+			return true
+		"demo":
+			set_demo(true)
+			return true
+		"replay","checkpoint","repeat":
+			if ledger.last_tape.is_empty():
+				notice("Finish a full take to make its replay available.")
+				return false
+			_end_bridge()
+			if private_active():close_private()
+			speech.stop()
+			in_booth=false
+			activity=ledger.last_tape.mode
+			panel=""
+			backing=""
+			return ledger.play(s,ledger.last_tape.checkpoints.size()-1 if id=="checkpoint" else 0)
+		"end-replay":
+			enter("opening")
+			return true
+		"partner":
+			teammate.set_enabled(not teammate.enabled)
+			partner_context=""
+			coop=0
+			feed_layout=0
+			notice("Partner suggestions on. Confirm the animal’s action to use it." if teammate.enabled else "Solo controls restored.")
+			return true
+		"solo","duet","witness":
+			teammate.set_enabled(false)
+			coop=["solo","duet","witness"].find(id)
+			feed_layout=2 if coop==1 else 0
+			return true
+		"voice":
+			return listen("timed",true)
+		"confirm-voice","cancel-voice":
+			pending_confirm=""
+			voice.confirm(id=="confirm-voice")
+			return true
+		"voice-retry":return listen("timed",true)
+		"aim":
+			return projection(aim[focus_seat],focus_seat,false)
+		"reset-feeds":id="retry"
+	if ledger.playback:return false
+	if panel in ["compare","log","palette","shield","more"] and id not in ["pause"]:panel=""
+	if seat.awaiting==id: return seat.perform(id)
+	if id=="pause" and s.paused: id="resume"
+	if id in ["pause","resume"]:
+		if browser.online:browser.send({"op":id})
+		if id=="pause":speech.stop()
+	if s.mode=="stage" and not in_booth:
+		if id=="write":
+			backing=""
+			s.cast=["ganesha","eagle","fox","cat"]
+		if id=="show-screen" and s.face=="notes" and written:backing="notes"
+		if id=="swap-cast":
+			var next:=s.chosen+1
+			if next>=6:next=0
+			s.chosen=next-1
+	if id=="camera":cut_now=true
+	if id=="hand-over" and control_mode==0:operator_seat=s.owner
+	var ok := ledger.perform(s,id,source)
+	if ok:
+		if id=="show-page" and s.scene=="paper":s.shot=0
+		if id=="write" and not freeze_motion:s.shot=2
+		if id=="compare" and s.scene=="ask-dot":panel="compare"
+		if id=="inspect-log":panel="log"
+		if id in ["pause","resume"]:panel=""
+		_last_cmd=id
+	elif s.blocked():notice("Let the current gesture finish.",1.1)
+	return ok
+
+func _allowed(id:String,who:int,source:String) -> bool:
+	if who<0 or who>1:return false
+	if source in ["demo","fixture","queue"]:return true
+	if coop==0:return true
+	if id in ["view","camera","lens","pause","resume","back","menu","settings","inspect","co-op"] or id.begins_with("shot-"):return true
+	if coop==2 and who==1:
+		if id in ["confirm","read-depart","read-early","caption-depart","caption-early","receiver","continue"]:return true
+		notice("Seat B is witnessing the take. Use the camera or confirm evidence.")
+		return false
+	if coop==1 and s.scene=="raid":
+		if (id in ["other-left","other-right","lock-b"] and who!=1) or (id in ["left","right","lock-a"] and who!=0):
+			notice("Use the controls for your own seat.")
+			return false
+	if coop==1 and _owns_command(id):
+		var expected:int=s.owner if control_mode==0 else operator_seat
+		if control_mode!=2 and who!=expected:
+			notice("Seat "+("A" if expected==0 else "B")+" controls the device.")
+			return false
+	return true
+
+func _owns_command(id:String)->bool:
+	return id in ["hand-over","show-screen","show-page","apply-18","aim","work-input"] or id.begins_with("seat-")
+
+func _configure(key:String) -> bool:
+	match key:
+		"feed":feed_layout=(feed_layout+1)%3
+		"cover":cover_mode=(cover_mode+1)%3
+		"surface":
+			surface_kind=(surface_kind+1)%3
+			if surface_kind==1:freeze_browser()
+			else:saved_view=null
+		"touch":aim_mode=(aim_mode+1)%3
+		"control":control_mode=(control_mode+1)%3
+		"seat":operator_seat=1-operator_seat
+		"target":speech_target=(speech_target+1)%3
+		"couch":coop=(coop+1)%3
+		"depth":seat.recursion=(seat.recursion+1)%3
+		"sound":
+			speech.set_enabled(not speech.enabled)
+			speech.output_muted=not speech.enabled or demo or verification
+			if speech.enabled and in_booth: _perform_line("cue")
+		"motion":freeze_motion=not freeze_motion
+		"captions":captions=not captions
+		"credit":credit=not credit
+		"quality":
+			if auto_detail:
+				auto_detail=false
+				level=0
+			elif level<2:level+=1
+			else:level=0;auto_detail=true
+			set_detail(level)
+		"zoom":magnify=not magnify
+		"compact":presenter=not presenter
+		"release":held_keys.clear()
+		_:return false
+	save_controls()
+	return true
+
+func listen(mode:String,enabled:bool) -> bool:
+	if not permissioned_voice:
+		if enabled:
+			notice("Voice capture is off. Open the voice launcher to opt in. The command panel is always available.",4.)
+			panel="palette"
+		return false
+	if enabled and speech.speaking:
+		notice("Let the animal finish speaking first.")
+		return false
+	if enabled: options.clear();target_stage=""
+	voice.capture(mode,enabled)
+	return true
+
+func _recovery(stage:String,items:Array,_heard:String) -> void:
+	target_stage=stage
+	options=items.duplicate()
+	if stage=="palette":
+		if not s.paused:command("pause",focus_seat,"voice")
+		panel="palette"
+	elif stage=="target":
+		notice("Name the target or select it from the panel.")
+		panel="palette"
+	else:notice("Try one command, or choose a button.")
+
+func _confirmation(action:String,target:String,_heard:String) -> void:
+	pending_confirm=action+" "+target
+	notice("Confirm the scored action before it changes your take.",4.)
+
+func spoken(action:String,target:String) -> void:
+	var id:=""
+	var requested_role:=s.cast.find(target)
+	if requested_role>=0 and requested_role<2:
+		if speech_target==2 and requested_role!=focus_seat:
+			notice("That animal belongs to another station.")
+			return
+		s.active_role=requested_role
+		id="shot-3"
+	elif speech_target==1 and target.is_empty():
+		notice("Name a screen or an animal.")
+		return
+	else:
+		match action:
+			"show":
+				id={"paper":"show-page","mail":"show-mail","deck":"show-deck","screen":"show-screen","board":"switch-board","left-screen":"shot-1","right-screen":"shot-2"}.get(target,"")
+			"close":
+				if target in ["feed-a","screen-a","left-screen"]:id="close-a"
+				if target in ["feed-b","screen-b","right-screen"]:id="close-b"
+			"switch":id="switch-board"
+			"gesture","transport":id=target
+			"cue":id="next"
+			"count":id="beads"
+			"apply":id="apply-18"
+			"discard":id="discard-19"
+			"restore":id="restore-17"
+			_:id=action if action in seat.COMMANDS else ""
+	if not id:return
+	if browser.online and route()=="stean" and (id in seat.COMMANDS or id in ["apply-18","restore-17","discard-19"]):
+		if _allowed(id,focus_seat,"voice"):browser.action("fixture_command",{"id":id})
+	elif id=="show-deck" and not private_active():open_seat()
+	elif id=="show-mail" and not private_active():notice("Open the private desk from the library to show local excerpts.")
+	else:command(id,focus_seat,"voice")
+
+func projection(uv:Vector2,who:int,second:bool) -> bool:
+	var hit := world_click(uv,second)
+	var where:String = hit.get("where","")
+	if not where:return false
+	if where=="button":
+		match hit.key:
+			"A":return command("seat-step" if activity=="stean" else "hand-over",who)
+			"B":return command("back",who)
+			"X":return command("lens",who)
+			"Y":return command("camera",who)
+		return false
+	if screens.opened and where in ["deck","wall"] and screens.picture(where=="wall"):
+		return command("film-hold",who)
+	if nested_return and route()=="stean" and where in ["deck","wall"]:
+		return command("stean",who)
+	if route()=="stean" and browser.online and (where=="deck" or wall_browser or where=="wall" and s.mode!="zoo-shift"):
+		if not _allowed("work-input",who,"surface"):return false
+		if surface_kind==2:panel="stean";return true
+		if surface_kind==1 and not browser_focused:
+			browser_focused=true
+			notice("Live view resumed. Check the revision before editing.")
+			return true
+		return browser.pointer("click",hit.uv)
+	if private_mail and where=="deck":return mail.touch(hit.uv)
+	if where=="deck" and s.scene in ["pass","relay","reveal"]: return command("hand-over",who)
+	if where=="wall" and s.scene=="feeds":return command("close-a" if hit.uv.x<.5 else "close-b",who)
+	if s.scene=="card-a":return command("compare",who)
+	return command("lens",who)
+
+func _aim_input(dt:float) -> void:
+	if aim_mode!=2 or not hud:return
+	for seat_id in 2:
+		var v:Vector2=_joystick[seat_id]
+		if seat_id==0:
+			v+=Vector2(float(held_keys.has(KEY_RIGHT))-float(held_keys.has(KEY_LEFT)),float(held_keys.has(KEY_DOWN))-float(held_keys.has(KEY_UP)))
+		if v.length()>.18:
+			aim[seat_id]=(aim[seat_id]+v.limit_length()*.60*dt).clamp(Vector2(.01,.01),Vector2(.99,.99))
+			focus_seat=seat_id
+
+func _input(ev:InputEvent) -> void:
+	if not running or not hud: return
+	if ev is InputEventMouseMotion:
+		hud.hover=ev.position
+		if _drag_screen and browser.online:
+			var drag_uv:Vector2=hud.browser_at(ev.position)
+			if drag_uv.x>=0 and drag_uv.distance_to(_last_uv)>.002:
+				browser.pointer("move",drag_uv)
+				_last_uv=drag_uv
+		return
+	if ev is InputEventMouseButton or ev is InputEventScreenTouch:
+		if ev is InputEventMouseButton and ev.button_index!=MOUSE_BUTTON_LEFT:return
+		if ev is InputEventMouseButton and ev.device==InputEvent.DEVICE_ID_EMULATION:return
+		if ev.pressed:
+			var pt:Vector2 = ev.position
+			var action:String = hud.hit(pt)
+			var seat_id:int = hud.seat_for(pt) if coop else 0
+			if action:
+				command(action,seat_id)
+				return
+			var uv:Vector2=hud.browser_at(pt)
+			if uv.x>=0 and browser.online and _allowed("work-input",seat_id,"desk"):
+				_drag_screen="live"
+				_last_uv=uv
+				direct_focus=true
+				browser.pointer("down",uv)
+				return
+			if panel=="mail" and hud.article.has_point(pt):
+				mail.touch((pt-hud.article.position)/hud.article.size)
+				return
+			if panel:return
+			if magnify and hud.glass.has_point(pt):
+				var zoom:Vector2=(pt-hud.glass.position)/hud.glass.size
+				if private_mail:mail.touch(zoom)
+				else:command("lens",seat_id)
+				return
+			var other:bool = hud.second_view.has_point(pt)
+			var rect:Rect2 = hud.second_view if other else hud.main_view
+			if not rect.has_point(pt):return
+			var ray_uv:Vector2=(pt-rect.position)/rect.size
+			aim[seat_id]=ray_uv
+			focus_seat=seat_id
+			if aim_mode==1:command("lens",seat_id)
+			elif aim_mode==0:projection(ray_uv,seat_id,other)
+			else:notice("Point selected. Confirm with Enter or A.")
+		elif _drag_screen:
+			browser.pointer("up",_last_uv)
+			_drag_screen=""
+		return
+	if ev is InputEventJoypadMotion:
+		var seat_id:=_pad(ev.device)
+		if seat_id<0:return
+		if ev.axis==JOY_AXIS_LEFT_X:_joystick[seat_id].x=ev.axis_value
+		if ev.axis==JOY_AXIS_LEFT_Y:_joystick[seat_id].y=ev.axis_value
+		return
+	if ev is InputEventJoypadButton:
+		var seat_id:=_pad(ev.device)
+		if seat_id<0:return
+		focus_seat=seat_id
+		if ev.button_index==JOY_BUTTON_RIGHT_SHOULDER:
+			listen("hold",ev.pressed)
+			return
+		if not ev.pressed:return
+		match ev.button_index:
+			JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_UP:hud.move(-1,seat_id)
+			JOY_BUTTON_DPAD_RIGHT,JOY_BUTTON_DPAD_DOWN:hud.move(1,seat_id)
+			JOY_BUTTON_A:
+				if aim_mode==2 and not panel:projection(aim[seat_id],seat_id,split and seat_id==1)
+				else:hud.choose(seat_id)
+			JOY_BUTTON_B:command("back",seat_id)
+			JOY_BUTTON_Y:command("camera",seat_id)
+			JOY_BUTTON_X:command("lens",seat_id)
+			JOY_BUTTON_LEFT_SHOULDER:command("view",seat_id)
+			JOY_BUTTON_START:command("pause",seat_id)
+			JOY_BUTTON_BACK:command("menu",seat_id)
+		return
+	if not ev is InputEventKey or ev.echo:return
+	var key:int=ev.keycode
+	if not ev.pressed:
+		held_keys.erase(key)
+		if key==binding.mic and permissioned_voice:listen("hold",false)
+		return
+	if _rebinding:
+		if key!=KEY_ESCAPE:
+			var prior:int=binding[_rebinding]
+			for key_id in binding:
+				if binding[key_id]==key:binding[key_id]=prior
+			binding[_rebinding]=key
+			save_controls()
+		_rebinding=""
+		return
+	if key==KEY_ESCAPE:
+		command("back",focus_seat)
+		return
+	if ev.ctrl_pressed or ev.meta_pressed or ev.alt_pressed:return
+	if direct_focus and browser.online and panel=="stean" and key!=KEY_F2:
+		var codes:={KEY_TAB:"Tab",KEY_SPACE:"Space",KEY_ENTER:"Enter",KEY_LEFT:"ArrowLeft",KEY_RIGHT:"ArrowRight",KEY_UP:"ArrowUp",KEY_DOWN:"ArrowDown"}
+		var code:String=codes.get(key,"")
+		if key>=KEY_A and key<=KEY_Z: code="Key"+String.chr(key)
+		if key>=KEY_0 and key<=KEY_9:code="Digit"+String.chr(key)
+		if code:browser.send({"op":"key","key":code})
+		return
+	if key==KEY_F2:direct_focus=false;return
+	if key==KEY_F12:command("open-circuit");return
+	if key==KEY_F1:command("settings");return
+	held_keys[key]=true
+	if key==binding.mic:listen("hold",true);return
+	if key==binding.panel:command("menu",focus_seat);return
+	if key==binding.confirm or key==KEY_SPACE:
+		if aim_mode==2 and not panel:projection(aim[focus_seat],focus_seat,split and focus_seat==1)
+		else:hud.choose(focus_seat)
+		return
+	if key>=KEY_1 and key<=KEY_9:
+		hud.number(key-KEY_1,focus_seat)
+		return
+	if key==KEY_Q and coop!=0:focus_seat=1-focus_seat;return
+	if key in [KEY_UP,KEY_LEFT,KEY_RIGHT,KEY_DOWN]:
+		if aim_mode!=2 or panel:hud.move(-1 if key in [KEY_LEFT,KEY_UP] else 1,focus_seat)
+		return
+	if coop==1 and s.scene=="raid":
+		var mappings:={KEY_A:["left",0],KEY_D:["right",0],KEY_S:["lock-a",0],KEY_J:["other-left",1],KEY_L:["other-right",1],KEY_K:["lock-b",1]}
+		if mappings.has(key):
+			command(mappings[key][0],mappings[key][1],"keyboard")
+			return
+	for token in ["pause","camera","workspace","lens"]:
+		if key==binding[token]:command(token,focus_seat);return
+
+func _pad(device:int) -> int:
+	if not input_device.has(device):
+		if input_device.size()>=2:return -1
+		input_device[device]=input_device.size()
+	return input_device[device] if coop else 0
+
+func _notification(what:int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and running and not verification and not demo:
+		held_keys.clear()
+		voice.stop()
+		speech.stop()
+		if _drag_screen:
+			browser.pointer("up",_last_uv)
+			_drag_screen=""
+		if not s.paused and not ledger.playback:
+			command("pause",focus_seat,"focus")
+			s.paused_for_focus=true
+		if private_active():panel="shield"
+
+func _go_arcade() -> void:
+	if verification and "--travel" not in OS.get_cmdline_user_args():return
+	if private_active():close_private()
+	Engine.set_meta("wc_arcade",{"results":ledger.history.size()})
+	get_tree().change_scene_to_file("res://app/stage.tscn")
+
+func _exit_tree() -> void:
+	if running:
+		screens.end()
+		voice.stop()
+		speech.stop()
+		if mail:mail.close()
+		seat.close()
+		close_set()
+
+func set_demo(on:bool) -> void:
+	demo=on
+	demo_clock=0.
+	demo_step=-1
+	if on:
+		if private_active():close_private()
+		_end_bridge()
+		speech.set_enabled(false)
+		speech.output_muted=true
+		permissioned_voice=false
+		enter("opening")
+		ledger.enabled=false
+	else:notice("Your turn. Direct the next shot.")
+
+const REEL := [
+	[0.,"opening"],[.6,"take-cue"],[4.2,"take-next"],[8.6,"take-next"],
+	[12.5,"director"],[13.3,"agree"],[15.1,"request"],[17.0,"switch-board"],
+	[18.9,"inspect-log"],[21.4,"mail-question"],[23.5,"continue"],[25.4,"continue"],
+	[28.5,"close-a"],[32.1,"confirm"],[32.7,"show-screen"],[35.7,"hand-over"],
+	[39.1,"wave"],[41.6,"show-card-a"],[44.8,"compare"],[47.4,"quiet"],
+	[48.5,"show-page"],[52.,"read-depart"],[54.1,"caption-depart"],[56.6,"continue"],
+	[59.1,"write"],[65.6,"shot-0"],[66.3,"show-screen"],[69.0,"beads"],[74.8,"bow"],
+	[78.6,"desk"],[81.5,"seat-preview"],[84.5,"seat-accept"],[87.6,"seat-reject"],
+	[90.3,"seat-discard"],[94.4,"seat-restore"],[97.7,"seat-studio"],[102.4,"seat-return"],[104.5,"again"]
+]
+
+func _showcase(dt:float) -> void:
+	demo_clock+=minf(dt,.1)
+	if demo_step+1>=REEL.size() or demo_clock<float(REEL[demo_step+1][0]):return
+	var step:String=REEL[demo_step+1][1]
+	if s.blocked() and step not in ["opening","take-cue","shot-0","again","director"]:return
+	if step=="confirm" and s.scene=="witness" and s.witness<40:return
+	demo_step+=1
+	demo_seen[step]=demo_seen.get(step,0)+1
+	match step:
+		"opening":enter("opening")
+		"director":enter("director-cut",true)
+		"desk":enter("stage",true);open_seat();panel=""
+		"again":
+			demo_cycle+=1
+			set_demo(true)
+		_:
+			if step not in ["compare","inspect-log"]: panel=""
+			command(step,0,"demo")
+
+func suspend_layer() -> Dictionary:
+	# Only runtime game objects are kept. No document, audio or image enters
+	# this stack, and the suspended simulation receives no clock updates.
+	if not _linked or private_active() or in_booth:return {}
+	var layer:={"session":s,"journal":ledger,"activity":activity,"written":written,
+		"frame_time":live_time,"entry":entered_from,"code":seat.active,
+		"operator":operator_seat,"shot":s.shot,"scene":_known_scene}
+	s=Session.new()
+	ledger=Journal.new()
+	ledger.setup(verification or demo)
+	return layer
+
+func resume_layer(layer:Dictionary) -> void:
+	if layer.is_empty() or not _linked or private_active():return
+	_back_to_room()
+	s=layer.session
+	ledger=layer.journal
+	activity=layer.activity
+	written=layer.written
+	live_time=layer.frame_time
+	entered_from=layer.entry
+	operator_seat=layer.operator
+	_known_scene=layer.scene
+	s.shot=layer.shot
+	cut_now=true
+	backing=""
+	in_booth=false
+	partner_context=""
+	notice("Back to "+s.title()+"   ·   "+str(s.score)+" points")
+
+func screen_action(action:String) -> bool:
+	if private_active() or s.replaying or ledger.playback or demo:return false
+	match action:
+		"aperture":
+			screens.output=(screens.output+1)%screens.PORTS.size()
+		"actor":screens.next_actor()
+		"mode":screens.next_mode()
+		"stop":
+			screens.end()
+			panel=""
+			notice("Back on the two live cameras.")
+		"hold":
+			if not screens.toggle():return false
+			panel=""
+			notice(screens.status())
+		"highlight","stream","reel","cinema":
+			if _linked or (s.mode!="stage" and s.scene not in ["result","shift-end"]):
+				notice("Finish the current take or return to Open studio before changing video.")
+				return false
+			if in_booth or s.mode!="stage" or activity!="stage":enter("stage")
+			if not screens.start(action):
+				panel="screen-room"
+				notice(screens.fault,3.4)
+				return false
+			panel=""
+			backing="call"
+			s.prop="handheld"
+			s.shot=0
+			cut_now=true
+			notice(screens.status())
+		_:return false
+	return true
+
+func review_action(action:String) -> bool:
+	if private_active() or s.replaying or ledger.playback or panel!="proposals":return false
+	match action:
+		"next":
+			var list:=proposals.entries.keys()
+			if list.is_empty():return false
+			return proposals.select(list[(list.find(proposals.selected_id)+1)%list.size()])
+		"compare":return proposals.handle("compare",{"left":"P01","right":"P02"})
+		"stage":return proposals.handle("stage",{"revision":"P02"})
+		"clear":return proposals.handle("clear-stage")
+		"observe":
+			if in_booth or s.mode not in ["director-cut","zoo-shift"] or s.mode!=proposals.staged.get("proposal_id","") or live_frames<1:
+				notice("Open the staged meeting or shift and observe it here.")
+				return false
+			return proposals.handle("observe",{"schema":"wc-proposal-observation/1","mode":s.mode,"frame":live_frames,"scene":s.scene,"event":"room-state"})
+		"open":
+			var mode:String=proposals.staged.get("proposal_id","")
+			if mode not in ["director-cut","zoo-shift"]:
+				notice("Use the arcade wing for this mode. The current desk records room scenes.")
+				return false
+			if _linked:return false
+			enter(mode)
+			return true
+	return false
+
+func handoff_size() -> Vector2i:
+	return monitor_vp.size if is_instance_valid(monitor_vp) else Vector2i.ZERO

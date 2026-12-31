@@ -103,6 +103,8 @@ var pose := ""
 var intensity := 0.85
 var reward_stamp := ""
 var outcome_stamp := ""
+var from_meeting := false
+var studio_results := 0
 
 func option(label: String, fallback := "") -> String:
 	var i := args.find(label)
@@ -115,6 +117,10 @@ func _ready() -> void:
 	worlds=reel and "--worlds" in args
 	lite = "--lite" in args
 	paused = "--freeze" in args
+	from_meeting = Engine.has_meta("wc_arcade")
+	if from_meeting:
+		studio_results = int(Engine.get_meta("wc_arcade").get("results",0))
+		Engine.remove_meta("wc_arcade")
 	get_window().min_size = Vector2i(824,534)
 	add_child(lights)
 	lights.setup(lite)
@@ -212,6 +218,9 @@ func _ready() -> void:
 	update_take()
 	if worlds and not gaming:
 		show_game()
+	elif from_meeting and not gaming:
+		open_circuit(clampi(int(Engine.get_meta("wc_stop",0)),0,7),false)
+		if Engine.has_meta("wc_badges"):circuit.update_badges(Engine.get_meta("wc_badges"))
 	elif "--circuit" in args and not gaming:
 		open_circuit(clampi(int(option("--stop","1"))-1,0,7),reel)
 	if proof: proof_capture.call_deferred()
@@ -597,11 +606,14 @@ func play_game(mode: String) -> void:
 func react(status: Dictionary) -> void:
 	if status.get("save",{}).get("state")=="conflict":
 		circuit.stored_badges.clear()
+		if Engine.has_meta("wc_badges"):Engine.remove_meta("wc_badges")
 		circuit.badge_text="Reopen to refresh"
 		deck.clean=false
 		deck.info("Save reset in another window. End and reopen the game to reload.",5.)
 		return
-	if status.get("badges") is Dictionary: circuit.update_badges(status.badges)
+	if status.get("badges") is Dictionary:
+		circuit.update_badges(status.badges)
+		Engine.set_meta("wc_badges",status.badges.duplicate(true))
 	var result: Dictionary = status.get("round",{})
 	var stamp := JSON.stringify(result)
 	if stamp != outcome_stamp and result.get("status")=="complete":
@@ -1069,7 +1081,17 @@ func project_canvas(pos: Vector2, clamp_edge := false) -> Vector2:
 	if view_mode=="cinema": return cinema.hit(pos,clamp_edge)
 	return device.hit(program,pos,clamp_edge)
 
+func meeting_room() -> void:
+	if gaming:game.close()
+	Engine.set_meta("wc_stop",circuit.selected)
+	Engine.set_meta("wc_back_from_arcade",true)
+	get_window().min_size = Vector2i(350,320)
+	get_tree().change_scene_to_file("res://floor/room.tscn")
+
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F12:
+		meeting_room()
+		return
 	if not ready_for_stage: return
 	if circuit.active:
 		if reel and ((event is InputEventKey and event.pressed) or (event is InputEventMouseButton and event.pressed) or event is InputEventScreenTouch): stop_tour()

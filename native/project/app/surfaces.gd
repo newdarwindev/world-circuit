@@ -31,8 +31,14 @@ static func detect(name: String, cast: bool, bird: bool) -> int:
 
 static func image_for(family: int) -> Texture2D:
 	if not images.has(family):
-		var pic := Image.load_from_file("res://assets/surfaces/%s.png" % MAPS[family])
-		if not pic or pic.is_empty(): return null
+		var path := "res://assets/surfaces/%s.png" % MAPS[family]
+		var pic := Image.new()
+		if FileAccess.file_exists(path):
+			if pic.load_png_from_buffer(FileAccess.get_file_as_bytes(path))!=OK:return null
+		elif ResourceLoader.exists(path):
+			var baked := load(path) as Texture2D
+			if baked:return baked
+		if pic.is_empty(): return null
 		pic.generate_mipmaps()
 		images[family] = ImageTexture.create_from_image(pic)
 	return images[family]

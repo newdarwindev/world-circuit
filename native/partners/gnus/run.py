@@ -23,7 +23,8 @@ MANIFEST_SHA256 = "eeaca2c6aa604ca6ffce8e8701846a61ea80584cac9a55fb5a18a521f3b44
 ROOT = Path(__file__).resolve().parents[2]
 VENDOR = Path(__file__).resolve().parent / "vendor" / VERSION
 CAPSULE_EL = Path(__file__).resolve().parent / "capsule.el"
-PROOF_ROOT = ROOT / "gnus-proof"
+PROOF_ROOT = ROOT / "out" / "gnus" / "capsules"
+PROOF_ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
 
 
 def message(mid: str, author: str, local: str, clock: str, subject: str, body: str, reply: bool = False) -> dict:
@@ -150,7 +151,7 @@ def safe_output_path(raw: str) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, help="private output directory under native/gnus-proof")
+    parser.add_argument("--out", required=True, help="private output directory under native/out/gnus/capsules")
     args = parser.parse_args()
     os.umask(0o077)
     verify_vendor()

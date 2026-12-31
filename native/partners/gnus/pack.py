@@ -161,7 +161,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", required=True, help="private output directory under native/gnus-proof")
+    parser.add_argument("--out", required=True, help="private output directory under native/out/gnus/capsules")
     args = parser.parse_args()
     os.umask(0o077)
     baseline.verify_vendor()
@@ -205,8 +205,11 @@ def main() -> int:
         if set(section_map) != expected_sections:
             raise RuntimeError(f"Dispatch output section mismatch: {sorted(set(section_map) ^ expected_sections)}")
         blank = [section.get("id") for section in sections if not section.get("text")]
-        if blank != ["unread"]:
+        unread = section_map["unread"]
+        if blank:
             raise RuntimeError("Unexpected empty native Gnus sections: " + repr(blank))
+        if not unread.get("thread_ids") or len(unread.get("thread_ids", [])) >= len(ALL_THREADS):
+            raise RuntimeError("Native Gnus unread filter did not retain a proper subset of threads")
 
         threads = []
         for guide in ALL_THREADS:
@@ -253,6 +256,7 @@ def main() -> int:
             "network": False,
             "sending": False,
             "synthetic_messages": 22,
+            "unread_threads": unread["thread_ids"],
             "threads": threads,
             "task_threads": [row["id"] for row in threads if row["kind"] == "task-mail"],
             "states": state_rows,

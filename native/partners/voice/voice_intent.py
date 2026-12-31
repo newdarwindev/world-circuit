@@ -23,28 +23,54 @@ MAX_FRAMES = int(SAMPLE_RATE * MAX_SECONDS)
 MIN_CONFIDENCE = 0.76
 MAX_TRANSCRIPT_CHARS = 120
 
-INTENTS = {
-    "start meeting": "start-meeting",
-    "show deck": "show-deck",
-    "show mail": "show-mail",
-    "close feed a": "close-a",
-    "close feed b": "close-b",
-    "switch board": "switch-board",
-    "pass the deck": "hand-over",
-    "wave": "wave",
-    "bow": "bow",
-    "apply amber": "apply-18",
-    "discard draft": "discard-19",
-    "restore blue": "restore-17",
-    "next cue": "next",
-    "pause": "pause",
-    "resume": "resume",
-    "stop rehearsal": "stop",
-    "show paper": "show-page",
-    "write a note": "write",
-    "show screen": "show-screen",
-    "count beads": "beads",
-}
+def _phrases() -> dict[str, dict[str, str]]:
+    """Small, closed English command grammar. Values are data, never code."""
+    phrases: dict[str, dict[str, str]] = {}
+
+    def add(action: str, target: str, *forms: str) -> None:
+        for form in forms:
+            phrases[form] = {"action": action, "target": target}
+
+    add("meeting", "", "start meeting", "begin meeting")
+    add("show", "deck", "show deck", "open deck", "display deck")
+    add("show", "mail", "show mail", "open mail", "display mail")
+    add("close", "feed-a", "close feed a", "close screen a")
+    add("close", "feed-b", "close feed b", "close screen b")
+    add("switch", "board", "switch board", "show board", "open board")
+    add("hand-over", "deck", "pass the deck", "hand over the deck")
+    add("gesture", "wave", "wave", "make a wave")
+    add("gesture", "bow", "bow", "make a bow")
+    add("apply", "amber", "apply amber", "choose amber")
+    add("discard", "draft", "discard draft", "remove draft")
+    add("restore", "blue", "restore blue", "choose blue")
+    add("cue", "next", "next cue", "advance cue")
+    add("transport", "pause", "pause", "pause rehearsal")
+    add("transport", "resume", "resume", "continue rehearsal")
+    add("transport", "stop", "stop rehearsal", "end rehearsal")
+    add("show", "paper", "show paper", "open paper")
+    add("write", "note", "write a note", "make a note")
+    add("show", "screen", "show screen", "open screen")
+    add("count", "beads", "count beads", "show bead count")
+    for category in ("show", "close", "switch", "gesture", "apply", "discard", "restore", "cue", "transport", "count"):
+        add("category", category, category)
+    for target in ("deck", "mail", "paper", "screen", "left screen", "right screen", "screen a", "screen b", "board", "feed a", "feed b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha", "amber", "blue", "wave", "bow", "beads", "pause", "resume", "stop", "next", "draft"):
+        add("target", target.replace(" ", "-"), f"target {target}")
+    # Category then target: each is a complete single utterance in the grammar.
+    for action, targets in {
+        "show": ("deck", "mail", "paper", "screen", "board"),
+        "close": ("feed a", "feed b", "screen a", "screen b"),
+        "gesture": ("wave", "bow"),
+        "apply": ("amber", "blue"),
+        "restore": ("amber", "blue"),
+        "count": ("beads",),
+    }.items():
+        for target in targets:
+            normalized_target = target.replace(" ", "-")
+            add(action, normalized_target, f"{action} {target}", f"{action} the {target}")
+    return phrases
+
+
+INTENTS = _phrases()
 GRAMMAR = json.dumps(list(INTENTS.keys()) + ["[unk]"])
 NORMALIZE = re.compile(r"[^a-z0-9]+")
 
@@ -57,6 +83,8 @@ def result_for(model: Model, wav_path: str) -> Dict[str, Any]:
     result: Dict[str, Any] = {
         "match": False,
         "command": None,
+        "action": None,
+        "target": None,
         "transcript": "",
         "confidence": None,
     }
@@ -113,7 +141,9 @@ def result_for(model: Model, wav_path: str) -> Dict[str, Any]:
     if result["confidence"] is None or result["confidence"] < MIN_CONFIDENCE:
         return result
     result["match"] = True
-    result["command"] = command
+    result["command"] = command["action"] + (":" + command["target"] if command["target"] else "")
+    result["action"] = command["action"]
+    result["target"] = command["target"]
     return result
 
 

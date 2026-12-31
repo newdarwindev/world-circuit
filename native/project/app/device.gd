@@ -202,10 +202,14 @@ static var legends: Texture2D
 func legend_mask(deck: Node3D) -> void:
 	if DisplayServer.get_name()=="headless": return
 	if not legends:
-		var mask:=Image.load_from_file("res://assets/keycaps.png")
-		if not mask or mask.is_empty(): return
-		mask.generate_mipmaps()
-		legends=ImageTexture.create_from_image(mask)
+		var mask:=Image.new()
+		var keycaps:="res://assets/keycaps.png"
+		if FileAccess.file_exists(keycaps) and mask.load_png_from_buffer(FileAccess.get_file_as_bytes(keycaps))==OK:
+			mask.generate_mipmaps()
+			legends=ImageTexture.create_from_image(mask)
+		elif ResourceLoader.exists(keycaps):
+			legends=load(keycaps) as Texture2D
+		if not legends:return
 	var mat:=StandardMaterial3D.new()
 	mat.albedo_texture=legends
 	mat.albedo_color=Color("e2e5ed")

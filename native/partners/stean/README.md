@@ -10,7 +10,7 @@ The child window accepts only messages from its immediate parent using `postMess
 {"channel":"stean.paper-bay.bridge/1","type":"action","request_id":"optional-id","action":"next_cue","args":{}}
 ```
 
-Supported `action` values are `play_pause`, `next_cue`, `repeat_fixture`, `stop_run`, `open_receipts`, and `seek_cue`. `seek_cue` requires `args.time_seconds` to be an integer from 0 to 475 in five-second increments. The adapter rejects unsupported actions, malformed seeks, and unavailable controls. It does not expose setup, external commands, system services, or a general keypress API.
+Supported `action` values are `play_pause`, `next_cue`, `repeat_fixture`, `stop_run`, `open_receipts`, and `seek_cue`. `seek_cue` requires `args.time_seconds` to be an integer from 0 to 475 in five-second increments. `lock_seek` requires a Boolean `args.locked`; it disables the original scrub control and rejects both UI and bridge seeks while locked. The adapter rejects unsupported actions, malformed seeks, and unavailable controls. It does not expose setup, external commands, system services, or a general keypress API.
 
 The parent receives `paper_bay.state`, `paper_bay.receipts`, and `paper_bay.action_result` messages on the same channel. Events describe only the visible fictional PB-01 illustration and its in-memory receipts. A file URL has an opaque origin, so outbound messages use `targetOrigin="*"`; the parent should accept events only from its known embedded frame, validate the exact channel and schema, and keep any dispatch allowlist at the host boundary.
 

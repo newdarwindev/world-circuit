@@ -8,7 +8,10 @@
     "repeat_fixture",
     "stop_run",
     "open_receipts",
+    "close_receipts",
     "seek_cue",
+    "advance_to",
+    "lock_seek",
   ]);
   const byId = (id) => document.getElementById(id);
   const emit = (type, payload) => {
@@ -25,6 +28,7 @@
     const panel = byId("panel");
     const details = panel?.open
       ? [...panel.querySelectorAll("#panelBody details")].map((node) => ({
+          slip: (node.querySelector("summary b")?.textContent || "").trim().slice(0, 8),
           label: (node.querySelector("summary")?.textContent || "").trim().slice(0, 160),
           result: (node.querySelector("em")?.textContent || "").trim().slice(0, 40),
         }))
@@ -45,7 +49,31 @@
       live_work: "ON HOLD",
       live_attempts: 0,
       delivery: "UNKNOWN",
+      seek_locked: seekLocked,
     };
+  }
+
+  let seekLocked = false;
+  function applySeekLock() {
+    const scrub = byId("scrub");
+    if (!scrub) return;
+    scrub.setAttribute("aria-disabled", seekLocked ? "true" : "false");
+    scrub.title = seekLocked ? "Cue seeking is locked while this scored run is active." : "";
+    scrub.classList.toggle("seek-locked", seekLocked);
+    scrub.style.opacity = seekLocked ? "0.55" : "";
+    scrub.style.cursor = seekLocked ? "not-allowed" : "";
+    if (seekLocked) scrub.tabIndex = -1;
+    else scrub.removeAttribute("tabindex");
+  }
+  const scrubControl = byId("scrub");
+  if (scrubControl) {
+    for (const type of ["pointerdown", "mousedown", "touchstart", "click", "keydown", "keyup", "input", "change"]) {
+      scrubControl.addEventListener(type, (event) => {
+        if (!seekLocked) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+    }
   }
 
   let lastState = "";
@@ -71,6 +99,35 @@
     });
   }
 
+  // The original scrubber is read-only inspection. A directed rehearsal
+  // uses the real Run and Next buttons, including the player's skip gates.
+  // Never edit elapsed time, receipts, or scene state from this adapter.
+  function advanceTo(seconds) {
+    if (seekLocked || !Number.isInteger(seconds) ||
+        ![0, 115, 150, 165, 285, 315, 440, 450].includes(seconds)) {
+      return { accepted: false, reason: "unavailable_directed_cue" };
+    }
+    const mode = () => safeText("mode");
+    const at = () => clockSeconds(safeText("timer"));
+    const primary = byId("primary"), next = byId("next");
+    if (!primary || !next || byId("panel")?.open) return { accepted: false, reason: "close_panel_first" };
+    if (["Inspect only", "Fixture replay"].includes(mode())) primary.click();
+    if (["Stopped", "Complete"].includes(mode())) return { accepted: false, reason: "new_run_required" };
+    if (["Ready", "Step mode"].includes(mode())) primary.click();
+    if (mode() === "Playing") primary.click();
+    if (mode() !== "Paused" || at() > seconds) return { accepted: false, reason: "forward_only" };
+    let steps = 0;
+    while (at() < seconds && steps < 96 && !next.disabled) {
+      const before = at();
+      next.click();
+      steps++;
+      if (at() <= before || mode() !== "Paused") break;
+    }
+    const reached = at() === seconds && mode() === "Paused";
+    queueState();
+    return reached ? { accepted: true, steps } : { accepted: false, reason: "cue_unreachable" };
+  }
+
   function dispatch(action, args) {
     const controls = {
       play_pause: () => byId("primary")?.click(),
@@ -78,6 +135,7 @@
       repeat_fixture: () => byId("repeat")?.click(),
       stop_run: () => byId("stopRun")?.click(),
       open_receipts: () => byId("evidence")?.click(),
+      close_receipts: () => byId("dismiss")?.click(),
       seek_cue: () => {
         const seconds = args?.time_seconds;
         if (!Number.isInteger(seconds) || seconds < 0 || seconds > 475 || seconds % 5 !== 0) return false;
@@ -88,16 +146,31 @@
       },
     };
     if (!ALLOWED.has(action)) return { accepted: false, reason: "unsupported_action" };
-    if (action === "seek_cue" && dispatch.seek_cue(args) === false) {
-      return { accepted: false, reason: "invalid_or_unavailable_cue" };
+    if (action === "advance_to") return advanceTo(args?.time_seconds);
+    if (action === "lock_seek") {
+      if (typeof args?.locked !== "boolean") return { accepted: false, reason: "invalid_lock" };
+      seekLocked = args.locked;
+      applySeekLock();
+      queueState();
+      return { accepted: true, locked: seekLocked };
     }
-    if (action !== "seek_cue") {
+    if (action === "seek_cue") {
+      const seconds = args?.time_seconds;
+      const scrub = byId("scrub");
+      if (seekLocked) return { accepted: false, reason: "seek_locked" };
+      if (!Number.isInteger(seconds) || seconds < 0 || seconds > 475 || seconds % 5 !== 0 || !scrub || scrub.disabled) {
+        return { accepted: false, reason: "invalid_or_unavailable_cue" };
+      }
+      scrub.value = String(seconds);
+      scrub.dispatchEvent(new Event("input", { bubbles: true }));
+    } else {
       const control = {
         play_pause: "primary",
         next_cue: "next",
         repeat_fixture: "repeat",
         stop_run: "stopRun",
         open_receipts: "evidence",
+        close_receipts: "dismiss",
       }[action];
       if (!byId(control) || byId(control).disabled) return { accepted: false, reason: "control_unavailable" };
       controls[action]();

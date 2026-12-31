@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "integration": "bounded-offline-linux-game-container-runner",
+  "createdAt": "2026-12-31",
+  "baseline": "f3dbfc1",
+  "checks": {
+    "runnerShellSyntax": true,
+    "testShellSyntax": true,
+    "mockRuntimeArgumentCheck": true,
+    "networkDisabled": true,
+    "rootFilesystemReadOnly": true,
+    "inputBundleReadOnly": true,
+    "outputMountWritable": true,
+    "boundedResources": { "cpu": 2, "memory": "2g", "pids": 96, "seconds": 300 }
+  },
+  "realGameExecution": false,
+  "renderedFrame": false,
+  "displayProtocol": "X11 existing desktop socket or game-provided headless mode",
+  "containerIsVirtualMachine": false,
+  "notes": [
+    "The local test substitutes a fake OCI command and only checks generated arguments.",
+    "A target Linux game bundle and pre-existing OCI image are needed for a real run.",
+    "Direct Chromium app mode is documented for the existing local HTML game; it does not implement the Node/Playwright frame protocol."
+  ]
+}

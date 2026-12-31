@@ -6,7 +6,63 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: file:; frame-src file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>World Circuit · Paper Bay Seat</title>
 <style>
-:root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#162b31;background:#edf1ef;--green:#006e63;--line:#c8d3ce;--paper:#fffefa}*{box-sizing:border-box}body{margin:0}.top{background:#173b3c;color:#fff;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.top h1{font-size:20px;margin:0}.top label{font-weight:650}.top select,.top button,button{font:inherit}.top select{background:#fff;color:#152c31;border:0;border-radius:8px;padding:8px 12px;min-height:40px}.status{margin-left:auto;color:#bdeadd;font:12px ui-monospace,monospace}.wrap{max-width:1450px;margin:auto;padding:18px;display:grid;gap:16px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #1a3a310b}.panel h2{font-size:16px;margin:0;padding:13px 16px;border-bottom:1px solid var(--line)}.player{height:min(72vh,740px);min-height:470px;width:100%;border:0;background:#f7f7ef}.screen{display:none;padding:14px}.screen.active{display:block}.frame-wrap{width:100%;max-height:68vh;aspect-ratio:16/9;background:#123c43;display:grid;place-items:center;overflow:hidden;border-radius:10px}.frame-wrap img{width:100%;height:100%;object-fit:contain;cursor:crosshair}.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.readout div{background:#f0f4f1;padding:8px;border-radius:8px}.readout b{display:block;color:#52656a;font-size:11px;text-transform:uppercase}.readout span{font:13px ui-monospace,monospace}.controls{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.controls button,.fixture-actions button,.fixture-grid button{border:1px solid #9dbbb0;background:#edf7f1;color:#153c35;border-radius:8px;padding:8px 11px;min-height:38px;cursor:pointer}.controls button:disabled,.fixture-actions button:disabled{opacity:.52;cursor:not-allowed}.section{padding:14px 16px}.section p{margin:0 0 10px}.fixture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fixture-grid button{font-size:13px;text-align:left}.fixture-grid button[aria-pressed=true]{background:#006e63;color:white;border-color:#006e63}.fixture-actions{display:flex;gap:8px;margin-top:12px}.minor{font-size:12px;color:#53676a}.receipts{white-space:pre-wrap;background:#f2f5f2;border-radius:8px;padding:10px;max-height:170px;overflow:auto;font:12px ui-monospace,monospace}.notice{padding:12px 16px;background:#fff4d7;border-top:1px solid #e5c774;font-size:13px}footer{font-size:12px;color:#53676a;padding:2px 4px}@media(max-width:860px){.grid{grid-template-columns:1fr}.player{height:62vh;min-height:410px}.readout{grid-template-columns:repeat(2,1fr)}}
+:root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#162b31;background:#edf1ef;--green:#006e63;--line:#c8d3ce;--paper:#fffefa}*{box-sizing:border-box}body{margin:0}.top{background:#173b3c;color:#fff;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.top h1{font-size:20px;margin:0}.top label{font-weight:650}.top select,.top button,button{font:inherit}.top select{background:#fff;color:#152c31;border:0;border-radius:8px;padding:8px 12px;min-height:40px}.status{margin-left:auto;color:#bdeadd;font:12px ui-monospace,monospace}.wrap{max-width:1450px;margin:auto;padding:18px;display:grid;gap:16px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #1a3a310b}.panel h2{font-size:16px;margin:0;padding:13px 16px;border-bottom:1px solid var(--line)}.player{height:min(72vh,740px);min-height:470px;width:100%;border:0;background:#f7f7ef}.player[hidden]{display:none}.top select{max-width:260px}button{touch-action:manipulation}.player:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}.cuebar{padding:10px 16px;background:#f0f6f2;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cuebar label{font-size:12px;font-weight:700}.cuebar input{min-width:130px;flex:1;accent-color:var(--green)}.cuebar select{min-height:36px;border:1px solid var(--line);border-radius:7px;background:white;padding:5px}.layout-switch{display:flex;gap:5px}.layout-switch button[aria-pressed=true]{background:#174d46;color:white}.player-shell{position:relative}.player-shell[data-mode="focus"] .controls,.player-shell[data-mode="focus"] .cuebar{display:none}.player-shell[data-mode="native"] #paperBay{display:none}.player-shell[data-mode="native"] #nativeGame{display:block}.player-shell[data-mode="native"] #worldScreen{display:block}.player-shell[data-mode="native"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.player-shell[data-mode="native"]>h2,.player-shell[data-mode="native"] .native-return,.player-shell[data-mode="native"] .notice{grid-column:1/-1}.player-shell[data-mode="native"] #worldScreen{grid-column:1;grid-row:2;min-width:0}.player-shell[data-mode="native"] #nativeGame{grid-column:2;grid-row:2;width:100%;height:min(48vh,540px);min-height:280px;margin:14px 0}.player-shell[data-mode="native"] .cuebar,.player-shell[data-mode="native"] #paperControls{display:none}.player-shell[data-mode="native"] .native-return{grid-row:3}@media(max-width:620px){.player-shell[data-mode="native"]{display:block}.player-shell[data-mode="native"] #worldScreen{display:block}.player-shell[data-mode="native"] #nativeGame{height:48vh;min-height:240px;margin:0}.player-shell[data-mode="native"] .native-return{display:flex}}.nativeGame{display:none;width:100%;height:min(72vh,740px);min-height:470px;border:0;background:#0e1425}.native-return{display:none;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:#e9f2ed;border-top:1px solid var(--line)}.player-shell[data-mode="native"] .native-return{display:flex}.native-return button{border:1px solid #9dbbb0;background:#fff;border-radius:8px;padding:7px 10px;min-height:38px;color:#153c35}.frame-wrap{background:#101a26}.frame-wrap img{object-fit:contain}.frame-wrap img[data-depth="2"]{image-rendering:auto}.locked-note{font-size:12px;color:#8a4b28}.cuebar input:disabled{opacity:.45;cursor:not-allowed}.native-image-meta{font-size:12px;color:#52656a;padding:3px 0 0}.stage-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stage-options label{font-size:12px;color:#52656a}.stage-options select{width:100%;padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:#162b31}.action-log{min-height:24px;color:#3e6258;font:12px ui-monospace,monospace}.screen{display:none;padding:14px}.screen.active{display:block}.frame-wrap{position:relative;width:100%;height:auto;min-height:0;max-height:68vh;aspect-ratio:16/9;background:#123c43;overflow:hidden;border-radius:10px}.frame-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:crosshair}.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.readout div{background:#f0f4f1;padding:8px;border-radius:8px}.readout b{display:block;color:#52656a;font-size:11px;text-transform:uppercase}.readout span{font:13px ui-monospace,monospace}.controls{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.controls button,.fixture-actions button,.fixture-grid button{border:1px solid #9dbbb0;background:#edf7f1;color:#153c35;border-radius:8px;padding:8px 11px;min-height:38px;cursor:pointer}.controls button:disabled,.fixture-actions button:disabled{opacity:.52;cursor:not-allowed}.section{padding:14px 16px}.section p{margin:0 0 10px}.fixture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fixture-grid button{font-size:13px;text-align:left}.fixture-grid button[aria-pressed=true]{background:#006e63;color:white;border-color:#006e63}.fixture-actions{display:flex;gap:8px;margin-top:12px}.minor{font-size:12px;color:#53676a}.receipts{white-space:pre-wrap;background:#f2f5f2;border-radius:8px;padding:10px;max-height:170px;overflow:auto;font:12px ui-monospace,monospace}.notice{padding:12px 16px;background:#fff4d7;border-top:1px solid #e5c774;font-size:13px}footer{font-size:12px;color:#53676a;padding:2px 4px}@media(max-width:860px){.grid{grid-template-columns:1fr}.player{height:62vh;min-height:410px}.readout{grid-template-columns:repeat(2,1fr)}}
+/* A fixed operator strip keeps projected controls under the same finger when
+   status changes. The original PB-01 document is never restyled. */
+@media(min-width:861px) {
+  .top {
+    background:#102637;
+    min-height:56px;
+    padding:8px 16px;
+    display:grid;
+    grid-template-columns:auto minmax(155px,238px) auto minmax(80px,1fr);
+    gap:12px;
+    align-items:center;
+  }
+  .top h1 {font-size:18px;letter-spacing:-.45px;color:#fff3d6}
+  .top label {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .top select {width:100%;min-width:0}
+  .top button,.top select {height:36px;min-height:36px;font-size:13px;border:0;border-radius:7px;padding:6px 11px}
+  .top button {background:#ffbe53;color:#102637;font-weight:700}
+  .top .status {min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body {background:#122333}
+  .wrap {padding:8px;gap:6px}
+  .grid {gap:8px;grid-template-columns:minmax(0,1fr) 268px}
+  .panel {border:0;border-radius:11px;overflow:hidden}
+  .panel h2 {height:37px;margin:0;box-sizing:border-box;padding:8px 13px;font-size:15px;background:#163c44;color:#f6f4eb;border:0}
+  .player-shell {background:#0a1822}
+  .player-shell h2 {background:#163c44}
+  .player-shell:not([data-mode="native"]) .player {width:100%;height:398px;min-height:0;margin:0}
+  .player-shell[data-mode="focus"] .player {height:calc(100vh - 106px)}
+  .wrap:has(.player-shell[data-mode="focus"]) .grid {display:block}
+  .wrap:has(.player-shell[data-mode="focus"]) aside {display:none}
+  .controls {padding:9px;gap:7px;align-items:center}
+  .controls button {flex:1;min-height:36px;border:0;font-weight:600}
+  .controls button:first-child {background:#74e0be}
+  .cuebar {background:#ecf2ec;color:#163c44}
+  .native-return {border:0}
+  .player-shell[data-mode="native"] {grid-template-columns:56% 44%;align-content:start}
+  .player-shell[data-mode="native"] #nativeGame {height:374px;margin:0}
+  .player-shell[data-mode="native"] #worldScreen {display:flex;justify-content:center;flex-direction:column;padding:10px}
+  .player-shell[data-mode="native"] .readout {grid-template-columns:1fr 1fr;gap:5px}
+  .readout div {min-width:0;overflow:hidden;padding:6px 10px}
+  .readout span {white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+  aside.panel {background:#172e40;color:#def1f4}
+  aside .section {padding:10px}
+  aside h2 {letter-spacing:.1px}
+  .stage-options {display:block;height:42px;min-height:42px}
+  .stage-options label {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+  .stage-options select {width:142px;height:31px;font-size:13px;min-height:0;padding:3px 8px}
+  .section .minor {display:none}
+  .fixture-grid {gap:5px}
+  .fixture-grid button {border:1px solid #416074;background:#1e3e52;color:#f6fcfe;padding:5px 11px;font-size:14px;min-height:34px;height:34px;text-transform:capitalize}
+  .fixture-grid button:hover,.fixture-grid button:focus-visible {background:#35657b;border-color:#9cd6df}
+  .fixture-grid button[data-fixture="wave"],.fixture-grid button[data-fixture="hand-over"] {background:#276556;border-color:#56b49b;color:white}
+  .fixture-actions button {width:100%;min-height:32px;padding:3px}
+  .action-log {color:#e4cfa0}
+  .receipts {color:#123c43}
+}
+
 </style>
 </head>
 <body>
@@ -19,7 +75,7 @@
 </header>
 <main class="wrap">
   <div class="grid">
-    <section class="panel" aria-label="Offline player">
+    <section class="panel player-shell" id="playerShell" data-mode="full" aria-label="Offline player">
       <h2 id="stageTitle">Paper Bay · PB-01</h2>
       <iframe id="paperBay" class="player" src="../stean/working-copy.html" title="Paper Bay synthetic offline player" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
       <div id="worldScreen" class="screen">
@@ -38,15 +94,18 @@
         <button data-pb="open_receipts">Receipts</button>
         <button data-pb="stop_run">Stop</button>
       </div>
+      <div class="cuebar" id="cuebar"><label for="cueMode">Cue mode</label><select id="cueMode"><option value="guided">Guided</option><option value="manual">Manual</option><option value="hold">Hold</option></select><label for="seek">Cue position</label><input id="seek" type="range" min="0" max="475" step="5" value="0"><span id="seekValue">0s</span><button id="seekGo" type="button">Seek</button><label><input id="spoken" type="checkbox"> Spoken cues</label><label for="stage">Stage</label><select id="stage"><option value="preview">Preview</option><option value="rehearsal">Rehearsal</option><option value="show">Show</option></select><div class="layout-switch" aria-label="Browser view"><button type="button" data-layout="full" aria-pressed="true">Full</button><button type="button" data-layout="focus" aria-pressed="false">Focus snapshot</button><button type="button" data-layout="native" aria-pressed="false">Native</button></div></div>
+      <div class="native-return"><span class="native-image-meta" id="nativeImageMeta">Native frame waiting</span><button id="backToPaperBay" type="button">Back to Paper Bay</button></div>
+      <iframe id="nativeGame" class="nativeGame" src="about:blank" title="World Circuit local Studio game" sandbox="allow-scripts allow-same-origin" hidden></iframe>
       <div class="notice" id="notice">This parent is offline. PB-01 is synthetic. World Circuit starts only from one of its two local fixture entries; no workstation or VM controls are exposed.</div>
     </section>
     <aside class="panel">
       <h2>Fixture actions</h2>
       <div class="section">
-        <p class="minor">These named fixture transitions are the only commands exposed to the local game host.</p>
+        <div class="stage-options"><label>Launch entry<select id="entry"><option value="catalog">Catalog</option><option value="workspace">Workspace</option><option value="task">Task</option></select></label></div><p class="minor">Named local fixture transitions only. Commands are sent as typed host events.</p>
         <div class="fixture-grid" id="fixtureActions"></div>
         <div class="fixture-actions"><button id="exitGame" type="button">Exit local fixture</button></div>
-        <p class="minor" id="catalogNote"></p>
+        <p class="minor" id="catalogNote"></p><p class="action-log" id="actionLog" aria-live="polite">Ready · local only</p>
       </div>
       <h2>Paper Bay state and receipts</h2>
       <div class="section"><pre class="receipts" id="receipts" aria-live="polite">Waiting for PB-01 state.</pre></div>
@@ -58,110 +117,79 @@
 <script>
 (() => {
   'use strict';
-  const catalog = JSON.parse(document.getElementById('fixture-catalog').textContent);
-  const select = document.getElementById('fixture');
-  const paper = document.getElementById('paperBay');
-  const world = document.getElementById('worldScreen');
-  const allowedFixtureIds = new Set([
-    'start-meeting','show-deck','show-mail','close-a','close-b','switch-board','hand-over','wave','bow',
-    'apply-18','discard-19','restore-17','next','pause','resume','stop','show-page','write','show-screen','beads',
-    'play-shift','free-studio'
-  ]);
-  let request = 0;
-  let lastPaper = {time_seconds:0, visible_fixture_text:'', receipts:[], mode:'ready'};
-  let lastState = null;
-  const byId = id => document.getElementById(id);
-  const send = command => {
-    if (typeof window.__seatCommand !== 'function') return Promise.resolve({accepted:false,reason:'host-unavailable'});
-    return window.__seatCommand(command);
-  };
-  const item = (tag, text, id) => { const node=document.createElement(tag); node.textContent=text; if(id)node.id=id; return node; };
-  for (const fixture of catalog.fixtures) {
-    const option=document.createElement('option'); option.value=fixture.id; option.textContent=fixture.title; select.append(option);
-  }
-  for (const fixture of catalog.workshop_examples) {
-    const option=document.createElement('option'); option.value=`catalog:${fixture.id}`; option.textContent=`Catalog only · ${fixture.title}`; option.disabled=true; select.append(option);
-  }
-  byId('catalogNote').textContent=`Fixture selector source: pinned local fixture_workshop catalog (${catalog.source.catalog_entries} entries; host not queried). Two workshop entries are shown as metadata only.`;
-
-  const actionIds = ['start-meeting','show-deck','show-mail','close-a','close-b','switch-board','hand-over','wave','bow',
-    'apply-18','discard-19','restore-17','next','pause','resume','stop','show-page','write','show-screen','beads'];
-  for (const id of actionIds) {
-    const button=document.createElement('button'); button.type='button'; button.textContent=id; button.dataset.fixture=id;
-    button.addEventListener('click', () => { if (allowedFixtureIds.has(id)) send({op:'fixture',id}); });
-    byId('fixtureActions').append(button);
-  }
-
-  function showFixture(value) {
-    const isPaper = value === 'paper-bay/PB-01';
-    paper.hidden = !isPaper;
-    byId('paperControls').hidden = !isPaper;
-    world.classList.toggle('active', !isPaper);
-    byId('stageTitle').textContent = isPaper ? 'Paper Bay · PB-01' : (catalog.fixtures.find(x=>x.id===value)?.title || 'World Circuit');
-    byId('openFixture').textContent = isPaper ? 'Show PB-01' : 'Launch local fixture';
-  }
-  select.addEventListener('change', () => {
-    if (select.value.startsWith('catalog:')) return;
-    byId('openFixture').disabled = false;
-    showFixture(select.value);
-  });
-  byId('openFixture').addEventListener('click', () => {
-    showFixture(select.value);
-    if (select.value === 'world-circuit/play-shift') send({op:'fixture',id:'play-shift'});
-    else if (select.value === 'world-circuit/free-studio') send({op:'fixture',id:'free-studio'});
-  });
-  byId('exitGame').addEventListener('click', () => send({op:'exit'}));
-  for (const button of document.querySelectorAll('[data-pb]')) {
-    button.addEventListener('click', () => {
-      const action = button.dataset.pb;
-      paper.contentWindow.postMessage({channel:'stean.paper-bay.bridge/1',type:'action',request_id:`seat-${++request}`,action,args:{}}, '*');
-    });
-  }
-  byId('frame').addEventListener('click', event => {
-    if (!lastState) return;
-    const rect=event.currentTarget.getBoundingClientRect();
-    const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-    const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
-    send({op:'point',x,y});
-  });
-
-  function currentRevision(text) { return /\bR18\b/.test(text) ? 'R18' : 'R17'; }
-  async function forwardStean(action, args={}) {
-    const kind = ({play_pause:'play',next_cue:'play',repeat_fixture:'repeat',open_receipts:'receipts',stop_run:'stop',seek_cue:'inspect'})[action];
-    if (!kind) return;
-    const cue = action === 'seek_cue' && Number.isInteger(args.time_seconds)
-      ? Math.min(96,Math.max(1,Math.round(args.time_seconds/5)+1))
-      : Math.min(96,Math.max(1,Math.round(Number(lastPaper.time_seconds||0)/5)+1));
-    return send({op:'stean',cue,active:currentRevision(lastPaper.visible_fixture_text||''),kind});
-  }
-  window.addEventListener('message', async event => {
-    if (event.source !== paper.contentWindow) return;
-    const message=event.data;
-    if (!message || message.channel !== 'stean.paper-bay.bridge/1' || typeof message.type !== 'string') return;
-    if (message.type === 'paper_bay.state') {
-      lastPaper = message.payload || lastPaper;
-      byId('receipts').textContent = JSON.stringify(lastPaper,null,2);
-    } else if (message.type === 'paper_bay.receipts') {
-      byId('receipts').textContent = JSON.stringify(message.payload,null,2);
-    } else if (message.type === 'paper_bay.action_result') {
-      const result=message.payload||{};
-      await forwardStean(result.action, result.action === 'seek_cue' ? {time_seconds:lastPaper.time_seconds} : {});
+  const catalog=JSON.parse(document.getElementById('fixture-catalog').textContent);
+  const byId=id=>document.getElementById(id), select=byId('fixture'), paper=byId('paperBay');
+  const safeLabel=(value,max=96)=>typeof value==='string'&&value.length<=max&&!/[A-Za-z0-9+/]{80,}={0,2}/.test(value)?value:'';
+  const actions=['start-meeting','show-deck','show-mail','close-a','close-b','switch-board','hand-over','wave','bow','apply-18','discard-19','restore-17','next','pause','resume','stop','show-page','write','show-screen','beads'];
+  const allowed=new Set(actions), ids=new Set(catalog.fixtures.map(x=>x.id));
+  let seq=0, selected='paper-bay/PB-01', active='paper-bay/PB-01', paperState=null, nativeState=null, results=[], seekLocked=false, nativeImageMeta=null;
+  function emit(type,data={}){window.dispatchEvent(new CustomEvent('wc-seat',{detail:{type,...data}}));}
+  function snapshot(){return {schema:'wc-seat/1',selectedFixture:selected,activeFixture:active,paper:paperState,native:nativeState,receipts:results.slice(-24),layout:byId('playerShell').dataset.mode,seekLocked,nativeImage:nativeImageMeta,options:{cueMode:byId('cueMode').value,spoken:byId('spoken').checked,stage:byId('stage').value,entry:byId('entry').value}};}
+  function eventFor(name,args){emit(name,args||{});}
+  async function action(name,args={}){
+    if(!args||typeof args!=='object')args={};
+    if(name==='select_fixture'){
+      if(!ids.has(args.fixtureId))return {accepted:false,reason:'unknown_fixture'};
+      selected=args.fixtureId; showFixture(selected);eventFor('fixture.select',{fixtureId:selected});return {accepted:true,fixtureId:selected};
     }
-  });
-
-  window.__seatUpdate = update => {
-    if (!update || update.schema !== 'wc-seat/1' || !Number.isInteger(update.seq) || typeof update.status !== 'string') return false;
-    lastState=update;
-    byId('stateFixture').textContent=update.fixture || '—';
-    byId('stateScene').textContent=update.scene || '—';
-    byId('stateFrame').textContent=String(update.frame ?? '—');
-    byId('stateStatus').textContent=update.status + (update.paused ? ' · paused' : '');
-    byId('status').textContent=`World Circuit · ${update.status} · seq ${update.seq} · ack ${update.ack}`;
-    if (update.imageData) byId('frame').src=`data:image/jpeg;base64,${update.imageData}`;
-    return true;
-  };
-  window.__seatCatalog = catalog;
-  select.value='paper-bay/PB-01';
+    if(name==='launch_fixture'){
+      const fixtureId=args.fixtureId||selected;if(!ids.has(fixtureId))return {accepted:false,reason:'unknown_fixture'};
+      selected=active=fixtureId;select.value=fixtureId;showFixture(fixtureId);const entry=['catalog','workspace','task'].includes(args.entry)?args.entry:byId('entry').value;
+      byId('entry').value=entry;
+      byId('playerShell').dataset.mode=fixtureId==='paper-bay/PB-01'?'full':'native';
+      if(fixtureId!=='paper-bay/PB-01')byId('nativeGame').src='../../bridge/Studio.html';
+      eventFor('fixture.launch',{fixtureId,entry,commandId:fixtureId==='world-circuit/play-shift'?'play-shift':fixtureId==='world-circuit/free-studio'?'free-studio':null});
+      announce(`Launched ${fixtureId} via ${entry}`);return {accepted:true,fixtureId,entry};
+    }
+    if(name==='exit_fixture'){const previousFixture=active;active='paper-bay/PB-01';selected=active;select.value=active;nativeState=null;nativeImageMeta=null;byId('frame').removeAttribute('src');delete byId('frame').dataset.depth;byId('frame').alt='Awaiting a game frame';byId('stateFrame').textContent='—';byId('nativeImageMeta').textContent='No active game';byId('status').textContent='Offline · Paper Bay';showFixture(active);byId('playerShell').dataset.mode='full';eventFor('fixture.exit',{previousFixture});announce('Returned to Paper Bay');return {accepted:true,previousFixture};}
+    if(name==='fixture_command'){
+      if(!allowed.has(args.id))return {accepted:false,reason:'unsupported_command'};
+      eventFor('fixture.command',{id:args.id});announce(`Fixture · ${args.id}`);return {accepted:true,id:args.id};
+    }
+    if(name==='lock_seek'){if(typeof args.locked!=='boolean')return {accepted:false,reason:'invalid_lock'};seekLocked=args.locked;byId('seek').disabled=seekLocked;byId('seekGo').disabled=seekLocked;paper.contentWindow.postMessage({channel:'stean.paper-bay.bridge/1',type:'action',request_id:`seat-${++seq}`,action:'lock_seek',args:{locked:seekLocked}},'*');eventFor('seek.lock',{locked:seekLocked});return {accepted:true,locked:seekLocked};}
+    if(name==='paper_action'){
+      if(!['play_pause','next_cue','repeat_fixture','stop_run','open_receipts','close_receipts','advance_to','seek_cue'].includes(args.action))return {accepted:false,reason:'unsupported_action'};
+      const actionArgs=args.args===undefined?{}:args.args;if(!actionArgs||typeof actionArgs!=='object'||Array.isArray(actionArgs))return {accepted:false,reason:'invalid_args'};if(['seek_cue','advance_to'].includes(args.action)){if(Object.keys(actionArgs).some(k=>k!=='time_seconds')||!Number.isInteger(actionArgs.time_seconds)||actionArgs.time_seconds<0||actionArgs.time_seconds>475||actionArgs.time_seconds%5!==0)return {accepted:false,reason:'invalid_cue'};if(seekLocked)return {accepted:false,reason:'seek_locked'};}else if(Object.keys(actionArgs).length)return {accepted:false,reason:'invalid_args'};const requestId=`seat-${++seq}`, payload={channel:'stean.paper-bay.bridge/1',type:'action',request_id:requestId,action:args.action,args:actionArgs};
+      paper.contentWindow.postMessage(payload,'*');eventFor('paper.action',{action:args.action,args:actionArgs,requestId});
+      const kinds={play_pause:'play',next_cue:'play',repeat_fixture:'repeat',open_receipts:'receipts',stop_run:'stop',seek_cue:'inspect'};
+      if(kinds[args.action]){const seconds=args.action==='seek_cue'?actionArgs.time_seconds:(paperState?.time_seconds||0);const nativeCommand={op:'stean',cue:Math.min(96,Math.max(1,Math.round(Number(seconds||0)/5)+1)),active:/\bR18\b/.test(paperState?.visible_fixture_text||'')?'R18':'R17',kind:kinds[args.action]};eventFor('stean.command',nativeCommand);}
+      return {accepted:true,requestId};
+    }
+    if(name==='set_layout'){
+      if(!['full','focus','native'].includes(args.mode))return {accepted:false,reason:'invalid_layout'};
+      byId('playerShell').dataset.mode=args.mode;eventFor('view.change',{mode:args.mode});return {accepted:true,mode:args.mode};
+    }
+    if(name==='cue_mode'||name==='spoken_mode'||name==='stage_mode'){
+      if(name==='cue_mode'&&['guided','manual','hold'].includes(args.value))byId('cueMode').value=args.value;
+      else if(name==='spoken_mode'&&typeof args.value==='boolean')byId('spoken').checked=args.value;
+      else if(name==='stage_mode'&&['preview','rehearsal','show'].includes(args.value))byId('stage').value=args.value;
+      else return {accepted:false,reason:'invalid_option'};
+      eventFor('options.change',{options:snapshot().options});return {accepted:true,options:snapshot().options};
+    }
+    return {accepted:false,reason:'unsupported_action'};
+  }
+  function showFixture(id){paper.hidden=id!=='paper-bay/PB-01';byId('nativeGame').hidden=id==='paper-bay/PB-01';byId('paperControls').hidden=id!=='paper-bay/PB-01';byId('stageTitle').textContent=catalog.fixtures.find(f=>f.id===id)?.title||'Paper Bay';byId('openFixture').textContent=id==='paper-bay/PB-01'?'Show PB-01':'Launch local fixture';}
+  function announce(text){byId('actionLog').textContent=text;}
+  for(const f of catalog.fixtures){const o=document.createElement('option');o.value=f.id;o.textContent=f.title;select.append(o)}
+  for(const f of catalog.workshop_examples){const o=document.createElement('option');o.value=`catalog:${f.id}`;o.textContent=`Catalog only · ${f.title}`;o.disabled=true;select.append(o)}
+  for(const id of actions){const b=document.createElement('button');b.type='button';b.textContent=id.replaceAll('-',' ');b.dataset.fixture=id;b.addEventListener('click',()=>action('fixture_command',{id}));byId('fixtureActions').append(b)}
+  byId('catalogNote').textContent=`Pinned local fixture catalog · ${catalog.source.catalog_entries} entries · no host query`;
+  select.addEventListener('change',()=>action('select_fixture',{fixtureId:select.value}));
+  byId('openFixture').addEventListener('click',()=>action('launch_fixture',{fixtureId:selected,entry:byId('entry').value}));
+  byId('exitGame').addEventListener('click',()=>action('exit_fixture'));byId('backToPaperBay').addEventListener('click',()=>action('exit_fixture'));
+  for(const b of document.querySelectorAll('[data-pb]'))b.addEventListener('click',()=>action('paper_action',{action:b.dataset.pb,args:{}}));
+  byId('cueMode').addEventListener('change',()=>action('cue_mode',{value:byId('cueMode').value}));
+  byId('spoken').addEventListener('change',()=>action('spoken_mode',{value:byId('spoken').checked}));
+  byId('stage').addEventListener('change',()=>action('stage_mode',{value:byId('stage').value}));
+  document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));action('set_layout',{mode:b.dataset.layout})}));
+  byId('seek').addEventListener('input',e=>{byId('seekValue').textContent=`${e.target.value}s`;});
+  byId('seekGo').addEventListener('click',()=>action('paper_action',{action:'seek_cue',args:{time_seconds:Number(byId('seek').value)}}));
+  byId('frame').addEventListener('click',e=>{if(!nativeState)return;const img=e.currentTarget,r=img.getBoundingClientRect(),iw=img.naturalWidth,ih=img.naturalHeight;if(!iw||!ih||!r.width||!r.height)return;const scale=Math.min(r.width/iw,r.height/ih),w=iw*scale,h=ih*scale,left=r.left+(r.width-w)/2,top=r.top+(r.height-h)/2;if(e.clientX<left||e.clientX>left+w||e.clientY<top||e.clientY>top+h)return;eventFor('native.point',{x:Math.max(0,Math.min(1,(e.clientX-left)/w)),y:Math.max(0,Math.min(1,(e.clientY-top)/h))})});
+  window.addEventListener('message',e=>{if(e.source!==paper.contentWindow)return;const m=e.data;if(m?.channel!=='stean.paper-bay.bridge/1')return;if(m.type==='paper_bay.state'){paperState=m.payload;byId('receipts').textContent=JSON.stringify(m.payload,null,2);eventFor('paper.state',{state:m.payload});}if(m.type==='paper_bay.receipts'){byId('receipts').textContent=JSON.stringify(m.payload,null,2);results.push(m.payload);eventFor('paper.receipts',{data:m.payload});}if(m.type==='paper_bay.action_result'){const p=m.payload||{};eventFor('paper.result',{requestId:safeLabel(p.request_id,64),action:safeLabel(p.action,32),result:{accepted:p.accepted===true,reason:safeLabel(p.reason,64)}});}});
+  function result(data){if(!data||data.schema!=='wc-seat/1'||!Number.isInteger(data.seq)||typeof data.status!=='string')return false;nativeState={schema:'wc-seat/1',seq:data.seq,status:safeLabel(data.status,48),fixture:safeLabel(data.fixture,48),scene:safeLabel(data.scene,64),frame:Number.isInteger(data.frame)&&data.frame>=0&&data.frame<=2147483647?data.frame:null,paused:data.paused===true,ack:Number.isInteger(data.ack)&&data.ack>=0&&data.ack<=2147483647?data.ack:0};byId('stateFixture').textContent=data.fixture||'—';byId('stateScene').textContent=data.scene||'—';byId('stateFrame').textContent=String(data.frame??'—');byId('stateStatus').textContent=data.status+(data.paused?' · paused':'');byId('status').textContent=`World Circuit · ${data.status} · seq ${data.seq} · ack ${data.ack}`;results.push(nativeState);byId('receipts').textContent=JSON.stringify(nativeState,null,2);eventFor('native.result',{data:nativeState});return true;}
+  function image(data){if(!active.startsWith('world-circuit/'))return false;if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).sort().join('|')!=='depth|frame|jpeg'||!Number.isInteger(data.frame)||data.frame<0||data.frame>2147483647||![1,2].includes(data.depth)||typeof data.jpeg!=='string')return false;const encoded=data.jpeg;if(encoded.length<4||encoded.length>218456||encoded.length%4!==0||!/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(encoded))return false;const padding=encoded.endsWith('==')?2:encoded.endsWith('=')?1:0;if(Math.floor(encoded.length*3/4)-padding>163840)return false;byId('frame').src=`data:image/jpeg;base64,${encoded}`;byId('frame').dataset.depth=String(data.depth);byId('frame').alt=`Native game frame ${data.frame}`;nativeImageMeta={frame:data.frame,depth:data.depth};byId('stateFrame').textContent=String(data.frame);byId('nativeImageMeta').textContent=`Native game frame ${data.frame} · depth ${data.depth}`;return true;}
+  window.WCSeat=Object.freeze({state:snapshot,action,result,image});window.__seatCommand=(command)=>{if(command?.op==='exit')return action('exit_fixture');if(command?.op==='fixture'&&ids.has(`world-circuit/${command.id}`))return action('launch_fixture',{fixtureId:`world-circuit/${command.id}`,entry:'task'});if(command?.op==='stean'&&Number.isInteger(command.cue)&&command.cue>=1&&command.cue<=96&&['R17','R18'].includes(command.active)&&['play','repeat','receipts','stop','inspect'].includes(command.kind)){eventFor('stean.command',{op:'stean',cue:command.cue,active:command.active,kind:command.kind});return Promise.resolve({accepted:true})}if(command?.op==='point'&&Number.isFinite(command.x)&&Number.isFinite(command.y)&&command.x>=0&&command.x<=1&&command.y>=0&&command.y<=1){eventFor('native.point',{x:command.x,y:command.y});return Promise.resolve({accepted:true})}return Promise.resolve({accepted:false,reason:'unsupported_command'});};
+  window.__seatUpdate=result;window.__seatCatalog=catalog;select.value=selected;showFixture(selected);byId('playerShell').dataset.mode='full';
 })();
 </script>
 </body>

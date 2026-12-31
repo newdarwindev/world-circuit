@@ -11,7 +11,8 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 RUNNER = HERE.parent / "run.py"
-PROOF_ROOT = HERE.parents[2] / "gnus-proof"
+PROOF_ROOT = HERE.parents[2] / "out" / "gnus" / "capsules"
+PROOF_ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
 
 
 class CapsuleTest(unittest.TestCase):

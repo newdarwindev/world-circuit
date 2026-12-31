@@ -199,7 +199,9 @@ func command(id: String) -> void:
 		"prev","next": choose(selected+(-1 if id=="prev" else 1))
 		"play": host.launch_stop(Atlas.id(selected))
 		"hub": host.launch_stop("hub")
-		"studio": host.leave_circuit()
+		"studio":
+			if host.from_meeting:host.meeting_room()
+			else:host.leave_circuit()
 		"cast":
 			host.leave_circuit()
 			host.handle_action("cast")
@@ -323,9 +325,11 @@ func header(l: float, r: float) -> void:
 	mark(landmark.x,landmark.y)
 	label("World Circuit",l+70.,48.,32,PAPER,0,-1,true)
 	var right:=r
-	hud_button("studio","Visit studio",Rect2(right-138.,28.,138.,40.))
+	hud_button("studio","Meeting room" if host.from_meeting else "Visit studio",Rect2(right-138.,28.,138.,40.))
 	hud_button("hub","Game hub",Rect2(right-270.,28.,119.,40.))
 	hud_button("motion","Motion off" if reduced else "Motion on",Rect2(right-407.,28.,124.,40.))
+	if badge_text.is_empty() and host.from_meeting and host.studio_results>0:
+		label("%d studio takes"%host.studio_results,right-602.,48.,16,GOLD,2,176.,true)
 	if not badge_text.is_empty():
 		label(badge_text,right-607.,48.,16,GOLD,2,176.,true)
 	draw_line(Vector2(l,91.),Vector2(r,91.),Color("efd09845"),1.,true)

@@ -1,0 +1,20 @@
+{
+  "schema": "wc-proposals/1",
+  "source": {
+    "kind": "approved in-repo public World Circuit source",
+    "catalog_path": "native/project/app/catalog.gd",
+    "games_root": "src/games",
+    "mode_titles_path": "native/project/app/catalog.gd",
+    "use": "mode identity, published title, and source revision only"
+  },
+  "proposals": [
+    {"id":"portal-arcade","title":"Portal Arcade","source":"src/games/portal-arcade/index.html","sha256":"8356a7b512742b7b7debaa7ec0c2dab77b150f35b57abfe29527de8333ce626c","revisions":[{"id":"P01","label":"Clear route card","proposal":"Keep the original route. Make the current route and next available action easier to scan."},{"id":"P02","label":"Quiet checkpoint card","proposal":"Keep the original route. Give checkpoint and return cues a calmer visual hierarchy."}]},
+    {"id":"zoo-shift","title":"Zoo Shift","source":"src/games/zoo-shift/index.html","sha256":"434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652","revisions":[{"id":"P01","label":"Role-first board","proposal":"Keep the original task. Put the active role and current handoff cue first."},{"id":"P02","label":"Shared-state board","proposal":"Keep the original task. Make the shared state and turn boundary easier to distinguish."}]},
+    {"id":"game-mutation","title":"Game Mutation","source":"src/games/game-mutation/index.html","sha256":"2b39caddcf308e71baf4c27ff30f879936cc3f6c91a3ff282d93925538035157","revisions":[{"id":"P01","label":"Rule-change card","proposal":"Keep the original mutation rules. Separate the active rule from the score readout."},{"id":"P02","label":"Variant comparison card","proposal":"Keep the original mutation rules. Compare the current variant with its previous state."}]},
+    {"id":"camera-tag","title":"Camera Tag","source":"src/games/camera-tag/index.html","sha256":"0bdf9ac7abb4eb219b8c60ba90fcfdbbed35c56afe34794382a548923446dfdd","revisions":[{"id":"P01","label":"Viewpoint cue","proposal":"Keep the original camera task. Clarify which view is active before the next move."},{"id":"P02","label":"Tag-state cue","proposal":"Keep the original camera task. Make the current tag state legible without adding an outcome."}]},
+    {"id":"world-anarchy","title":"Floor Is Lava","source":"src/games/world-anarchy/index.html","sha256":"6e96197fdf79cffea75f546991c7f8d563907947951c694faceb0c65603ce317","revisions":[{"id":"P01","label":"Hazard legend","proposal":"Keep the original floor challenge. Give hazard and safe-floor cues distinct labels."},{"id":"P02","label":"Recovery cue","proposal":"Keep the original floor challenge. Make the existing recovery option easier to find."}]},
+    {"id":"windowball","title":"Windowball","source":"src/games/windowball/index.html","sha256":"d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124","revisions":[{"id":"P01","label":"Ball-path cue","proposal":"Keep the original windowball rules. Clarify the current ball path and next window."},{"id":"P02","label":"Window-state cue","proposal":"Keep the original windowball rules. Give the active window and return route separate cues."}]},
+    {"id":"perspective-break","title":"Perspective Break","source":"src/games/perspective-break/index.html","sha256":"0e941df370cd037de6b3b51b999c80435644554a41eb3c2dcccdd96766bdacca","revisions":[{"id":"P01","label":"Alignment card","proposal":"Keep the original puzzle. Make the two alignment marks easier to compare."},{"id":"P02","label":"Split-view card","proposal":"Keep the original puzzle. Label both split views and the current alignment cue."}]},
+    {"id":"director-cut","title":"Director’s Cut","source":"src/games/director-cut/index.html","sha256":"5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5","revisions":[{"id":"P01","label":"Shot-list card","proposal":"Keep the original cut. Make the active shot and its cue easier to follow."},{"id":"P02","label":"Take-comparison card","proposal":"Keep the original cut. Compare two labeled takes while preserving the current cut."}]}
+  ]
+}

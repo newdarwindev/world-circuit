@@ -23,10 +23,8 @@ class DispatchFixtureTests(unittest.TestCase):
         self.assertIn("R18 Amber", fixture["threads"][-2]["messages"][0]["body"])
         self.assertIn("#04 Amber", fixture["threads"][-3]["messages"][0]["body"])
 
-    def test_release_pin_matches_existing_capsule_and_baseline_stays_separate(self) -> None:
+    def test_release_pin_matches_existing_capsule(self) -> None:
         run.verify_vendor()
-        baseline = run.PROOF_ROOT / "run01" / "gnus.json"
-        self.assertTrue(baseline.is_file())
         self.assertEqual(run.VERSION, "0.7.0-preview.2")
         self.assertEqual(run.REVISION, "e30c1036aaa9271bea6f721703dae860c5f4111a")
 
@@ -40,6 +38,10 @@ class DispatchFixtureTests(unittest.TestCase):
             self.assertEqual(payload["ui"]["selectable_ids"], [row["id"] for row in pack.GUIDES])
             self.assertEqual(payload["task_threads"], [row["id"] for row in pack.TASKS])
             self.assertEqual(len(payload["sections"]), 26)
+            unread = next(row for row in payload["states"] if row["id"] == "unread")
+            self.assertTrue(unread["thread_ids"])
+            self.assertEqual(payload["unread_threads"], unread["thread_ids"])
+            self.assertEqual(payload["synthetic_messages"], 22)
 
 
 if __name__ == "__main__":

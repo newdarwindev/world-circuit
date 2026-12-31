@@ -1,4 +1,4 @@
-# World Circuit offline Gnus capsule
+# World Circuit Gnus integration
 
 This capsule runs the actual native Gnus Fleet Workbench from the local
 `0.7.0-preview.2` private offline pilot. It starts a fresh `emacs -Q --batch`
@@ -16,11 +16,11 @@ From the project root:
 ```sh
 umask 077
 python3 -B native/partners/gnus/run.py \
-  --out native/gnus-proof/run01
+  --out native/out/gnus/capsules/run01
 ```
 
 The only output is `gnus.json` in the requested directory. The target must be
-inside `native/gnus-proof/`; the script refuses paths
+inside `native/out/gnus/capsules/`; the script refuses paths
 outside that proof root. Python uses only the standard library and the local
 GNU Emacs executable. No general Lisp or shell command is accepted from the
 game.
@@ -74,5 +74,42 @@ python3 -B -m unittest discover -s \
   native/partners/gnus/tests -v
 ```
 
-The test invokes the real `-Q --batch` path, checks the fixed API IDs and
-rendered Gnus text, and confirms the disposable home leaves only `gnus.json`.
+The tests invoke the real `-Q --batch` path with synthetic fixtures, exercise
+read/unread, focus, triage, local submission and receipt history, and check
+controlled invalid input. Test output stays below ignored `native/out/gnus/`.
+
+## Local reviewed excerpts and in-game service
+
+`project/partners/mail_io.gd` starts one asynchronous Python request at a time.
+Each request verifies the local Workbench package and launches an isolated
+`emacs -Q --batch` Gnus session. There is no stub mode: missing Emacs, package,
+or excerpt input reports an unavailable service.
+
+By default, the service reads the owner-managed file
+`local-inputs/gnus/reviewed-excerpts.json` at the repository root. Set
+`WC_GNUS_EXCERPTS` to use another local file. The file must follow
+`wc-reviewed-excerpts/1`:
+
+```json
+{
+  "schema": "wc-reviewed-excerpts/1",
+  "threads": [
+    {
+      "id": "thread-1",
+      "subject": "Reviewed conversation subject",
+      "messages": [
+        {"id": "message-1", "from": "Eagle", "body": "Reviewed plain text excerpt.", "read": false}
+      ]
+    }
+  ]
+}
+```
+
+The adapter accepts only bounded Unicode plain text and stable simple IDs. It
+converts IDs to temporary local Gnus Message-IDs. Commands are `select`,
+`focus`, `read`, `unread`, `summary`, `triage`, `submit`, `receipts`, and
+`return`. Submission imports a fixed fictional response into the disposable
+local `nnml` group. It never delivers or posts a message. Gnus summary and
+article text is returned to the game through a bounded JSON result. The
+session, temporary profile, fixture copy, and response files are removed when
+`mail_io.gd.finish()` runs. No excerpt is shipped in Git.

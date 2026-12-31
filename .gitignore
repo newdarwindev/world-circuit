@@ -50,3 +50,23 @@ scratch/
 /native/project/lod1/*_*.png
 /native/project/lod2/*_*.png
 /native/project/assets/regalia/ganesha-portrait_*.png
+# Imported optional packages may be local directory links
+/native/partners/voice/model
+/native/partners/voice/.venv
+/native/evidence/*-proof/*
+!/native/evidence/voice-proof/generate_fixtures.py
+!/native/evidence/voice-proof/verify.py
+!/native/evidence/voice-proof/README.md
+!/native/evidence/voice-proof/results.json
+/native/project/partners/*-private.json
+/native/project/partners/local-*
+/native/project/qa-output/
+/native/partners/seat/.generated/
+/native/partners/roleplay/.cache/
+/native/partners/gnus/.cache/
+/native/partners/voice/.cache/
+/tests/windowball/transfer-evidence-*.json
+/conduit-proof/
+/roleplay-proof/
+/research/meeting/companion-replays.json
+/research/meeting/grounded/evaluation-replays.json

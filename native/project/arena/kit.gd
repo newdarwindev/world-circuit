@@ -50,7 +50,7 @@ func start(lite:bool)->void:
 	environment.glow_strength=.7
 	environment.glow_bloom=.015
 	environment.glow_blend_mode=Environment.GLOW_BLEND_MODE_ADDITIVE
-	environment.ssao_enabled=not low
+	environment.ssao_enabled=not low and RenderingServer.get_current_rendering_method()=="forward_plus"
 	environment.ssao_radius=.66
 	environment.ssao_intensity=1.1
 	environment.ssao_power=1.22

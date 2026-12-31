@@ -4,7 +4,7 @@ config_version=5
 [application]
 config/name="World Circuit Studio"
 config/description="A private, offline circuit of animated rooms"
-run/main_scene="res://app/stage.tscn"
+run/main_scene="res://app/entry.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="AniAgents/WorldCircuitStudio"
 boot_splash/bg_color=Color(0.021,0.027,0.044,1)

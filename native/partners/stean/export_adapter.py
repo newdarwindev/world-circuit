@@ -150,6 +150,8 @@ def write_outputs() -> None:
     PARTNER.mkdir(parents=True, exist_ok=True, mode=0o700)
     PROOF.mkdir(parents=True, exist_ok=True, mode=0o700)
     html = PLAYER.read_text(encoding="utf-8")
+    # The adjacent bridge is a pinned local file; the player remains offline.
+    html = html.replace("script-src 'unsafe-inline';", "script-src 'unsafe-inline' file:;")
     bridge_tag = '\n<script src="./stean-bridge.js"></script>\n'
     if "stean-bridge.js" not in html:
         if "</body>" not in html:
@@ -190,9 +192,10 @@ def verify_outputs(pins: dict[str, str] | None = None) -> dict:
     assert data["nodes"][90]["slip"]["id"] == "X1"
     copy = (PARTNER / "working-copy.html").read_text(encoding="utf-8")
     assert copy.count('<script src="./stean-bridge.js"></script>') == 1
+    assert "script-src 'unsafe-inline' file:" in copy
     assert copy.startswith("<!doctype html>")
     bridge = (PARTNER / "stean-bridge.js").read_text(encoding="utf-8")
-    for action in ("play_pause", "next_cue", "repeat_fixture", "stop_run", "open_receipts", "seek_cue"):
+    for action in ("play_pause", "next_cue", "repeat_fixture", "stop_run", "open_receipts", "close_receipts", "advance_to", "seek_cue", "lock_seek"):
         assert f'"{action}"' in bridge
     assert "fetch(" not in bridge and "XMLHttpRequest" not in bridge and "WebSocket" not in bridge
     assert all(node["next"] == data["nodes"][i + 1]["id"] for i, node in enumerate(data["nodes"][:-1]))

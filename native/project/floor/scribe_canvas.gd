@@ -39,7 +39,7 @@ func set_progress(value: float) -> void:
 	for i in _strokes.size():
 		var path := _strokes[i]
 		var length := _lengths[i]
-		if remaining >= length:
+		if remaining + 0.00001 >= length:
 			completed_strokes += 1
 			active_point = path[path.size()-1]
 			remaining -= length
@@ -78,7 +78,7 @@ func _draw() -> void:
 		draw_string(font,Vector2(w*.055,h*.093),"FIELD NOTES   /   STUDIO CALL",HORIZONTAL_ALIGNMENT_LEFT,-1,int(h*.042),Color("f3ddb2"))
 		draw_string(font,Vector2(w*.055,h*.255),"HANDOFF SEQUENCE",HORIZONTAL_ALIGNMENT_LEFT,-1,int(h*.033),Color("37515b"))
 		draw_string(font,Vector2(w*.055,h*.83),"LISTEN   /   DISTILL   /   FOLLOW THROUGH",HORIZONTAL_ALIGNMENT_LEFT,-1,int(h*.025),DIM)
-	for row in 0..2:
+	for row in range(3):
 		var y := h*(.315+row*.145)
 		draw_line(Vector2(w*.055,y),Vector2(w*.945,y),Color("c9bdab"),1.0,true)
 	# The ink is the writing itself: one A, a linking arrow, and one B.
@@ -87,7 +87,7 @@ func _draw() -> void:
 	for i in _strokes.size():
 		var path := _strokes[i]
 		var length := _lengths[i]
-		if amount_left <= 0.0: break
+		if amount_left <= 0.00001: break
 		var fraction := clampf(amount_left/maxf(length,.00001),0.0,1.0)
 		var line := PackedVector2Array()
 		line.append(_px(path[0]))

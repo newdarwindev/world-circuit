@@ -31,7 +31,9 @@ func start_live(mode:String)->bool:
 			await tap_px(600,360)
 			await press_release(KEY_SPACE)
 		"perspective-break":
-			await tap_px(603,583)
+			# Center of the visible two-seat control in the 1200 × 720
+			# browser fixture. The space above the solo control is a gap.
+			await tap_px(470,606)
 		"director-cut":
 			await tap_px(968,542)
 	var ready:=await wait_for(func():

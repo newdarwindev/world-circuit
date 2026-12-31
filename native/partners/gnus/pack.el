@@ -136,23 +136,6 @@
       (push (wc-pack-capture-state "summary" "Inbox" "native Gnus inbox") state-rows)
       (gnus-summary-sort-by-subject)
       (push (wc-pack-capture-state "sorted" "A–Z" "gnus-summary-sort-by-subject") state-rows)
-      (dolist (thread wc-pack-threads)
-        (push (alist-get 'id thread) all-threads)
-        (cl-loop for message in (alist-get 'messages thread)
-                 for position from 0
-                 do (push (wc-pack-capture-article thread message position) articles)))
-      (setq articles (nreverse articles)
-            all-threads (nreverse all-threads)))
-      ;; Article capture marks messages read. Reopen the private fixture group
-      ;; so the following state transitions start from its declared marks.
-      (gfw-native-disconnect)
-      (setq summary (gfw-fixture-start fixture "Emacs" #'gfw-native-lab--settings))
-      (with-current-buffer summary
-        (setq-local gfw-native--generation generation)
-        (gfw-native-connect index)
-        (dolist (thread wc-pack-threads)
-          (gfw-fixture--set-source-marks thread "Emacs")))
-      (with-current-buffer summary
       (setq wc-pack-cached-read-modes (wc-pack-read-mode-ids))
       (dolist (thread wc-pack-threads)
         (let ((root (alist-get 'root thread)))
@@ -167,7 +150,16 @@
       (push (wc-pack-capture-state "triage" "Camera Tag reviewed" "gnus-summary-mark-article-as-read") state-rows)
       (gnus-summary-limit-to-unread nil)
       (push (wc-pack-capture-state "unread" "Unread" "gnus-summary-limit-to-unread") state-rows)
-      (setq state-rows (nreverse state-rows)))
+      (setq state-rows (nreverse state-rows))
+      ;; All read/unread state views are captured before any article is opened,
+      ;; since selecting an article marks it read in native Gnus.
+      (dolist (thread wc-pack-threads)
+        (push (alist-get 'id thread) all-threads)
+        (cl-loop for message in (alist-get 'messages thread)
+                 for position from 0
+                 do (push (wc-pack-capture-article thread message position) articles)))
+      (setq articles (nreverse articles)
+            all-threads (nreverse all-threads)))
     (gfw-native-disconnect)
     (let ((payload `((schema . "world-circuit.gnus.dispatch.v1")
                      (provider . "Gnus Fleet Workbench")

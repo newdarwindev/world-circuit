@@ -1,0 +1,322 @@
+extends RefCounted
+## Bounded command and role resolver. ASR and UI feed this class exact text or
+## the action/target pair already returned by the voice intent adapter.
+
+const MAX_INPUT_CHARS := 120
+const FOCUS_MAX_AGE_MS := 4000
+const CATEGORY_MAX_AGE_MS := 6000
+const CONFIRM_MAX_AGE_MS := 6000
+
+const CATEGORIES := ["show", "close", "switch", "gesture", "apply", "discard", "restore", "cue", "transport", "count"]
+const SCORED_ACTIONS := ["apply", "discard", "restore", "hand-over"]
+const ANIMALS := ["lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"]
+const SCREEN_NAMES := ["left-screen", "right-screen"]
+const STATIONS := ["deck", "mail", "paper", "screen", "board", "feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"]
+const CATEGORY_TARGETS := {
+	"show": ["deck", "mail", "paper", "screen", "board", "left-screen", "right-screen", "screen-a", "screen-b", "feed-a", "feed-b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"],
+	"close": ["feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen"],
+	"switch": ["board"],
+	"gesture": ["wave", "bow"],
+	"apply": ["amber", "blue"],
+	"discard": ["draft"],
+	"restore": ["amber", "blue"],
+	"cue": ["next"],
+	"transport": ["pause", "resume", "stop"],
+	"count": ["beads"],
+}
+
+var _phrases: Dictionary = {}
+var _category := ""
+var _category_at := -1
+var _mode := "focused"
+var _mode_seat := -1
+var _focus_seat := -1
+var _focus_station := ""
+var _focus_scored := false
+var _focus_revision := 0
+var _focus_at := -1
+var _seat_stations: Dictionary = {}
+var _seat_scored: Dictionary = {}
+var _named_targets: Dictionary = {}
+var _next_ticket := 1
+var _pending: Dictionary = {}
+
+
+func _init() -> void:
+	_add("meeting", "", ["start meeting", "begin meeting"])
+	_add("show", "deck", ["show deck", "open deck", "display deck"])
+	_add("show", "mail", ["show mail", "open mail", "display mail"])
+	_add("close", "feed-a", ["close feed a", "close screen a"])
+	_add("close", "feed-b", ["close feed b", "close screen b"])
+	_add("switch", "board", ["switch board", "show board", "open board"])
+	_add("hand-over", "deck", ["pass the deck", "hand over the deck"])
+	_add("gesture", "wave", ["wave", "make a wave"])
+	_add("gesture", "bow", ["bow", "make a bow"])
+	_add("apply", "amber", ["apply amber", "choose amber"])
+	_add("discard", "draft", ["discard draft", "remove draft"])
+	_add("restore", "blue", ["restore blue", "choose blue"])
+	_add("cue", "next", ["next cue", "advance cue"])
+	_add("transport", "pause", ["pause", "pause rehearsal"])
+	_add("transport", "resume", ["resume", "continue rehearsal"])
+	_add("transport", "stop", ["stop rehearsal", "end rehearsal"])
+	_add("show", "paper", ["show paper", "open paper"])
+	_add("write", "note", ["write a note", "make a note"])
+	_add("show", "screen", ["show screen", "open screen"])
+	_add("count", "beads", ["count beads", "show bead count"])
+	for category in CATEGORIES:
+		_add("category", category, [category])
+	for target in STATIONS + ["wave", "bow", "amber", "blue", "beads", "pause", "resume", "stop", "next", "draft"]:
+		_add("target", target, ["target " + target.replace("-", " ")])
+	for action in CATEGORIES:
+		for target in CATEGORY_TARGETS[action]:
+			_add(action, target, [action + " " + target.replace("-", " "), action + " the " + target.replace("-", " ")])
+
+
+func set_focus(seat: int, station: String, scored: bool, now_ms: int = -1, revision: int = -1) -> Dictionary:
+	if seat < 0 or seat > 1 or not _valid_station(station):
+		return _reject("invalid-focus")
+	var changed := seat != _focus_seat or station != _focus_station or scored != _focus_scored
+	_focus_seat = seat
+	_focus_station = station
+	_focus_scored = scored
+	_seat_scored[seat] = scored
+	if revision >= 0:
+		_focus_revision = revision
+	elif changed:
+		_focus_revision += 1
+	_focus_at = _clock(now_ms)
+	return {"ok": true, "revision": _focus_revision}
+
+
+func set_mode(mode: String, seat: int = -1) -> Dictionary:
+	if mode not in ["focused", "named", "seat"]:
+		return _reject("invalid-routing-mode")
+	if mode == "seat" and (seat < 0 or seat > 1 or not _seat_stations.has(seat)):
+		return _reject("seat-station-not-bound")
+	_mode = mode
+	_mode_seat = seat if mode == "seat" else -1
+	_pending.clear()
+	return {"ok": true, "mode": _mode, "seat": _mode_seat}
+
+
+func bind_seat_station(seat: int, station: String) -> Dictionary:
+	if seat < 0 or seat > 1 or not _valid_station(station):
+		return _reject("invalid-seat-binding")
+	_seat_stations[seat] = station
+	_pending.clear()
+	return {"ok": true, "seat": seat, "station": station}
+
+
+func bind_named_target(name: String, seat: int, station: String) -> Dictionary:
+	if name.length() > 64 or station.length() > 32:
+		return _reject("unsafe-named-binding")
+	var key := _target_key(name)
+	if key not in STATIONS or seat < 0 or seat > 1 or not _valid_station(station):
+		return _reject("invalid-named-binding")
+	_named_targets[key] = {"seat": seat, "station": station, "scored": bool(_seat_scored.get(seat, false))}
+	_pending.clear()
+	return {"ok": true, "name": key, "seat": seat, "station": station}
+
+
+func set_seat_scored(seat: int, scored: bool) -> Dictionary:
+	if seat < 0 or seat > 1:
+		return _reject("invalid-seat")
+	_seat_scored[seat] = scored
+	if _focus_seat == seat:
+		_focus_scored = scored
+	_pending.clear()
+	return {"ok": true, "seat": seat, "scored": scored}
+
+
+func switch_category(category: String, now_ms: int = -1) -> Dictionary:
+	if category.length() > 32:
+		_category = ""
+		return _reject("unsafe-category")
+	var key := _normalize(category)
+	if key not in CATEGORIES:
+		_category = ""
+		return _reject("unknown-category")
+	_category = key
+	_category_at = _clock(now_ms)
+	_pending.clear()
+	return {"ok": true, "status": "need-target", "category": _category, "targets": CATEGORY_TARGETS[_category].duplicate()}
+
+
+func clear_category() -> void:
+	_category = ""
+	_category_at = -1
+
+
+func resolve_phrase(text: String, source: String = "typed", now_ms: int = -1) -> Dictionary:
+	_pending.clear()
+	if source not in ["typed", "palette", "recognizer"]:
+		return _reject("invalid-source")
+	if text.length() > MAX_INPUT_CHARS or text.contains("\n") or text.contains("\r"):
+		return _reject("unsafe-input")
+	var phrase := _normalize(text)
+	if phrase.is_empty():
+		return _reject("empty-input")
+	if _category_active(_clock(now_ms)):
+		if phrase in CATEGORIES:
+			return switch_category(phrase, now_ms)
+		if phrase.begins_with("target "):
+			phrase = phrase.substr(7)
+		var target := _target_key(phrase)
+		if target in CATEGORY_TARGETS[_category]:
+			var action := _category
+			clear_category()
+			return _route(action, target, _clock(now_ms))
+		if not _phrases.has(phrase):
+			return _reject("target-not-in-category")
+		# Complete allowlisted commands can replace an unfinished category turn.
+	var intent: Dictionary = _phrases.get(phrase, {})
+	if intent.is_empty():
+		clear_category()
+		return _reject("unknown-or-ambiguous-phrase")
+	if intent.action == "category":
+		return switch_category(intent.target, now_ms)
+	if intent.action == "target":
+		return _reject("target-without-category")
+	clear_category()
+	return _route(intent.action, intent.target, _clock(now_ms))
+
+
+func resolve_intent(action: String, target: String, source: String = "recognizer", now_ms: int = -1) -> Dictionary:
+	_pending.clear()
+	if source not in ["typed", "palette", "recognizer"]:
+		return _reject("invalid-source")
+	if action.length() > 48 or target.length() > 64 or action.contains("\n") or target.contains("\n") or action.contains("\r") or target.contains("\r"):
+		return _reject("unsafe-input")
+	var safe_action := _normalize(action).replace(" ", "-")
+	var safe_target := _target_key(target)
+	if safe_action == "category":
+		return switch_category(safe_target, now_ms)
+	if safe_action == "target":
+		if not _category_active(_clock(now_ms)):
+			return _reject("target-without-category")
+		if safe_target not in CATEGORY_TARGETS[_category]:
+			return _reject("target-not-in-category")
+		var selected_category := _category
+		clear_category()
+		return _route(selected_category, safe_target, _clock(now_ms))
+	if not _allowed_pair(safe_action, safe_target):
+		return _reject("unsupported-action-target")
+	clear_category()
+	return _route(safe_action, safe_target, _clock(now_ms))
+
+
+func confirm(ticket: String, yes: bool, now_ms: int = -1) -> Dictionary:
+	var now := _clock(now_ms)
+	if _pending.is_empty() or ticket != str(_pending.get("ticket", "")):
+		return _reject("unknown-confirmation")
+	var pending := _pending.duplicate(true)
+	_pending.clear()
+	if now > int(pending.expires_at):
+		return _reject("confirmation-expired")
+	if _focus_revision != int(pending.focus_revision) or not _focus_is_fresh(now):
+		return _reject("confirmation-context-stale")
+	if str(pending.mode) != _mode or int(pending.mode_seat) != _mode_seat:
+		return _reject("confirmation-routing-changed")
+	if not yes:
+		return {"ok": true, "status": "cancelled"}
+	return _dispatch_result(pending.action, pending.target, pending.seat, pending.station, true)
+
+
+func snapshot() -> Dictionary:
+	return {"mode": _mode, "mode_seat": _mode_seat, "focus_seat": _focus_seat,
+		"focus_station": _focus_station, "focus_revision": _focus_revision,
+		"category": _category, "pending": _pending.duplicate(true)}
+
+
+func _route(action: String, target: String, now: int) -> Dictionary:
+	if not _focus_is_fresh(now):
+		return _reject("stale-focus")
+	var seat := _focus_seat
+	var station := _focus_station
+	var route_scored := _focus_scored
+	var explicit_name := target in ANIMALS or target in SCREEN_NAMES
+	if _mode == "focused":
+		if explicit_name:
+			return _reject("named-target-requires-named-mode")
+	elif _mode == "seat":
+		seat = _mode_seat
+		station = str(_seat_stations.get(seat, ""))
+		route_scored = bool(_seat_scored.get(seat, false))
+		if station.is_empty():
+			return _reject("seat-station-not-bound")
+		if explicit_name:
+			if not _named_targets.has(target):
+				return _reject("unbound-named-target")
+			if int(_named_targets[target].seat) != seat:
+				return _reject("target-belongs-to-other-seat")
+	else: # named mode
+		if not _named_targets.has(target):
+			return _reject("named-target-required")
+		var binding: Dictionary = _named_targets[target]
+		seat = int(binding.seat)
+		station = str(binding.station)
+		route_scored = bool(_seat_scored.get(seat, binding.get("scored", false)))
+	if not _valid_station(station):
+		return _reject("invalid-resolved-station")
+	if route_scored and action in SCORED_ACTIONS:
+		var ticket := "vr-%d-%d" % [_next_ticket, _focus_revision]
+		_next_ticket += 1
+		_pending = {"ticket": ticket, "action": action, "target": target, "seat": seat,
+			"station": station, "focus_revision": _focus_revision, "mode": _mode,
+			"mode_seat": _mode_seat, "expires_at": now + CONFIRM_MAX_AGE_MS}
+		return {"ok": true, "status": "confirm", "ticket": ticket, "action": action,
+			"target": target, "seat": seat, "station": station, "expires_at": now + CONFIRM_MAX_AGE_MS}
+	return _dispatch_result(action, target, seat, station, false)
+
+
+func _dispatch_result(action: String, target: String, seat: int, station: String, confirmed: bool) -> Dictionary:
+	return {"ok": true, "status": "dispatch", "action": action, "target": target,
+		"seat": seat, "station": station, "confirmed": confirmed}
+
+
+func _focus_is_fresh(now: int) -> bool:
+	return _focus_seat >= 0 and _focus_at >= 0 and now >= _focus_at and now - _focus_at <= FOCUS_MAX_AGE_MS
+
+
+func _category_active(now: int) -> bool:
+	if _category.is_empty():
+		return false
+	if now < _category_at or now - _category_at > CATEGORY_MAX_AGE_MS:
+		clear_category()
+		return false
+	return true
+
+
+func _allowed_pair(action: String, target: String) -> bool:
+	if action == "meeting": return target.is_empty()
+	if action == "hand-over": return target == "deck"
+	if action == "write": return target == "note"
+	if action == "show": return target in CATEGORY_TARGETS.show
+	return CATEGORY_TARGETS.has(action) and target in CATEGORY_TARGETS[action]
+
+
+func _valid_station(station: String) -> bool:
+	return station in STATIONS
+
+
+func _add(action: String, target: String, forms: Array) -> void:
+	for form in forms:
+		_phrases[_normalize(str(form))] = {"action": action, "target": target}
+
+
+func _target_key(text: String) -> String:
+	return _normalize(text).replace(" ", "-")
+
+
+func _normalize(text: String) -> String:
+	var regex := RegEx.new()
+	regex.compile("[^a-z0-9]+")
+	return " ".join(regex.sub(text.to_lower(), " ", true).strip_edges().split(" ", false))
+
+
+func _clock(supplied: int) -> int:
+	return Time.get_ticks_msec() if supplied < 0 else supplied
+
+
+func _reject(reason: String) -> Dictionary:
+	return {"ok": false, "status": "rejected", "reason": reason}

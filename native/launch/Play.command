@@ -43,5 +43,9 @@ case "${1:-}" in
     test "$#" -eq 1 && test -d "$1" || { echo "Provide an existing absolute QA output directory."; exit 2; }
     exec "$engine" --path "$tree/project" --resolution 1272x832 --quit-after 7200 -s res://qa/map.gd -- --qa --out "$1" --start-game ;;
 esac
-if [ "$#" -eq 0 ]; then set -- --circuit; fi
+if [ "$#" -eq 0 ]; then set -- --meeting; fi
+case "$1" in
+  --meeting|--director|--shift|--open-studio|--stean|--showcase)
+    exec "$engine" --path "$tree/project" res://floor/room.tscn -- "$@" ;;
+esac
 exec "$engine" --path "$tree/project" -- "$@"
