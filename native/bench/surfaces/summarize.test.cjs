@@ -30,6 +30,24 @@ test('Godot combines recorded misses and missing acknowledgements without double
   assert.equal(value.outcomes_match_summary,true);
 });
 
+test('explicit Godot timeouts are missed input attempts but not receipts or RTT samples',()=>{
+  const rows=[
+    {input_seq:1,receipt:true,hit:true,round_trip_ms:8},
+    {input_seq:2,receipt:true,hit:false,round_trip_ms:19},
+    {input_seq:3,receipt:false,outcome:'timeout',hit:false,timeout_ms:2001},
+    {receipt:false,outcome:'ray-miss',hit:false}
+  ];
+  const value=godotInputStats(rows,{input_misses:3});
+  assert.equal(value.attempted,4);
+  assert.equal(value.acknowledged,2);
+  assert.equal(value.hit,1);
+  assert.equal(value.missed,3);
+  assert.equal(value.observed_timeouts,1);
+  assert.equal(value.missing_ack,1);
+  assert.equal(value.round_trip_ms.samples,2);
+  assert.equal(value.outcomes_match_summary,true);
+});
+
 test('comparison keeps Godot presentation exceedance unknown and WebGL video inputs untested',()=>{
   const godot={renderer:'mobile',adapter:'GPU',summaries:[{stream_count:1,present:{samples:2,frame_interval_ms:{p50:16.6,p95:17,p99:17}},channels:[{channel:0,input_misses:0,source_fps:30}]}]};
   const gdRaw=new Map([['1:0',[{tag:'frame',source_to_godot_epoch_ms:16.667},{tag:'frame',source_to_godot_epoch_ms:16.668},{input_seq:1,hit:true,round_trip_ms:9}]]]);
@@ -42,6 +60,29 @@ test('comparison keeps Godot presentation exceedance unknown and WebGL video inp
   assert.equal(c.webgl2[0].channels[0].present_frame_interval_ms.over_16_667_ms,1);
   assert.equal(c.webgl2[0].channels[0].input.status,'not_exercised');
   assert.equal(c.webgl2[0].channels[0].input.missed,0);
+});
+
+test('new Godot raw post-draw intervals recover exact exceedances and mixed cadence',()=>{
+  const godot={summaries:[{stream_count:1,present:{samples:3,frame_interval_ms:{p50:25,p95:33,p99:33}},channels:[{channel:0,input_misses:1,markers_logged:3,markers_projected_in_viewport:2,input_receipts:2,input_hits:1}]}]};
+  const raw=new Map([['1:0',[{tag:'frame',source_to_godot_epoch_ms:17},{tag:'frame',source_to_godot_epoch_ms:15},{tag:'frame',source_to_godot_epoch_ms:18}]]]);
+  const intervals=new Map([['1',[{kind:'frame_post_draw_interval',interval_ms:16.666},{kind:'frame_post_draw_interval',interval_ms:25},{kind:'frame_post_draw_interval',interval_ms:33.334}]]]);
+  const channel=buildComparison(godot,raw,[],new Map(),intervals).cases[0].godot.channels[0];
+  assert.deepEqual(channel.present_frame_interval_ms,{samples:3,p50:25,p95:33.334,p99:33.334,over_16_667_ms:2,mixed_interval_flag:true,exceedance_note:'computed from raw frame_post_draw intervals'});
+  assert.equal(channel.markers_projected_in_viewport,2);
+  assert.equal(channel.input_receipts,2);
+  assert.equal(channel.input_hits,1);
+  assert.equal(channel.source_to_godot_ms.over_16_667_ms,2);
+});
+
+test('older Godot artifacts preserve percentiles and leave unavailable counts unknown',()=>{
+  const godot={summaries:[{stream_count:1,present:{samples:3,frame_interval_ms:{p50:16,p95:17,p99:17}},channels:[{channel:0,input_misses:0,source_fps:30}]}]};
+  const report=buildComparison(godot,new Map(),[],new Map());
+  const channel=report.cases[0].godot.channels[0];
+  assert.deepEqual(channel.present_frame_interval_ms,{samples:3,p50:16,p95:17,p99:17,over_16_667_ms:null,mixed_interval_flag:null,exceedance_note:'older report has no raw interval samples'});
+  assert.equal(channel.video_frame_gaps,null);
+  assert.equal(channel.unobserved_workspace_uploads,null);
+  assert.equal(channel.markers_projected_in_viewport,null);
+  assert.equal(channel.marker_textures_assigned,null);
 });
 
 test('WebGL CDP input misses count boolean misses and absent acknowledgements',()=>{
