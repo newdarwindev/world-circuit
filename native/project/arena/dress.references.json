@@ -1,0 +1,285 @@
+{
+  "schema": "strix-dress-reference/1",
+  "source_index": "local-inputs/library/reference-index.json",
+  "source_index_sha256": "ae1bac4cca7696e8057697df66a0b58125bfbd4f272a60749712acb2f9aa0778",
+  "reference_use": {
+    "cat": {
+      "use": "Portrait sets the rose jacket silhouette and chest pocket placement; phone and work confirm the violet piping, turquoise cord and small bead tassel.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "cat.win-phone.png",
+          "sha256": "46a27aa7bc5cfbe789415381ae5da376624bff641152bc934a1c2ed4ee54b2f8",
+          "bytes": 2949566
+        },
+        {
+          "image": "portrait",
+          "file": "cat.win-portrait.png",
+          "sha256": "a48f01603e1547db17b8bcc87f5cfc3d3528600ca97ea25ae1d0a9a2a7a9169d",
+          "bytes": 3061137
+        },
+        {
+          "image": "work",
+          "file": "cat.win-work.png",
+          "sha256": "6119422a37ba4faa715fcc18995234e842f19eeb7c74996feebd78825f51ac1f",
+          "bytes": 2877087
+        }
+      ]
+    },
+    "owl": {
+      "use": "Portrait defines the sage body and pink hood piping; work and phone confirm dark teal toggles and restrained gold hardware.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "owl.strix-phone.png",
+          "sha256": "4e58f42bfbd1049073f2debc496c54a0736329c27c87e5a95d71a52d8f07e026",
+          "bytes": 2943949
+        },
+        {
+          "image": "portrait",
+          "file": "owl.strix-portrait.png",
+          "sha256": "635ef25da10f1b4c60335c338038894861712bf6c5163aad80474ce76f2ce7a9",
+          "bytes": 3081666
+        },
+        {
+          "image": "work",
+          "file": "owl.strix-work.png",
+          "sha256": "2a460dc3afbe0953a596e3e828e64dfa9e59869e7d2908b3c4aea28d96c9358a",
+          "bytes": 2850761
+        }
+      ]
+    },
+    "lion": {
+      "use": "Portrait defines the lavender body and warm apricot trim; work and phone confirm pale blue closures and pocket proportions.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "lion.pro-phone.png",
+          "sha256": "0418dc392d167ad7ba4c688a3287ed319a2db0a9ee9d74423f739b4d927dfbf4",
+          "bytes": 2966531
+        },
+        {
+          "image": "portrait",
+          "file": "lion.pro-portrait.png",
+          "sha256": "b4fcba8f2690f535083f0ec53b49e373f1bb31bd460ca08f3b6e09503a78d4e5",
+          "bytes": 3132892
+        },
+        {
+          "image": "work",
+          "file": "lion.pro-work.png",
+          "sha256": "d92714bcc36d56ba476ae145495db75581b50708918b266bc09a823629b1fc0c",
+          "bytes": 2837243
+        }
+      ]
+    },
+    "frog": {
+      "use": "Portrait sets the spring green body and teal trim; work and phone confirm gold toggles and rounded hood.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "frog.galaxy-phone.png",
+          "sha256": "8734da0af8d018dc72208eb68ec50a777eb7c1792bf9487a1895d04a7dcbfb0a",
+          "bytes": 2640671
+        },
+        {
+          "image": "portrait",
+          "file": "frog.galaxy-portrait.png",
+          "sha256": "9d8e34c399382821151c28148dca2b89d393e58cfec5e54d8d1d410e428f0995",
+          "bytes": 2737828
+        },
+        {
+          "image": "work",
+          "file": "frog.galaxy-work.png",
+          "sha256": "50b3cbad9606706f1792f9a710c8ac83c26ffaf6290612525d557438ee66452b",
+          "bytes": 2597552
+        }
+      ]
+    },
+    "bat": {
+      "use": "Portrait sets purple body and mint edging; phone and work confirm coral fasteners and compact chest detail.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "bat.strix-phone.png",
+          "sha256": "5984f113c8c68eed6a507ebb864325d4c5f2b68a0730f38d6ad603137bc9e447",
+          "bytes": 2995089
+        },
+        {
+          "image": "portrait",
+          "file": "bat.strix-portrait.png",
+          "sha256": "29a59bfaf8a3f0b1e5b18cff2902ed3309b840b13118f9e3bd2836c612857d48",
+          "bytes": 3147724
+        },
+        {
+          "image": "work",
+          "file": "bat.strix-work.png",
+          "sha256": "189e203b521fe8ff8ace32dcb4fe65b4ad47110a99f59a9cfd932bd391e4916e",
+          "bytes": 2975687
+        }
+      ]
+    },
+    "bear": {
+      "use": "Portrait sets sky blue body and lilac trim; phone and work confirm mint closure accents.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "bear.bazz-phone.png",
+          "sha256": "cd9950f3db270329d58dccfe8aed7baf5263d251d2ecf126ef7d72b6b43e0b37",
+          "bytes": 2727477
+        },
+        {
+          "image": "portrait",
+          "file": "bear.bazz-portrait.png",
+          "sha256": "4d132abf01e31d4efbcadbb8cbc8a56639b7fdc4e39fb76861d97f84b4a6e211",
+          "bytes": 2878630
+        },
+        {
+          "image": "work",
+          "file": "bear.bazz-work.png",
+          "sha256": "c33e96e225f3d9503f7a9c041ecae2644915e4d0f0977a44da90b55aed83b6d5",
+          "bytes": 2696629
+        }
+      ]
+    },
+    "eagle": {
+      "use": "Portrait sets warm gold body; phone and work confirm green piping and orange toggle accents.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "eagle.air-phone.png",
+          "sha256": "9a1a99da4ffb3403d4785e08da0cb862175d895a9e10d4c97e194d2c6b872195",
+          "bytes": 2666928
+        },
+        {
+          "image": "portrait",
+          "file": "eagle.air-portrait.png",
+          "sha256": "b566f506ba29c8dac5b811c9bd17e0061a20cc609f8bf341de3b49e378c9c817",
+          "bytes": 2757923
+        },
+        {
+          "image": "work",
+          "file": "eagle.air-work.png",
+          "sha256": "e4fecb492752bec0c7f92494f3f8d5c71e79020696b9cc7517965a5408566e07",
+          "bytes": 2895961
+        }
+      ]
+    },
+    "fox": {
+      "use": "Portrait sets ember red body; phone and work confirm antique gold piping and turquoise toggle accents.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "fox.redmi-phone.png",
+          "sha256": "82a977b320bec85039d88a83ac06212ea8a33344ec6e0b10033183857b2ff61d",
+          "bytes": 2846274
+        },
+        {
+          "image": "portrait",
+          "file": "fox.redmi-portrait.png",
+          "sha256": "191c41ac4b31743d75acea7d8fd3bdeea2658f50c225e1120478543538add9ba",
+          "bytes": 2941515
+        },
+        {
+          "image": "work",
+          "file": "fox.redmi-work.png",
+          "sha256": "69ac6ea3e27d6b57c46e121e0f764d8ab87223ab8399ac8a23eb2f69d22876b2",
+          "bytes": 2808383
+        }
+      ]
+    },
+    "ganesha": {
+      "use": "Portrait sets russet orange body; phone and work confirm turquoise piping and coral closures.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "ganesha.six-phone.png",
+          "sha256": "10b5b051c0c8d6002199a295ec80fa9e2359c39acb3e6a4e0471bdd69454c254",
+          "bytes": 2792369
+        },
+        {
+          "image": "portrait",
+          "file": "ganesha.six-portrait.png",
+          "sha256": "46afe99b59adb00cf258f59106b674c40d8281b006f57b29837ce226a49f71c3",
+          "bytes": 2949480
+        },
+        {
+          "image": "work",
+          "file": "ganesha.six-work.png",
+          "sha256": "babe4125dfe6b1e3f9a12a2d12629e19d228396bf473802845c6f741d2b12e2e",
+          "bytes": 2830286
+        }
+      ]
+    },
+    "panda": {
+      "use": "Portrait sets purple body and ivory edging; phone and work confirm mint toggle accents.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "panda.pixel-phone.png",
+          "sha256": "b323ad822c927ad80804f38ce3d9aac90accc6e89acb384f531024caf4506a4c",
+          "bytes": 2691930
+        },
+        {
+          "image": "portrait",
+          "file": "panda.pixel-portrait.png",
+          "sha256": "5637865a3d39069c0eee37a2707a710ffb8f0e1c7059f0e005006223d8bc7beb",
+          "bytes": 2697164
+        },
+        {
+          "image": "work",
+          "file": "panda.pixel-work.png",
+          "sha256": "dd86df13c0bd2448b9abb7ac8db41501fe504c733d447fe31864b770e0a5e4ed",
+          "bytes": 2580317
+        }
+      ]
+    },
+    "tiger": {
+      "use": "Portrait sets burnt orange body; phone and work confirm warm gold piping and turquoise closures.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "tiger.moto-phone.png",
+          "sha256": "cad71b75552c49eab2be55224cd91bb7baec4036261d6777973d269ca1debe85",
+          "bytes": 2793860
+        },
+        {
+          "image": "portrait",
+          "file": "tiger.moto-portrait.png",
+          "sha256": "d0349ed03562fd60dbfa4256d8e5e5a18df74e148493576b584af438e558d9a1",
+          "bytes": 2938588
+        },
+        {
+          "image": "work",
+          "file": "tiger.moto-work.png",
+          "sha256": "5f73ce392158a070ff48a7db1ca2cc3951b1eab97385e2c6ac61037a324afa60",
+          "bytes": 2917079
+        }
+      ]
+    },
+    "wolf": {
+      "use": "Portrait sets pale blue body and periwinkle trim; phone and work confirm lavender closure accents.",
+      "images": [
+        {
+          "image": "phone",
+          "file": "wolf.bazz-phone.png",
+          "sha256": "aac3291a6b7ab3529d856bdde586f66a187744ee83f33839714edff205994c75",
+          "bytes": 2609445
+        },
+        {
+          "image": "portrait",
+          "file": "wolf.bazz-portrait.png",
+          "sha256": "1341b91074cbe50056f76edd1e18c6592ea1ee165f85372f54379a85b0cbecb9",
+          "bytes": 2689386
+        },
+        {
+          "image": "work",
+          "file": "wolf.bazz-work.png",
+          "sha256": "4c503c22ce151465678c37be5df340985788b42c83b3aa376fec056b783e5635",
+          "bytes": 2641145
+        }
+      ]
+    }
+  },
+  "implementation": "Procedural, original geometry and materials; reference files are read-only art direction inputs and are not embedded or copied.",
+  "qa": "runner-proof/project/qa/dress_run.gd exercised 7 poses per artist; portrait capture requested for cat, owl, lion, frog."
+}

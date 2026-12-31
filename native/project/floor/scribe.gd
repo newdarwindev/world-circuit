@@ -1,0 +1,141 @@
+extends Node3D
+## Ganesha's private writing take: a live tablet viewport and trunk-led stylus.
+
+const InkCanvas = preload("res://floor/scribe_canvas.gd")
+const TABLET_AT := Vector3(-1.12, 1.03, 1.30)
+const TABLET_ROT := Vector3(-PI * 0.5, 0.0, 0.0)
+const STYLUS_LENGTH := 0.185
+const TRUNK_KEYS := ["trunk_01", "trunk_02", "trunk_03", "trunk_04", "trunk_05", "trunk_06", "trunk_07"]
+
+var kit: Node
+var low_detail := false
+var viewport: SubViewport
+var canvas: Control
+var stylus: Node3D
+var trunk: Array[int] = []
+var tip_error := INF
+var stroke_count := 0
+var last_amount := 0.0
+var _last_tablet: Node3D
+
+func setup(host: Node, low: bool) -> void:
+	kit = host
+	low_detail = low
+	_make_screen()
+	_make_stylus()
+
+func ink(actor: Node3D, tablet: Node3D, t: float, amount: float) -> void:
+	if not actor or not tablet or not canvas or not viewport:
+		return
+	_last_tablet = tablet
+	last_amount = clampf(amount, 0.0, 1.0)
+	canvas.set_progress(last_amount)
+	stroke_count = int(canvas.get("completed_strokes"))
+
+	# The shared prop is presented in world units: the glass lies on the table.
+	tablet.position = TABLET_AT
+	tablet.rotation = TABLET_ROT
+	var screen: Texture2D = viewport.get_texture()
+	if tablet.has_method("present"):
+		tablet.call("present", "tablet", screen, "A -> B", t, last_amount >= .999)
+	elif tablet.has_method("project"):
+		tablet.call("project", screen, Vector2(viewport.size))
+
+	var uv: Vector2 = canvas.tip_uv()
+	var contact := _screen_point(tablet, uv)
+	var normal := tablet.global_transform.basis.z.normalized()
+	if normal.length_squared() < .0001:
+		normal = Vector3.UP
+	var reach_point := contact + normal * STYLUS_LENGTH
+	_solve_trunk(actor, reach_point)
+	var tip_id := trunk.back() if not trunk.is_empty() else -1
+	if tip_id >= 0 and stylus:
+		actor.rig.force_update_all_bone_transforms()
+		var trunk_tip := actor.rig.to_global(actor.rig.get_bone_global_pose(tip_id).origin)
+		stylus.global_position = trunk_tip
+		stylus.look_at(contact, Vector3.FORWARD)
+		var nib := stylus.to_global(Vector3(0, 0, -STYLUS_LENGTH))
+		tip_error = nib.distance_to(contact)
+	else:
+		tip_error = INF
+
+func _make_screen() -> void:
+	viewport = SubViewport.new()
+	viewport.name = "Scribe tablet live ink"
+	viewport.size = Vector2i(1280,720) if not low_detail else Vector2i(640,360)
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	viewport.transparent_bg = false
+	add_child(viewport)
+	canvas = InkCanvas.new()
+	canvas.name = "Call notes and live writing"
+	canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	viewport.add_child(canvas)
+
+func _make_stylus() -> void:
+	stylus = Node3D.new()
+	stylus.name = "Copperbound stylus held at trunk tip"
+	add_child(stylus)
+	var lacquer := _material(Color("183e56"),.43,.24)
+	var warm := _material(Color("c27945"),.78,.21)
+	var graphite := _material(Color("29313a"),.69,.26)
+	var nib_mat := _material(Color("5d7380"),.86,.19)
+	_cylinder(stylus,0.0064,0.0064,.154,Vector3(0,0,-.084),lacquer)
+	_cylinder(stylus,0.0072,0.0072,.018,Vector3(0,0,.014),graphite)
+	_cylinder(stylus,0.0075,0.0075,.008,Vector3(0,0,-.040),warm)
+	_cylinder(stylus,0.0070,0.0070,.007,Vector3(0,0,-.123),warm)
+	_cylinder(stylus,0.0054,.0008,.027,Vector3(0,0,-.174),nib_mat)
+	var jewel := MeshInstance3D.new()
+	var bead := SphereMesh.new()
+	bead.radius = .006
+	bead.height = .012
+	jewel.mesh = bead
+	jewel.position = Vector3(0,0,.028)
+	jewel.material_override = warm
+	stylus.add_child(jewel)
+
+func _material(color: Color, metal: float, roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = metal
+	material.roughness = roughness
+	return material
+
+func _cylinder(parent: Node3D, upper_radius: float, lower_radius: float, height: float, at: Vector3, material: Material) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = upper_radius
+	mesh.bottom_radius = lower_radius
+	mesh.height = height
+	mesh.radial_segments = 20 if not low_detail else 12
+	var item := MeshInstance3D.new()
+	item.mesh = mesh
+	item.rotation.x = PI * .5
+	item.position = at
+	item.material_override = material
+	parent.add_child(item)
+	return item
+
+func _screen_point(tablet: Node3D, uv: Vector2) -> Vector3:
+	if tablet.has_method("screen_point"):
+		var point: Variant = tablet.call("screen_point", uv)
+		if point is Vector3:
+			return point
+	# The private proof plate and the shared tablet use the same landscape surface.
+	return tablet.global_transform * Vector3((uv.x-.5)*.96,(.5-uv.y)*.54,.006)
+
+func _solve_trunk(actor: Node3D, world_target: Vector3) -> void:
+	if not "rig" in actor or not "aim" in actor or not actor.rig or not actor.aim:
+		return
+	if trunk.is_empty():
+		for key in TRUNK_KEYS:
+			if actor.aim.bones.has(key):
+				trunk.append(int(actor.aim.bones[key]))
+	if trunk.size() < 2:
+		return
+	var target := actor.rig.to_local(world_target)
+	var tip_id := trunk.back()
+	var passes := 6 if not low_detail else 3
+	for pass_index in passes:
+		for i in range(trunk.size()-2,-1,-1):
+			actor.aim.aim_joint(trunk[i],tip_id,target)
+		actor.rig.force_update_all_bone_transforms()

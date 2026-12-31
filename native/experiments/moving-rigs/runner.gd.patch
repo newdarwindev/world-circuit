@@ -1,0 +1,12 @@
+--- a/project/arena/runner.gd
++++ b/project/arena/runner.gd
+@@
+-	if artist in ["fox", "wolf", "bat"]:
++	if artist in ["fox", "wolf", "bat", "cat", "lion", "leopard", "tiger", "bear", "panda"]:
+ 		return {"upper": "thigh" + suffix, "lower": "shin" + suffix, "foot": "foot" + suffix}
+@@
+-	# Several seated studio casts have no articulated hind-leg bones. They keep
+-	# their authored lower-body silhouette while their forelimbs and torso act.
++	# Other seated studio casts keep their authored lower-body silhouette while
++	# their forelimbs and torso act.
+ 	return {"upper": "", "lower": "", "foot": ""}

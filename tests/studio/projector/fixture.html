@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><title>WCProjector local browser checks</title>
+<style>body{background:#20242a;color:#eee;font:14px monospace}canvas{display:block;border:1px solid #fff;margin:6px}#results{white-space:pre-wrap}</style>
+<canvas id="gl" width="128" height="128"></canvas><canvas id="flat" width="128" height="128"></canvas>
+<pre id="results">RUNNING</pre><script src="../../../src/studio/projector.js"></script><script>
+(() => {
+'use strict';
+const out=document.querySelector('#results');
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function color(ctx,x,y,want){const got=Array.from(ctx.getImageData(x,y,1,1).data);check(want.every((v,i)=>Math.abs(got[i]-v)<30),`${x},${y}: expected ${want}, got ${got}`);}
+function glColor(gl,xTop,yTop,want){const px=new Uint8Array(4);gl.readPixels(xTop,gl.canvas.height-1-yTop,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);check(want.every((v,i)=>Math.abs(px[i]-v)<35),`${xTop},${yTop}: expected ${want}, got ${Array.from(px)}`);}
+try {
+  const source=document.createElement('canvas');source.width=60;source.height=44;
+  const s=source.getContext('2d');
+  s.fillStyle='#ed2020';s.fillRect(0,0,30,22);s.fillStyle='#20dd20';s.fillRect(30,0,30,22);
+  s.fillStyle='#2040ed';s.fillRect(30,22,30,22);s.fillStyle='#e8db20';s.fillRect(0,22,30,22);
+  const flat=document.querySelector('#flat'),fc=flat.getContext('2d');
+  const screen=[[8,8],[120,14],[108,120],[18,112]];
+  const n=WCProjector.flat(fc,source,screen);check(n===128,`flat triangles ${n}`);
+  color(fc,24,22,[237,32,32,255]);color(fc,100,24,[32,221,32,255]);
+  color(fc,98,100,[32,64,237,255]);color(fc,25,96,[232,219,32,255]);
+  const clipped=WCProjector.flat(fc,source,[[-30,-20],[60,-20],[60,60],[-30,60]]);check(clipped===128,'flat clipped mesh');
+  check(WCProjector.uv(screen,60,64)!==null,'perspective center should map');
+  check(WCProjector.uv(screen,127,63)===null,'point outside quad should return null');
+
+  const canvas=document.querySelector('#gl'),gl=canvas.getContext('webgl',{alpha:true,depth:true,preserveDrawingBuffer:true});
+  check(!!gl,'WebGL1 unavailable');
+  const vp=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+  const quad=[[-.75,.75,0],[.75,.75,0],[.75,-.75,0],[-.75,-.75,0]];
+  gl.viewport(0,0,128,128);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  // Preserve a caller program, enabled depth test and culling state across draw.
+  const vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,'attribute vec4 p;void main(){gl_Position=p;}');gl.compileShader(vs);
+  const fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(fs,'precision mediump float;void main(){gl_FragColor=vec4(1.0);}');gl.compileShader(fs);
+  const prior=gl.createProgram();gl.attachShader(prior,vs);gl.attachShader(prior,fs);gl.linkProgram(prior);check(gl.getProgramParameter(prior,gl.LINK_STATUS),'prior program link');
+  gl.useProgram(prior);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.disable(gl.BLEND);
+  const helper=WCProjector.mount(gl);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  check(helper.draw({source,version:'npot-a',vp,quad,id:0})===true,'draw return');
+  glColor(gl,32,32,[237,32,32,255]);glColor(gl,96,32,[32,221,32,255]);
+  glColor(gl,96,96,[32,64,237,255]);glColor(gl,32,96,[232,219,32,255]);
+  check(gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL)===true,'unpack flip state not restored after upload');
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  check(gl.getParameter(gl.CURRENT_PROGRAM)===prior,'prior program not restored');
+  check(gl.isEnabled(gl.DEPTH_TEST)&&gl.isEnabled(gl.CULL_FACE)&&!gl.isEnabled(gl.BLEND),'render states not restored');
+  let st=helper.stats();check(st.textureBytes===60*44*4&&st.uploads===1&&st.calls===1&&st.triangles===2,'NPOT allocation/stats '+JSON.stringify(st));
+  helper.draw({source,version:'npot-a',vp,quad,id:0});check(helper.stats().uploads===1,'same version uploaded again');
+  helper.draw({source,version:'npot-b',vp,quad,id:0});check(helper.stats().uploads===2&&helper.stats().textureBytes===60*44*4,'version reuse failed');
+  const big=document.createElement('canvas');big.width=2048;big.height=20;
+  helper.draw({source:big,version:1,vp,quad,id:1});check(helper.stats().textureBytes===60*44*4+1024*10*4,'1024 bound failed '+JSON.stringify(helper.stats()));
+  // Borrowed WebGL textures have bottom-left origin. Seed their texels in GL
+  // row order and verify the helper flips UVs without taking texture ownership.
+  const borrowed=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,borrowed);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,4,4,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  const fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,borrowed,0);
+  check(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE,'borrowed render target incomplete');
+  const fvs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(fvs,'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}');gl.compileShader(fvs);
+  const ffs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(ffs,'precision mediump float;void main(){bool top=gl_FragCoord.y>2.0;bool right=gl_FragCoord.x>2.0;vec3 c=top?(right?vec3(0.1,0.86,0.1):vec3(0.93,0.13,0.13)):(right?vec3(0.13,0.25,0.93):vec3(0.91,0.86,0.13));gl_FragColor=vec4(c,1.0);}');gl.compileShader(ffs);
+  const fp=gl.createProgram();gl.attachShader(fp,fvs);gl.attachShader(fp,ffs);gl.linkProgram(fp);check(gl.getProgramParameter(fp,gl.LINK_STATUS),'FBO paint program');
+  const fb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,fb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.viewport(0,0,4,4);gl.useProgram(fp);const pLoc=gl.getAttribLocation(fp,'p');gl.enableVertexAttribArray(pLoc);gl.vertexAttribPointer(pLoc,2,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,128,128);gl.useProgram(prior);
+  helper.draw({texture:borrowed,vp,quad,id:2});
+  let idRejected=false;try{helper.draw({texture:borrowed,vp,quad,id:3});}catch(error){idRejected=error instanceof RangeError;}
+  check(idRejected,'texture slot limit not enforced');
+  glColor(gl,32,32,[237,32,32,255]);glColor(gl,96,32,[32,221,32,255]);
+  glColor(gl,96,96,[32,64,237,255]);glColor(gl,32,96,[232,219,32,255]);
+  st=helper.stats();check(st.uploads===3&&st.textureBytes===60*44*4+1024*10*4,'borrowed texture changed owned counters '+JSON.stringify(st));
+  const projected=WCProjector.project(vp,quad,{x:0,y:0,width:128,height:128});check(projected&&projected.length===4,'WebGL quad projection');
+  const outside=WCProjector.project(vp,[[-3,.5,0],[-2,.5,0],[-2,-.5,0],[-3,-.5,0]],{x:0,y:0,width:128,height:128});check(outside===null,'fully clipped projection');
+  const beforeDestroy=helper.stats();helper.destroy();helper.destroy();
+  check(gl.isTexture(borrowed),'destroy deleted borrowed texture');
+  st=helper.stats();check(st.textureBytes===0&&st.textures===0&&st.destroyed,'cleanup stats '+JSON.stringify(st));
+  check(beforeDestroy.calls===5&&beforeDestroy.triangles===10,'draw counters '+JSON.stringify(beforeDestroy));
+  check(gl.getParameter(gl.CURRENT_PROGRAM)===prior,'program restore after final draw');
+  gl.deleteTexture(borrowed);gl.deleteFramebuffer(fbo);gl.deleteBuffer(fb);gl.deleteProgram(fp);gl.deleteShader(fvs);gl.deleteShader(ffs);
+  gl.deleteProgram(prior);gl.deleteShader(vs);gl.deleteShader(fs);
+  out.textContent=JSON.stringify({status:'PASS',flatTriangles:n,clippedTriangles:clipped,webgl:st,orientation:'Canvas/ImageBitmap top-left; borrowed WebGL texture bottom-left'},null,2);
+} catch(error) {out.textContent='FAIL\n'+(error.stack||String(error));throw error;}
+})();
+</script>

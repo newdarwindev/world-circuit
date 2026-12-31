@@ -1,0 +1,56 @@
+{
+  "game": "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e",
+  "layout": "d18575a0de2f90c56a70fc4f15ec71141dc46e2201834c1a7e7108b74c22c8f4",
+  "modes": {
+    "camera-tag": {
+      "embedded": "491f2473516068444924457e1e610cdd3b44ed1daa78b7668277ce1ba805db4f",
+      "mechanics": "4a0eca6514bcafa415a29cdc0e2c7cd7c9b6aa445fccbbced8bdc58fb2e6ed55",
+      "original": "da9b71d82078c0e285d078d9c3105201dad1d9aa591f7f62139002187771d7a1",
+      "reader": "3633f80259505183ebe5fc9fd4df1d930ba222ea8b742347c22c51d03b3b2280"
+    },
+    "director-cut": {
+      "embedded": "e0e2e3b24c4cbc1bd22dd66de52153abd73598300f759bb3a9f46f97dc80f3c4",
+      "mechanics": "839069343af8766e1b4de3ba14e4b3e03b980a6690e646997712c0555b0471dc",
+      "original": "36ac26c633cb85ef07869efaadf45abe733fa580fda5104ff377e7e77e947dc5",
+      "reader": "f9784c02ab22db0f3e0c6234f7b655d8d0a266b688afd884fbca5ddb3b8c8133"
+    },
+    "game-mutation": {
+      "embedded": "2b56e17f1c59ed911c5bf3e4b958df19827e9db5a3862496ad431653d4bc568e",
+      "mechanics": "24a38fe5f7471574266054cb6536b83f99c5a7625b1378e0831c7d8194af9920",
+      "original": "7cec859fadf038aef23b743a1b50f4c0ed45e9418246ae54177c6a3db8c96bee",
+      "reader": "0a11e248bcb14addbf35005d7d5abab13f4288da0f34f595b75c9c972ada616c"
+    },
+    "perspective-break": {
+      "embedded": "2ce86e09500fb89a546a0ec36792238bdd3edee40f0cfb2632e95aaa409e4412",
+      "mechanics": "e0076f242c6b72629d2ac2da940f958bd902f6c2e3ff44665432fe5711bd7dcf",
+      "original": "69d8c0097bfdea11d128000de0caf5c204fe0ff60db5a24ab9d5a0a5cb91fb69",
+      "reader": "1b90ff769eaeff85ac87565f40e601fec249779d11dc7eff49d9bd9e2b561f55"
+    },
+    "portal-arcade": {
+      "embedded": "936b9d43b74ecfee74ed65209f89404de340786b669c95ba670dafc51307e9f4",
+      "mechanics": "c2671b1a497b38c010f73a89883beaf1dbbd7a4c231db2550f212601bac017ee",
+      "original": "3d2aeda64ef2bb2d6ea348b1fbb9263cae9255878e2aec8348ab802d1b0f12e8",
+      "reader": "63baf877b27839fd5b0f30b012f94b0dde38bec74dc5d07bcba2ef6fe0e01816"
+    },
+    "windowball": {
+      "embedded": "585c02a241a90dec3eb15486236fd391be23680456a3b3d168944687317279af",
+      "mechanics": "e3a6a12bd5de97050d871617a455f8ed69bc3299ee8eeaa2a53c1c5677ade8a5",
+      "original": "eedb1259593470468bc222a7eb85270ba985338455cc867b78bb00a56320941a",
+      "reader": "3682b2c24335817e2d6189d4484a9eedcaa836f51dbd74bc206a3470d4521710"
+    },
+    "world-anarchy": {
+      "embedded": "a607538aa67ea9d3368c5fefc40680b9a82bded079f7dbfca98f38f12c08dd45",
+      "mechanics": "ad1794546cc1808232516035ce402f4efc88d9f5341f7eeb58b681cae5c52f86",
+      "original": "1ac2a3e846a058049f27dde086857a1dd72cdac18351266831c4aebe476f105f",
+      "reader": "8dddfe5f14c83da69598d1cb466fec5c55d1abc1205690c248d1949889eee37a"
+    },
+    "zoo-shift": {
+      "embedded": "49f9489d1e85738bd538f32ff6f092e2716d9d7fc6703e061fb47702f70769c2",
+      "mechanics": "1560f340b63e7984ec1d515fb1c13e806301091b51223e4cef1abcc9d3fc1ca7",
+      "original": "2917fc0dffc6ef45f17f1db949302b50b182a88d6dff7910f2bb6a93baa33df6",
+      "reader": "858f2aab9ae65112a6ea7571aea93787353a0779a419e41520b47dcd09bb9854"
+    }
+  },
+  "schema": "wc-stage-build/1",
+  "stage": "fd204ac691c561b689e0fd34dd46347370a2d9ea329042db414b3de8c3116d98"
+}

@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Offline, constrained speech-to-intent for bounded PCM WAV inputs."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import wave
+from pathlib import Path
+from typing import Any, Dict, Iterable, Optional
+import warnings
+
+warnings.filterwarnings("ignore", message=r"urllib3 v2 only supports OpenSSL.*")
+
+from vosk import KaldiRecognizer, Model, SetLogLevel
+
+
+SAMPLE_RATE = 16_000
+MAX_SECONDS = 5.0
+MAX_FRAMES = int(SAMPLE_RATE * MAX_SECONDS)
+MIN_CONFIDENCE = 0.76
+MAX_TRANSCRIPT_CHARS = 120
+
+INTENTS = {
+    "start meeting": "start-meeting",
+    "show deck": "show-deck",
+    "show mail": "show-mail",
+    "close feed a": "close-a",
+    "close feed b": "close-b",
+    "switch board": "switch-board",
+    "pass the deck": "hand-over",
+    "wave": "wave",
+    "bow": "bow",
+    "apply amber": "apply-18",
+    "discard draft": "discard-19",
+    "restore blue": "restore-17",
+    "next cue": "next",
+    "pause": "pause",
+    "resume": "resume",
+    "stop rehearsal": "stop",
+    "show paper": "show-page",
+    "write a note": "write",
+    "show screen": "show-screen",
+    "count beads": "beads",
+}
+GRAMMAR = json.dumps(list(INTENTS.keys()) + ["[unk]"])
+NORMALIZE = re.compile(r"[^a-z0-9]+")
+
+
+def normalized(text: str) -> str:
+    return " ".join(NORMALIZE.sub(" ", text.lower()).split())
+
+
+def result_for(model: Model, wav_path: str) -> Dict[str, Any]:
+    result: Dict[str, Any] = {
+        "match": False,
+        "command": None,
+        "transcript": "",
+        "confidence": None,
+    }
+    try:
+        with wave.open(wav_path, "rb") as source:
+            if (
+                source.getnchannels() != 1
+                or source.getsampwidth() != 2
+                or source.getframerate() != SAMPLE_RATE
+                or source.getcomptype() != "NONE"
+            ):
+                result["error"] = "wav-must-be-mono-16khz-pcm16"
+                return result
+            frame_count = source.getnframes()
+            if frame_count <= 0:
+                result["error"] = "empty-wav"
+                return result
+            if frame_count > MAX_FRAMES:
+                result["error"] = "wav-over-5-seconds"
+                return result
+            pcm = source.readframes(frame_count)
+    except (OSError, EOFError, wave.Error):
+        result["error"] = "wav-unreadable"
+        return result
+
+    recognizer = KaldiRecognizer(model, SAMPLE_RATE, GRAMMAR)
+    recognizer.SetWords(True)
+    recognizer.AcceptWaveform(pcm)
+    try:
+        decoded = json.loads(recognizer.FinalResult())
+    except (ValueError, TypeError):
+        result["error"] = "recognizer-result-invalid"
+        return result
+
+    text = str(decoded.get("text", ""))
+    text = " ".join(text.split())[:MAX_TRANSCRIPT_CHARS]
+    result["transcript"] = text
+    phrase = normalized(text)
+    words = decoded.get("result", [])
+    if isinstance(words, list) and words:
+        confidences = [
+            float(word["conf"])
+            for word in words
+            if isinstance(word, dict)
+            and isinstance(word.get("conf"), (int, float))
+            and 0.0 <= float(word["conf"]) <= 1.0
+        ]
+        if confidences:
+            result["confidence"] = sum(confidences) / len(confidences)
+
+    command = INTENTS.get(phrase)
+    if command is None:
+        return result
+    if result["confidence"] is None or result["confidence"] < MIN_CONFIDENCE:
+        return result
+    result["match"] = True
+    result["command"] = command
+    return result
+
+
+def model_path() -> Path:
+    return Path(__file__).resolve().parent / "model" / "vosk-model-small-en-us-0.15"
+
+
+def emit(payload: Dict[str, Any]) -> None:
+    sys.stdout.write(json.dumps(payload, ensure_ascii=True, separators=(",", ":")) + "\n")
+    sys.stdout.flush()
+
+
+def serve(model: Model) -> int:
+    for line in sys.stdin:
+        if len(line) > 8192:
+            emit({"match": False, "command": None, "transcript": "", "confidence": None, "error": "request-too-large"})
+            continue
+        try:
+            request = json.loads(line)
+        except (ValueError, TypeError):
+            emit({"match": False, "command": None, "transcript": "", "confidence": None, "error": "invalid-json"})
+            continue
+        wav_path = request.get("wav") if isinstance(request, dict) else None
+        if not isinstance(wav_path, str) or not wav_path or len(wav_path) > 2048:
+            emit({"match": False, "command": None, "transcript": "", "confidence": None, "error": "wav-path-required"})
+            continue
+        emit(result_for(model, wav_path))
+    return 0
+
+
+def main(argv: Optional[Iterable[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("wav", nargs="*", help="one or more mono 16 kHz PCM16 WAV files, each no longer than five seconds")
+    parser.add_argument("--serve", action="store_true", help="read JSONL requests {\"wav\": \"path\"} from stdin")
+    args = parser.parse_args(argv)
+    if args.serve == bool(args.wav):
+        parser.error("supply WAV paths, or use --serve; do not combine them")
+    path = model_path()
+    if not path.is_dir():
+        if args.serve:
+            for _ in sys.stdin:
+                emit({"match": False, "command": None, "transcript": "", "confidence": None, "error": "model-unavailable"})
+        else:
+            for _ in args.wav:
+                emit({"match": False, "command": None, "transcript": "", "confidence": None, "error": "model-unavailable"})
+        return 2
+    SetLogLevel(-1)
+    model = Model(str(path))
+    if args.serve:
+        return serve(model)
+    for wav_path in args.wav:
+        emit(result_for(model, wav_path))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

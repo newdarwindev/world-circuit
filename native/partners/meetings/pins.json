@@ -1,0 +1,76 @@
+{
+  "excluded_sources": [
+    "R2 review/key PDF and review.html; participant responses; screenshots; recordings; actual meetings; live services"
+  ],
+  "files": [
+    {
+      "id": "meeting04-readme",
+      "path": "tools/meeting-04/README.md",
+      "root": "meeting04",
+      "sha256": "38b05e4a3ccb1f5cc3dfa4e35f8e98ba7bceed351b6d3fae6979cc9df8db7e33",
+      "use": "offline rehearsal scope, turns, handoffs, and limitations"
+    },
+    {
+      "id": "meeting04-guest",
+      "path": "tools/meeting-04/guest.js",
+      "root": "meeting04",
+      "sha256": "5bd0b1a88e7dc5c8a56ed6ec0cb0061a4bba450889745522f99830a8af6c5ce5",
+      "use": "fictional turn and view transitions"
+    },
+    {
+      "id": "call-dot-r2-readme",
+      "path": "docs/reviews/call-my-dot/r2/README.md",
+      "root": "call_my_dot",
+      "sha256": "e287d54cc308ecb7a4c6566dd6083d79ee98dcc3855e7d2b9f88fece548e2667",
+      "use": "seven-frame index and design boundaries"
+    },
+    {
+      "id": "call-dot-r2-frames-html",
+      "path": "docs/reviews/call-my-dot/r2/frames.html",
+      "root": "call_my_dot",
+      "sha256": "403efdca39144b74a482a969fac1c6fddb3cdc9e1dfb8de802ce932ae6c033a7",
+      "use": "source facts for frames 01-06 and 04Q"
+    },
+    {
+      "id": "call-dot-r2-frames-pdf",
+      "path": "docs/reviews/call-my-dot/r2/Call-my-Dot-R2-frames.pdf",
+      "root": "call_my_dot",
+      "sha256": "030c0c39c0f15f791a6fcb4da047006986da3c4e98272472c16ea852e69854c7",
+      "use": "seven-page fixed edition; no screen art is exported"
+    },
+    {
+      "id": "two-screen-fixture",
+      "path": "marketing-fixture/storyboard.json",
+      "root": "call_my_dot",
+      "sha256": "739c59c76180f02fcd36f8144a3fee396e08d078c027481e2e6c9f2eb72eb26b",
+      "use": "synthetic reciprocal two-feed transition and timing"
+    },
+    {
+      "id": "zoo-shift-game",
+      "path": "src/games/zoo-shift/index.html",
+      "root": "world_circuit",
+      "sha256": "434ca4a02c94e6dd56c86e2f106e03d2737968979a452888810ea152ea02c652",
+      "use": "four actual task loops and explicitly supported animal roles"
+    },
+    {
+      "id": "directors-cut-game",
+      "path": "src/games/director-cut/index.html",
+      "root": "world_circuit",
+      "sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5",
+      "use": "three-shot cut, timings, and supported cast"
+    }
+  ],
+  "roots": {
+    "call_my_dot": {
+      "worktree": "meeting-lab-demo-call-my-dot-review-20261226"
+    },
+    "meeting04": {
+      "worktree": "meeting-camera-lab-04-storyboard"
+    },
+    "world_circuit": {
+      "worktree": "nd-wc01-continuous-20261230"
+    }
+  },
+  "schema": "meetings-lab-pins/1",
+  "scope": "Offline fictional rehearsal and synthetic storyboard sources only."
+}

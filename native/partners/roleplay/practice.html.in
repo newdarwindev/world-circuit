@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Director’s Cut · Continuity Booth</title>
+  <style>
+    :root { color-scheme: dark; --ink:#f2eddf; --muted:#c8c1b3; --line:#6d6a62; --gold:#e3ba71; --panel:#242624; --deep:#171a19; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 12% 4%,#34423a,transparent 48%),linear-gradient(145deg,#141716,#24211c 70%,#111); color:var(--ink); font:16px/1.5 system-ui,-apple-system,sans-serif; }
+    main { width:min(980px,calc(100% - 32px)); margin:28px auto; }
+    header { border:1px solid var(--line); border-radius:18px; padding:20px 24px; background:#191c1bdc; box-shadow:0 20px 70px #0006; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:750; }
+    h1 { margin:.22rem 0 .3rem; font-size:clamp(1.6rem,4vw,2.45rem); line-height:1.1; }
+    header p { margin:.45rem 0 0; max-width:66ch; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:16px; margin-top:16px; }
+    section,aside { border:1px solid var(--line); border-radius:18px; padding:22px; background:linear-gradient(145deg,#252826,#191c1b); }
+    .meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:.88rem; }
+    .chip { color:var(--gold); border:1px solid #9c804d; border-radius:999px; padding:4px 10px; }
+    h2 { margin:22px 0 10px; font-size:1.35rem; color:#fff8e9; }
+    #prompt { min-height:118px; font-size:1.16rem; line-height:1.56; white-space:pre-wrap; }
+    #notes { margin-top:20px; border-left:3px solid var(--gold); padding:12px 14px; background:#1118; white-space:pre-wrap; }
+    #notes[hidden] { display:none; }
+    .steps { display:flex; gap:7px; margin:20px 0; }
+    .steps span { height:4px; flex:1; border-radius:4px; background:#545650; }
+    .steps span.active { background:var(--gold); }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    button { border:1px solid #898479; border-radius:10px; padding:10px 14px; background:#343833; color:var(--ink); font:inherit; font-weight:650; cursor:pointer; }
+    button.primary { background:var(--gold); color:#252016; border-color:var(--gold); }
+    button:focus-visible { outline:3px solid #f7e2ae; outline-offset:3px; }
+    button:disabled { opacity:.48; cursor:default; }
+    aside h2 { margin:0 0 12px; font-size:1rem; }
+    #checklist { padding-left:18px; color:var(--muted); }
+    #checklist li { margin:.65rem 0; }
+    #status { min-height:1.5em; margin:10px 0 0; color:var(--gold); }
+    footer { color:#aaa69c; font-size:.79rem; margin:14px 4px; }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } aside { order:2; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">In-universe rehearsal · offline</div>
+    <h1>Director’s Cut · Continuity Booth</h1>
+    <p>The booth’s archive assistant is preparing a version-aware support answer. Rehearse the cue, then reveal its sample coaching notes. This fictional exercise does not affect a game result.</p>
+  </header>
+  <div class="grid">
+    <section aria-labelledby="topic">
+      <div class="meta"><span id="position"></span><span class="chip" id="topic"></span></div>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+      <h2 id="stage-title">Current cue</h2>
+      <div id="prompt" tabindex="-1"></div>
+      <div id="notes" hidden></div>
+      <div class="actions">
+        <button id="back" type="button">Previous cue</button>
+        <button id="reveal" type="button" class="primary">Reveal coaching notes</button>
+        <button id="next" type="button">Next cue</button>
+        <button id="reset" type="button">Restart rehearsal</button>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <aside>
+      <h2>Director’s checklist</h2>
+      <ol id="checklist"></ol>
+      <p style="color:var(--muted);font-size:.88rem">No microphone, text entry, recording, history, uploads, or network connection.</p>
+    </aside>
+  </div>
+  <footer>Fictional practice material from the installed Roleplay Desk starter scenario, revision 1. Sample notes remain hidden until requested.</footer>
+</main>
+<script id="scenario-data" type="application/json">@@SCENARIO_JSON@@</script>
+<script>
+(() => {
+  'use strict';
+  const scenario = JSON.parse(document.getElementById('scenario-data').textContent);
+  const prompts = scenario.questions.flatMap((q, qi) => [
+    { topic:q.topic, prompt:q.prompt, answer:q.answer, rubric:q.rubric, sketch:q.sketch, question:qi, part:0 },
+    ...q.followUps.map((f, fi) => ({ topic:q.topic, prompt:f.prompt, answer:f.answer, rubric:q.rubric, sketch:q.sketch, question:qi, part:fi+1 }))
+  ]);
+  let index = 0, revealed = false;
+  const $ = id => document.getElementById(id);
+  const steps = $('steps');
+  prompts.forEach((_, i) => { const span=document.createElement('span'); if(i===0)span.className='active'; steps.append(span); });
+  function state() {
+    const item=prompts[index];
+    return Object.freeze({ schema:'wc-roleplay-coach/1', index, total:prompts.length, topic:item.topic, prompt:item.prompt, answerVisible:revealed, answer:revealed?item.answer:null, rubric:item.rubric, sketch:item.sketch, complete:index===prompts.length-1&&revealed });
+  }
+  function publish() {
+    const item=prompts[index];
+    $('position').textContent=`Cue ${index+1} of ${prompts.length} · ${scenario.title}`;
+    $('topic').textContent=item.topic;
+    $('prompt').textContent=item.prompt;
+    $('notes').hidden=!revealed;
+    $('notes').textContent=revealed?item.answer:'';
+    $('checklist').replaceChildren(...item.rubric.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+    [...steps.children].forEach((node,i)=>{node.classList.toggle('active',i===index);node.classList.toggle('done',i<index);});
+    $('back').disabled=index===0;
+    $('next').disabled=index===prompts.length-1;
+    $('reveal').textContent=revealed?'Hide coaching notes':'Reveal coaching notes';
+    $('status').textContent=index===prompts.length-1&&revealed?'Rehearsal complete. You can restart or review the final cue.':'';
+    window.dispatchEvent(new CustomEvent('wc-roleplay-state',{detail:state()}));
+  }
+  function command(action) {
+    if(action==='next'&&index<prompts.length-1){index++;revealed=false;}
+    else if(action==='previous'&&index>0){index--;revealed=false;}
+    else if(action==='reveal')revealed=!revealed;
+    else if(action==='reset'){index=0;revealed=false;}
+    else if(action!=='state')return null;
+    publish(); return state();
+  }
+  $('next').onclick=()=>command('next');
+  $('back').onclick=()=>command('previous');
+  $('reveal').onclick=()=>command('reveal');
+  $('reset').onclick=()=>command('reset');
+  window.WCRoleplay=Object.freeze({schema:'wc-roleplay-coach/1',getState:()=>state(),command});
+  publish();
+})();
+</script>
+</body>
+</html>

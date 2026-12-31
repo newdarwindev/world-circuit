@@ -1,0 +1,385 @@
+extends RefCounted
+## Zoo Shift / studio shift. The four game variants keep separate mechanics.
+## PB-01 choices refer to the actual checked-in, offline Stean cue graph.
+const TRACKS:=["Hot Potato Pipeline","Desk Raid","Signal Jam","Deadline Duel"]
+const PASS:=[
+	["The review packet","Eagle has the brief. Get it to Lion for the offline rehearsal.",4,"tablet","brief"],
+	["Controller check","Bear needs to pass the Deck. A lit button is not a physical test.",0,"handheld","stean"],
+	["The display proof","Lion has the new scene for Cat. Hand over the preview.",1,"phone","media"],
+	["Ferry notes","Take Ganesha’s meeting notes to Frog’s draft desk.",2,"tablet","notes"]
+]
+const JOBS:=[
+	[24,"Try amber on a copy",["R17 original","R18 draft","R19 draft"],["Red","Blue","Amber"],1,2,34],
+	[61,"The controller check failed",["Apply all","Discard R19","Delete R18"],["Keep R18","Keep R19","No tile"],1,0,64],
+	[73,"Close Paper Bay",["Restore R17","Publish R19","Reset all"],["Amber","Halt","Blue"],0,2,91],
+]
+const SLIPS:=[
+	[34,"F1","R18 amber","The edit was applied.",true],
+	[43,"A1","Model ran","The model gate was skipped.",false],
+	[61,"F2","R19 active","The draft failed its check.",false],
+	[64,"F3","R18 retained","The failed draft was discarded.",true],
+	[73,"B1","Buttons verified","No staffed test took place.",false],
+	[91,"X1","R17 restored","Harbor returned to blue.",true]
+]
+const SHAPES:=["Circle","Cross","Square","Diamond"]
+const GLYPHS:=["●","×","■","◆"]
+
+var track:=0
+var seconds:=0.
+var metric:=0.
+var marker:=.5
+var pin:=1
+var turn:=0
+var cursor:=[0,0]
+var ready:=[false,false]
+var success:=[false,false,false,false]
+var pieces:=[]
+var step:=0
+var marks:=[]
+var drawn:=0
+var errors:=0
+var misses:=0
+var taps:=0
+var streak:=0
+var clear:={}
+var speed:=.4
+var threshold:=.18
+var target:=.6
+var random:=RandomNumberGenerator.new()
+var seed_id:=1
+var sequence:=[]
+var orders:=[]
+var harbor:=[]
+var stage_receipts:=[]
+var note:=""
+var stopped:=false
+var full_shift:=false
+var waiting:=false
+var expected_node:=0
+var response_secs:=0.
+var split:=false
+
+func _init()->void:
+	var source:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://partners/paper-bay.json"))
+	if source is Dictionary and source.get("fixture_id","")=="PB-01" and source.nodes.size()==96:
+		harbor=source.nodes
+
+func reset(seed_number:int)->void:
+	seed_id=seed_number
+	track=0
+	success=[false,false,false,false]
+	clear.clear()
+	stage_receipts.clear()
+	full_shift=false
+	cancel()
+	stopped=false
+	misses=0
+	streak=0
+
+func cancel()->void:
+	stopped=true
+	waiting=false
+	seconds=0.
+	pieces.clear()
+	sequence.clear()
+	orders.clear()
+	ready=[false,false]
+	expected_node=0
+
+func title(s:String)->String:
+	if s in ["shift","stopped","shift-end"]:return "Zoo Shift"
+	return TRACKS[track]
+
+func label()->String:
+	return "%d / 4   ·   %s"%[track+1,TRACKS[track]]
+
+func harbor_node(index:int)->Dictionary:
+	return harbor[index-1] if index>=1 and index<=harbor.size() else {}
+
+func start(s,which:int)->void:
+	if which<0 or which>=4:return
+	stopped=false
+	track=which
+	random.seed=seed_id+which*137
+	turn=0
+	waiting=false
+	step=0
+	drawn=0
+	errors=0
+	seconds=[48.,72.,75.,46.][which]
+	marker=.1
+	metric=.0
+	threshold=.20
+	target=.62
+	speed=.55
+	s.owner=0
+	s.active_role=0
+	s.live_a=true
+	s.live_b=true
+	s.shot=0
+	s.show_card=false
+	s.response_time=0.
+	s.flags={}
+	note=""
+	match track:
+		0:prepare_relay(s)
+		1:
+			s.change_cast(0)
+			s.prop="handheld"
+			s.face="stean"
+			s.route="stean"
+			prepare_desk(s)
+		2:
+			s.change_cast(3)
+			s.face="signal"
+			s.route="signal"
+			s.prop="handheld"
+			prepare_signal(s)
+		3:
+			s.change_cast(1)
+			s.prop="phone"
+			s.face="mail"
+			s.route="mail"
+			var bag:=[0,1,2,3,4,5]
+			orders.clear()
+			while not bag.is_empty():orders.append(bag.pop_at(random.randi_range(0,bag.size()-1)))
+			prepare_receipt(s)
+
+func prepare_relay(s)->void:
+	var parcel:Array=PASS[turn]
+	s.change_cast(parcel[2])
+	s.owner=0
+	s.prop=parcel[3]
+	s.route=parcel[4]
+	s.face=parcel[4]
+	marker=0.
+	metric=0.
+	target=[.64,.26,.73,.40][turn]
+	threshold=.19-.018*turn
+	speed=.5+turn*.085
+	s.jump("relay",track)
+
+func prepare_desk(s)->void:
+	cursor=[0,0]
+	ready=[false,false]
+	waiting=false
+	pin=int(JOBS[turn][0])
+	s.stean_cue=pin
+	s.stean_active=str(harbor_node(pin).get("active",{}).get("revision",""))
+	s.jump("raid",track)
+
+func prepare_signal(s)->void:
+	sequence.clear()
+	for n in (3+mini(turn,2)):
+		sequence.append(random.randi_range(0,3))
+	step=0
+	s.jump("reveal",track)
+
+func receipt()->Array:
+	return SLIPS[orders[turn]]
+
+func prepare_receipt(s)->void:
+	pin=receipt()[0]
+	metric=0.
+	speed=.48+turn*.086
+	marker=0.
+	target=random.randf_range(.45,.76)
+	threshold=.19-.014*turn
+	var r:Dictionary=harbor_node(pin)
+	if not r.get("slip") is Dictionary or r.slip.get("id","")!=receipt()[1]:
+		fail(s,"The Stean source slip is missing.")
+		return
+	s.stean_active=r.active.revision
+	s.stean_cue=pin
+	s.jump("duel",track)
+
+func line(s)->String:
+	match s.scene:
+		"shift":return "Pick a game or play a full shift."
+		"relay":return PASS[turn][1]
+		"raid":return "Match both desks. "+str(JOBS[turn][1])+"." if not waiting else "Waiting for the original Paper Bay player…"
+		"reveal":return "Caller, remember the order. Hide it before you pass the Deck."
+		"conceal":return "Receiver, take the Deck. The pattern is hidden."
+		"answer":return "Repeat the caller’s signs in order.  %d / %d"%[step,sequence.size()]
+		"duel":return "Stamp a true claim on the mark. Hold a false one."
+		"retry":return note
+		"break":return TRACKS[track]+" filmed."
+		"stopped":return "The shift has stopped."
+		"shift-end":return "All four activities complete."
+	return ""
+
+func choices(s)->Array:
+	match s.scene:
+		"shift":return [["all","Full shift"],["pipeline","Pipeline"],["desk-raid","Desk Raid"],["signal","Signal Jam"],["deadline","Deadline Duel"]]
+		"relay":return [["hand-over","Pass on the mark"],["show-screen","Check screen"]]
+		"raid":
+			if waiting:return [["cancel","Cancel"]]
+			return [["left","A   ‹"],["right","A   ›"],["lock-a","A ready" if not ready[0] else "Change A"],["other-left","B   ‹"],["other-right","B   ›"],["lock-b","B ready" if not ready[1] else "Change B"]]
+		"reveal":return [["hand-over","Hide & pass"]]
+		"conceal":return [["receiver","I have the Deck"]]
+		"answer":return [["s0","Circle"],["s1","Cross"],["s2","Square"],["s3","Diamond"]]
+		"duel":return [["stamp","Stamp"],["withhold","Hold"],["inspect","View slip"]]
+		"retry":return [["try","Retry activity"],["jobs","Choose another"]]
+		"break":return [["further","Next activity"],["jobs","Choose another"]]
+		"shift-end":return [["repeat","Replay shift"],["start-meeting","Director’s Cut"],["home","Return"]]
+		"stopped":return [["play-shift","New shift"],["home","Return"]]
+	return []
+
+func advance(s,dt:float)->void:
+	if stopped or s.scene not in ["relay","raid","reveal","conceal","answer","duel"]:return
+	if waiting:
+		response_secs+=dt
+		if response_secs>11.:
+			waiting=false
+			ready=[false,false]
+			s.message("The player did not confirm this step. Try again.")
+		return
+	seconds=maxf(0.,seconds-dt)
+	if seconds<=.000001:
+		fail(s,"Out of time. Retry this activity to keep your earlier marks.")
+		return
+	metric+=dt*speed
+	marker=pingpong(metric,1.)
+
+func on_mark()->bool:
+	return absf(marker-target)<=threshold
+
+func fail(s,reason:String)->void:
+	note=reason
+	stopped=true
+	waiting=false
+	expected_node=0
+	misses+=1
+	s.jump("retry")
+
+func miss(s,why:String)->bool:
+	errors+=1
+	streak=0
+	s.wrong(why)
+	if errors>=3:
+		fail(s,"Three misses. "+why)
+	return false
+
+func signed(s,what:String,pts:int)->void:
+	stage_receipts.append({"step":turn,"subgame":TRACKS[track],"evidence":what,"at":int(s.instant*1000.)})
+	s.award(str(track)+"/"+str(turn),pts)
+	streak+=1
+
+func after(s,_act:String,next:String)->void:
+	if stopped or next!="next-step":return
+	turn+=1
+	if turn>=[4,3,4,6][track]:
+		stopped=true
+		success[track]=true
+		clear[track]=true
+		if not false in success:
+			s.award("full-shift",250)
+			s.jump("shift-end")
+		else:s.jump("break")
+		return
+	match track:
+		0:prepare_relay(s)
+		1:prepare_desk(s)
+		2:prepare_signal(s)
+		3:prepare_receipt(s)
+
+func handle(s,id:String)->bool:
+	if id=="jobs":
+		cancel()
+		s.jump("shift")
+		return true
+	match s.scene:
+		"shift":
+			var k:=["pipeline","desk-raid","signal","deadline"].find(id)
+			full_shift=id=="all"
+			if full_shift:k=success.find(false)
+			if k<0:return false
+			start(s,k)
+			return true
+		"break":
+			if id!="further":return false
+			var slot:=(track+1)%4
+			for n in 4:
+				if not success[slot]:break
+				slot=(slot+1)%4
+			start(s,slot)
+			return true
+		"retry":
+			if id!="try":return false
+			start(s,track)
+			return true
+		"relay":
+			if id=="show-screen":return s.animate(id)
+			if id!="hand-over":return false
+			if not on_mark():return miss(s,"Wait until the shuttle enters the green band.")
+			signed(s,PASS[turn][0],100)
+			return s.animate(id,"next-step")
+		"raid":return desk_pick(s,id)
+		"reveal":
+			if id!="hand-over":return false
+			s.jump("conceal")
+			return s.animate("hand-over")
+		"conceal":
+			if id!="receiver":return false
+			step=0
+			s.jump("answer")
+			return true
+		"answer":
+			if id not in ["s0","s1","s2","s3"]:return false
+			var choice:=int(id[1])
+			if choice!=sequence[step]:
+				step=0
+				s.jump("reveal")
+				return miss(s,"The sign did not match. Study it and try again.")
+			step+=1
+			if step==sequence.size():
+				signed(s,"Order checked",125)
+				return s.animate("wave","next-step")
+			return true
+		"duel":
+			if id not in ["stamp","withhold"]:return false
+			var ok:bool=receipt()[4]
+			if id=="stamp" and not on_mark():return miss(s,"Stamp only while the letter is in the green band.")
+			if (id=="stamp")!=ok:return miss(s,receipt()[3])
+			signed(s,receipt()[1],100)
+			s.message(receipt()[3])
+			return s.animate("nod" if ok else "raise","next-step")
+	return false
+
+func desk_pick(s,id:String)->bool:
+	if waiting:
+		if id!="cancel":return false
+		expected_node=0
+		waiting=false
+		ready=[false,false]
+		return true
+	var seat:=0 if id in ["left","right","lock-a"] else 1 if id in ["other-left","other-right","lock-b"] else -1
+	if seat<0:return false
+	if id.begins_with("lock"):
+		ready[seat]=not ready[seat]
+	else:
+		cursor[seat]=posmod(cursor[seat]+(1 if id.ends_with("right") else -1),3)
+		ready[seat]=false
+	if not (ready[0] and ready[1]):return true
+	var check:Array=JOBS[turn]
+	if cursor[0]!=check[4] or cursor[1]!=check[5]:
+		ready=[false,false]
+		return miss(s,["Change a copy of R17 to amber.","Keep the good tile. Only the failed edit should go.","Use the entry copy, the blue R17 tile."][turn])
+	expected_node=check[6]
+	response_secs=0.
+	waiting=true
+	s.requested="advance-stean"
+	return true
+
+func from_stean(s,cue:int,revision:String,slip:String,source:String)->bool:
+	if stopped or not waiting or s.scene!="raid" or cue!=expected_node:return false
+	if source not in ["paper-bay-live","graph-offline"]:return false
+	var row:=harbor_node(cue)
+	if not row or revision!=row.active.revision or slip!=row.slip.id:return false
+	waiting=false
+	s.stean_active=revision
+	s.stean_cue=cue
+	signed(s,slip+"/"+revision+"/"+source,175)
+	s.message("%s    ·    %s    ·    %s"%[slip,revision,"Local cue sheet" if source=="graph-offline" else "Stean player"])
+	expected_node=0
+	return s.animate("show-screen","next-step",0)

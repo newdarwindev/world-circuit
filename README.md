@@ -2,6 +2,10 @@
 
 A playable offline circuit of eight games with a native Godot studio, a Blender-built cast, projected game surfaces and a game-only learning lab.
 
+**Current tree** · [Native pilot and integration checkpoint](docs/PILOT.md). For the frozen desktop source use the `rc8-source` tag. Both revisions preserve the same browser game.
+
+![A room in the Godot studio](native/handoff/Images/cover.jpg)
+
 ## Play the browser build
 
 Open [Release/World-Circuit.html](Release/World-Circuit.html) in a local browser after cloning. No service or build step is required. The eight standalone editions are under [Release/Games](Release/Games), with the historical rollback beside the game. [Circuit Lab](Release/Circuit-Lab.html) plays back offline simulation results. The [playtest guide](Release/PLAYTEST.html) describes the controls.

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "integration": "world-circuit-offline-nx-wasm",
+  "reviewPackage": {
+    "pathFromUserWork": "~/work/conduit-product/Chromium-NX-LKL-Review.zip",
+    "sha256": "6f07f4b5610af9bf69ec5b2abce86c5dce4a71fa27ab1562f4fdce93a4ea8b46",
+    "componentPath": "Chromium-NX-LKL-Review/Studies/nx-wasm/lkl-nx.wasm",
+    "componentSHA256": "393cecc83298004cb7cdff5db416ab5aa38b2ea35907e2e85816613223dc6de1",
+    "componentBytes": 3745,
+    "componentVersion": "0.2.0",
+    "componentMemoryBytes": 262144,
+    "imports": 0
+  },
+  "sourcePackage": {
+    "pathFromUserWork": "~/work/conduit-product/Chromium-NX-LKL-Source.zip",
+    "sha256": "821ec4583c0f5026c556c70e32874902d35cbf94de953854850c37c10a71a2b8",
+    "integrationSourceCommit": "ecfd68c4afa0559fa51e46096be38641b8dc5d3e",
+    "lklLinuxCommit": "81e4bf92d7b9af95ddf37b11908824e6dc3f4913",
+    "chromiumNxCommit": "8652bc7fdf3f26989377cf8e07c51fb3bf057a2e",
+    "terms": "GPL-2.0-only"
+  },
+  "reviewManifest": {
+    "wasmJsonSHA256": "b69b0c5220bbb6c247f213f3bec11b1e92b8910986795ceac08caada89272139",
+    "lklIomemSHA256": "f804bbe3f8abda853be14cffc56a827954077a8fd73c1c1c25d32020c4b08b3d",
+    "gxGlwinSHA256": "2f2ac910658ef29b0af22d8aa6e762fe4f3003a2824e0ef9ddea4abf8de2d010"
+  },
+  "notUsed": {
+    "conduitBuild8ZipSHA256": "581273bdc8ad484acbec52628b9de015be6cc86d8f09a1d33338842704f6eaf0",
+    "conduitSourceZipSHA256": "030f88687ceb2d2ffe369b3bcd52a55a32853f62b1b6bc0416f935ec1fb999cd",
+    "reason": "Conduit ReaderCodec and standalone reader intentionally validate only the immutable R03 record; they cannot accept this new game fixture without changing that guard."
+  },
+  "worldCircuitInputs": [
+    {
+      "path": "src/games/perspective-break/index.html",
+      "sha256": "0e941df370cd037de6b3b51b999c80435644554a41eb3c2dcccdd96766bdacca"
+    },
+    {
+      "path": "native/models/boards/perspective-break.js",
+      "sha256": "b1aa66eb909a277c1eb5054737e1f9b1c6d41275186bc3f4a5807b88144f2dcc"
+    }
+  ],
+  "includedNotices": [
+    { "path": "LKL-COPYING", "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0" },
+    { "path": "GPL-2.0", "sha256": "8780e78a1a737e127f25a65f6d95269bffd36158dc261114de7859b490bfc5aa" },
+    { "path": "Chromium-NX-LICENSE", "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643" }
+  ]
+}

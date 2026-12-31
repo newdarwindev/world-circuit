@@ -1,0 +1,173 @@
+{
+  "id": "SYN-G07-PERSPECTIVE-BREAK-v2",
+  "status": "Stage B source-derived simulator; small held-out policy study",
+  "mode": {
+    "modeId": "G07",
+    "sourcePath": "dist/dev13/source/src/games/perspective-break/index.html",
+    "sourceSha256": "92e9050ab7e5b14c7dcfe35a689b8e2f55ffefd45c9b38ddc460d7e705777f69",
+    "variant": "five-room local co-op, default role assignment and source role swap; seed 106 train, 107 held out"
+  },
+  "interface": {
+    "reset": "PerspectiveEpisode({seed,rules})",
+    "step": "start, next_room, lens_left/right, hold_lens, traveller_forward/back, release, wait; one native simulation tick per accepted playing action",
+    "observations": "public view, targetView, projected edges, seat roles, level, bridge/lock/grace ticks, traveller step, score and legal action mask",
+    "reward": "native source score delta; learner-only potential shaping rewards decreases in circular lens error and remaining bridge steps; terminal outcome is source win/loss",
+    "terminal": "source win after all five rooms; source loss after the per-room timeout counter reaches three; evaluation stops only on source terminal"
+  },
+  "split": {
+    "trainSourceSeed": 106,
+    "heldOutSourceSeed": 107,
+    "trainEpisodesPerRun": 30,
+    "runs": 5,
+    "evaluationEpisodesPerPolicy": 50,
+    "caveat": "The source exposes only two route variation bits; 106 and 107 cover both values but do not represent broad independent layouts. Policy RNG seeds are independent and excluded from Q state."
+  },
+  "experiment": {
+    "policies": [
+      "cooperative_route_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "phase, seat role, circular target-view delta, bridge-active, travellerStep, lock bin",
+      "actions": "source legal action mask; seven playing actions",
+      "runs": 5,
+      "episodesPerRun": 30,
+      "alpha": 0.25,
+      "gamma": 0.92,
+      "epsilon": "linear .20 to .03 over first 85%",
+      "initialization": "one successful public-observation route demonstration from training seed 106 seeds table action values; 30 online Q-learning episodes follow with source score and bounded potential shaping",
+      "heldOutTrainingLeakage": "No seed 107 transition is used for demonstration or Q updates; route script uses only public route observations and source helpers."
+    },
+    "metrics": {
+      "cooperative_route_script": {
+        "episodes": 50,
+        "wins": 50,
+        "winRate": 1,
+        "winRateWilson95": {
+          "low": 0.9286,
+          "high": 1
+        },
+        "meanScore": 3275,
+        "meanRoomsCleared": 5,
+        "nonterminalCaps": 0,
+        "losses": 0
+      },
+      "uniform_legal": {
+        "episodes": 50,
+        "wins": 0,
+        "winRate": 0,
+        "winRateWilson95": {
+          "low": 0,
+          "high": 0.0714
+        },
+        "meanScore": 0,
+        "meanRoomsCleared": 1,
+        "nonterminalCaps": 0,
+        "losses": 50
+      },
+      "tabular_q": {
+        "episodes": 50,
+        "wins": 0,
+        "winRate": 0,
+        "winRateWilson95": {
+          "low": 0,
+          "high": 0.0714
+        },
+        "meanScore": 0,
+        "meanRoomsCleared": 1,
+        "nonterminalCaps": 0,
+        "losses": 50
+      }
+    },
+    "trainingSummary": {
+      "episodes": 150,
+      "completed": 0,
+      "sourceWins": 0,
+      "nonterminalCaps": 150,
+      "perRunEpisodeBudget": 30,
+      "maxFramesPerTrainingEpisode": 3000
+    },
+    "failureAnalysis": {
+      "rows": 100,
+      "byPolicy": {
+        "uniform_legal": {
+          "episodes": 50,
+          "allTerminalLoss": true,
+          "meanRoomsCleared": 1,
+          "meanTimeouts": 3,
+          "distinctFailureKinds": [
+            "loss"
+          ]
+        },
+        "tabular_q": {
+          "episodes": 50,
+          "allTerminalLoss": true,
+          "meanRoomsCleared": 1,
+          "meanTimeouts": 3,
+          "distinctFailureKinds": [
+            "loss"
+          ]
+        }
+      },
+      "fields": "outcome, rooms cleared, source timeout count, action count, seed and replay digest; see held-out-failures.csv"
+    },
+    "sampleEfficiency": {
+      "checkEvery": 5,
+      "curve": "training-curve.csv",
+      "episodesToFirstFullSuccessWindow": {
+        "0": null,
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null
+      }
+    }
+  },
+  "resources": {
+    "cpuSeconds": 10.585202,
+    "trainingEpisodes": 150,
+    "evaluationRecords": 150
+  },
+  "sourceParity": {
+    "status": "LOCAL_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "fixture": "parity-fixtures.json",
+    "traceCount": 20,
+    "scope": "Port tests run against pinned source-derived helpers. Parent QA independent replay remains separate."
+  },
+  "limitations": [
+    "A two-value source route split is too narrow to support broad generalization claims.",
+    "The script and learner use public target/camera state; the script directly calls the native camera projection/path helper.",
+    "Learned result is a small tabular policy with shaped training reward; final metrics use native success and score.",
+    "The 150 capped training episodes did not reach terminal; sample efficiency is therefore not established.",
+    "No external app, browser, device, user data, or general 60 Hz performance claim."
+  ],
+  "sourcePins": {
+    "dist/dev13/source/src/games/perspective-break/index.html": "92e9050ab7e5b14c7dcfe35a689b8e2f55ffefd45c9b38ddc460d7e705777f69",
+    "research/bots/g07-perspective-break/port.js": "8b661b0e05a3f0fc60fd99fab7f196cf9742e0fa9edbb0ddf8f1fc3aac14493a",
+    "research/bots/g07-perspective-break/policies.js": "f06d49c6594ea76d1d2c91ff6872383dbe516f4daa36655ff0a8521544c3451e",
+    "research/bots/g07-perspective-break/study.js": "ed25772aebdfeea2cc8e76fd82238db1e544023468bfb23e285b7c3a3cd3299c"
+  },
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "2e59b0fbdd2559216e607141765e4e2a03fcfe31a2bb4fab12f7a4944f55ffad",
+      "bytes": 18292
+    },
+    "training-curve.csv": {
+      "sha256": "2ff3570064d2714bd13de117809fecbd6844bdc078dc40bc0da4c53b12073b8e",
+      "bytes": 928
+    },
+    "evaluation.csv": {
+      "sha256": "a2f49d9aff4440c234d2b9d93531ee8174bf209148d1fb62ffdccec3f513be93",
+      "bytes": 19366
+    },
+    "held-out-failures.csv": {
+      "sha256": "47216811bc8e46b8bb768cdb7bd73c342c0d3bd1621d6119d9316a451fe63799",
+      "bytes": 11499
+    },
+    "q-tables.json": {
+      "sha256": "3ef1fa75165d435b17553932591cbd389a17b2b7709d75a5e220e8146d7fbec9",
+      "bytes": 95108
+    }
+  }
+}

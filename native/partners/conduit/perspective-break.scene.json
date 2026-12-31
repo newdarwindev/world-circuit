@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "world-circuit.perspective-break.scene-v1",
+  "kind": "synthetic-scene-and-controls",
+  "capture": "none",
+  "source": [
+    "src/games/perspective-break/index.html",
+    "native/models/boards/perspective-break.js"
+  ],
+  "scene": {
+    "title": "Perspective Break · Floating Archive",
+    "board": { "width": 1200, "height": 500, "aspect": 2.4 },
+    "splitView": true,
+    "route": "five islands; align marks, hold SOLID, cross four times to the arch"
+  },
+  "raceNotes": [
+    { "seat": 0, "role": "Lens", "turn": "A/D", "hold": "W", "ready": "S" },
+    { "seat": 1, "role": "Traveller", "turn": "←/→", "hold": "↑", "ready": "↓" },
+    { "shared": true, "pause": "P/Escape", "retry": "R", "hints": "H", "splitView": "V" }
+  ],
+  "frameProfiles": [
+    { "id": "source-board", "clientWidth": 1200, "clientHeight": 500, "scale120": 120, "portrait": false, "present": true },
+    { "id": "handheld-landscape", "clientWidth": 1280, "clientHeight": 720, "scale120": 120, "portrait": false, "present": true },
+    { "id": "docked", "clientWidth": 1920, "clientHeight": 1080, "scale120": 180, "portrait": false, "present": true },
+    { "id": "handheld-portrait", "clientWidth": 720, "clientHeight": 1280, "scale120": 120, "portrait": true, "present": true }
+  ]
+}

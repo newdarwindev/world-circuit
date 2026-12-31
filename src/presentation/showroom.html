@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Circuit · Studio reel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#0b1326;color:white;font:15px/1.3 system-ui,sans-serif;color-scheme:dark}
+header,header div{display:flex;align-items:center;gap:10px}
+header{background:linear-gradient(98deg,#1f3456,#101d35);border-bottom:1px solid #3c5376;padding:8px max(12px,3vw);flex-wrap:wrap;justify-content:space-between}
+b{font-size:18px;letter-spacing:-.65px}i{width:7px;height:22px;display:inline-block;transform:skew(-17deg);background:#90f5d7;box-shadow:10px 0 #cfacff,20px 0 #ff9279;margin:0 23px 0 3px}
+#version,small{color:#a9c3e5;font:650 12px/1.35 ui-monospace,monospace}
+#version{color:#8dffdc}button{font:inherit;font-weight:680;color:white;background:#1c3457;border:1px solid #54749a;min-height:44px;padding:6px 15px;border-radius:11px;cursor:pointer}
+button:hover{background:#325077}button:focus-visible{outline:3px solid #ffcf6b;outline-offset:2px}
+#play,#update{background:#fce285;color:#101e35;border-color:#ffcc52}
+main{flex:1;position:relative}
+iframe{display:block;position:absolute;inset:0;border:0;width:100%;height:100%;background:#091428}
+[hidden]{display:none!important}
+@media(max-width:860px){header{padding:5px 10px}small{display:none}button{font-size:13px;padding:6px 10px}b{font-size:16px}}
+@media(max-width:545px){header{justify-content:center;gap:5px}header div{gap:7px}#version{font-size:11px}button{min-height:40px}}
+</style>
+<header>
+ <div><i aria-hidden="true"></i><b>World Circuit</b><span id="version">Opening…</span><small id="status" role="status">Studio reel</small></div>
+ <div><button id="update" hidden>Load update</button><button id="reel">Pause reel</button><button id="play">Play freely →</button></div>
+</header>
+<main></main>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  let active='', pending=null, running=true, clock=0, beat=0, frame=null, generation=0;
+  window.reelStatus=()=>({active,running,pending:pending?.id||null,beat});
+  const notice=text=>el('status').textContent=text;
+  function pause(){
+    if(!running)return;
+    running=false; clearTimeout(clock); el('reel').textContent='Resume reel'; notice('You have control');
+  }
+  function tick(){
+    clearTimeout(clock);
+    if(!running||!frame||document.hidden)return;
+    const doc=frame.contentDocument;
+    const press=id=>doc?.getElementById(id)?.click();
+    const open=doc?.getElementById('cast-gallery')?.open;
+    if(beat===0){
+      if(open)press('cast-close');
+      notice('Eight venues · one circuit');
+    }else{
+      if(!open)press('cast-open');
+      if(beat>1 && beat!==3)press('next-cast');
+      const show=['browser','angle','off','browser','angle','browser','off','browser','angle'][beat-1];
+      if(frame.contentWindow.WCCast?.rehearse)frame.contentWindow.WCCast.rehearse(show,beat===4||beat===8);
+      else{
+        for(const [id,enabled] of [['cast-split',beat===4||beat===8],['cast-room',beat===3]]){
+          if(doc.getElementById(id)?.getAttribute('aria-pressed')!==String(enabled))press(id);
+        }
+      }
+      notice((doc.getElementById('cast-label')?.textContent||'Studio')+' · '+(doc.getElementById('cast-name')?.textContent||'Cast'));
+    }
+    beat=(beat+1)%10;
+    clock=setTimeout(tick,7600);
+  }
+  function observe(doc){
+    const stop=e=>{if(e.isTrusted)pause()};
+    for(const type of ['keydown','pointerdown','wheel'])doc.addEventListener(type,stop,{capture:true,passive:true});
+  }
+  function show(){
+    if(!pending)return;
+    const {id,html}=pending, marker=++generation;
+    pending=null; el('update').hidden=true;
+    const next=document.createElement('iframe');
+    next.title='World Circuit · private offline build';
+    next.hidden=true;
+    next.onload=()=>{
+      if(marker!==generation){next.remove();return}
+      const doc=next.contentDocument;
+      if(!doc?.getElementById('cast-open')){next.remove();notice('Build unavailable');return}
+      frame?.remove(); frame=next; frame.hidden=false; active=id;beat=0;
+      el('version').textContent=id;
+      observe(doc);
+      document.title='World Circuit · '+id+' · Studio reel';
+      console.info('WC_REEL_READY '+id);
+      tick();
+    };
+    next.srcdoc=html;
+    document.querySelector('main').append(next);
+  }
+  window.wcCandidate=(id,file)=>{
+    if(id===active||id===pending?.id||typeof id!=='string'||!/^[A-Za-z0-9 .-]{3,46}$/.test(id))return;
+    if(!/^[a-f0-9]{64}$/.test(file))return;
+    const s=document.createElement('script');
+    s.src='game-'+file+'.js';
+    s.onload=s.onerror=()=>s.remove();
+    document.head.append(s);
+  };
+  window.wcDeliver=async(id,html,digest)=>{
+    if(!crypto.subtle){notice('Browser needs local file integrity support');return}
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html));
+    const actual=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+    if(actual!==digest){notice('Build checksum mismatch');return}
+    pending={id,html};
+    if(!frame||running)show();
+    else el('update').hidden=false;
+  };
+  el('play').onclick=()=>{
+    pause();
+    const doc=frame?.contentDocument;
+    if(doc?.getElementById('cast-gallery')?.open)doc.getElementById('cast-close').click();
+    frame?.focus();
+  };
+  el('update').onclick=show;
+  el('reel').onclick=()=>{
+    if(running){pause();return}
+    if(frame?.contentWindow?.wcSnapshot?.().activeMode&&!confirm('Return to the studio reel and leave this round?'))return;
+    running=true;el('reel').textContent='Pause reel';
+    if(pending)show();
+    else if(frame?.contentWindow?.wcSnapshot?.().activeMode){active='';poll()}
+    else tick();
+  };
+  function poll(){
+    if(document.hidden)return;
+    const s=document.createElement('script');s.src='current.js?t='+Date.now();
+    s.onload=s.onerror=()=>s.remove();document.head.append(s);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(clock);
+    if(!document.hidden){poll(); if(running)clock=setTimeout(tick,2000)}
+  });
+  setInterval(poll,15000);
+  poll();
+})();
+</script>
+</html>

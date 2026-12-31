@@ -8,7 +8,7 @@ const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 
-const PRODUCT = path.join(__dirname, 'World-Circuit.html');
+const PRODUCT = path.join(__dirname, process.argv.includes('--studio') ? 'Studio.html' : 'World-Circuit.html');
 const PRODUCT_URL = pathToFileURL(PRODUCT).href;
 const MODES = Object.freeze({
   'portal-arcade': 'Portal Arcade',

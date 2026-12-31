@@ -9,6 +9,10 @@ var ended := false
 var live := false
 var recorded_frame := 0
 var failed := false
+var rehearsal:=preload("res://plinth/rehearsal.gd").new()
+var booth:SubViewport
+var stage_preview:=false
+var was_live:=false
 
 func _ready() -> void:
 	expand = true
@@ -19,6 +23,9 @@ func _ready() -> void:
 	finished.connect(func(): ended = true)
 
 func clear() -> void:
+	rehearsal.close()
+	stage_preview=false
+	was_live=false
 	if stream:
 		stop()
 		stream = null
@@ -31,9 +38,18 @@ func clear() -> void:
 
 func cue(source: int, artist: String, mode: String) -> bool:
 	var item := mode if source == 4 else artist
-	if source==kind and id==item and stream: return true
+	if source==kind and id==item and (stream or stage_preview): return true
 	clear()
 	if not (source == 4 and item in Catalog.MODES or source == 5 and item in Catalog.ARTISTS): return false
+	if source==4 and booth and rehearsal.open(booth,item):
+		id=item
+		kind=source
+		stage_preview=true
+		paused=false
+		return true
+	return film(source,item)
+
+func film(source:int,item:String)->bool:
 	var file := "res://%s/%s.ogv" % ["highlights" if source==4 else "reels",item]
 	if not FileAccess.file_exists(file):
 		failed = true
@@ -55,6 +71,16 @@ func restart() -> void:
 		play()
 
 func current(hold: bool) -> Texture2D:
+	if stage_preview:
+		var texture:=rehearsal.image(hold)
+		if texture:
+			live=was_live
+			was_live=true
+			recorded_frame=rehearsal.step
+			paused=hold
+			return texture if live else null
+		stage_preview=false
+		if not film(kind,id):return null
 	if not stream: return null
 	var image := get_video_texture()
 	if image and image.get_size()==SIZE and stream_position>0.005:

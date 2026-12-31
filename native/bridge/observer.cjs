@@ -32,6 +32,7 @@ function watch(page, modeNow, emit) {
   let pending = false;
   let latest = '';
   let frame = null;
+  let host = null;
   let lastSent = 0;
   let previous = '';
   return setInterval(async () => {
@@ -39,6 +40,7 @@ function watch(page, modeNow, emit) {
     if (!ORDER.includes(mode)) {
       latest = '';
       frame = null;
+      if (host) { await host.dispose().catch(()=>{}); host=null; }
       previous = '';
       return;
     }
@@ -48,18 +50,33 @@ function watch(page, modeNow, emit) {
       if (frame?.isDetached() || !frame || mode !== previous) {
         const element = await page.$('iframe#player');
         if (!element) return;
-        try { frame = await element.contentFrame(); } finally { await element.dispose(); }
+        if (host) await host.dispose().catch(()=>{});
+        host = element;
+        frame = await host.contentFrame();
         previous = mode;
       }
       if (!frame || frame.url() !== 'about:srcdoc' || frame.parentFrame() !== page.mainFrame()) return;
-      const shot = await frame.evaluate(() => {
+      const [shot, bounds] = await Promise.all([frame.evaluate(() => {
         const v = window.WCGame?.scene?.({ width: 1200, height: 720, split: false, reduced: false });
         if (!v) return null;
         const { stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout } = v;
-        return { v: v.v, stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout };
-      });
+        let board = null;
+        try { board = window.WCBoardRead?.() || null; } catch { /* Optional display, leave the game live. */ }
+        return { v: v.v, stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout, board };
+      }), process.argv.includes('--studio') ? host.boundingBox() : Promise.resolve(null)]);
       const packet = clean(mode, shot);
       if (!packet || mode !== modeNow()) return;
+      const b = shot.board;
+      if (b?.mode === mode && b.v === 1 && bounds && b.rejected === 0 &&
+          Array.isArray(b.items) && b.items.length > 0 && b.items.length <= 150 &&
+          b.frame[0]>0 && b.frame[1]>0 && b.size[0]>0 && b.size[1]>0) {
+        const sx=bounds.width/b.frame[0], sy=bounds.height/b.frame[1];
+        const viewport=[bounds.x+b.local[0]*sx,bounds.y+b.local[1]*sy,b.local[2]*sx,b.local[3]*sy];
+        if(viewport.every(Number.isFinite) && viewport[2]>1 && viewport[3]>1){
+          packet.board = {v:1,variant:b.variant,phase:b.phase,size:b.size,viewport,items:b.items};
+          if (mode === 'director-cut' && b.cue) packet.board.cue=b.cue;
+        }
+      }
       const data = JSON.stringify(packet);
       const now = performance.now();
       if (latest === data && now - lastSent < 300) return;
@@ -72,7 +89,7 @@ function watch(page, modeNow, emit) {
     } finally {
       pending = false;
     }
-  }, 34);
+  }, process.argv.includes('--studio') ? 21 : 34);
 }
 
 module.exports = { watch, clean };

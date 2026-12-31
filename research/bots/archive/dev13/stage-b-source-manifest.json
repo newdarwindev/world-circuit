@@ -1,0 +1,39 @@
+{
+  "id": "SYN-WC-STAGE-B-SOURCE-MANIFEST-v1",
+  "tree": "dist/dev13/source/src/games/*/index.html",
+  "productSha256": "8ee1225306ce251cae398031ad1073d051692bc4fa38cf68c0ba20b991350e44",
+  "games": {
+    "g01-last-light": {
+      "path": "dist/dev13/source/src/games/portal-arcade/index.html",
+      "sha256": "ee0246f7a6071459585887ad1c112c439796422b90e07460a92f347042281607"
+    },
+    "g02-signal-jam": {
+      "path": "dist/dev13/source/src/games/zoo-shift/index.html",
+      "sha256": "f4bd8fbad341d4228a1ad583e0a378fb7d79fe2548a7ee68a0f42108f1fa70f6"
+    },
+    "g03-parcel-pinball": {
+      "path": "dist/dev13/source/src/games/game-mutation/index.html",
+      "sha256": "c42470891007681327c6e797800ad118d0121682b0b00f641b0b3c639fcc7aa8"
+    },
+    "g04-camera-tag": {
+      "path": "dist/dev13/source/src/games/camera-tag/index.html",
+      "sha256": "74b3f07aba9ae8cd442e5c5aa1cfbea2ef808e7f4430f62d9331134e6bf1c910"
+    },
+    "g05-world-anarchy": {
+      "path": "dist/dev13/source/src/games/world-anarchy/index.html",
+      "sha256": "786b635fe208cbb9cbe0ff5b2a85aa8a7a53fdc2dd0dc4af49f795a334cc285c"
+    },
+    "g06-windowball": {
+      "path": "dist/dev13/source/src/games/windowball/index.html",
+      "sha256": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124"
+    },
+    "g07-perspective-break": {
+      "path": "dist/dev13/source/src/games/perspective-break/index.html",
+      "sha256": "92e9050ab7e5b14c7dcfe35a689b8e2f55ffefd45c9b38ddc460d7e705777f69"
+    },
+    "g08-mimic": {
+      "path": "dist/dev13/source/src/games/director-cut/index.html",
+      "sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5"
+    }
+  }
+}

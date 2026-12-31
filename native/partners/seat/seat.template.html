@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: file:; frame-src file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>World Circuit · Paper Bay Seat</title>
+<style>
+:root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#162b31;background:#edf1ef;--green:#006e63;--line:#c8d3ce;--paper:#fffefa}*{box-sizing:border-box}body{margin:0}.top{background:#173b3c;color:#fff;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.top h1{font-size:20px;margin:0}.top label{font-weight:650}.top select,.top button,button{font:inherit}.top select{background:#fff;color:#152c31;border:0;border-radius:8px;padding:8px 12px;min-height:40px}.status{margin-left:auto;color:#bdeadd;font:12px ui-monospace,monospace}.wrap{max-width:1450px;margin:auto;padding:18px;display:grid;gap:16px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #1a3a310b}.panel h2{font-size:16px;margin:0;padding:13px 16px;border-bottom:1px solid var(--line)}.player{height:min(72vh,740px);min-height:470px;width:100%;border:0;background:#f7f7ef}.screen{display:none;padding:14px}.screen.active{display:block}.frame-wrap{width:100%;max-height:68vh;aspect-ratio:16/9;background:#123c43;display:grid;place-items:center;overflow:hidden;border-radius:10px}.frame-wrap img{width:100%;height:100%;object-fit:contain;cursor:crosshair}.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.readout div{background:#f0f4f1;padding:8px;border-radius:8px}.readout b{display:block;color:#52656a;font-size:11px;text-transform:uppercase}.readout span{font:13px ui-monospace,monospace}.controls{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}.controls button,.fixture-actions button,.fixture-grid button{border:1px solid #9dbbb0;background:#edf7f1;color:#153c35;border-radius:8px;padding:8px 11px;min-height:38px;cursor:pointer}.controls button:disabled,.fixture-actions button:disabled{opacity:.52;cursor:not-allowed}.section{padding:14px 16px}.section p{margin:0 0 10px}.fixture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fixture-grid button{font-size:13px;text-align:left}.fixture-grid button[aria-pressed=true]{background:#006e63;color:white;border-color:#006e63}.fixture-actions{display:flex;gap:8px;margin-top:12px}.minor{font-size:12px;color:#53676a}.receipts{white-space:pre-wrap;background:#f2f5f2;border-radius:8px;padding:10px;max-height:170px;overflow:auto;font:12px ui-monospace,monospace}.notice{padding:12px 16px;background:#fff4d7;border-top:1px solid #e5c774;font-size:13px}footer{font-size:12px;color:#53676a;padding:2px 4px}@media(max-width:860px){.grid{grid-template-columns:1fr}.player{height:62vh;min-height:410px}.readout{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Paper Bay / World Circuit</h1>
+  <label for="fixture">Local fixture</label>
+  <select id="fixture" aria-label="Local fixture"></select>
+  <button id="openFixture" type="button">Open selected fixture</button>
+  <span class="status" id="status">Offline · no game launched</span>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="panel" aria-label="Offline player">
+      <h2 id="stageTitle">Paper Bay · PB-01</h2>
+      <iframe id="paperBay" class="player" src="../stean/working-copy.html" title="Paper Bay synthetic offline player" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      <div id="worldScreen" class="screen">
+        <div class="frame-wrap"><img id="frame" alt="World Circuit game frame; no frame received yet"></div>
+        <div class="readout" aria-live="polite">
+          <div><b>Fixture</b><span id="stateFixture">waiting</span></div>
+          <div><b>Scene</b><span id="stateScene">waiting</span></div>
+          <div><b>Frame</b><span id="stateFrame">—</span></div>
+          <div><b>State</b><span id="stateStatus">not launched</span></div>
+        </div>
+      </div>
+      <div class="controls" id="paperControls">
+        <button data-pb="play_pause">Play / pause</button>
+        <button data-pb="next_cue">Next cue</button>
+        <button data-pb="repeat_fixture">Repeat</button>
+        <button data-pb="open_receipts">Receipts</button>
+        <button data-pb="stop_run">Stop</button>
+      </div>
+      <div class="notice" id="notice">This parent is offline. PB-01 is synthetic. World Circuit starts only from one of its two local fixture entries; no workstation or VM controls are exposed.</div>
+    </section>
+    <aside class="panel">
+      <h2>Fixture actions</h2>
+      <div class="section">
+        <p class="minor">These named fixture transitions are the only commands exposed to the local game host.</p>
+        <div class="fixture-grid" id="fixtureActions"></div>
+        <div class="fixture-actions"><button id="exitGame" type="button">Exit local fixture</button></div>
+        <p class="minor" id="catalogNote"></p>
+      </div>
+      <h2>Paper Bay state and receipts</h2>
+      <div class="section"><pre class="receipts" id="receipts" aria-live="polite">Waiting for PB-01 state.</pre></div>
+    </aside>
+  </div>
+  <footer>Private local parent · synthetic fixtures only · no network · no desktop capture</footer>
+</main>
+<script id="fixture-catalog" type="application/json">__FIXTURE_SELECTOR__</script>
+<script>
+(() => {
+  'use strict';
+  const catalog = JSON.parse(document.getElementById('fixture-catalog').textContent);
+  const select = document.getElementById('fixture');
+  const paper = document.getElementById('paperBay');
+  const world = document.getElementById('worldScreen');
+  const allowedFixtureIds = new Set([
+    'start-meeting','show-deck','show-mail','close-a','close-b','switch-board','hand-over','wave','bow',
+    'apply-18','discard-19','restore-17','next','pause','resume','stop','show-page','write','show-screen','beads',
+    'play-shift','free-studio'
+  ]);
+  let request = 0;
+  let lastPaper = {time_seconds:0, visible_fixture_text:'', receipts:[], mode:'ready'};
+  let lastState = null;
+  const byId = id => document.getElementById(id);
+  const send = command => {
+    if (typeof window.__seatCommand !== 'function') return Promise.resolve({accepted:false,reason:'host-unavailable'});
+    return window.__seatCommand(command);
+  };
+  const item = (tag, text, id) => { const node=document.createElement(tag); node.textContent=text; if(id)node.id=id; return node; };
+  for (const fixture of catalog.fixtures) {
+    const option=document.createElement('option'); option.value=fixture.id; option.textContent=fixture.title; select.append(option);
+  }
+  for (const fixture of catalog.workshop_examples) {
+    const option=document.createElement('option'); option.value=`catalog:${fixture.id}`; option.textContent=`Catalog only · ${fixture.title}`; option.disabled=true; select.append(option);
+  }
+  byId('catalogNote').textContent=`Fixture selector source: pinned local fixture_workshop catalog (${catalog.source.catalog_entries} entries; host not queried). Two workshop entries are shown as metadata only.`;
+
+  const actionIds = ['start-meeting','show-deck','show-mail','close-a','close-b','switch-board','hand-over','wave','bow',
+    'apply-18','discard-19','restore-17','next','pause','resume','stop','show-page','write','show-screen','beads'];
+  for (const id of actionIds) {
+    const button=document.createElement('button'); button.type='button'; button.textContent=id; button.dataset.fixture=id;
+    button.addEventListener('click', () => { if (allowedFixtureIds.has(id)) send({op:'fixture',id}); });
+    byId('fixtureActions').append(button);
+  }
+
+  function showFixture(value) {
+    const isPaper = value === 'paper-bay/PB-01';
+    paper.hidden = !isPaper;
+    byId('paperControls').hidden = !isPaper;
+    world.classList.toggle('active', !isPaper);
+    byId('stageTitle').textContent = isPaper ? 'Paper Bay · PB-01' : (catalog.fixtures.find(x=>x.id===value)?.title || 'World Circuit');
+    byId('openFixture').textContent = isPaper ? 'Show PB-01' : 'Launch local fixture';
+  }
+  select.addEventListener('change', () => {
+    if (select.value.startsWith('catalog:')) return;
+    byId('openFixture').disabled = false;
+    showFixture(select.value);
+  });
+  byId('openFixture').addEventListener('click', () => {
+    showFixture(select.value);
+    if (select.value === 'world-circuit/play-shift') send({op:'fixture',id:'play-shift'});
+    else if (select.value === 'world-circuit/free-studio') send({op:'fixture',id:'free-studio'});
+  });
+  byId('exitGame').addEventListener('click', () => send({op:'exit'}));
+  for (const button of document.querySelectorAll('[data-pb]')) {
+    button.addEventListener('click', () => {
+      const action = button.dataset.pb;
+      paper.contentWindow.postMessage({channel:'stean.paper-bay.bridge/1',type:'action',request_id:`seat-${++request}`,action,args:{}}, '*');
+    });
+  }
+  byId('frame').addEventListener('click', event => {
+    if (!lastState) return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+    send({op:'point',x,y});
+  });
+
+  function currentRevision(text) { return /\bR18\b/.test(text) ? 'R18' : 'R17'; }
+  async function forwardStean(action, args={}) {
+    const kind = ({play_pause:'play',next_cue:'play',repeat_fixture:'repeat',open_receipts:'receipts',stop_run:'stop',seek_cue:'inspect'})[action];
+    if (!kind) return;
+    const cue = action === 'seek_cue' && Number.isInteger(args.time_seconds)
+      ? Math.min(96,Math.max(1,Math.round(args.time_seconds/5)+1))
+      : Math.min(96,Math.max(1,Math.round(Number(lastPaper.time_seconds||0)/5)+1));
+    return send({op:'stean',cue,active:currentRevision(lastPaper.visible_fixture_text||''),kind});
+  }
+  window.addEventListener('message', async event => {
+    if (event.source !== paper.contentWindow) return;
+    const message=event.data;
+    if (!message || message.channel !== 'stean.paper-bay.bridge/1' || typeof message.type !== 'string') return;
+    if (message.type === 'paper_bay.state') {
+      lastPaper = message.payload || lastPaper;
+      byId('receipts').textContent = JSON.stringify(lastPaper,null,2);
+    } else if (message.type === 'paper_bay.receipts') {
+      byId('receipts').textContent = JSON.stringify(message.payload,null,2);
+    } else if (message.type === 'paper_bay.action_result') {
+      const result=message.payload||{};
+      await forwardStean(result.action, result.action === 'seek_cue' ? {time_seconds:lastPaper.time_seconds} : {});
+    }
+  });
+
+  window.__seatUpdate = update => {
+    if (!update || update.schema !== 'wc-seat/1' || !Number.isInteger(update.seq) || typeof update.status !== 'string') return false;
+    lastState=update;
+    byId('stateFixture').textContent=update.fixture || '—';
+    byId('stateScene').textContent=update.scene || '—';
+    byId('stateFrame').textContent=String(update.frame ?? '—');
+    byId('stateStatus').textContent=update.status + (update.paused ? ' · paused' : '');
+    byId('status').textContent=`World Circuit · ${update.status} · seq ${update.seq} · ack ${update.ack}`;
+    if (update.imageData) byId('frame').src=`data:image/jpeg;base64,${update.imageData}`;
+    return true;
+  };
+  window.__seatCatalog = catalog;
+  select.value='paper-bay/PB-01';
+})();
+</script>
+</body>
+</html>

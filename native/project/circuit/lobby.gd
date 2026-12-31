@@ -58,6 +58,7 @@ func construct() -> void:
 	booth=SubViewport.new()
 	dais=Display.new()
 	movie=Film.new()
+	if host.request_table and (host.reel or "--native-highlights" in OS.get_cmdline_user_args()):movie.booth=host.tabletop
 	sky=ColorRect.new()
 	sky_fx=ShaderMaterial.new()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -84,6 +85,7 @@ func enter(slot: int = -1) -> void:
 	construct()
 	if slot>=0: selected=posmod(slot,8)
 	active=true
+	if host.request_table and host.reel:movie.booth=host.tabletop
 	active_clock=0.
 	contact=""
 	dais.active=true
@@ -373,7 +375,7 @@ func panel_at(x: float,y: float,w: float,h: float) -> void:
 	var base:=frame.end.y-17.
 	plate(Rect2(x+10.,base-18.,159.,27.),Color("12111def"),6.)
 	draw_circle(Vector2(x+25.,base-5.),3.4,accent)
-	label("Recorded preview",x+36.,base-5.,13,PAPER,0,-1,true)
+	label("3D from recording" if movie.stage_preview else "Recorded preview",x+36.,base-5.,13,PAPER,0,-1,true)
 	var control:=Vector2(frame.end.x-25.,base-7.)
 	draw_circle(control,16.,Color("141424ee"))
 	if playing:

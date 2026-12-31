@@ -1,0 +1,274 @@
+{
+  "id": "SYN-G01-LAST-LIGHT-v1",
+  "status": "source-derived simulator; source parity pending",
+  "mode": {
+    "modeId": "G01",
+    "toy": "Last Light",
+    "variant": "regular 20-second practice toy, unassisted",
+    "sourcePath": "dist/dev13/source/src/games/portal-arcade/index.html",
+    "sourceSha256": "ee0246f7a6071459585887ad1c112c439796422b90e07460a92f347042281607",
+    "sourceRules": "parse text to a bounded deterministic seed; q.id 1 initializes one of six orders; each correct lamp increments points; any wrong lamp resets points to zero; points 3 returns won; timeout is 20 seconds at 60 Hz."
+  },
+  "interface": {
+    "reset": "LastLightEpisode({prompt,rules})",
+    "step": "one native inputGame call, followed by one 60 Hz frame timer update",
+    "observe": "public goal string and visible status include the full order and next lamp; legal actions wait, 1, 2, 3",
+    "reward": "native points delta; wrong choice can reduce score to zero",
+    "hiddenLeak": "source deliberately displays order; no hidden fields exposed to policies"
+  },
+  "split": {
+    "patternFamilies": 6,
+    "trainOrderIds": [
+      4,
+      1,
+      3,
+      0
+    ],
+    "developmentOrderIds": [
+      5
+    ],
+    "testOrderIds": [
+      2
+    ],
+    "trainPromptCountPerOrder": 8,
+    "developmentPromptCount": 4,
+    "testPromptCount": 5,
+    "note": "Only one of six source order families is held out. Prompt variants that map to the same family are not independent game layouts."
+  },
+  "experiment": {
+    "trainingPairs": 5,
+    "trainingEpisodesPerPair": 400,
+    "heldOutTestEpisodes": 75,
+    "policies": [
+      "visible_cue_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "next lamp parsed from the source-visible status; 3 states \u00d7 3 actions",
+      "alpha": 0.2,
+      "gamma": 0.9,
+      "epsilon": "linear 0.8 to 0.05 over first 80 percent of training",
+      "shaping": "+1 on positive score delta, -1 on reset-to-zero, 0 otherwise"
+    },
+    "sampleEfficiency": {
+      "developmentCheckEveryEpisodes": 50,
+      "episodesToFirstFullDevelopmentClear": {
+        "0": 100,
+        "1": 50,
+        "2": 50,
+        "3": 100,
+        "4": 50
+      }
+    },
+    "metrics": {
+      "visible_cue_script": {
+        "episodes": 25,
+        "successes": 25,
+        "exactClearRate": 1,
+        "meanScore": 3,
+        "meanFrames": 3,
+        "timeouts": 0,
+        "illegalActions": 0,
+        "worstRunClearRate": 1
+      },
+      "uniform_legal": {
+        "episodes": 25,
+        "successes": 25,
+        "exactClearRate": 1,
+        "meanScore": 3,
+        "meanFrames": 46.24,
+        "timeouts": 0,
+        "illegalActions": 0,
+        "worstRunClearRate": 1
+      },
+      "tabular_q": {
+        "episodes": 25,
+        "successes": 20,
+        "exactClearRate": 0.8,
+        "meanScore": 2.4,
+        "meanFrames": 242.4,
+        "timeouts": 5,
+        "illegalActions": 0,
+        "worstRunClearRate": 0
+      }
+    },
+    "perRun": {
+      "0": {
+        "visible_cue_script": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        },
+        "uniform_legal": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 54.4
+        },
+        "tabular_q": {
+          "episodes": 5,
+          "successes": 0,
+          "clearRate": 0,
+          "meanFrames": 1200
+        }
+      },
+      "1": {
+        "visible_cue_script": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        },
+        "uniform_legal": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 39.4
+        },
+        "tabular_q": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        }
+      },
+      "2": {
+        "visible_cue_script": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        },
+        "uniform_legal": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 58
+        },
+        "tabular_q": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        }
+      },
+      "3": {
+        "visible_cue_script": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        },
+        "uniform_legal": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 54.6
+        },
+        "tabular_q": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        }
+      },
+      "4": {
+        "visible_cue_script": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        },
+        "uniform_legal": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 24.8
+        },
+        "tabular_q": {
+          "episodes": 5,
+          "successes": 5,
+          "clearRate": 1,
+          "meanFrames": 3
+        }
+      }
+    },
+    "pairedClearDifferenceVsVisibleScript": {
+      "uniform_legal": {
+        "numerator": 0,
+        "denominator": 25,
+        "mean": 0
+      },
+      "tabular_q": {
+        "numerator": -5,
+        "denominator": 25,
+        "mean": -0.2
+      }
+    },
+    "failureCount": 5,
+    "trainingActionFrames": 21936,
+    "evaluationActionFrames": 7291,
+    "files": {
+      "trainingEpisodes": "training-episodes.csv",
+      "trainingCurve": "training-curve.csv",
+      "developmentCurve": "development-curve.csv",
+      "evaluation": "evaluation.csv",
+      "failures": "held-out-failures.csv"
+    }
+  },
+  "resources": {
+    "cpuSeconds": 2.337055,
+    "trainingEpisodes": 2000,
+    "evaluationRecords": 75
+  },
+  "sourceParity": {
+    "status": "LOCAL_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "scope": "The 43 bounded local tests pass against pinned dist/dev13 source. Independent integration-level replay from the parent QA interface has not been supplied or run."
+  },
+  "limitations": [
+    "Native inputGame and parser are used directly; this port owns only fixed 60 Hz timer progression and terminal record.",
+    "A policy receives the full answer in visibleGoal and a next-lamp cue in visibleStatus. This is the actual current game presentation.",
+    "Uniform random actions can retry as fast as one input per 60 Hz frame; no artificial input cooldown is added.",
+    "The held-out set contains one of six order families; prompt variants are not independent layouts. Episode seed is parsed from the prompt; no seeded randomness occurs after reset.",
+    "Results do not establish performance for the other three toys, full G01 flow, or the full circuit."
+  ],
+  "sourcePins": {
+    "dist/dev13/source/src/games/portal-arcade/index.html": "ee0246f7a6071459585887ad1c112c439796422b90e07460a92f347042281607",
+    "research/bots/g01-last-light/port.js": "f8317fec6f3403b0acc15664e60817edb0a674176470b881be0be2ea3bdb28de",
+    "research/bots/g01-last-light/policies.js": "b9a50cd0a5e2d3deb8c3dd4bc23953158393e566651a095b1d36efd5e3eb4782",
+    "research/bots/g01-last-light/study.js": "0ec6fff48e0b5175afdd37873d2929bf152c2078d71e37eef2f7735cd0fc283e",
+    "research/bots/common/rng.js": "29e137c7552459a939847394b5a9858de6e5765fede7a8195a020a063abf7e1f"
+  },
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "6c9a0c49ec263c458ba258d796bfc35dccf81332785d308ded7a72e020f50fd8",
+      "bytes": 270360
+    },
+    "training-curve.csv": {
+      "sha256": "f9451db5647edd5ca6a091c437eb4d23252bc75ef47a7d2651b994ca70373215",
+      "bytes": 1309
+    },
+    "development-curve.csv": {
+      "sha256": "ed5ba56c4087818d16ead5ce4958e1f757364f8cf70e54807934abad2241e8d4",
+      "bytes": 4812
+    },
+    "evaluation.csv": {
+      "sha256": "f2dff078eb19e7b423dc7b00bd7d2be9dcabc25798854cc596612c170a28175b",
+      "bytes": 11540
+    },
+    "held-out-failures.csv": {
+      "sha256": "7d2b3a105cc9a07115d6ac3a1f1e7fb75eca1d5ca1756f3eccdc31718511ceda",
+      "bytes": 807
+    },
+    "q-tables.json": {
+      "sha256": "526b922daf76f0224e226d0b70df763a1254df0c622228ba6ce5a2f9086054d7",
+      "bytes": 2258
+    },
+    "parity-fixtures.json": {
+      "sha256": "dad2ba82cd8ac1369186b30201e61193ced309de9dfbec99605449e82bce718d",
+      "bytes": 189527
+    }
+  }
+}

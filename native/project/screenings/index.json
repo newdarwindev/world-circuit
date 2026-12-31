@@ -1,0 +1,64 @@
+{
+  "fps": 24,
+  "length": 144,
+  "modes": {
+    "camera-tag": {
+      "bytes": 11149053,
+      "images": 95,
+      "index": "60dc9336366387368e6e1c184e983a163b576b10d396080eb0f9e03a1d0ea842",
+      "sha256": "821df0637209b5f7ddbb3fc37cd192558392249ab7475fc8b3570da76ca2be3c",
+      "states": 95
+    },
+    "director-cut": {
+      "bytes": 15277820,
+      "images": 144,
+      "index": "d2c4233cf5435045f5a11c9181dca3dea1ffc945fee23e1ff49980f2ec123650",
+      "sha256": "8a09c1cc1e67b7d3c965f26a72e1c1c10e9ec539e30fbbe5665bf13fb7e96bc9",
+      "states": 144
+    },
+    "game-mutation": {
+      "bytes": 18416638,
+      "images": 144,
+      "index": "89d73eeb2183b341572e333e5f8f30e334062cad05157477ca8942093eee81ff",
+      "sha256": "13eb6a47186970261366b86958178fe098004f457bd7f7b4aed4c03a8ca16baf",
+      "states": 26
+    },
+    "perspective-break": {
+      "bytes": 7847948,
+      "images": 79,
+      "index": "830e177dac123c1d3453d25f2d1e7180409a6681adf2f6780e968c4ec0b48c8e",
+      "sha256": "1a3fbcd86d7584a2b778b591fedbdd4c67bf22d7db34d122a62b080c54643aee",
+      "states": 9
+    },
+    "portal-arcade": {
+      "bytes": 1995801,
+      "images": 20,
+      "index": "b771db9fe5efb2bffd288b747c8b0b75cb12f2520f1cfc9e934d400ee106d9b8",
+      "sha256": "0fb315ce82c0e6d75e475c8664363bc4173967472f15082ff42527300a0282c5",
+      "states": 132
+    },
+    "windowball": {
+      "bytes": 13090119,
+      "images": 137,
+      "index": "a90ad23f0d60d8c6bbcec0a6f71a160814aa3d0ab2bda973edda8aa9804e0227",
+      "sha256": "f9e47908a8431c01ae2e716834a4008574adef22eafd40ee707d2955027cb10b",
+      "states": 115
+    },
+    "world-anarchy": {
+      "bytes": 10961077,
+      "images": 98,
+      "index": "e745e20e9562d9d16c7ec390b23c09d8d2453d40b8ed8fd69ee4ce4fffc53517",
+      "sha256": "b159154bd0fd000346e6ef5b9a239991d320d640abafdff851bf44f5e437e14f",
+      "states": 111
+    },
+    "zoo-shift": {
+      "bytes": 13557023,
+      "images": 144,
+      "index": "714d8f5f27aebb6b034a0c3a67127a6aec1112488cf5a60b384da2f74872ca2b",
+      "sha256": "e006a35ddfef98ccb019a2446b8d90d40621e3c9acd934027c76cec7fa968a4f",
+      "states": 63
+    }
+  },
+  "product": "fd204ac691c561b689e0fd34dd46347370a2d9ea329042db414b3de8c3116d98",
+  "schema": "wc-native-reels/1"
+}

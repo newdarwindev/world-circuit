@@ -1,0 +1,705 @@
+{
+  "id": "SYN-WC-CIRCUIT-v1",
+  "status": "source-derived simulator evaluation; aggregate success is all required stops won",
+  "interface": {
+    "reset": "createEpisode(slot,circuitSeed,split)",
+    "observe": "frozen public episode observation and explicit native legal action mask",
+    "step": "one game-specific public action; adapters preserve each native game tick/decision boundary",
+    "reward": "record native reward per stop; report normalized successful-stop fraction and binary all-stop success; no cross-game raw score sum is treated as meaningful",
+    "terminal": "each stop must expose native terminal win; a capped or rejected episode counts as a failed stop"
+  },
+  "routes": {
+    "full": {
+      "slots": [
+        "g01-last-light",
+        "g02-signal-jam",
+        "g03-parcel-pinball",
+        "g04-camera-tag",
+        "g05-world-anarchy",
+        "g06-windowball",
+        "g07-perspective-break",
+        "g08-mimic"
+      ],
+      "repetitions": 8,
+      "split": "each mode’s published held-out task where one exists"
+    },
+    "threeStop": {
+      "slots": [
+        "g04-camera-tag",
+        "g06-windowball",
+        "g07-perspective-break"
+      ],
+      "repetitions": 12,
+      "split": "fixed held-out room / venues / route-seed variants for G04, G06, G07"
+    }
+  },
+  "policies": [
+    "random",
+    "scripted",
+    "learned"
+  ],
+  "policyProvenance": {
+    "learnedTables": {
+      "g01-last-light": {
+        "file": "bots/g01-last-light/q-tables.json",
+        "sha256": "526b922daf76f0224e226d0b70df763a1254df0c622228ba6ce5a2f9086054d7"
+      },
+      "g02-signal-jam": {
+        "file": "bots/g02-signal-jam/q-tables.json",
+        "sha256": "46a244622f44d86e54dc311a85419a19b43b35fff80c87ca6b8d910039f2b094"
+      },
+      "g03-parcel-pinball": {
+        "file": "bots/g03-parcel-pinball/q-tables.json",
+        "sha256": "ab3acd7f240bbddae1c9a3e194fe82116321bfc96ba19228c6ec9a2223bd1ab3"
+      },
+      "g04-camera-tag": {
+        "file": "bots/g04-camera-tag/report.json",
+        "sha256": "8deb1d627cf7d3fcbff36c8f5d458ab81ec2a6fb298dc874aa847d4fa4ec5724"
+      },
+      "g05-world-anarchy": {
+        "file": "bots/g05-world-anarchy/q-tables.json",
+        "sha256": "198b486c6fb026a61147a638bf59dc3683377870d384ff8eae4fda4a4352cbf1"
+      },
+      "g06-windowball": {
+        "file": "bots/g06-windowball/q-tables.json",
+        "sha256": "a9793d2d38b25fe4f9534ea1a1ee9673f697ffdb47fe0cd0b0dde537778e075a"
+      },
+      "g07-perspective-break": {
+        "file": "bots/g07-perspective-break/q-tables.json",
+        "sha256": "3ef1fa75165d435b17553932591cbd389a17b2b7709d75a5e220e8146d7fbec9"
+      },
+      "g08-mimic": {
+        "file": "bots/g08-mimic/q-tables.json",
+        "sha256": "052a0baef9e380867474f9f832a9d5ee836ccaf165a165a9a142d5994decdcab"
+      }
+    },
+    "sourceManifest": {
+      "id": "SYN-WC-STAGE-B-SOURCE-MANIFEST-v1",
+      "tree": "dist/dev13/source/src/games/*/index.html",
+      "productSha256": "8ee1225306ce251cae398031ad1073d051692bc4fa38cf68c0ba20b991350e44",
+      "games": {
+        "g01-last-light": {
+          "path": "dist/dev13/source/src/games/portal-arcade/index.html",
+          "sha256": "ee0246f7a6071459585887ad1c112c439796422b90e07460a92f347042281607"
+        },
+        "g02-signal-jam": {
+          "path": "dist/dev13/source/src/games/zoo-shift/index.html",
+          "sha256": "f4bd8fbad341d4228a1ad583e0a378fb7d79fe2548a7ee68a0f42108f1fa70f6"
+        },
+        "g03-parcel-pinball": {
+          "path": "dist/dev13/source/src/games/game-mutation/index.html",
+          "sha256": "c42470891007681327c6e797800ad118d0121682b0b00f641b0b3c639fcc7aa8"
+        },
+        "g04-camera-tag": {
+          "path": "dist/dev13/source/src/games/camera-tag/index.html",
+          "sha256": "74b3f07aba9ae8cd442e5c5aa1cfbea2ef808e7f4430f62d9331134e6bf1c910"
+        },
+        "g05-world-anarchy": {
+          "path": "dist/dev13/source/src/games/world-anarchy/index.html",
+          "sha256": "786b635fe208cbb9cbe0ff5b2a85aa8a7a53fdc2dd0dc4af49f795a334cc285c"
+        },
+        "g06-windowball": {
+          "path": "dist/dev13/source/src/games/windowball/index.html",
+          "sha256": "d72312e4d01eb7036b5cc37345e6846e701308f82c2dc0547cd57bb13a211124"
+        },
+        "g07-perspective-break": {
+          "path": "dist/dev13/source/src/games/perspective-break/index.html",
+          "sha256": "92e9050ab7e5b14c7dcfe35a689b8e2f55ffefd45c9b38ddc460d7e705777f69"
+        },
+        "g08-mimic": {
+          "path": "dist/dev13/source/src/games/director-cut/index.html",
+          "sha256": "5c4c8be34487f8ce3916c538bfe530dadcfa6f7ae5bd1d5fd8cea19894fe85c5"
+        }
+      }
+    },
+    "note": "Learned tables are mode-specific artifacts; their training budgets and held-out limits are reported per mode. No cross-mode transfer or common reward scale is claimed."
+  },
+  "summary": [
+    {
+      "route": "full-eight-stop",
+      "policy": "random",
+      "episodes": 8,
+      "complete": 0,
+      "completionRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanStops": 1.125,
+      "failureCounts": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 8,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      }
+    },
+    {
+      "route": "full-eight-stop",
+      "policy": "scripted",
+      "episodes": 8,
+      "complete": 2,
+      "completionRate": 0.25,
+      "wilson95Low": 0.07147768885802763,
+      "wilson95High": 0.5907301208974108,
+      "meanStops": 7,
+      "failureCounts": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 6,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      }
+    },
+    {
+      "route": "full-eight-stop",
+      "policy": "learned",
+      "episodes": 8,
+      "complete": 0,
+      "completionRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanStops": 2.5,
+      "failureCounts": {
+        "g01-last-light": 8,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      }
+    },
+    {
+      "route": "heldout-three-stop",
+      "policy": "random",
+      "episodes": 12,
+      "complete": 0,
+      "completionRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanStops": 0,
+      "failureCounts": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      }
+    },
+    {
+      "route": "heldout-three-stop",
+      "policy": "scripted",
+      "episodes": 12,
+      "complete": 9,
+      "completionRate": 0.75,
+      "wilson95Low": 0.46768966087934005,
+      "wilson95High": 0.9110599603710386,
+      "meanStops": 2.75,
+      "failureCounts": {
+        "g04-camera-tag": 0,
+        "g06-windowball": 3,
+        "g07-perspective-break": 0
+      }
+    },
+    {
+      "route": "heldout-three-stop",
+      "policy": "learned",
+      "episodes": 12,
+      "complete": 0,
+      "completionRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanStops": 0.5,
+      "failureCounts": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      }
+    }
+  ],
+  "perMode": [
+    {
+      "route": "full-eight-stop",
+      "slot": "g01-last-light",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 3,
+      "meanDecisions": 57.5
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g01-last-light",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 3,
+      "meanDecisions": 3
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g01-last-light",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0,
+      "meanDecisions": 1200
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g02-signal-jam",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0,
+      "meanDecisions": 27.5
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g02-signal-jam",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 735,
+      "meanDecisions": 18
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g02-signal-jam",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 735,
+      "meanDecisions": 18
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g03-parcel-pinball",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "wilson95Low": 0.02241690886329617,
+      "wilson95High": 0.4708948057698615,
+      "meanNativeReward": 4,
+      "meanDecisions": 1759.375
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g03-parcel-pinball",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 6,
+      "meanDecisions": 169
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g03-parcel-pinball",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0,
+      "meanDecisions": 1800
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g04-camera-tag",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": -97.375,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g04-camera-tag",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 431,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g04-camera-tag",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": -125,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g05-world-anarchy",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 91.25,
+      "meanDecisions": 487.125
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g05-world-anarchy",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 2,
+      "winRate": 0.25,
+      "wilson95Low": 0.07147768885802763,
+      "wilson95High": 0.5907301208974108,
+      "meanNativeReward": 2645.625,
+      "meanDecisions": 1880.625
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g05-world-anarchy",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 88.125,
+      "meanDecisions": 2161
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g06-windowball",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": -0.5,
+      "meanDecisions": 1458
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g06-windowball",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 6,
+      "winRate": 0.75,
+      "wilson95Low": 0.40926987910258916,
+      "wilson95High": 0.9285223111419724,
+      "meanNativeReward": 0.75,
+      "meanDecisions": 1520.75
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g06-windowball",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 4,
+      "winRate": 0.5,
+      "wilson95Low": 0.21521252682444186,
+      "wilson95High": 0.7847874731755582,
+      "meanNativeReward": 0.5,
+      "meanDecisions": 1534.25
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g07-perspective-break",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0,
+      "meanDecisions": 13501
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g07-perspective-break",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 3275,
+      "meanDecisions": 475
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g07-perspective-break",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0,
+      "meanDecisions": 13501
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g08-mimic",
+      "policy": "random",
+      "episodes": 8,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.3244156195108769,
+      "meanNativeReward": 0.5,
+      "meanDecisions": 6.25
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g08-mimic",
+      "policy": "scripted",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 12,
+      "meanDecisions": 29
+    },
+    {
+      "route": "full-eight-stop",
+      "slot": "g08-mimic",
+      "policy": "learned",
+      "episodes": 8,
+      "wins": 8,
+      "winRate": 1,
+      "wilson95Low": 0.6755843804891231,
+      "wilson95High": 1,
+      "meanNativeReward": 12,
+      "meanDecisions": 29
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g04-camera-tag",
+      "policy": "random",
+      "episodes": 12,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanNativeReward": -89,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g04-camera-tag",
+      "policy": "scripted",
+      "episodes": 12,
+      "wins": 12,
+      "winRate": 1,
+      "wilson95Low": 0.7574992425007574,
+      "wilson95High": 1,
+      "meanNativeReward": 431,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g04-camera-tag",
+      "policy": "learned",
+      "episodes": 12,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanNativeReward": -125,
+      "meanDecisions": 5581
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g06-windowball",
+      "policy": "random",
+      "episodes": 12,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanNativeReward": -0.75,
+      "meanDecisions": 1150.0833333333333
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g06-windowball",
+      "policy": "scripted",
+      "episodes": 12,
+      "wins": 9,
+      "winRate": 0.75,
+      "wilson95Low": 0.46768966087934005,
+      "wilson95High": 0.9110599603710386,
+      "meanNativeReward": 0.75,
+      "meanDecisions": 1520.75
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g06-windowball",
+      "policy": "learned",
+      "episodes": 12,
+      "wins": 6,
+      "winRate": 0.5,
+      "wilson95Low": 0.2537781703934222,
+      "wilson95High": 0.7462218296065778,
+      "meanNativeReward": 0.5,
+      "meanDecisions": 1534.25
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g07-perspective-break",
+      "policy": "random",
+      "episodes": 12,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanNativeReward": 0,
+      "meanDecisions": 13501
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g07-perspective-break",
+      "policy": "scripted",
+      "episodes": 12,
+      "wins": 12,
+      "winRate": 1,
+      "wilson95Low": 0.7574992425007574,
+      "wilson95High": 1,
+      "meanNativeReward": 3275,
+      "meanDecisions": 475
+    },
+    {
+      "route": "heldout-three-stop",
+      "slot": "g07-perspective-break",
+      "policy": "learned",
+      "episodes": 12,
+      "wins": 0,
+      "winRate": 0,
+      "wilson95Low": 0,
+      "wilson95High": 0.2425007574992425,
+      "meanNativeReward": 0,
+      "meanDecisions": 13501
+    }
+  ],
+  "confidenceIntervals": {
+    "method": "Wilson 95% interval for win/completion proportions",
+    "note": "Intervals treat each seeded circuit trial as one observation; deterministic content families may be repeated and are not independent layout samples."
+  },
+  "failureAnalysis": {
+    "failureRows": 49,
+    "files": {
+      "allStops": "circuit-stage-evaluation.csv",
+      "failedCircuits": "circuit-failures.csv"
+    },
+    "firstFailureCounts": {
+      "full-eight-stop:random": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 8,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "full-eight-stop:scripted": {
+        "g01-last-light": 0,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 6,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "full-eight-stop:learned": {
+        "g01-last-light": 8,
+        "g02-signal-jam": 0,
+        "g03-parcel-pinball": 0,
+        "g04-camera-tag": 0,
+        "g05-world-anarchy": 0,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0,
+        "g08-mimic": 0
+      },
+      "heldout-three-stop:random": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      },
+      "heldout-three-stop:scripted": {
+        "g04-camera-tag": 0,
+        "g06-windowball": 3,
+        "g07-perspective-break": 0
+      },
+      "heldout-three-stop:learned": {
+        "g04-camera-tag": 12,
+        "g06-windowball": 0,
+        "g07-perspective-break": 0
+      }
+    }
+  },
+  "resources": {
+    "cpuSeconds": 26.339613,
+    "fullCircuitRuns": 24,
+    "threeStopRuns": 36
+  },
+  "limitations": [
+    "This is a local synthetic evaluator. It does not use browsers, real inputs, application control, or game data outside these source files.",
+    "The three-stop route is a focused regression on G04/G06/G07, not a random sample of every possible three-game subset.",
+    "The full eight-stop route combines mode-specific held-out tasks; it does not establish World Circuit product acceptance or general 60 Hz performance.",
+    "Confidence intervals do not turn repeated policy seeds on one deterministic layout into independent layout evidence."
+  ],
+  "artifacts": {
+    "circuit-evaluation.csv": {
+      "sha256": "9ef95274118059644c985225b182403870c7e9980e715c8cf2045e712f0d715b",
+      "bytes": 4750
+    },
+    "circuit-stage-evaluation.csv": {
+      "sha256": "b277e2e9f1d52f490f325c8941d7e88a5fa880dce41ddb60fdfe91004027c41d",
+      "bytes": 54069
+    },
+    "circuit-failures.csv": {
+      "sha256": "65e1ec8a6e0bf3326e737720aabff05888f523b16e63a5c63b2ff2be8c75c0b1",
+      "bytes": 3754
+    }
+  }
+}

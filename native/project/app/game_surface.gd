@@ -5,6 +5,7 @@ const Catalog = preload("res://app/catalog.gd")
 const RESOLUTION := Vector2i(1200,720)
 const LIMIT := 1500000
 const PRODUCT := "7057634bf0309cc8ca9eb07d0cd1886904b12babb8c3327b49fda476303ef32e"
+const STAGE_PRODUCT := "fd204ac691c561b689e0fd34dd46347370a2d9ea329042db414b3de8c3116d98"
 signal first_frame(texture: Texture2D)
 signal failed(message: String)
 signal status_changed(value: Dictionary)
@@ -53,13 +54,16 @@ func connect_game(mode: String, testing := false) -> void:
 	if FileAccess.get_sha256(bridge.path_join("World-Circuit.html")) != PRODUCT:
 		_fault("The game file does not match the verified release.")
 		return
+	if FileAccess.get_sha256(bridge.path_join("Studio.html")) != STAGE_PRODUCT:
+		_fault("The native display extension does not match this release.")
+		return
 	var save := OS.get_user_data_dir()
 	if testing: save = save.path_join("checks/trial-%d" % OS.get_process_id())
 	var old := OS.get_environment("WC_SAVE_DIR")
 	OS.set_environment("WC_SAVE_DIR",save)
 	var old_scene := OS.get_environment("WC_NATIVE_SCENE")
 	OS.set_environment("WC_NATIVE_SCENE","1")
-	var child := OS.execute_with_pipe(exe,[bridge.path_join("bridge.cjs")],false)
+	var child := OS.execute_with_pipe(exe,[bridge.path_join("bridge.cjs"),"--studio"],false)
 	if old_scene.is_empty(): OS.unset_environment("WC_NATIVE_SCENE")
 	else: OS.set_environment("WC_NATIVE_SCENE",old_scene)
 	if old.is_empty(): OS.unset_environment("WC_SAVE_DIR")

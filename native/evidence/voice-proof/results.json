@@ -1,0 +1,219 @@
+{
+  "method": "offline Vosk recognition of locally synthesized generic speech (macOS say), converted with afconvert; silence generated in Python",
+  "model_archive_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+  "cli": [
+    {
+      "file": "01-start-meeting.wav",
+      "match": true,
+      "command": "start-meeting",
+      "transcript": "start meeting",
+      "confidence": 1.0
+    },
+    {
+      "file": "02-show-deck.wav",
+      "match": true,
+      "command": "show-deck",
+      "transcript": "show deck",
+      "confidence": 1.0
+    },
+    {
+      "file": "03-show-mail.wav",
+      "match": true,
+      "command": "show-mail",
+      "transcript": "show mail",
+      "confidence": 1.0
+    },
+    {
+      "file": "04-close-a.wav",
+      "match": true,
+      "command": "close-a",
+      "transcript": "close feed a",
+      "confidence": 1.0
+    },
+    {
+      "file": "05-close-b.wav",
+      "match": true,
+      "command": "close-b",
+      "transcript": "close feed b",
+      "confidence": 1.0
+    },
+    {
+      "file": "06-switch-board.wav",
+      "match": true,
+      "command": "switch-board",
+      "transcript": "switch board",
+      "confidence": 1.0
+    },
+    {
+      "file": "07-hand-over.wav",
+      "match": true,
+      "command": "hand-over",
+      "transcript": "pass the deck",
+      "confidence": 1.0
+    },
+    {
+      "file": "08-wave.wav",
+      "match": true,
+      "command": "wave",
+      "transcript": "wave",
+      "confidence": 1.0
+    },
+    {
+      "file": "09-bow.wav",
+      "match": true,
+      "command": "bow",
+      "transcript": "bow",
+      "confidence": 1.0
+    },
+    {
+      "file": "10-apply-18.wav",
+      "match": false,
+      "command": null,
+      "transcript": "[unk] apply amber",
+      "confidence": 0.9223423333333334
+    },
+    {
+      "file": "11-discard-19.wav",
+      "match": true,
+      "command": "discard-19",
+      "transcript": "discard draft",
+      "confidence": 1.0
+    },
+    {
+      "file": "12-restore-17.wav",
+      "match": true,
+      "command": "restore-17",
+      "transcript": "restore blue",
+      "confidence": 1.0
+    },
+    {
+      "file": "13-next.wav",
+      "match": true,
+      "command": "next",
+      "transcript": "next cue",
+      "confidence": 1.0
+    },
+    {
+      "file": "14-pause.wav",
+      "match": true,
+      "command": "pause",
+      "transcript": "pause",
+      "confidence": 1.0
+    },
+    {
+      "file": "15-resume.wav",
+      "match": true,
+      "command": "resume",
+      "transcript": "resume",
+      "confidence": 1.0
+    },
+    {
+      "file": "16-stop.wav",
+      "match": true,
+      "command": "stop",
+      "transcript": "stop rehearsal",
+      "confidence": 1.0
+    },
+    {
+      "file": "17-show-page.wav",
+      "match": true,
+      "command": "show-page",
+      "transcript": "show paper",
+      "confidence": 1.0
+    },
+    {
+      "file": "18-write.wav",
+      "match": true,
+      "command": "write",
+      "transcript": "write a note",
+      "confidence": 1.0
+    },
+    {
+      "file": "19-show-screen.wav",
+      "match": true,
+      "command": "show-screen",
+      "transcript": "show screen",
+      "confidence": 1.0
+    },
+    {
+      "file": "20-beads.wav",
+      "match": true,
+      "command": "beads",
+      "transcript": "count beads",
+      "confidence": 1.0
+    },
+    {
+      "file": "21-unknown.wav",
+      "match": false,
+      "command": null,
+      "transcript": "[unk]",
+      "confidence": 1.0
+    },
+    {
+      "file": "22-ambiguous.wav",
+      "match": false,
+      "command": null,
+      "transcript": "show deck a show mail",
+      "confidence": 0.900253
+    },
+    {
+      "file": "23-fragment.wav",
+      "match": false,
+      "command": null,
+      "transcript": "show",
+      "confidence": 1.0
+    },
+    {
+      "file": "24-silence.wav",
+      "match": false,
+      "command": null,
+      "transcript": "",
+      "confidence": null
+    },
+    {
+      "file": "25-apply-18-eddy.wav",
+      "match": false,
+      "command": null,
+      "transcript": "[unk] apply amber",
+      "confidence": 0.9156223333333333
+    },
+    {
+      "file": "26-apply-18-padded.wav",
+      "match": true,
+      "command": "apply-18",
+      "transcript": "apply amber",
+      "confidence": 1.0
+    }
+  ],
+  "jsonl_server": [
+    {
+      "file": "01-start-meeting.wav",
+      "match": true,
+      "command": "start-meeting",
+      "transcript": "start meeting",
+      "confidence": 1.0
+    },
+    {
+      "file": "26-apply-18-padded.wav",
+      "match": true,
+      "command": "apply-18",
+      "transcript": "apply amber",
+      "confidence": 1.0
+    },
+    {
+      "file": "22-ambiguous.wav",
+      "match": false,
+      "command": null,
+      "transcript": "show deck show mail",
+      "confidence": 1.0
+    },
+    {
+      "file": "24-silence.wav",
+      "match": false,
+      "command": null,
+      "transcript": "",
+      "confidence": null
+    }
+  ],
+  "transcript_policy": "exact normalized allowlist phrase plus confidence >= 0.76; unknown/extra words reject"
+}

@@ -1,0 +1,277 @@
+{
+  "disclaimer": "This data is an art-direction proposal. It is not a meeting record, consent evidence, reviewer response, product approval, or live-service capability.",
+  "mode_directions": [
+    {
+      "activity_id": "pipeline",
+      "activity_name": "Hot Potato Pipeline",
+      "cast_roles": [
+        {
+          "cast": "one currently selected crew animal",
+          "role": "courier",
+          "support": "single selectable courier in the source task"
+        },
+        {
+          "cast": "non-character handoff station",
+          "role": "midway helper",
+          "support": "the shift route's lit midway helper"
+        }
+      ],
+      "controls": "Use the original room selection, arrows/WASD, Space, crew keys 1-3, and Shift.",
+      "game_task": "Keep the existing parcel route, pickup, midway handoff, destination, timers, and power cooldown unchanged.",
+      "mode_id": "zoo-shift",
+      "scenario_refs": [
+        "f7-t1",
+        "f7-t2",
+        "01",
+        "02",
+        "03",
+        "06"
+      ],
+      "stage_direction": "Stage a small folio as the parcel. The selected courier collects it, reaches the lit midway helper, hands it over, and continues to the named destination. Place origin and destination in reciprocal views; on the fixture cut, close A while B continues the route."
+    },
+    {
+      "activity_id": "raid",
+      "activity_name": "Desk Raid",
+      "cast_roles": [
+        {
+          "cast": "owl",
+          "role": "desk A",
+          "support": "source explicitly assigns Owl to seat 0"
+        },
+        {
+          "cast": "bear",
+          "role": "desk B",
+          "support": "source explicitly assigns Bear to seat 1"
+        }
+      ],
+      "controls": "Keep the original Owl Q/W/A/S/F and Bear U/I/J/K/L controls.",
+      "game_task": "Collect the named parts in order and fit both desks within the original three-second window.",
+      "mode_id": "zoo-shift",
+      "scenario_refs": [
+        "f7-t1",
+        "f7-t2",
+        "03",
+        "06"
+      ],
+      "stage_direction": "Keep the two desks visibly separate. Show the shared Part B shelf, its current holder or return state, and each desk's own list. At a reciprocal cut, close the Owl-side view only; Bear's real desk activity continues. A missing count stays unshown as unknown."
+    },
+    {
+      "activity_id": "signal",
+      "activity_name": "Signal Jam",
+      "cast_roles": [
+        {
+          "cast": "fox",
+          "role": "transmitter / map reader",
+          "support": "source explicitly labels Fox as map reader/transmitter"
+        },
+        {
+          "cast": "owl",
+          "role": "receiver / runner",
+          "support": "source explicitly labels Owl as receiver/runner"
+        }
+      ],
+      "controls": "Use the existing Space view handoff and room selection/confirmation controls.",
+      "game_task": "Keep the original ordered symbol task, pass-and-play transition, room confirmation, and retry rules unchanged.",
+      "mode_id": "zoo-shift",
+      "scenario_refs": [
+        "03",
+        "04Q",
+        "06"
+      ],
+      "stage_direction": "Show the active role's live view on A. After the normal pass to the receiver, move the receiver's room view to B and keep B changing as symbols are confirmed. In the 04Q take, replace any imagined reading with role labels and captions only. Stop covers both views immediately."
+    },
+    {
+      "activity_id": "duel",
+      "activity_name": "Deadline Duel",
+      "cast_roles": [
+        {
+          "cast": "fox",
+          "role": "racer A",
+          "support": "source explicitly assigns Fox to seat 0"
+        },
+        {
+          "cast": "bear",
+          "role": "racer B",
+          "support": "source explicitly assigns CPU Bear or local seat 1"
+        }
+      ],
+      "controls": "Use the original Fox 1-4/Space and Bear Q/W/A/S/L controls.",
+      "game_task": "Keep the original order, desk selection, striped timing gate, and same-tick draw unchanged.",
+      "mode_id": "zoo-shift",
+      "scenario_refs": [
+        "04",
+        "05",
+        "06"
+      ],
+      "stage_direction": "Use reciprocal views for the actual Fox/Bear race. The card identity stays fixed while a separate caption comparison contrasts the labeled 18:40 departure with the conflicting earlier-time claim. Treat that mismatch as a story cue, never as a race result. If Stop is invoked, cover both staging views without restarting the run."
+    },
+    {
+      "activity_id": "three-shot-director-edit",
+      "activity_name": "Three-shot director edit",
+      "cast_roles": [
+        {
+          "cast": "fox",
+          "role": "presenter / A",
+          "support": "source's long cut uses actor index 0"
+        },
+        {
+          "cast": "cat",
+          "role": "reader / B",
+          "support": "source's long cut uses actor index 1"
+        }
+      ],
+      "controls": "Use the existing Cut, Wave, and cue-named pose inputs.",
+      "game_task": "Keep all nine framing, visibility, and pose checks and the existing six-of-nine clear threshold. The card and reciprocal views are stage dressing only.",
+      "mode_id": "director-cut",
+      "scenario_refs": [
+        "02",
+        "03",
+        "04Q",
+        "05",
+        "06",
+        "f7-t1",
+        "f7-t2"
+      ],
+      "stage_direction": "Use the native three-shot, 60-second edit: establish the unlabeled card; cut to the freshly chosen labeled card in a quiet, role-only take; finish on the alternate caption against that same card. Place Fox and Cat on separate live views. When the fixture transition occurs, close only A and keep B moving. Stop remains an immediate covered ending and never auto-restarts."
+    }
+  ],
+  "reciprocal_view_plan": {
+    "source": "two-screen-fixture",
+    "stage_order": [
+      {
+        "direction": "Show two distinct but equally live scenic views.",
+        "frames": "0-23",
+        "views": {
+          "A": "active",
+          "B": "active"
+        }
+      },
+      {
+        "direction": "Cover A alone; preserve B's current animal and task state.",
+        "frame": 24,
+        "views": {
+          "A": "covered",
+          "B": "active"
+        }
+      },
+      {
+        "direction": "Keep B's real game-driven motion visible for all remaining samples.",
+        "post_cut_samples": 40,
+        "views": {
+          "A": "covered",
+          "B": "active"
+        }
+      },
+      {
+        "direction": "Hold the state for inspection; do not present it as a provider verdict.",
+        "verdict_hold_seconds": 3,
+        "views": {
+          "A": "covered",
+          "B": "active"
+        }
+      }
+    ],
+    "visual_boundary": "Use newly rendered stage scenery and original animal rigs. Do not embed or trace fixture frames, private screens, meeting pages, or captured feeds."
+  },
+  "schema": "meeting-lab-stage-source/1",
+  "source_facts": {
+    "f7_turns": [
+      {
+        "beat": "One requested change is tied to a named board and an explicitly handed-off turn.",
+        "id": "f7-t1",
+        "source": "meeting04-readme",
+        "visual_rule": "Keep requester, board owner, and currently shared board distinct. Do not expose a new view before its own choice."
+      },
+      {
+        "beat": "A later board view shows two states but has no independent action count.",
+        "id": "f7-t2",
+        "source": "meeting04-readme",
+        "visual_rule": "Leave the effect unresolved; stop without replay or a guessed count."
+      }
+    ],
+    "paper_bay_frames": [
+      {
+        "beat": "A private preview and display choice are separate from a reading choice.",
+        "id": "01",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "Card A has two times and no row labels; the departure row is unsupported.",
+        "id": "02",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "Card B begins a new turn with fresh separate choices.",
+        "id": "03",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "Card B labels 18:10 as boarding and 18:40 as departure; the imagined reading is a separate take.",
+        "id": "04",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "A separate quiet take keeps the same content, uses role labels, and shows captions only.",
+        "id": "04Q",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "The same labeled card is paired with a caption that assigns departure to the earlier time.",
+        "id": "05",
+        "source": "call-dot-r2-frames-html"
+      },
+      {
+        "beat": "Stop covers both views, removes the caption, and ends the turn without automatic restart.",
+        "id": "06",
+        "source": "call-dot-r2-frames-html"
+      }
+    ],
+    "reciprocal_fixture": {
+      "after": "A is covered; B continues changing.",
+      "before": "A and B are both visibly active.",
+      "classification": "synthetic pre-canned fixture only",
+      "fps": 8,
+      "must_not_claim": "No provider feed, private workspace, call, attendance, or live acceptance is represented.",
+      "post_cut_samples": 40,
+      "source": "two-screen-fixture",
+      "total_frames": 88,
+      "transition": "Close A only.",
+      "transition_frame": 24,
+      "verdict_hold_seconds": 3
+    }
+  },
+  "visual_layouts": [
+    {
+      "activity_id": "pipeline",
+      "view_a": "Route origin: courier, folio parcel, and a clear first waypoint; use bright paper shapes and a moving route marker.",
+      "view_b": "Route continuation: the same courier reaches the midway helper, visibly transfers the folio, then advances toward the named destination.",
+      "reciprocal_cue": "Keep the same parcel and courier state across the cut; after A closes, B shows the ongoing handoff or destination approach."
+    },
+    {
+      "activity_id": "raid",
+      "view_a": "Owl's desk with its own ordered list and work surface.",
+      "view_b": "Bear's separate desk plus the shared Part B shelf; animate its holder/return state from actual task state.",
+      "reciprocal_cue": "After A closes, keep B's desk and shared shelf activity live; do not fabricate an action count."
+    },
+    {
+      "activity_id": "signal",
+      "view_a": "Fox's transmitter/map table, with the ordered symbol cue as a small illuminated token sequence.",
+      "view_b": "Owl's receiver/runner route, showing the room and confirmed symbols as they change in the actual turn.",
+      "reciprocal_cue": "Use role labels and captions for the quiet 04Q take; after the normal pass, B remains the active view."
+    },
+    {
+      "activity_id": "duel",
+      "view_a": "Fox at the existing desk and striped timing gate, with a compact queue marker.",
+      "view_b": "Bear's corresponding desk and timing gate; show the same race state and retain the actual result rules.",
+      "reciprocal_cue": "Keep the labeled card fixed while only its separate caption changes; the mismatch never sets a race result."
+    },
+    {
+      "activity_id": "three-shot-director-edit",
+      "view_a": "Fox's presenter composition with the current card and shot framing guides.",
+      "view_b": "Cat's reader composition with the same card identity and the active shot cue.",
+      "reciprocal_cue": "At the fixture cut, close A only; preserve B's live shot, actor, and game state through the full post-cut sample window."
+    }
+  ],
+  "status": "fictional offline storyboard; proposal only",
+  "title": "Meeting Lab story and reciprocal view directions"
+}

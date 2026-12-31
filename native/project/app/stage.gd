@@ -48,6 +48,8 @@ var room_feed := 0
 var return_view := "room"
 var card := Card.new()
 var game := Stream.new()
+var tabletop:=preload("res://arena/view.gd").new()
+var request_table:=false
 var player := ProjectionDeck.new()
 const Exhibit=preload("res://app/exhibit.gd")
 var exhibit:Exhibit
@@ -79,6 +81,8 @@ var ready_for_stage := false
 var view_mode := "room"
 var previous_view := "room"
 var feed_id := 0
+const SHOWS:=["windowball","camera-tag","director-cut","portal-arcade","world-anarchy","zoo-shift","game-mutation","perspective-break"]
+var worlds:=false
 var reel := false
 var reel_time := 0.0
 var visit := 0
@@ -108,6 +112,7 @@ func _ready() -> void:
 	proof = option("--proof")
 	testing = "--qa" in args or not proof.is_empty()
 	reel = "--reel" in args
+	worlds=reel and "--worlds" in args
 	lite = "--lite" in args
 	paused = "--freeze" in args
 	get_window().min_size = Vector2i(824,534)
@@ -130,11 +135,17 @@ func _ready() -> void:
 	mount_camera_two()
 	board.prepare(self)
 	add_child(game)
+	add_child(tabletop)
+	tabletop.setup(lite)
+	request_table="--classic" not in args
+	tabletop.fitted="--table" not in args
 	game.first_frame.connect(game_picture)
 	game.failed.connect(game_failure)
 	game.status_changed.connect(react)
 	add_child(layer)
 	layer.add_child(player)
+	if request_table and (reel or "--native-highlights" in args):
+		player.booth=tabletop
 	layer.add_child(cinema)
 	cinema.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fill.color = Color("09080e")
@@ -199,7 +210,9 @@ func _ready() -> void:
 	if "--play" in args: play_game(option("--play","hub"))
 	if "--mix" in args: begin_mix("game" if gaming or feed_id in [4,5] else "camera" if feed_id in [1,6,7] else "desk")
 	update_take()
-	if "--circuit" in args and not gaming:
+	if worlds and not gaming:
+		show_game()
+	elif "--circuit" in args and not gaming:
 		open_circuit(clampi(int(option("--stop","1"))-1,0,7),reel)
 	if proof: proof_capture.call_deferred()
 	if "--preview" in args: preview_capture.call_deferred()
@@ -347,7 +360,7 @@ func choose_monitor(role: String) -> void:
 func update_mix() -> void:
 	if not board.enabled: return
 	var medium:="live" if gaming else "film" if tape_input()==5 else "preview"
-	var footage:=game.pixels if gaming else last_projected
+	var footage:=program_texture() if gaming else last_projected
 	var tag:=Catalog.label_for(str(game.last.get("mode",""))) if gaming else Catalog.label_for(spot)
 	var hold:bool=game.last.get("paused",false) if gaming else paused or player.ended
 	var camera_source:=lookaround.get_texture() if lookaround else portrait.get_texture() if portrait else alternate.get_texture()
@@ -473,7 +486,7 @@ func select_source(index: int) -> void:
 		if feed_id == 1: texture = alternate.get_texture()
 		if feed_id==6 and portrait: texture=portrait.get_texture()
 		if feed_id==7 and lookaround: texture=lookaround.get_texture()
-		if gaming and game.pixels: texture = game.pixels
+		if gaming and game.pixels: texture = program_texture()
 		if board.enabled:
 			if board.tall!=(device.kind=="phone"): board.start(board.primary,device.kind=="phone")
 			update_mix()
@@ -612,10 +625,27 @@ func react(status: Dictionary) -> void:
 		deck.info("Badge earned   ·   "+str(reward.get("label","World Circuit")).trim_suffix(" · earned"))
 	deck.queue_redraw()
 
+func program_texture()->Texture2D:
+	return tabletop.get_texture() if tabletop.active else game.pixels
+
+func live_table()->void:
+	var previous:=tabletop.active
+	var scene:=game.scene_frame()
+	var selected:bool=request_table and game.pixels!=null and not game.last.get("paused",false) and game.last.get("round",{}).get("status","")!="complete" and Time.get_ticks_msec()-game.sensed_at<690
+	if selected:tabletop.source(game.pixels,game.received)
+	var drawing:=tabletop.update(scene,selected,get_process_delta_time(),"--study" in args)
+	if previous!=drawing:
+		if game.dragging: game.release_inputs()
+		game.target=Device.INVALID
+		deck.queue_redraw()
+	if not board.enabled and game.pixels and device.active!=program_texture():
+		var texture:=program_texture()
+		device.project(texture,texture.get_size())
+
 func game_picture(texture: Texture2D) -> void:
 	if not gaming: return
 	if board.enabled: update_mix()
-	else: device.project(texture,texture.get_size())
+	elif not tabletop.active: device.project(texture,texture.get_size())
 	deck.note_until = 0
 	deck.queue_redraw()
 
@@ -625,6 +655,7 @@ func game_failure(reason: String) -> void:
 
 func stop_game() -> void:
 	gaming = false
+	tabletop.off()
 	mix_return_pause=false
 	game.close()
 	select_source(flags.get("source",0))
@@ -659,8 +690,23 @@ func _process(delta: float) -> void:
 		if reel: advance_tour(delta)
 	update_take()
 
+func show_game()->void:
+	spot=SHOWS[visit%SHOWS.size()]
+	reel_time=0.
+	select_source(4)
+	change_view("screen")
+	tabletop.fitted=true
+	tabletop.slope=true
+
 func advance_tour(delta: float) -> void:
 	reel_time += delta
+	if worlds:
+		if reel_time>=6.15:
+			visit+=1
+			show_game()
+		elif reel_time>3.15 and tabletop.fitted:
+			tabletop.change_angle()
+		return
 	if view_mode=="cinema" and reel_time>4.1 and reel_time<7.6 and not board.enabled:
 		begin_mix("desk")
 	if view_mode=="cinema" and (cinema.ended or reel_time >= 8.5):
@@ -727,6 +773,7 @@ func update_take() -> void:
 	var f := clampi(floori(clock*24.0),0,191)
 	var cue: Dictionary = take.cues[f]
 	if weather: weather.set_shader_parameter("phase",f*TAU/192.)
+	if gaming:live_table()
 	if portrait:
 		portrait.follow(acting.observation if gaming and board.enabled and board.primary=="game" else {})
 		portrait.evaluate(clock,get_process_delta_time(),paused)
@@ -947,6 +994,7 @@ func handle_action(id: String) -> void:
 				close_mix()
 				select_source(0)
 				paused = false
+				if request_table:player.booth=tabletop
 				reel = true
 				reel_time = 0
 				cinema.close()
@@ -984,6 +1032,14 @@ func handle_action(id: String) -> void:
 			camera_id = CAMERAS[(CAMERAS.find(camera_id)+1)%CAMERAS.size()]
 		"clean","wide","full": deck.clean = true
 		"inset": direction.accept_source()
+		"frame-angle":
+			tabletop.change_angle()
+			deck.queue_redraw()
+		"table":
+			game.release_inputs()
+			request_table=not request_table
+			if request_table and not game.scene_frame().has("board"):
+				deck.info("The 3D camera opens when play starts.",3.)
 		"game_pause":
 			if board.enabled and board.primary!="game":
 				choose_monitor("game")
@@ -1001,7 +1057,9 @@ func handle_action(id: String) -> void:
 
 func project_pointer(pos: Vector2, clamp_edge := false) -> Vector2:
 	var uv:=project_canvas(pos,clamp_edge)
-	if board.enabled: return board.local_uv(uv,clamp_edge)
+	if board.enabled: uv=board.local_uv(uv,clamp_edge)
+	if gaming and tabletop.active and (not board.enabled or board.primary=="game") and (uv.x>=0. or clamp_edge):
+		return tabletop.pick(uv,clamp_edge)
 	return uv
 
 func project_canvas(pos: Vector2, clamp_edge := false) -> Vector2:
@@ -1206,6 +1264,13 @@ func key_input(event: InputEventKey) -> void:
 			last_draw=-1
 		return
 	if gaming:
+		if code==KEY_F2:
+			handle_action("table")
+			return
+		if code==KEY_F3 and request_table and game.pixels!=null:
+			tabletop.change_angle()
+			deck.queue_redraw()
+			return
 		if code==KEY_F8: change_view("room" if view_mode=="screen" else "screen")
 		else: game.key(code,true)
 		return
@@ -1293,7 +1358,7 @@ func demo_status() -> void:
 	var status_path := option("--preview").get_base_dir()
 	var ready := FileAccess.open(status_path.path_join("watch.json"),FileAccess.WRITE)
 	if ready:
-		ready.store_line(JSON.stringify({"pid":OS.get_process_id(),"reel":reel,"tour_index":visit,"artist":artist,"view":"circuit" if circuit.active else view_mode,"frame":last_draw,"game":gaming,"source":feed_title(),"mix":board.primary if board.enabled else "","projected_frame":player.recorded_frame,"fps":Engine.get_frames_per_second()}))
+		ready.store_line(JSON.stringify({"pid":OS.get_process_id(),"reel":reel,"tour_index":visit,"artist":artist,"view":"circuit" if circuit.active else view_mode,"frame":last_draw,"game":gaming,"source":feed_title(),"mix":board.primary if board.enabled else "","projected_frame":player.recorded_frame,"preview":(circuit.movie.id if circuit.active and circuit.movie.stage_preview else player.id if player.stage_preview else ""),"native_board":tabletop.mode if tabletop.active else "","actors":tabletop.casting,"fps":Engine.get_frames_per_second()}))
 		ready.close()
 	if reel and not gaming and FileAccess.file_exists(status_path.path_join("retire-demo")):
 		get_tree().quit()

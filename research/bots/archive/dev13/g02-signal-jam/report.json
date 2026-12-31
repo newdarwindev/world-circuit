@@ -1,0 +1,125 @@
+{
+  "id": "SYN-G02-SIGNAL-JAM-v1",
+  "status": "source-derived simulator; independent source parity pending",
+  "mode": {
+    "modeId": "G02-Signal-Jam",
+    "sourcePath": "dist/dev13/source/src/games/zoo-shift/index.html",
+    "sourceSha256": "f4bd8fbad341d4228a1ad583e0a378fb7d79fe2548a7ee68a0f42108f1fa70f6",
+    "variant": "solo pass-and-play Signal Jam only",
+    "sourceRules": "native 3/4-symbol signals, shuffled four-room legend, four cleared signals, three-error loss, one first-error penalty, optional 2-second replay cost",
+    "contentSeed": 104
+  },
+  "interface": {
+    "reset": "SignalJamEpisode({seed:104,rules})",
+    "step": "switch, room_0..room_3, wait; one action then one 60 Hz timer update",
+    "observe": "transmitter sees code; receiver sees shuffled room legend; policies retain prior observations",
+    "reward": "native score delta, signal delta, and error delta"
+  },
+  "split": {
+    "patternFamilies": 1,
+    "trainEpisodes": 500,
+    "heldOutRecords": 75,
+    "caveat": "The source content seed is fixed to 104 in every reset. Policy-seed rows repeat the same deterministic content and are not held-out layout families."
+  },
+  "experiment": {
+    "trainingRuns": 5,
+    "episodesPerRun": 100,
+    "policies": [
+      "visible_memory_script",
+      "uniform_legal",
+      "tabular_q"
+    ],
+    "q": {
+      "state": "remembered next shape, visible shuffled room legend, public step count",
+      "actions": [
+        "room_0",
+        "room_1",
+        "room_2",
+        "room_3"
+      ],
+      "alpha": 0.2,
+      "gamma": 0.95,
+      "epsilon": "linear from .5 to .05 by 80% of training",
+      "reward": "native score delta + 1 per signal - 2 per added error"
+    },
+    "metrics": {
+      "visible_memory_script": {
+        "episodes": 25,
+        "successes": 25,
+        "clearRate": 1,
+        "meanScore": 735,
+        "meanErrors": 0,
+        "meanFrames": 18,
+        "timeouts": 0
+      },
+      "uniform_legal": {
+        "episodes": 25,
+        "successes": 0,
+        "clearRate": 0,
+        "meanScore": 0,
+        "meanErrors": 3,
+        "meanFrames": 22.88,
+        "timeouts": 0
+      },
+      "tabular_q": {
+        "episodes": 25,
+        "successes": 25,
+        "clearRate": 1,
+        "meanScore": 735,
+        "meanErrors": 0,
+        "meanFrames": 18,
+        "timeouts": 0
+      }
+    },
+    "heldOutFailureCount": 25,
+    "parityFixtureCount": 20
+  },
+  "resources": {
+    "cpuSeconds": 0.101282,
+    "trainingEpisodes": 500,
+    "evaluationRecords": 75
+  },
+  "sourceParity": {
+    "status": "LOCAL_TESTS_PASS; INDEPENDENT_QA_PENDING",
+    "scope": "The 43 bounded local tests pass against pinned dist/dev13 source. Independent integration-level replay from the parent QA interface has not been supplied or run."
+  },
+  "limitations": [
+    "Only Signal Jam in solo pass-and-play mode is ported; other Zoo Shift games and duo behavior are excluded.",
+    "The policy can remember the code shown during transmitter view, matching the intended game information flow.",
+    "Every episode uses source content seed 104; the reported evaluation reuses one deterministic sequence family.",
+    "The wrapper supplies a 60 Hz action/timer boundary but does not exercise browser events, rendering, or WCBridge.",
+    "This is not full G02 shift or circuit evidence and does not establish general 60 Hz qualification."
+  ],
+  "sourcePins": {
+    "dist/dev13/source/src/games/zoo-shift/index.html": "f4bd8fbad341d4228a1ad583e0a378fb7d79fe2548a7ee68a0f42108f1fa70f6",
+    "research/bots/g02-signal-jam/port.js": "4c6a93aaf64ef2f80273248b45d2ec482858862f400e3c7ab721e53f0b13b05e",
+    "research/bots/g02-signal-jam/policies.js": "3c1b5a7b9c0925c046add976eadb689a0948de53774e1955b4526826569bfe91",
+    "research/bots/g02-signal-jam/study.js": "1572ea05ce39b5e9030ddd46d054fcb5b29c707d6a12892f67efbcb1777b5a42"
+  },
+  "artifacts": {
+    "training-episodes.csv": {
+      "sha256": "7ffa28cf5f45abdee586cdfabdd28965e63f0e808d57a88b54479c1af315957e",
+      "bytes": 51405
+    },
+    "training-curve.csv": {
+      "sha256": "19f28d20d122aac343b7aac75cb7d02d48c9d13cc6b65bce800f3aeb172b5b99",
+      "bytes": 789
+    },
+    "evaluation.csv": {
+      "sha256": "1b35589243b4cc139a953837e4ee7b220abd11811f844ac1b8f9c5c139b6ffa1",
+      "bytes": 8896
+    },
+    "held-out-failures.csv": {
+      "sha256": "fa896d82308ad02a9231318eec4b0a210c33a4c1f9e7d6a0d356eac63a806277",
+      "bytes": 2838
+    },
+    "q-tables.json": {
+      "sha256": "46a244622f44d86e54dc311a85419a19b43b35fff80c87ca6b8d910039f2b094",
+      "bytes": 10851
+    },
+    "parity-fixtures.json": {
+      "sha256": "e4073f1c66f62618db7f04d50bb681a1c46e92fc03886caab5cd42c9866b28ac",
+      "bytes": 103159
+    }
+  }
+}

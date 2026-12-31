@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldside channel texture fixture</title>
+<style>
+  :root { color-scheme: dark; background: #0b1220; font: 14px system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+  main { width: min(92vw, 960px); }
+  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #64748b; }
+  p { color: #dce9ef; }
+</style>
+<main>
+  <canvas id="channel" width="640" height="360" aria-label="Worldside local browser preview"></canvas>
+  <p id="readout" role="status"></p>
+</main>
+<script src="../../../src/studio/channels.js"></script>
+<script>
+  window.preview = {
+    state: WCChannels.initial(),
+    render(time = 1, game = 'G08', shot = null, reduced = false) {
+      const canvas = document.querySelector('#channel');
+      WCChannels.paint(canvas.getContext('2d'), canvas.width, canvas.height, this.state,
+        { time, game, shot, reduced });
+      document.querySelector('#readout').textContent = WCChannels.text(this.state);
+    },
+    act(action) { this.state = WCChannels.step(this.state, action); this.render(); return this.state; }
+  };
+  preview.render();
+  document.querySelector('#channel').addEventListener('click', event => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    preview.act({type:'press', x:(event.clientX-rect.left)/rect.width, y:(event.clientY-rect.top)/rect.height});
+  });
+  window.addEventListener('keydown', event => { if (['ArrowLeft','ArrowRight','Enter','Backspace',' '].includes(event.key)) { event.preventDefault(); preview.act({type:'key', key:event.key}); } });
+</script>

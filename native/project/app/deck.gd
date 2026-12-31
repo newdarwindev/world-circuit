@@ -144,7 +144,10 @@ func _draw() -> void:
 	elif host.gaming:
 		var status: Dictionary = host.game.last
 		var mode: String = status.get("mode","")
-		label(Catalog.label_for(mode) if mode else "Opening arcade…",321,m,15,TEXT,0,w-809,true)
+		if host.tabletop.active and w>1010:
+			button("frame-angle","F3   Lens "+str((host.tabletop.angle+1)%3+1),333,m,115,34)
+		elif w>972:label(Catalog.label_for(mode) if mode else "Opening arcade…",321,m,15,TEXT,0,w-925,true)
+		button("table","Classic" if host.request_table else "3D view",w-585,m,97,34,host.request_table)
 		button("mix","Mix off" if host.board.enabled else "Mix",w-479,m,84,34,host.board.enabled)
 		button("game_pause","Resume" if status.get("paused",false) else "Pause",w-386,m,84,34)
 		button("hub","Game hub",w-293,m,95)
