@@ -1,0 +1,127 @@
+<!doctype html><meta charset=utf-8><title>Surface receiver</title>
+<style>*{margin:0}body{background:#101722}canvas{display:block}</style>
+<canvas width=1600 height=900></canvas>
+<script>
+'use strict'
+const node = document.querySelector("canvas"), gl = node.getContext("webgl2", {antialias:false, alpha:false})
+if (!gl) throw new Error("WebGL 2 unavailable")
+const query = new URLSearchParams(location.search)
+const count = Math.max(1,Math.min(3,Number(query.get('n'))||1))
+const direct = query.get("transport")==="video"
+const program = gl.createProgram()
+function shader(type, source){
+  const s=gl.createShader(type)
+  gl.shaderSource(s, "#version 300 es\n"+source)
+  gl.compileShader(s)
+  if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s))
+  gl.attachShader(program,s)
+}
+shader(gl.VERTEX_SHADER,`
+in vec2 uv;
+out vec2 texCoord;
+uniform vec3 p;
+uniform vec3 dx;
+uniform vec3 dy;
+void main() {
+  vec3 v = p + dx * (uv.x - .5) + dy * (uv.y - .5);
+  gl_Position = vec4(v.x*1.32516, v.y*2.35585, 0., v.z);
+  texCoord = uv;
+}`)
+shader(gl.FRAGMENT_SHADER,`
+precision highp float;
+uniform sampler2D picture;
+in vec2 texCoord;
+out vec4 color;
+void main() {
+  color = vec4(texture(picture, texCoord).rgb,1.);
+}`)
+gl.linkProgram(program)
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+const buf=gl.createBuffer()
+gl.bindBuffer(gl.ARRAY_BUFFER,buf)
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,0,1,1,0,1,1]),gl.STATIC_DRAW)
+const loc=gl.getAttribLocation(program,"uv")
+gl.vertexAttribPointer(loc,2,gl.FLOAT,false,8,0)
+gl.enableVertexAttribArray(loc)
+const vars = ["p","dx","dy"].map(k=>gl.getUniformLocation(program,k))
+const panels=[], rows=[], intervals=[]
+let measure=false,lastSubmit=0
+const rad=Math.PI/180
+for (let i=0; i<count; i++) {
+  const offset=i-(count-1)/2, a=rad*offset*5, b=rad*offset*-2
+  const texture=gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D,texture)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([15,31,45,255]))
+  const slot={texture,frames:0,info:null,p:[offset*3.05,0,6.6],
+    dx:[2.4*Math.cos(a)*Math.cos(b),2.4*Math.sin(b),2.4*Math.sin(a)*Math.cos(b)],
+    dy:[1.35*Math.cos(a)*Math.sin(b),-1.35*Math.cos(b),1.35*Math.sin(a)*Math.sin(b)]}
+  panels.push(slot)
+  if (direct) {
+    const v=document.createElement("video")
+    v.muted=true;v.loop=true;v.playsInline=true;v.src="/motion.mp4"
+    function tick(now,meta){
+      slot.pending={img:v,seq:meta.presentedFrames,source_epoch_ms:performance.timeOrigin+meta.presentationTime}
+      v.requestVideoFrameCallback(tick)
+    }
+    v.requestVideoFrameCallback(tick)
+    v.play().catch(e=>window.error=String(e))
+    slot.video=v
+  }
+}
+const info=gl.getExtension("WEBGL_debug_renderer_info")
+window.adapter=String(gl.getParameter(info?info.UNMASKED_RENDERER_WEBGL:gl.RENDERER))
+window.push=async({index,jpeg,meta})=>{
+  const img=new Image()
+  img.src="data:image/jpeg;base64,"+jpeg
+  await img.decode()
+  const slot=panels[index]
+  if ((slot.pending?.seq||slot.info?.seq||0) >= meta.seq) return
+  slot.pending={img,...meta}
+}
+function draw(){
+  gl.clearColor(.063,.09,.133,1)
+  gl.clear(gl.COLOR_BUFFER_BIT)
+  const now=performance.now()
+  if (measure && lastSubmit) intervals.push(now-lastSubmit)
+  lastSubmit=now
+  for(let i=0;i<count;i++){
+    const v=panels[i]
+    gl.bindTexture(gl.TEXTURE_2D,v.texture)
+    if(v.pending){
+      const {img,...meta}=v.pending
+      v.pending=null
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+      v.frames++
+      v.info=meta
+      if(measure) rows.push({i,seq:meta.seq,decoded:meta.decoded_video||meta.seq,source:meta.source_epoch_ms,latency:performance.timeOrigin+performance.now()-meta.source_epoch_ms})
+    }
+    gl.uniform3fv(vars[0],v.p);gl.uniform3fv(vars[1],v.dx);gl.uniform3fv(vars[2],v.dy)
+    gl.drawArrays(gl.TRIANGLES,0,6)
+  }
+  requestAnimationFrame(draw)
+}
+draw()
+window.loaded=()=>panels.map(v=>v.frames)
+window.go=()=>{rows.length=intervals.length=0;lastSubmit=0;measure=true}
+window.end=()=>{measure=false;return {rows,intervals,adapter:window.adapter,error:window.error||gl.getError()}}
+window.aim=i=>{
+  const q=panels[i],m=q.info?.marker
+  if (!m) return null
+  const [x,y,z]=q.p.map((v,d)=>v+(m.u-.5)*q.dx[d]+(m.v-.5)*q.dy[d])
+  return {x:(1+x*1.32516/z)*800,y:(1-y*2.35585/z)*450}
+}
+node.addEventListener("pointerdown",e=>{
+  const nx=(e.offsetX/800-1)/1.32516, ny=(1-e.offsetY/450)/2.35585
+  window.pick=null
+  for(let i=0;i<count;i++){
+    const {p,dx,dy}=panels[i]
+    const a=dx[0]-nx*dx[2],b=dy[0]-nx*dy[2],c=dx[1]-ny*dx[2],d=dy[1]-ny*dy[2]
+    const x=nx*p[2]-p[0],y=ny*p[2]-p[1],det=a*d-b*c
+    const u=.5+(x*d-y*b)/det,v=.5+(a*y-c*x)/det
+    if(u>=0 && v>=0 && u<=1 && v<=1) window.pick={i,u,v}
+  }
+})
+</script>
