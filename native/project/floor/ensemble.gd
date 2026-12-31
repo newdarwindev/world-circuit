@@ -2,6 +2,7 @@ extends Node3D
 ## Two live performers, directed from the actual imported cast rigs.
 ## All poses are recomputed from the authored clip each frame, so seeking is deterministic.
 
+const PandaGrip=preload("res://floor/panda_grip.gd")
 const RestHands=preload("res://floor/listening_pose.gd")
 const Acting = preload("res://floor/line_acting.gd")
 var speaker:=-1
@@ -357,7 +358,11 @@ func _cradle(actor:Node3D,side:String,prop:Node3D,weight:float)->void:
 	var rig:Skeleton3D=actor.rig
 	var axis:=Vector3.UP
 	if actor.artist=="owl":axis=Vector3(.28,.93,.25) if side=="l" else Vector3(.45,.84,.29)
-	if actor.artist=="panda" and side=="r":axis=Vector3(-.88,.18,.28)
+	if actor.artist=="panda" and side=="r":
+		axis=Vector3(-.88,.18,.28)
+		if prop.device_kind=="phone":
+			PandaGrip.roll_cuff(rig,_limb(actor.aim,side),weight)
+			axis=PandaGrip.RIGHT_PALM_AXIS
 	if actor.artist in ["cat","leopard"] and side=="l":axis=Vector3(-.79,.58,.2)
 	if actor.artist in ["fox","wolf"] and side=="r":axis=Vector3(.13,.99,-.09)
 	var toward:=-1. if side=="l" else 1.
