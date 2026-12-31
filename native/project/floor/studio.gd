@@ -3,6 +3,9 @@ extends Control
 ## single embedded workstation. The desktop itself never becomes a texture.
 const Kit = preload("res://arena/kit.gd")
 const Salon = preload("res://floor/salon.gd")
+const LineActing=preload("res://floor/line_acting.gd")
+var mouth_sample:Dictionary={}
+var spoken_age:=0.
 const Ensemble = preload("res://floor/ensemble.gd")
 const Deck = preload("res://floor/deck_prop.gd")
 const Cards = preload("res://floor/cards.gd")
@@ -103,6 +106,9 @@ func build_set(low:bool) -> void:
 	call.wall = false
 	call.show = self
 	call_vp = _panel(call)
+	# Do not render a second call feed while the tablet projects a browser,
+	# the film, a Gnus page or an already printed card.
+	call_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	program = _viewport(Vector2i(1280,720),true)
 	program.add_child(kit)
 	kit.start(lite)
@@ -117,6 +123,7 @@ func build_set(low:bool) -> void:
 	original_deck_id = deck.get_instance_id()
 	_create_wall()
 	receiver = _viewport(Vector2i(480,270) if lite else Vector2i(768,432),true,program.find_world_3d())
+	receiver.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	receiver.add_child(return_lens)
 	return_lens.environment = kit.environment
 	return_lens.current = true
@@ -177,6 +184,7 @@ func set_detail(cost_level:int) -> void:
 	kit.environment.ssao_enabled = not lite and not reduced_fx and RenderingServer.get_current_rendering_method()=="forward_plus"
 	for p in salon.practicals: p.visible = not reduced_fx
 	program.msaa_3d = Viewport.MSAA_DISABLED if lite or reduced_fx else Viewport.MSAA_2X
+	receiver.msaa_3d = program.msaa_3d
 	for i in 2:
 		var dims := Vector2i(320,180) if cost_level > 1 else (Vector2i(384,216) if lite else Vector2i(576,324))
 		feeds[i].viewport.size = dims
@@ -244,6 +252,9 @@ func update_set(delta:float) -> void:
 	var act := s.act
 	var p := s.amount()
 	var talking := false
+	var spoken_text:=""
+	var spoken_fraction:=0.
+	var volume:=-1.
 	ensemble.count_start=int(s.flags.get("bead_count",0))
 	ensemble.count_span=1 if s.flags.has("bead_count") else 5
 	if s.flags.has("bead_count") and act.is_empty():
@@ -253,10 +264,30 @@ func update_set(delta:float) -> void:
 		var cue := take.snapshot()
 		active = cue.actor
 		s.active_role = active
-		talking = cue.speaking
+		talking = cue.speaking and cue.role!="OMITTED"
+		spoken_fraction=cue.progress
+		spoken_text=cue.line
 		if talking and act.is_empty():
 			act = "read"
 			p = cue.progress
+	elif act=="write" and s.cast[0]=="ganesha":
+		active=0
+		talking=true
+		spoken_fraction=p
+		spoken_text=LineActing.NOTES
+	elif s.scene=="quiet-take" and s.spoken:
+		active=1
+		if not s.paused:spoken_age+=delta
+		talking=spoken_age<2.55 and not s.caption
+		spoken_fraction=clampf(spoken_age/2.55,0.,1.)
+		spoken_text=s.spoken.get_slice("): ",1)
+	else:spoken_age=0.
+	if not spoken_text.is_empty() and mouth_sample.get("actor","")==s.cast[active]:
+		spoken_fraction=float(mouth_sample.progress)
+		volume=float(mouth_sample.amount)
+		talking=true
+	var packet:=LineActing.frame(spoken_text,spoken_fraction,volume) if talking else Vector4.ZERO
+	ensemble.line_pose(active if talking else -1,packet,spoken_fraction,freeze_motion)
 	if not s.paused:
 		live_time += delta
 		for i in 2:
@@ -276,6 +307,10 @@ func update_set(delta:float) -> void:
 			feeds[1-active].cue("listen_left" if active==0 else "listen_right",.85,1.35)
 		_voice_cue=active if talking else -1
 		for i in 2:
+			feeds[i].line_speaker=ensemble.speaker
+			feeds[i].line_side=i
+			feeds[i].line_pose=packet
+			feeds[i].line_progress=spoken_fraction
 			feeds[i].advance(live_time,act,active==i and (talking or act=="read" or act=="show-screen" and s.caption!=""),freeze_motion)
 		if DisplayServer.get_name() != "headless" and live_frames>1 and is_visible_in_tree():
 			s.observe(feeds[0].sequence-1,feeds[1].sequence-1)
@@ -286,7 +321,7 @@ func update_set(delta:float) -> void:
 		board.present(s)
 	else: board_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	monitor.queue_redraw()
-	call.queue_redraw()
+	if route()=="call" or nested_return or in_booth:call.queue_redraw()
 	paper_page = ""
 	if s.show_card or act=="show-page": paper_page = "A" if s.paper=="ferry-a" else "B"
 	var is_ink:bool = act=="write" and s.cast[0]=="ganesha"

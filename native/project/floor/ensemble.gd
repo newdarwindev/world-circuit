@@ -2,6 +2,19 @@ extends Node3D
 ## Two live performers, directed from the actual imported cast rigs.
 ## All poses are recomputed from the authored clip each frame, so seeking is deterministic.
 
+const Acting = preload("res://floor/line_acting.gd")
+var speaker:=-1
+var articulation:=Vector4.ZERO
+var line_progress:=0.
+var quiet_line:=false
+var _mouth_edited:=[false,false]
+
+func line_pose(index:int,packet:Vector4,elapsed:float,reduced:bool)->void:
+	speaker=index
+	articulation=packet
+	line_progress=elapsed
+	quiet_line=reduced
+
 const Trunk = preload("res://floor/flex_trunk.gd")
 const Runner = preload("res://arena/runner.gd")
 
@@ -156,7 +169,11 @@ func perform(cast: Array, owner: int, active: int, act: String, progress: float,
 		elif action in ["nod", "focus", "return"] and seat == active:
 			role = "idle"
 			strength = 0.26
+		if _mouth_edited[seat]:Acting.reset_mouth(actor)
 		actor.perform(feet, FACING[seat], HEIGHTS[seat], role, t, strength)
+		_mouth_edited[seat]=speaker==seat
+		if speaker>=0:
+			Acting.apply(actor,articulation,line_progress,seat!=speaker,seat,quiet_line,action=="write")
 		actor.rig.force_update_all_bone_transforms()
 		if action == "write" and actor.artist == "ganesha":
 			if _stylus: _stylus.visible = false

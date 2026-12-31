@@ -2,6 +2,13 @@ extends Node
 ## Self-contained live portrait feed for projected meeting screens.
 ## Owns its SubViewport and World3D; it does not touch the host viewport or globals.
 
+const Acting=preload("res://floor/line_acting.gd")
+var line_speaker:=-1
+var line_side:=0
+var line_pose:=Vector4.ZERO
+var line_progress:=0.
+var _mouth_edited:=false
+
 const Runner := preload("res://arena/runner.gd")
 const Catalog := preload("res://app/catalog.gd")
 
@@ -156,6 +163,7 @@ func switch_actor(actor: String) -> void:
 		runner.name = "ReferenceCast_" + actor_name
 		actor_root.add_child(runner)
 		if runner.prepare(actor_name, true):
+			_mouth_edited=false
 			runner.perform(Vector3.ZERO, Vector3(0, 0, 1), 2.48, "idle", 0.0, 0.28)
 			var stats: Dictionary = runner.unit.stats.get("cast", {})
 			mesh_count = int(stats.get("meshes", 0))
@@ -284,6 +292,8 @@ func advance(t: float, act: String, speaking: bool, hold: bool) -> void:
 			if accent > 0.76:
 				mode = "reach"
 				strength = 0.30 + 0.24 * accent
+		if _mouth_edited:Acting.reset_mouth(runner)
+		_mouth_edited=speaking
 		runner.perform(Vector3.ZERO, Vector3(0, 0, 1), 2.48, mode, action_time, strength)
 		var glance_yaw := 0.0
 		if act.to_lower() in ["guest", "listener", "listen"]: glance_yaw = -6.0
@@ -302,7 +312,9 @@ func advance(t: float, act: String, speaking: bool, hold: bool) -> void:
 		var react_tilt := 0.0
 		if not event.is_empty() and str(event.name) == "react": react_tilt = 3.2 * float(event.weight)
 		runner.aim.turn("head", Vector3(-1.4 * sin(t * 1.1) + speech_nod - react_tilt, glance_yaw * .62, 1.2 * sin(t * .64)))
-		if speaking:
+		if line_speaker>=0:
+			Acting.apply(runner,line_pose,line_progress,line_speaker!=line_side,line_side,hold,act=="write")
+		elif speaking:
 			# Jaw and beak motion follows syllable-like peaks instead of opening continuously.
 			var syllable := pow(maxf(0.0, sin(t * 7.4 + .2)), 1.4)
 			var open := 2.0 + 12.0 * syllable

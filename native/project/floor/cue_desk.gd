@@ -15,6 +15,8 @@ var waiting := {}
 var pending := {}
 var targets := []
 var category := ""
+var awaiting_station := false
+var route_prompt := ""
 var until := 0
 var typed := ""
 var previous := ""
@@ -37,6 +39,8 @@ func _clear(room) -> void:
 	pending={}
 	targets=[]
 	category=""
+	awaiting_station=false
+	route_prompt=""
 	until=0
 	router.clear_category()
 
@@ -52,7 +56,7 @@ func _set_scope(room,now:int) -> void:
 		room.route(),seat.active,seat.last_confirmed,seat.last_revision,seat.season,
 		seat.writers.current,room.private_active(),room.ledger.playback,s.replaying]
 	if scope!=key:
-		var changed:bool=not pending.is_empty() or category!="" or not waiting.is_empty()
+		var changed:bool=not pending.is_empty() or category!="" or awaiting_station or not waiting.is_empty()
 		scope=key
 		serial+=1
 		router=Router.new()
@@ -74,13 +78,13 @@ func _set_scope(room,now:int) -> void:
 	router.set_focus(who,station,scored,now,serial)
 
 func clock_step(room,now:int) -> void:
-	if pending.is_empty() and waiting.is_empty() and not category and capture_serial<0:return
+	if pending.is_empty() and waiting.is_empty() and not category and not awaiting_station and capture_serial<0:return
 	_set_scope(room,now)
 	if waiting and now>int(waiting.until):
 		waiting={}
 		expired+=1
 		_decline(room,"no-response","Stean did not return the command. Try again.")
-	if pending and now>int(pending.expires_at) or category and now>until:
+	if pending and now>int(pending.expires_at) or category and now>until or awaiting_station and now>until:
 		var confirming:=not pending.is_empty()
 		if confirming:router.confirm(pending.ticket,false,now)
 		_clear(room)
@@ -111,17 +115,31 @@ func _resolve(room,result:Dictionary,now:int) -> bool:
 	pending={}
 	room.pending_confirm=""
 	if not result.get("ok",false):
+		if awaiting_station:
+			awaiting_station=false
+			targets=[]
+			route_prompt=""
+			router.clear_pending_route()
+			if room.panel=="voice-target":room.panel="palette"
 		return _decline(room,str(result.get("reason","unknown")))
 	match str(result.get("status","")):
 		"need-target":
 			targets=[]
 			category=result.category
-			for t in result.targets:
-				if t in Router.ANIMALS and t not in [room.s.cast[0],room.s.cast[1]]:continue
-				if t in ["screen-a","screen-b","feed-a","feed-b"]:continue
-				if category=="apply" and t!="amber" or category=="restore" and t!="blue":continue
-				if room.speech_target==1 and t not in Router.ANIMALS+Router.SCREEN_NAMES:continue
-				targets.append(t)
+			awaiting_station=false
+			route_prompt=""
+			targets=result.targets.duplicate()
+			if targets.is_empty():
+				_clear(room)
+				return _decline(room,"named-target-required")
+			until=now+Router.CATEGORY_MAX_AGE_MS
+			room.panel="voice-target"
+			return true
+		"need-station":
+			category=""
+			awaiting_station=true
+			route_prompt=str(result.action).replace("-"," ")+" "+str(result.target).replace("-"," ")
+			targets=result.targets.duplicate()
 			if targets.is_empty():
 				_clear(room)
 				return _decline(room,"named-target-required")
@@ -130,6 +148,7 @@ func _resolve(room,result:Dictionary,now:int) -> bool:
 			return true
 		"confirm":
 			category=""
+			awaiting_station=false
 			pending=result
 			room.pending_confirm=result.action.replace("-"," ")+" "+result.target.replace("-"," ")
 			room.panel="voice-yes"
@@ -154,7 +173,8 @@ func _action(room,action:String,t:String) -> String:
 		"meeting":return "start-meeting"
 		"show":
 			if t in Router.ANIMALS and t in [room.s.cast[0],room.s.cast[1]]:return "shot-3"
-			if t in STATIONS[0] or t in STATIONS[1]:return "shot-3"
+			if t in ["screen-a","left-screen","feed-a"]:return "shot-1"
+			if t in ["screen-b","right-screen","feed-b"]:return "shot-2"
 			return {"paper":"show-page","mail":"show-mail","deck":"show-deck","screen":"show-screen","board":"switch-board"}.get(t,"")
 		"close":
 			if t in STATIONS[0]:return "close-a"
@@ -175,7 +195,7 @@ func _action(room,action:String,t:String) -> String:
 func _dispatch(room,out:Dictionary) -> bool:
 	if room.private_active() or room.ledger.playback or room.s.replaying or room.demo:
 		return _decline(room,"restricted-view","Return to a live rehearsal to cue this action.")
-	if room.s.act=="beads":return _decline(room,"quiet","Wait for the quiet moment to finish.")
+	if room.s.act=="beads" or room.s.flags.has("bead_count"):return _decline(room,"quiet","Wait for the quiet moment to finish.")
 	var id:=_action(room,out.action,out.target)
 	var who:int=out.seat
 	if id=="":return _decline(room,"invalid-operation","Choose Apply amber or Restore blue for this fixture.")
@@ -227,7 +247,7 @@ func echo(room,id:String,nonce:int) -> bool:
 	if id in EDITS:
 		if not room._allowed("work-input",item.who,"voice"):return false
 		if not room.seat.advance_to(EDITS[id]):return _decline(room,"rejected","The workspace could not make that change.")
-	else:room.from_seat(id)
+	elif not room.from_seat(id,int(item.who)):return _decline(room,"stage-busy","The scene did not accept that cue. Wait for the current action to finish.")
 	received+=1
 	last_id=id
 	return true
@@ -300,13 +320,13 @@ func menu(room) -> Array:
 	var lead:=""
 	match mode:
 		"voice-yes":
-			lead="Seat %s   /   %s   ·   Confirm once before this request expires."%["A" if room.focus_seat==0 else "B",room.pending_confirm.capitalize()]
+			lead="Seat %s   /   %s   ·   Confirm once before this request expires."%["A" if int(pending.get("seat",room.focus_seat))==0 else "B",room.pending_confirm.capitalize()]
 			items=[["confirm-voice","Confirm cue"],["cancel-voice","Cancel"]]
 		"voice-groups":
 			lead="Choose an action. Then tap or say its target."
 			for key in NAMES:items.append(["cue-group-"+key,NAMES[key]])
 		"voice-target":
-			lead="Choose a target for “%s” or hold the voice control and say “target” followed by its name."%category
+			lead=("Choose an animal or screen for “%s” or say “target” and its name."%route_prompt) if awaiting_station else "Choose a target for “%s” or hold the voice control and say “target” followed by its name."%category
 			for key in targets:items.append(["cue-pick-"+key,str(key).replace("-"," ").capitalize()])
 			items.append(["cue-groups","Other actions"])
 		"voice-type":

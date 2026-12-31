@@ -13,10 +13,14 @@ func _run() -> void:
 	var router_script: Script = load(ROUTER_SCRIPT)
 	var router: RefCounted = router_script.new()
 	_check(router.set_focus(0, "deck", false, 1000).ok, "focus_context_set")
+	_check(router.bind_named_target("feed-a", 0, "screen-a").ok, "feed_a_binding_set")
+	_check(router.bind_named_target("feed-b", 1, "screen-b").ok, "feed_b_binding_set")
 	var direct: Dictionary = router.resolve_phrase("Open Deck", "typed", 1200)
 	_check(_is_route(direct, "show", "deck", 0, "deck"), "typed_alias_routes_focused_station")
-	var recognizer: Dictionary = router.resolve_intent("close", "feed-b", "recognizer", 1300)
-	_check(_is_route(recognizer, "close", "feed-b", 0, "deck"), "exact_recognizer_intent_routes")
+	var recognizer: Dictionary = router.resolve_intent("close", "feed-a", "recognizer", 1300)
+	_check(_is_route(recognizer, "close", "feed-a", 0, "screen-a"), "focused_close_uses_bound_station")
+	var wrong_feed: Dictionary = router.resolve_intent("close", "feed-b", "recognizer", 1305)
+	_check(not wrong_feed.ok and wrong_feed.reason == "target-belongs-to-other-seat", "focused_close_rejects_other_seat_feed")
 	var supported := [
 		["meeting", ""], ["show", "deck"], ["show", "mail"], ["close", "feed-a"], ["close", "feed-b"],
 		["switch", "board"], ["hand-over", "deck"], ["gesture", "wave"], ["gesture", "bow"],
@@ -25,6 +29,8 @@ func _run() -> void:
 		["write", "note"], ["show", "screen"], ["count", "beads"],
 	]
 	var all_intents_ok := true
+	router.bind_named_target("deck", 0, "deck")
+	router.set_mode("named")
 	for i in supported.size():
 		var row: Array = supported[i]
 		var result: Dictionary = router.resolve_intent(row[0], row[1], "recognizer", 1400 + i * 10)
@@ -35,17 +41,21 @@ func _run() -> void:
 	_check(not router.resolve_intent("shell", "anything", "recognizer", 1610).ok, "unsafe_action_pair_rejected")
 	_check(not router.resolve_phrase("a".repeat(121), "typed", 1620).ok, "oversized_text_rejected")
 
+	router.set_mode("focused")
+	router.set_focus(0, "deck", false, 1690)
 	var category: Dictionary = router.switch_category("show", 1700)
-	_check(category.status == "need-target" and category.targets.has("lion"), "category_switch_lists_bounded_targets")
+	_check(category.status == "need-target" and category.targets.has("deck") and not category.targets.has("lion") and not category.targets.has("left-screen"), "focused_category_lists_only_valid_targets")
 	_check(not router.resolve_intent("target", "lion", "recognizer", 1710).ok, "named_target_requires_named_mode")
 	router.switch_category("close", 1800)
-	var changed_category: Dictionary = router.resolve_phrase("feed b", "typed", 1810)
-	_check(_is_route(changed_category, "close", "feed-b", 0, "deck"), "explicit_category_switch_disambiguates_target")
+	var changed_category: Dictionary = router.resolve_phrase("feed a", "typed", 1810)
+	_check(_is_route(changed_category, "close", "feed-a", 0, "screen-a"), "explicit_category_switch_disambiguates_target")
 
 	_check(router.bind_named_target("lion", 1, "screen").ok, "animal_station_bound")
 	_check(router.bind_named_target("left screen", 0, "screen").ok, "screen_station_bound")
 	_check(router.bind_seat_station(0, "deck").ok, "first_seat_station_bound")
 	_check(router.set_mode("named").ok, "named_mode_enabled")
+	var named_category: Dictionary = router.switch_category("show", 1850)
+	_check(named_category.targets.has("lion") and named_category.targets.has("left-screen"), "named_category_lists_bound_targets")
 	router.switch_category("show", 1900)
 	var named: Dictionary = router.resolve_phrase("target lion", "palette", 2000)
 	_check(_is_route(named, "show", "lion", 1, "screen"), "named_animal_resolves_seat_and_station")

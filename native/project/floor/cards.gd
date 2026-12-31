@@ -68,7 +68,9 @@ func _build_ticket(which: String) -> void:
 	viewport.size = Vector2i(1600, 1000) if not low_detail else Vector2i(1200, 750)
 	viewport.disable_3d = true
 	viewport.transparent_bg = true
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	# The two ticket faces are immutable once printed. Keep their textures
+	# for the lifetime of the scene without repainting them every frame.
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(viewport)
 	viewports[which] = viewport
 	var face: Control = CardFace.new()

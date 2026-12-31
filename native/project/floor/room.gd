@@ -60,6 +60,7 @@ var private_take := false
 var checked_take := false
 const TakeReader = preload("res://partners/take_reader.gd")
 var private_mail := false
+var fleet:=preload("res://floor/fleet_exercise.gd").new()
 var aim_mode := 0
 var control_mode := 0
 var coop := 0
@@ -267,6 +268,7 @@ func _process(delta:float) -> void:
 	if viewing and not ledger.playback:
 		notice(ledger.last_error if ledger.last_error else "Playback complete. No extra result awarded.")
 	if not s.paused and not s.replaying: _run_story(delta)
+	if private_mail and fleet.active():fleet.advance(self)
 	if not private_active() and not s.replaying:
 		seat.tick(delta)
 		if inbound:
@@ -281,10 +283,11 @@ func _process(delta:float) -> void:
 	nested_return=_linked
 	split=feed_layout==2 or coop==1 or paired_window()
 	voice.set_focus(focus_seat,"deck" if route()=="stean" else "screen",seat.season==2 or s.mode in ["director-cut","zoo-shift"])
-	voice.set_suppressed(speech.speaking or (s.act=="beads") or s.flags.has("bead_count") or demo)
+	voice.set_suppressed(speech.speaking or s.act=="beads" or s.flags.has("bead_count") or demo or private_active() or ledger.playback or s.replaying)
 	cues.clock_step(self,Time.get_ticks_msec())
 	voice.step(delta)
 	_aim_input(delta)
+	mouth_sample=speech.mouth_cue()
 	update_set(delta)
 	if demo and not s.paused: _showcase(delta)
 	if auto_detail and not verification: _budget(delta)
@@ -371,8 +374,69 @@ func open_take(type:String) -> bool:
 	_speaker_line=""
 	return true
 
+func duet_action(id:String,who:int)->bool:
+	if not in_booth or s.paused or demo or not take or panel=="shield":return false
+	if id=="open":
+		if private_take and not checked_take:
+			notice("A reviewed take is required for two-role rehearsal.")
+			return false
+		if not take.stage_duet():return false
+		speech.stop()
+		_back_to_room()
+		take_page=0
+		_outro=false
+		return true
+	if not take.duet_mode:return false
+	if id=="normal":
+		speech.stop()
+		take.leave_duet()
+		take_page=0
+		_outro=false
+		_back_to_room()
+		return true
+	var playing:=take.duet.snapshot()
+	if who not in [0,1] or (coop==1 and playing.actor>=0 and who!=playing.actor and id!="restart-take"):
+		notice("That speaker belongs to the other seat.")
+		return false
+	if id=="take-turn" and speech.speaking:
+		notice("Let the line finish before accepting it.")
+		return false
+	if not take.operate_duet(id):return false
+	if message in ["That speaker belongs to the other seat.","Let the line finish before accepting it."]:notice("",0.)
+	take_page=0
+	speech.stop()
+	var turn:=take.snapshot()
+	if id.begins_with("cue-"):
+		s.active_role=turn.actor
+		if not s.blocked():s.animate("nod","",turn.actor)
+		speech.say(s.cast[turn.actor],turn.line,private_take)
+	if id=="retry-turn":notice("Same words, another take.")
+	if turn.finished:
+		_outro=true
+		if private_take:panel="epilogue"
+	elif id=="restart-take":_outro=false
+	return true
+
+func duet_controls()->Array:
+	var view:=take.duet.snapshot()
+	var actions:=[]
+	if view.finished:return [["duet-restart-take","Repeat duet"],["duet-normal","Standard cues"],["start-meeting","Check evidence"]]
+	var who:String="Lion" if view.actor==0 else "Eagle"
+	var key:String="cue-interviewer" if view.actor==0 else "cue-you"
+	if view.role=="OMITTED":
+		actions.append(["duet-take-turn","Continue past omission"])
+	elif not view.cued:
+		actions.append(["duet-"+key,"Cue "+who])
+	else:
+		if not take.snapshot().speaking and not speech.speaking:actions.append(["duet-take-turn","Accept "+who])
+		actions.append(["duet-retry-turn","Retry line"])
+	if take.line_page(take_page,188).next_offset>=0 or take_page:actions.append(["take-more","More text"])
+	actions.append(["duet-normal","Standard cues"])
+	return actions
+
 func _perform_line(action:String) -> bool:
 	if not in_booth:return false
+	if take.duet_mode and action!="more":return false
 	if action=="choose":
 		if panel=="lines" or choice_mode:
 			_back_to_room()
@@ -458,6 +522,9 @@ func open_mail() -> bool:
 
 func _mail_updated(op:String,ok:bool) -> void:
 	if not private_mail or not ok: return
+	if fleet.active():
+		if op=="read" and not s.blocked():s.animate("read","",s.owner)
+		return
 	if op=="submit":
 		notice("Reply submitted to the exercise mailbox. Delivery and receipt remain unknown.",5.)
 		if not s.blocked(): s.animate("hand-over")
@@ -465,6 +532,7 @@ func _mail_updated(op:String,ok:bool) -> void:
 	elif op=="focus" and not s.blocked(): s.animate("read")
 
 func close_private() -> void:
+	fleet.reset()
 	voice.stop()
 	cues.reset(self)
 	speech.stop()
@@ -477,7 +545,9 @@ func close_private() -> void:
 			mailbox=null
 		mail=null
 	private_mail=false
-	if private_take: take=Interview.new()
+	if private_take:
+		take.duet.clear()
+		take=Interview.new()
 	private_take=false
 	checked_take=false
 	in_booth=false
@@ -496,8 +566,10 @@ func open_seat() -> bool:
 	activity="stean"
 	return seat.open()
 
-func from_seat(action:String) -> void:
-	if private_active() or action not in seat.COMMANDS:return
+func from_seat(action:String,who:int=-1) -> bool:
+	var named:=who!=-1
+	if who==-1:who=focus_seat
+	if who not in [0,1] or private_active() or action not in seat.COMMANDS:return false
 	if action in ["start-meeting","play-shift","free-studio"]:
 		_linked=true
 		entered_from=seat.entries[seat.current_entry]
@@ -510,11 +582,11 @@ func from_seat(action:String) -> void:
 			s.owner=0
 			s.animate("wave","",0)
 		notice("Launched via "+entered_from+". Open Stean or use Back to return.")
+		return true
 	elif action=="next" and s.mode!="stage":
 		var row:=s.choices()
-		if row:command(row[0][0],focus_seat,"fixture")
-	else:
-		command(action,focus_seat,"fixture")
+		return not row.is_empty() and command(row[0][0],who,"fixture")
+	return command(action,who,"voice" if named else "fixture")
 
 func paired_window() -> bool:
 	return _linked and entered_from=="workspace" and browser.online and not private_active()
@@ -541,6 +613,7 @@ func title_text() -> String:
 		if private_take:return "Interview room"
 		if activity=="tutorial":return "Cue practice"
 		return "The amber edit"
+	if private_mail and fleet.active():return fleet.EPISODES[fleet.slot].name
 	if private_mail:return "Fleet Workbench"
 	if activity=="stean":return "Paper Bay"
 	if s.scene=="result":return "That’s a wrap"
@@ -548,6 +621,7 @@ func title_text() -> String:
 	return s.title()
 
 func subtitle_text() -> String:
+	if in_booth and take.duet_mode:return ("ROLEPLAY DESK" if private_take else "REHEARSAL")+"   /   TWO ROLES"
 	if in_booth:return "ROLEPLAY DESK" if private_take else "MEETINGS LAB   /   04"
 	if private_mail:return "FLEET MAIL   /   LOCAL"
 	if activity=="stean":return "STEAN   /   PB-01"
@@ -558,12 +632,14 @@ func subtitle_text() -> String:
 func cue_text() -> String:
 	if s.flags.has("bead_count"):
 		return "A quiet count   ·   %d of 27. No score or time limit."%int(s.flags.bead_count)
+	if s.act=="write" and s.cast[0]=="ganesha":return "Ganesha   ·   "+LineActing.notes_caption(s.amount())
 	if s.act=="beads":
 		return "A moment of silence   ·   %d of 5"%mini(5,1+floori(s.amount()*5))
 	if in_booth:
 		if _outro:return "Now check the evidence in the meeting log."
 		return take.line_page(take_page,188).text
 	if private_mail:
+		if fleet.active():return fleet.fault if fleet.fault else fleet.caption
 		if not mail or not mail.desk.io:return "This exercise needs the local Gnus Workbench."
 		return mail.desk.io.status
 	if s.response_time>0 and s.caption:return s.caption
@@ -592,6 +668,7 @@ func choices() -> Array:
 		return [["bead-next","Next bead"] if int(s.flags.bead_count)<27 else ["bead-again","Begin again"],["shot-1","Close view"],["shot-0","Two shot"],["bead-end","End practice"]]
 	if pending_confirm:return [["confirm-voice","Confirm"],["cancel-voice","Cancel"]]
 	if in_booth:
+		if take.duet_mode:return duet_controls()
 		if _outro:return [["start-meeting","Check evidence"],["take-restart","Replay interview"]]
 		var t:=take.snapshot()
 		var items:=[]
@@ -602,7 +679,9 @@ func choices() -> Array:
 		if t.index:items.append(["take-previous","Previous"])
 		if _interview_opening:items.append(["start-meeting","Find the log"])
 		elif t.index+1<t.total:items.append(["take-choose","Pick a line"])
+		if not t.speaking and not _interview_opening and not t.index:items.append(["duet-open","Two roles"])
 		return items
+	if private_mail and fleet.active():return fleet.controls(self,false)
 	if private_mail:return [["mail","Open inbox"],["show-screen","Show tablet"],["hand-over","Pass tablet"],["home","Close private desk"]]
 	if _linked and s.scene in ["result","shift-end"]:return [["seat-return","Return to Stean"]]+s.choices()
 	if activity=="stean":
@@ -669,12 +748,16 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		notice("Synced the new screen for seat "+("A." if focus_seat==0 else "B.") if ok else "Wait for the active edit to finish.",1.45)
 		return ok
 	if id.begins_with("seat-"): return seat.action(id.trim_prefix("seat-"))
+	if id.begins_with("duet-"):return duet_action(id.trim_prefix("duet-"),who)
 	if id.begins_with("line-"):
 		if panel!="lines" or not choice_mode or not in_booth:return false
 		var selected_line:=line_panel.activate(id)
 		return _perform_line(selected_line) if selected_line else true
 	if id.begins_with("take-"): return _perform_line(id.trim_prefix("take-"))
 	if id.begins_with("exact-"):return _perform_line(id)
+	if id=="dispatch-step":return fleet.step(self,who)
+	if id in ["dispatch-0","dispatch-1","dispatch-2"]:return fleet.start(self,int(id.right(1)))
+	if private_mail and fleet.active() and (id in ["hand-over","show-page","swap-cast","write","next","beads","bead-open","cue"] or id.begins_with("gesture-")):return false
 	if id.begins_with("mail-") and id!="mail-question":return mail.select(id.trim_prefix("mail-")) if private_mail else false
 	if id.begins_with("set-"):return _configure(id.trim_prefix("set-"))
 	if id.begins_with("bind-"):
@@ -806,8 +889,10 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 	if id=="hand-over" and control_mode==0:operator_seat=s.owner
 	var ok := ledger.perform(s,id,source)
 	if ok:
+		if source=="voice" and s.mode=="stage" and id in ["wave","bow","raise","nod"] and s.act==id:s.active_role=who
 		if id=="show-page" and s.scene=="paper":s.shot=0
 		if id=="write" and not freeze_motion:s.shot=2
+		if id=="write" and s.act=="write" and s.cast[0]=="ganesha" and not private_active() and not demo and not s.replaying:speech.say("ganesha",LineActing.NOTES)
 		if id=="compare" and s.scene=="ask-dot":panel="compare"
 		if id=="inspect-log":panel="log"
 		if id in ["pause","resume"]:panel=""
@@ -885,7 +970,7 @@ func listen(mode:String,enabled:bool) -> bool:
 		notice("Let the animal finish speaking first.")
 		return false
 	if enabled:
-		if private_active() or s.replaying or ledger.playback or demo or s.act=="beads" or not cues.pending.is_empty():return false
+		if private_active() or s.replaying or ledger.playback or demo or s.act=="beads" or s.flags.has("bead_count") or not cues.pending.is_empty():return false
 		options.clear()
 		target_stage=""
 		cues.capture(self)
@@ -965,7 +1050,7 @@ func _input(ev:InputEvent) -> void:
 		if ev.pressed:
 			var pt:Vector2 = ev.position
 			var action:String = hud.hit(pt)
-			var seat_id:int = hud.seat_for(pt) if coop else 0
+			var seat_id:int = hud.seat_for(pt) if coop or action in ["confirm-voice","cancel-voice"] or action.begins_with("cue-") else 0
 			if action:
 				command(action,seat_id)
 				return

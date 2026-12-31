@@ -32,6 +32,8 @@ var _intro := ""
 var _ending := ""
 var _message := ""
 var _choices: Array = []
+var duet:=preload("res://floor/interview_duet.gd").new()
+var duet_mode:=false
 
 func setup(path: String = "") -> bool:
 	_path = path if not path.is_empty() else DEFAULT_TAKE
@@ -101,6 +103,8 @@ func _open_builtin(kind: String, source: Array, title: String, intro: String, en
 	_message = title
 
 func _reset_state() -> void:
+	duet.clear()
+	duet_mode=false
 	_take_id = ""
 	_turns.clear()
 	_cues.clear()
@@ -114,6 +118,39 @@ func _reset_state() -> void:
 	_ending = ""
 	_message = ""
 	_choices.clear()
+
+## Duet cues preserve individual source turns, including consecutive
+## lines by the same speaker. No new transcript file is opened here.
+func stage_duet() -> bool:
+	if _turns.is_empty() or not duet.setup(_turns):return false
+	duet_mode=true
+	_cues.clear()
+	for i in _turns.size():
+		_cues.append({"start":i,"stop":i+1,"role":_turns[i].role})
+	_index=0
+	_elapsed=0.
+	_speaking=false
+	_finished=false
+	return true
+
+func leave_duet() -> void:
+	if not duet_mode:return
+	duet.clear()
+	duet_mode=false
+	_build_cues()
+	handle("restart")
+
+func operate_duet(id:String) -> bool:
+	if not duet_mode:return false
+	if id=="take-turn" and _speaking:return false
+	if not duet.handle(id):return false
+	var view:=duet.snapshot()
+	_index=view.index
+	_elapsed=0.
+	_speaking=view.cued
+	_finished=view.finished
+	_message=str(view.message)
+	return true
 
 func _build_cues() -> void:
 	_cues.clear()
@@ -143,6 +180,7 @@ func advance(dt: float) -> void:
 		_message = "Cue complete. Select the next exact line when ready."
 
 func handle(id: String) -> bool:
+	if duet_mode and id not in ["pause"]:return false
 	match id:
 		"cue", "play", "resume":
 			if _finished or _cues.is_empty(): return false
@@ -298,6 +336,7 @@ func alternatives() -> Array:
 	return out
 
 func select_line(id:String) -> bool:
+	if duet_mode:return false
 	if _finished or _speaking or not id.begins_with("exact-"): return false
 	if id!="exact-"+str(_index+1):
 		_message = "That line belongs to another turn. Listen to the previous cue."

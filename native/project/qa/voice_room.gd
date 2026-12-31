@@ -87,7 +87,9 @@ func layout() -> void:
 	check("timed out cue rejected",cue.pending.is_empty() and not room.command("confirm-voice"))
 	room.enter("stage")
 	room.speech_target=1
-	check("named mode rejects missing name",not cue.phrase(room,"wave"))
+	check("named command awaits a real station",cue.phrase(room,"wave") and cue.awaiting_station and room.panel=="voice-target" and room.s.act!="wave")
+	cue.clock_step(room,Time.get_ticks_msec()+12000)
+	check("expired station held",not cue.awaiting_station and not cue.pending and room.s.act!="wave")
 	check("named shot",cue.phrase(room,"show eagle") and room.s.active_role==1 and room.s.shot==3)
 	await settle(.7)
 	await snap("07-eagle")
@@ -100,3 +102,37 @@ func layout() -> void:
 	check("late ASR payload inert",cue.reason=="capture-changed" and room.s.act!="wave")
 	check("unknown combination rejected",not cue.phrase(room,"wave and bow"))
 	check("no microphone or playback",not room.voice.snapshot().enabled and not room.speech.speaking)
+	room.speech_target=1
+	room.focus_seat=0
+	check("screen A shot",cue.phrase(room,"show left screen") and room.s.shot==1)
+	check("screen B shot",cue.phrase(room,"show right screen") and room.s.shot==2)
+	room.enter("director-cut")
+	room.speech_target=1
+	room.focus_seat=0
+	check("named confirmation request",cue.phrase(room,"pass the deck") and cue.awaiting_station)
+	await tap("cue-pick-eagle")
+	var headline:String=cue.menu(room)[0]
+	check("B confirms even with A focused",room.panel=="voice-yes" and cue.pending.get("seat",-1)==1 and headline.begins_with("Seat B") and room.focus_seat==0 and not room.command("confirm-voice",0))
+	await tap("cancel-voice")
+	check("correct seat cancellation",cue.pending.is_empty() and room.panel!="voice-yes")
+	room.enter("stage")
+	if not check("Paper Bay resumes original restored state",room.open_seat() and await wait_until(func():return room.seat.last_confirmed==440 and room.seat.last_revision=="R17" and room.browser.received>0,8000)):return
+	room.speech_target=1
+	room.focus_seat=0
+	room.command("back",0)
+	var before:int=cue.received
+	check("name required before workspace dispatch",cue.phrase(room,"wave") and cue.awaiting_station and cue.waiting.is_empty())
+	await snap("08-choose")
+	await tap("cue-pick-eagle")
+	check("Eagle receives the named workspace cue with A focused",await wait_until(func():return cue.received==before+1 and room.s.act=="wave",5200) and room.s.active_role==1 and room.s.owner==0 and room.focus_seat==1,{"reason":cue.reason,"seat":room.focus_seat,"active":room.s.active_role})
+	await settle(.43)
+	await snap("09-eagle-wave")
+	check("old browser echo inert",not cue.echo(room,"wave",cue.next_request) and cue.received==before+1)
+	await wait_until(func():return not room.s.blocked())
+	room.focus_seat=0
+	check("stage accepts timed rehearsal",cue.phrase(room,"wave") and cue.awaiting_station)
+	var prior:int=cue.received
+	check("second seat queued",cue.button(room,"pick-eagle") and not cue.waiting.is_empty() and cue.waiting.who==1)
+	room.focus_seat=1
+	await settle(.85)
+	check("focus change invalidates delayed echo",cue.waiting.is_empty() and cue.received==prior and room.s.act!="wave")

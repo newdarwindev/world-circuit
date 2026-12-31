@@ -98,7 +98,8 @@ func _make_screen() -> void:
 	viewport = SubViewport.new()
 	viewport.name = "Scribe tablet live ink"
 	viewport.size = Vector2i(1280,720) if not low_detail else Vector2i(640,360)
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.disable_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 	viewport.transparent_bg = false
 	add_child(viewport)

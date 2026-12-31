@@ -10,16 +10,16 @@ const CONFIRM_MAX_AGE_MS := 6000
 const CATEGORIES := ["show", "close", "switch", "gesture", "apply", "discard", "restore", "cue", "transport", "count"]
 const SCORED_ACTIONS := ["apply", "discard", "restore", "hand-over"]
 const ANIMALS := ["lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"]
-const SCREEN_NAMES := ["left-screen", "right-screen"]
+const SCREEN_NAMES := ["screen-a", "screen-b", "feed-a", "feed-b", "left-screen", "right-screen"]
 const STATIONS := ["deck", "mail", "paper", "screen", "board", "feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"]
 const CATEGORY_TARGETS := {
 	"show": ["deck", "mail", "paper", "screen", "board", "left-screen", "right-screen", "screen-a", "screen-b", "feed-a", "feed-b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"],
 	"close": ["feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen"],
 	"switch": ["board"],
 	"gesture": ["wave", "bow"],
-	"apply": ["amber", "blue"],
+	"apply": ["amber"],
 	"discard": ["draft"],
-	"restore": ["amber", "blue"],
+	"restore": ["blue"],
 	"cue": ["next"],
 	"transport": ["pause", "resume", "stop"],
 	"count": ["beads"],
@@ -38,6 +38,7 @@ var _focus_at := -1
 var _seat_stations: Dictionary = {}
 var _seat_scored: Dictionary = {}
 var _named_targets: Dictionary = {}
+var _pending_route: Dictionary = {}
 var _next_ticket := 1
 var _pending: Dictionary = {}
 
@@ -96,6 +97,7 @@ func set_mode(mode: String, seat: int = -1) -> Dictionary:
 	_mode = mode
 	_mode_seat = seat if mode == "seat" else -1
 	_pending.clear()
+	_pending_route.clear()
 	return {"ok": true, "mode": _mode, "seat": _mode_seat}
 
 
@@ -104,6 +106,7 @@ func bind_seat_station(seat: int, station: String) -> Dictionary:
 		return _reject("invalid-seat-binding")
 	_seat_stations[seat] = station
 	_pending.clear()
+	_pending_route.clear()
 	return {"ok": true, "seat": seat, "station": station}
 
 
@@ -115,6 +118,7 @@ func bind_named_target(name: String, seat: int, station: String) -> Dictionary:
 		return _reject("invalid-named-binding")
 	_named_targets[key] = {"seat": seat, "station": station, "scored": bool(_seat_scored.get(seat, false))}
 	_pending.clear()
+	_pending_route.clear()
 	return {"ok": true, "name": key, "seat": seat, "station": station}
 
 
@@ -125,6 +129,7 @@ func set_seat_scored(seat: int, scored: bool) -> Dictionary:
 	if _focus_seat == seat:
 		_focus_scored = scored
 	_pending.clear()
+	_pending_route.clear()
 	return {"ok": true, "seat": seat, "scored": scored}
 
 
@@ -139,12 +144,18 @@ func switch_category(category: String, now_ms: int = -1) -> Dictionary:
 	_category = key
 	_category_at = _clock(now_ms)
 	_pending.clear()
-	return {"ok": true, "status": "need-target", "category": _category, "targets": CATEGORY_TARGETS[_category].duplicate()}
+	_pending_route.clear()
+	return {"ok": true, "status": "need-target", "category": _category, "targets": _category_options(_category)}
 
 
 func clear_category() -> void:
 	_category = ""
 	_category_at = -1
+	_pending_route.clear()
+
+
+func clear_pending_route() -> void:
+	_pending_route.clear()
 
 
 func resolve_phrase(text: String, source: String = "typed", now_ms: int = -1) -> Dictionary:
@@ -152,10 +163,24 @@ func resolve_phrase(text: String, source: String = "typed", now_ms: int = -1) ->
 	if source not in ["typed", "palette", "recognizer"]:
 		return _reject("invalid-source")
 	if text.length() > MAX_INPUT_CHARS or text.contains("\n") or text.contains("\r"):
+		_pending_route.clear()
 		return _reject("unsafe-input")
 	var phrase := _normalize(text)
 	if phrase.is_empty():
 		return _reject("empty-input")
+	var now := _clock(now_ms)
+	if not _pending_route.is_empty():
+		if not _pending_route_is_fresh(now):
+			_pending_route.clear()
+			return _reject("station-selection-expired")
+		var route_phrase := phrase.trim_prefix("target ")
+		var route_name := _target_key(route_phrase)
+		if _named_targets.has(route_name):
+			return _resolve_pending_route(route_name, now)
+		if not _phrases.has(phrase):
+			_pending_route.clear()
+			return _reject("unknown-named-target")
+		_pending_route.clear()
 	if _category_active(_clock(now_ms)):
 		if phrase in CATEGORIES:
 			return switch_category(phrase, now_ms)
@@ -186,12 +211,15 @@ func resolve_intent(action: String, target: String, source: String = "recognizer
 	if source not in ["typed", "palette", "recognizer"]:
 		return _reject("invalid-source")
 	if action.length() > 48 or target.length() > 64 or action.contains("\n") or target.contains("\n") or action.contains("\r") or target.contains("\r"):
+		_pending_route.clear()
 		return _reject("unsafe-input")
 	var safe_action := _normalize(action).replace(" ", "-")
 	var safe_target := _target_key(target)
 	if safe_action == "category":
 		return switch_category(safe_target, now_ms)
 	if safe_action == "target":
+		if not _pending_route.is_empty():
+			return _resolve_pending_route(safe_target, _clock(now_ms))
 		if not _category_active(_clock(now_ms)):
 			return _reject("target-without-category")
 		if safe_target not in CATEGORY_TARGETS[_category]:
@@ -199,6 +227,7 @@ func resolve_intent(action: String, target: String, source: String = "recognizer
 		var selected_category := _category
 		clear_category()
 		return _route(selected_category, safe_target, _clock(now_ms))
+	_pending_route.clear()
 	if not _allowed_pair(safe_action, safe_target):
 		return _reject("unsupported-action-target")
 	clear_category()
@@ -225,7 +254,8 @@ func confirm(ticket: String, yes: bool, now_ms: int = -1) -> Dictionary:
 func snapshot() -> Dictionary:
 	return {"mode": _mode, "mode_seat": _mode_seat, "focus_seat": _focus_seat,
 		"focus_station": _focus_station, "focus_revision": _focus_revision,
-		"category": _category, "pending": _pending.duplicate(true)}
+		"category": _category, "pending": _pending.duplicate(true),
+		"pending_route": _pending_route.duplicate(true)}
 
 
 func _route(action: String, target: String, now: int) -> Dictionary:
@@ -234,31 +264,72 @@ func _route(action: String, target: String, now: int) -> Dictionary:
 	var seat := _focus_seat
 	var station := _focus_station
 	var route_scored := _focus_scored
-	var explicit_name := target in ANIMALS or target in SCREEN_NAMES
+	var direct_name := _named_targets.has(target)
 	if _mode == "focused":
-		if explicit_name:
+		if action == "show" and (target in ANIMALS or target in SCREEN_NAMES):
 			return _reject("named-target-requires-named-mode")
+		if action == "close" and target in SCREEN_NAMES:
+			if not _named_targets.has(target):
+				return _reject("unbound-named-target")
+			if int(_named_targets[target].seat) != seat:
+				return _reject("target-belongs-to-other-seat")
+			station = str(_named_targets[target].station)
 	elif _mode == "seat":
 		seat = _mode_seat
 		station = str(_seat_stations.get(seat, ""))
 		route_scored = bool(_seat_scored.get(seat, false))
 		if station.is_empty():
 			return _reject("seat-station-not-bound")
-		if explicit_name or target in ["screen-a","screen-b","feed-a","feed-b"]:
+		if action == "show" and (target in ANIMALS or target in SCREEN_NAMES) or action == "close" and target in SCREEN_NAMES:
 			if not _named_targets.has(target):
 				return _reject("unbound-named-target")
 			if int(_named_targets[target].seat) != seat:
 				return _reject("target-belongs-to-other-seat")
+			station = str(_named_targets[target].station)
 	else: # named mode
-		if not _named_targets.has(target):
+		if direct_name:
+			return _route_to_name(action, target, target, now)
+		var choices := _named_choices(-1)
+		if choices.is_empty():
 			return _reject("named-target-required")
-		var binding: Dictionary = _named_targets[target]
-		seat = int(binding.seat)
-		station = str(binding.station)
-		route_scored = bool(_seat_scored.get(seat, binding.get("scored", false)))
+		_pending_route = {"action": action, "command_target": target,
+			"focus_revision": _focus_revision, "mode": _mode, "mode_seat": _mode_seat,
+			"expires_at": now + CATEGORY_MAX_AGE_MS}
+		return {"ok": true, "status": "need-station", "action": action,
+			"target": target, "targets": choices, "expires_at": now + CATEGORY_MAX_AGE_MS}
 	if not _valid_station(station):
 		return _reject("invalid-resolved-station")
-	if route_scored and action in SCORED_ACTIONS:
+	return _dispatch_or_confirm(action, target, seat, station, route_scored, now)
+
+
+func _resolve_pending_route(name: String, now: int) -> Dictionary:
+	if not _pending_route_is_fresh(now):
+		_pending_route.clear()
+		return _reject("station-selection-expired")
+	if not _named_targets.has(name):
+		_pending_route.clear()
+		return _reject("unknown-named-target")
+	var pending_route := _pending_route.duplicate(true)
+	_pending_route.clear()
+	if int(pending_route.focus_revision) != _focus_revision or str(pending_route.mode) != _mode or int(pending_route.mode_seat) != _mode_seat:
+		return _reject("station-selection-context-stale")
+	return _route_to_name(str(pending_route.action), str(pending_route.command_target), name, now)
+
+
+func _route_to_name(action: String, target: String, name: String, now: int) -> Dictionary:
+	if not _named_targets.has(name):
+		return _reject("unknown-named-target")
+	var binding: Dictionary = _named_targets[name]
+	var seat := int(binding.seat)
+	var station := str(binding.station)
+	if not _valid_station(station):
+		return _reject("invalid-resolved-station")
+	var scored := bool(_seat_scored.get(seat, binding.get("scored", false)))
+	return _dispatch_or_confirm(action, target, seat, station, scored, now)
+
+
+func _dispatch_or_confirm(action: String, target: String, seat: int, station: String, scored: bool, now: int) -> Dictionary:
+	if scored and action in SCORED_ACTIONS:
 		var ticket := "vr-%d-%d" % [_next_ticket, _focus_revision]
 		_next_ticket += 1
 		_pending = {"ticket": ticket, "action": action, "target": target, "seat": seat,
@@ -267,6 +338,36 @@ func _route(action: String, target: String, now: int) -> Dictionary:
 		return {"ok": true, "status": "confirm", "ticket": ticket, "action": action,
 			"target": target, "seat": seat, "station": station, "expires_at": now + CONFIRM_MAX_AGE_MS}
 	return _dispatch_result(action, target, seat, station, false)
+
+
+func _pending_route_is_fresh(now: int) -> bool:
+	return not _pending_route.is_empty() and now <= int(_pending_route.get("expires_at", -1)) and _focus_revision == int(_pending_route.get("focus_revision", -2)) and _focus_is_fresh(now)
+
+
+func _category_options(category: String) -> Array:
+	var out: Array = []
+	for target in CATEGORY_TARGETS.get(category, []):
+		var target_name: String = str(target)
+		var needs_binding: bool = target_name in ANIMALS or target_name in SCREEN_NAMES
+		if needs_binding and not _named_targets.has(target):
+			continue
+		if _mode == "focused" and category == "show" and needs_binding:
+			continue
+		if _mode == "focused" and category == "close" and needs_binding and int(_named_targets[target].seat) != _focus_seat:
+			continue
+		if _mode == "seat" and needs_binding and int(_named_targets[target].seat) != _mode_seat:
+			continue
+		out.append(target_name)
+	return out
+
+
+func _named_choices(seat: int) -> Array:
+	var out: Array = []
+	for name in _named_targets:
+		if seat < 0 or int(_named_targets[name].seat) == seat:
+			out.append(name)
+	out.sort()
+	return out
 
 
 func _dispatch_result(action: String, target: String, seat: int, station: String, confirmed: bool) -> Dictionary:

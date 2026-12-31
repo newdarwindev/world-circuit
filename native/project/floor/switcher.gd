@@ -300,6 +300,8 @@ func _strip(y:float,h:float) -> void:
 		var row_index:=int(i/float(columns))
 		var r:=Rect2(pad+(i%columns)*(item_w+gap),base+row_index*(bh+9),item_w,bh)
 		var seat_id:=-1
+		if room.in_booth and room.take.duet_mode and room.coop==1 and str(item[0]).begins_with("duet-") and item[0]!="duet-normal":
+			seat_id=int(room.take.duet.snapshot().actor)
 		if room.s.scene=="raid" and room.coop==1:
 			seat_id=1 if item[0] in ["lock-b","other-left","other-right"] else 0
 		btn(item[0],str(item[1]).replace("\n"," "),r,i==0,true,seat_id,true,18 if not mobile else 19)
@@ -432,10 +434,10 @@ func _panel() -> void:
 			items=[["replay","Play last take","Reconstruct the recorded actions"],["checkpoint","Last checkpoint","Resume near the end"],["demo","Director’s reel","Silent showcase"],["proposals","Proposal review","Check source and stage a card"]]
 		"library":
 			lead="For the owner’s screen only. Reviewed words stay on this computer. These sessions cannot appear in a showcase or replay."
-			items=[["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"]]
+			items=[["practice","Long practice","Exact Roleplay Desk turns"],["question","One question","Separate interviewer exercise"],["mail","Fleet Workbench","Local Gnus, three selected threads"],["tutorial","Cue practice","Fictional lines only"],["dispatch-0","Bear  /  Lion","Check input evidence"],["dispatch-1","Eagle  /  Lion","Relay an offline result"],["dispatch-2","Lion  /  Cat","Show display evidence"]]
 		"prologue":
 			lead="New prologue   /   Lion and Eagle are about to rehearse a reviewed interview. The next scene uses the words of the original speakers in order. The material is private."
-			items=[["begin","Open this take","Cue the original lines"],["home","Return to public rehearsal"]]
+			items=[["begin","Open this take","Cue the original lines"],["duet-open","Two roles","Perform each turn in order"],["home","Return to public rehearsal"]]
 		"epilogue":
 			lead="New epilogue   /   The exact conversation has ended. You can now return to the fictional board review. No private lines will follow you."
 			items=[["start-meeting","Open the fictional scene"],["home","Return to the opening"]]
@@ -473,7 +475,8 @@ func _grid(items:Array,bounds:Rect2) -> void:
 			txt(fit(str(entry[1]),18,bw-36,true),r.position.x+16,r.get_center().y-2,18,FOAM,true)
 			txt(fit(str(entry[2]),15,bw-35),r.position.x+16,r.get_center().y+21,15,LIME if active else ASH)
 		else:center(str(entry[1]),r,18)
-		add_target(entry[0],r,-1,true)
+		var confirm_seat:int=int(room.cues.pending.get("seat",-1)) if entry[0] in ["confirm-voice","cancel-voice"] else -1
+		add_target(entry[0],r,confirm_seat,true)
 
 func _work(which:String) -> void:
 	var desk:bool=which=="stean"
@@ -505,6 +508,7 @@ func _work(which:String) -> void:
 				controls[8]=["seat-sync","Sync seat "+("A" if room.focus_seat==0 else "B")]
 	else:
 		controls=[["mail-task-0","Evidence"],["mail-task-1","Relay"],["mail-task-2","Display"],["mail-focus","Focus"],["mail-submit","Submit local"],["mail-receipts","Receipts"]]
+		if room.fleet.active():controls=room.fleet.controls(room,true)
 	if reading and mobile:
 		controls=[["pan-left","Pan left"],["seat-up","Scroll up"],["pan-right","Pan right"],["seat-toggle","Play / pause"],["seat-down","Scroll down"],["seat-step","Next"],["palette","Commands"],["seat-slips","Receipts"],["tools","Options"]]
 	var cols:=3 if mobile else mini(6,controls.size())

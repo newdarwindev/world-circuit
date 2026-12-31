@@ -3,6 +3,9 @@ extends Node
 
 const MAX_LINE_CHARS := 6000
 const MAX_QUEUE := 8
+const METER_WINDOW_MS := 25
+const METER_GATE := 0.008
+const METER_FULL := 0.19
 const CAST_VOICES := {
 	"lion":"Samantha", "eagle":"Daniel", "bear":"Ralph", "owl":"Albert",
 	"fox":"Fred", "cat":"Karen", "tiger":"Moira", "wolf":"Tessa",
@@ -39,6 +42,11 @@ var _played := 0
 var _last_status := "muted"
 var _backend := "unavailable"
 var _fallback_voice := false
+var _meter := PackedFloat32Array()
+var _meter_actor := ""
+var _meter_rate := 0
+var _meter_bin_frames := 0
+var _meter_duration := 0.0
 
 func _ready() -> void:
 	set_process(true)
@@ -68,6 +76,7 @@ func stop() -> void:
 	if _pid > 0 and OS.is_process_running(_pid):
 		OS.kill(_pid)
 	_cleanup_current()
+	_clear_meter()
 	_last_status = "stopped"
 
 func set_enabled(on: bool) -> void:
@@ -85,6 +94,20 @@ func set_output_muted(muted: bool) -> void:
 	output_muted = muted
 	if muted and _player != null and is_instance_valid(_player):
 		_player.stop()
+	if muted: _clear_meter()
+
+## Return only live amplitude metadata. No line text or retained transcript is
+## exposed by the animation hook.
+func mouth_cue() -> Dictionary:
+	if output_muted or _player == null or not is_instance_valid(_player) or not _player.playing:
+		return {}
+	if _meter.is_empty() or _meter_actor.is_empty() or _meter_duration <= 0.0:
+		return {}
+	var stream: AudioStream = _player.stream
+	var duration := stream.get_length()
+	if duration <= 0.0: return {}
+	var progress := clampf(_player.get_playback_position() / duration, 0.0, 1.0)
+	return {"actor":_meter_actor, "amount":_meter_amount(progress), "progress":progress}
 
 func snapshot() -> Dictionary:
 	return {
@@ -102,12 +125,14 @@ func _process(_dt: float) -> void:
 		if _player != null and is_instance_valid(_player) and not _player.playing:
 			_player.queue_free()
 			_player = null
+			_clear_meter()
 		_start_next()
 
 func _start_next() -> void:
 	if not enabled or _busy or not _queue.is_empty() and _player != null and is_instance_valid(_player) and _player.playing:
 		return
 	if _queue.is_empty(): return
+	_clear_meter()
 	var item: Dictionary = _queue.pop_front()
 	_actor = str(item.actor)
 	_private = bool(item.private)
@@ -174,6 +199,7 @@ func _finish_synthesis() -> void:
 			_generated += 1
 			_last_status = "ready-muted" if output_muted else "playing"
 			if not output_muted:
+				_set_meter_from_wav(_actor, stream)
 				if _player != null and is_instance_valid(_player): _player.queue_free()
 				_player = AudioStreamPlayer.new()
 				_player.name = "LocalCharacterSpeech"
@@ -183,6 +209,7 @@ func _finish_synthesis() -> void:
 				_played += 1
 		else:
 			_last_status = "audio-import-failed"
+			_clear_meter()
 	else:
 		_last_status = "speech-unavailable"
 	_cleanup_files()
@@ -193,7 +220,9 @@ func _finish_item(success: bool) -> void:
 	_pid = -1
 	_private = false
 	_current_key = ""
-	if not success: _cleanup_files()
+	if not success:
+		_cleanup_files()
+		_clear_meter()
 	_start_next()
 
 func _close_pipe() -> void:
@@ -221,3 +250,66 @@ func _cleanup_files() -> void:
 	_aiff = ""
 	_wav = ""
 	_root = ""
+
+func _set_meter_from_wav(actor: String, stream: AudioStreamWAV) -> bool:
+	if stream == null:
+		_clear_meter()
+		return false
+	var bits := 8 if stream.format == AudioStreamWAV.FORMAT_8_BITS else (16 if stream.format == AudioStreamWAV.FORMAT_16_BITS else 0)
+	if bits == 0:
+		_clear_meter()
+		return false
+	return _meter_from_pcm(stream.data, stream.mix_rate, 2 if stream.stereo else 1, bits, actor)
+
+## Build short RMS bins from uncompressed little-endian PCM, including every
+## channel. This consumes audio bytes in memory and persists nothing.
+func _meter_from_pcm(pcm: PackedByteArray, sample_rate: int, channels: int, bits: int, actor: String) -> bool:
+	_clear_meter()
+	if sample_rate <= 0 or channels <= 0 or bits not in [8, 16, 24, 32]: return false
+	var bytes_per_sample := bits / 8
+	var frame_bytes := bytes_per_sample * channels
+	if frame_bytes <= 0 or pcm.is_empty() or pcm.size() % frame_bytes != 0: return false
+	var frames := pcm.size() / frame_bytes
+	if frames <= 0: return false
+	_meter_bin_frames = maxi(1, int(sample_rate * float(METER_WINDOW_MS) / 1000.0))
+	var sum_square := 0.0
+	var sample_count := 0
+	for frame in frames:
+		for channel in channels:
+			var base := frame * frame_bytes + channel * bytes_per_sample
+			var value := 0
+			if bits == 8:
+				value = int(pcm[base]) - 128
+			else:
+				for byte_i in bytes_per_sample:
+					value |= int(pcm[base + byte_i]) << (byte_i * 8)
+				if value & (1 << (bits - 1)):
+					value -= 1 << bits
+			var normalized := float(value) / float(1 << (bits - 1))
+			sum_square += normalized * normalized
+			sample_count += 1
+		if (frame + 1) % _meter_bin_frames == 0 or frame == frames - 1:
+			_meter.append(sqrt(sum_square / float(maxi(1, sample_count))))
+			sum_square = 0.0
+			sample_count = 0
+	_meter_actor = actor
+	_meter_rate = sample_rate
+	_meter_duration = float(frames) / float(sample_rate)
+	return true
+
+func _meter_amount(progress: float) -> float:
+	if _meter.is_empty() or _meter_duration <= 0.0: return 0.0
+	var frame := clampf(progress, 0.0, 1.0) * _meter_duration * float(_meter_rate)
+	var bin_position := frame / float(maxi(1, _meter_bin_frames))
+	var left := clampi(int(floor(bin_position)), 0, _meter.size() - 1)
+	var right := mini(left + 1, _meter.size() - 1)
+	var weight := clampf(bin_position - float(left), 0.0, 1.0)
+	var rms := lerpf(_meter[left], _meter[right], weight)
+	return clampf((rms - METER_GATE) / (METER_FULL - METER_GATE), 0.0, 1.0)
+
+func _clear_meter() -> void:
+	_meter.clear()
+	_meter_actor = ""
+	_meter_rate = 0
+	_meter_bin_frames = 0
+	_meter_duration = 0.0
