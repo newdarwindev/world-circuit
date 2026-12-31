@@ -28,6 +28,17 @@ function clean(mode, input) {
   };
 }
 
+// Read only the current visible captions of the fixed, offline game.
+// In particular, a hidden Monster Mimic sequence stays hidden.
+function readTitles(value) {
+  const text = (field, max) => typeof field === 'string'
+    ? field.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+  if (!value || typeof value !== 'object') return null;
+  return { prompt: text(value.prompt, 78), status: text(value.status, 42),
+    clock: text(value.clock, 16), note: text(value.note, 52),
+    timing: value.timing === true, actions: value.actions === true };
+}
+
 function watch(page, modeNow, emit) {
   let pending = false;
   let latest = '';
@@ -62,7 +73,24 @@ function watch(page, modeNow, emit) {
         const { stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout } = v;
         let board = null;
         try { board = window.WCBoardRead?.() || null; } catch { /* Optional display, leave the game live. */ }
-        return { v: v.v, stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout, board };
+        const shown = node => !!node?.getClientRects().length && !node.closest('[hidden]') &&
+          getComputedStyle(node).visibility === 'visible';
+        const title = id => {
+          const node = document.getElementById(id);
+          return shown(node) ? node.innerText.slice(0, 96) : '';
+        };
+        let titles = null;
+        if (board && stage === 'director-cut') {
+          titles = { prompt: title('cue'), status: title('score'), note: title('notes'),
+            timing: shown(document.getElementById('meter')),
+            actions: board.phase === 'play' && Array.from(document.querySelectorAll('#pads button'))
+              .some(node => shown(node) && !node.disabled) };
+        }
+        if (board && stage === 'zoo-shift') {
+          titles = { prompt: title('objective'), status: [title('done'), title('score')].filter(Boolean).join('   /   '),
+            note: title('notice'), clock: title('time') };
+        }
+        return { v: v.v, stage, game, tick, frame, seed, pose, emotion, caption, playPoint, readout, board, titles };
       }), process.argv.includes('--studio') ? host.boundingBox() : Promise.resolve(null)]);
       const packet = clean(mode, shot);
       if (!packet || mode !== modeNow()) return;
@@ -75,6 +103,8 @@ function watch(page, modeNow, emit) {
         if(viewport.every(Number.isFinite) && viewport[2]>1 && viewport[3]>1){
           packet.board = {v:1,variant:b.variant,phase:b.phase,size:b.size,viewport,items:b.items};
           if (mode === 'director-cut' && b.cue) packet.board.cue=b.cue;
+          if ((mode === 'director-cut' || mode === 'zoo-shift') && shot.titles)
+            packet.board.info = readTitles(shot.titles);
         }
       }
       const data = JSON.stringify(packet);
@@ -92,4 +122,4 @@ function watch(page, modeNow, emit) {
   }, process.argv.includes('--studio') ? 21 : 34);
 }
 
-module.exports = { watch, clean };
+module.exports = { watch, clean, readTitles };

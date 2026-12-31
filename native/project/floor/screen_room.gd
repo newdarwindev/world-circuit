@@ -6,6 +6,7 @@ const Film = preload("res://floor/http_film.gd")
 const PORTS := ["Wall + device", "Wall only", "Device only"]
 var movie := Insert.new()
 var stream := Film.new()
+var arcade := preload("res://floor/pocket_circuit.gd").new()
 var output := 0
 var kind := ""
 var headline := ""
@@ -23,6 +24,9 @@ var seen := 0
 func setup(host:Node, low:bool) -> void:
 	host.add_child(self)
 	movie.setup(self,low)
+	add_child(arcade)
+	arcade.setup(low, host.verification)
+	arcade.original_pause.connect(_original_pause)
 	add_child(stream)
 	stream.failed.connect(_failure)
 	movie.source_failed.connect(_failure)
@@ -42,6 +46,7 @@ func _finished(_state:Dictionary) -> void:
 func end() -> void:
 	epoch+=1
 	opened=false
+	if arcade.active or kind=="arcade":arcade.stop()
 	kind=""
 	headline=""
 	manual_hold=false
@@ -51,11 +56,16 @@ func end() -> void:
 	if movie.source_kind!="none":movie._clear_source()
 
 func start(source:String) -> bool:
-	if source not in ["stream","highlight","reel","cinema"]:return false
+	if source not in ["arcade","stream","highlight","reel","cinema"]:return false
 	end()
 	fault=""
 	seen=0
-	if source=="stream":
+	if source=="arcade":
+		kind="arcade"
+		headline=title()
+		opened=arcade.start(mode_id())
+		if not opened:fault=arcade.trouble
+	elif source=="stream":
 		kind="stream"
 		headline="HTTP  ·  local film"
 		opened=stream.start()
@@ -100,6 +110,12 @@ func next_actor() -> void:
 func next_mode() -> void:
 	target_mode=(target_mode+1)%Insert.HIGHLIGHTS.size()
 
+func _original_pause(value:bool) -> void:
+	if not opened or kind!="arcade":return
+	manual_hold=value
+	paused=value
+	hold(scene_hold)
+
 func toggle() -> bool:
 	if not opened:return false
 	manual_hold=not manual_hold
@@ -111,8 +127,10 @@ func hold(is_paused:bool) -> void:
 	if not opened:return
 	var stop_now:=scene_hold or manual_hold
 	if stop_now==paused:return
+	if kind=="arcade" and arcade.complete():return
 	paused=stop_now
-	if kind=="stream":
+	if kind=="arcade":arcade.set_hold(paused)
+	elif kind=="stream":
 		if paused:stream.suspend_stream()
 		else:stream.resume_stream()
 	elif paused:
@@ -122,11 +140,22 @@ func hold(is_paused:bool) -> void:
 
 func picture(wall:bool) -> Texture2D:
 	if not opened or (output==1 and not wall) or (output==2 and wall):return null
+	if kind=="arcade":return arcade.picture()
 	if kind=="stream":return stream.pixels if seen>0 else null
 	if movie.fade_alpha<.01:return null
 	return movie.get_texture()
 
+# monitor.photo aspect-fits its picture to a fixed 16:9 wall. The deck
+# itself has a UV-mapped screen and the lens already excludes its bars.
+func arcade_wall_uv(uv:Vector2) -> Vector2:
+	var frame:=picture(true)
+	if not frame:return Vector2(-1,-1)
+	var fill:=frame.get_size().aspect() / (16./9.)
+	var size:=Vector2(minf(1.,fill),minf(1.,1./fill))
+	return (uv-Vector2(.5,.5))/size+Vector2(.5,.5)
+
 func status() -> String:
+	if kind=="arcade":return arcade.status()
 	if fault:return fault
 	if not opened:return "Live cameras. Choose a local film to route onto the set."
 	if paused:return headline+"   /   held"

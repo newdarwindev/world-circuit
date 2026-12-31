@@ -173,6 +173,26 @@ LOGIC_CASES = (
         r"SOLO_PARTNER_CHECK checks=\d+ failures=\[\]",
         "proposal-only assistant choices across rehearsal and Zoo Shift states",
     ),
+    QaCase(
+        "game-pads",
+        "game_pads.gd",
+        r'"schema":"world-circuit-game-pads/1"',
+        "synthetic gamepad mapping, deduplication, mode changes, and invalid-seat checks",
+    ),
+    QaCase(
+        "director-lens",
+        "director_lens.gd",
+        r'DIRECTOR_LENS_QA\s+\{"checks":.*?"failures":\[\]',
+        "headless three-angle Director lens composition and pose-preservation checks",
+        timeout_s=60,
+    ),
+    QaCase(
+        "panda-grip",
+        "panda_grip.gd",
+        r"PANDA FLOOR SUMMARY .* errors \[\]",
+        "headless Panda tablet grip, wrist alignment, and seek-idempotence measurements",
+        timeout_s=60,
+    ),
 )
 ALL_CASES = CORE_CASES + LOGIC_CASES
 SUITES = {"core": CORE_CASES, "logic": LOGIC_CASES, "full": ALL_CASES}
@@ -448,7 +468,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         godot = resolve_godot()
         selected = tuple(validate_case_name(name) for name in args.test) if args.test else SUITES[args.suite]
-        report = run_cases(selected, godot=godot, timeout_s=args.timeout, suite=args.suite)
+        report = run_cases(
+            selected,
+            godot=godot,
+            timeout_s=args.timeout,
+            suite="custom" if args.test else args.suite,
+        )
     except RunStudioError as exc:
         print(json.dumps({"schema": "wc-studio-headless-qa/1", "status": "ERROR", "message": str(exc)}))
         return 2

@@ -19,12 +19,23 @@ var prompt:=""
 var previous:=0
 var buttons:=[]
 var explicit_controls:=false
+var in_room:=false
+var commands:=0
+var bar:=-1.
+var detail:=""
+var action_index:=-1
+const GESTURES:=["Bow","Hop","Wave","Gasp","Grin","Cut"]
 
 func show_frame(order:int,words:Array,shot:Dictionary,recorded:bool,angle:int)->void:
 	var board:Dictionary=shot.board
 	var info:Dictionary=board.get("info",{})
 	var readout:String=shot.get("readout","")
-	var state:=hash([order,words,readout,info,board.phase,recorded,angle])
+	var cue:Dictionary=board.get("cue",{})
+	action_index=int(cue.get("index",-1))
+	var fraction:=-1.
+	if info.get("timing",false) and not recorded and board.phase=="play" and cue.get("span",0)>0:
+		fraction=clampf(float(cue.get("ms",0))/float(cue.span),0.,1.)
+	var state:=hash([order,words,readout,info,board.phase,recorded,angle,fraction,cue.get("mimic",false)])
 	if previous==state:return
 	previous=state
 	tape=recorded
@@ -44,6 +55,11 @@ func show_frame(order:int,words:Array,shot:Dictionary,recorded:bool,angle:int)->
 	if not score:score=round_name
 	buttons=info.get("pads",[])
 	explicit_controls=not buttons.is_empty() and not tape
+	bar=fraction
+	detail=info.get("note","")
+	commands=0
+	if not tape and phase=="play" and Catalog.MODES[order]=="director-cut" and info.get("actions",false):
+		commands=5 if cue.get("mimic",false) else 6
 	queue_redraw()
 
 func label(font:Font,p:Vector2,s:String,px:int,c:Color,span:float,align:=HORIZONTAL_ALIGNMENT_LEFT)->void:
@@ -76,16 +92,42 @@ func _draw()->void:
 	box(21,h-80,1158,64,INK,16)
 	var obj:=prompt if prompt else goal
 	var lower:=keys if not tape else "Recorded play     /     Live 3D camera"
+	if not tape and round_name=="Monster Mimic":lower="1  Bow      2  Hop      3  Wave      4  Gasp      5  Grin"
 	label(bold,Vector2(44,h-53),obj,20,PEARL,804)
 	label(regular,Vector2(44,h-30),lower,16,SMOKE,828)
 	label(bold,Vector2(846,h-53),round_name if score!=round_name else nameplate,17,accents,309,HORIZONTAL_ALIGNMENT_RIGHT)
-	label(regular,Vector2(846,h-30),"World Circuit" if tape else "F2   Classic      F3   Camera",15,SMOKE,309,HORIZONTAL_ALIGNMENT_RIGHT)
+	var tools:="F2   Classic      F3   Camera"
+	if in_room:tools="F2    Release keys    /    Turn board"
+	if detail:tools=detail
+	label(regular,Vector2(846,h-30),"World Circuit" if tape else tools,15,SMOKE,309,HORIZONTAL_ALIGNMENT_RIGHT)
+	if commands:
+		for i in commands:
+			var hit:=key_rect(i)
+			box(hit.position.x,hit.position.y,hit.size.x,hit.size.y,INK,10)
+			draw_line(hit.position+Vector2(14,1),hit.position+Vector2(hit.size.x-14,1),accents,2.,true)
+			label(bold,hit.position+Vector2(4,32),str(i+1)+"   "+GESTURES[i],20,PEARL,hit.size.x-8,HORIZONTAL_ALIGNMENT_CENTER)
+	if bar>=0.:
+		var base:=h-157.
+		box(186,base,828,10,INK,4)
+		box(500,base,200,10,Color("f8da85"),4)
+		box(182+bar*828,base-6,8,22,PEARL,4)
 	if explicit_controls:
 		for i in buttons.size():
 			var b:=pad(i)
 			box(b.position.x,b.position.y,b.size.x,b.size.y,INK,11)
 			draw_line(b.position+Vector2(14,1),b.position+Vector2(b.size.x-14,1),accents,2.,true)
 			label(bold,b.position+Vector2(6,27),buttons[i][0],16,PEARL,b.size.x-12,HORIZONTAL_ALIGNMENT_CENTER)
+
+func key_rect(i:int)->Rect2:
+	var step:=minf(176.,1080./float(maxi(1,commands)))
+	return Rect2(600.-.5*commands*step+i*step+3.,size.y*1200./size.x-140.,step-6.,51.)
+
+func quick_key(uv:Vector2)->int:
+	if commands and uv.is_finite() and size.x>0:
+		var local:=uv*size*1200./size.x
+		for i in commands:
+			if key_rect(i).has_point(local):return KEY_1+i
+	return 0
 
 func pad(i:int)->Rect2:
 	var step:=minf(158.,1100./float(maxi(1,buttons.size())))

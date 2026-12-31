@@ -28,6 +28,7 @@ const PATH_ROOT := "local-inputs/"
 const REVEAL := ["card-a","ask-dot","explain-card","paper","read-card","quiet-take"]
 var seat := Seat.new()
 var screens := preload("res://floor/screen_room.gd").new()
+var circuit_input := preload("res://floor/circuit_input.gd").new()
 var conduit := preload("res://partners/conduit_desk.gd").new()
 var proposals := preload("res://partners/proposal_desk.gd").new()
 var teammate := preload("res://floor/solo_partner.gd").new()
@@ -122,6 +123,7 @@ var _rebinding := ""
 var binding := {"camera":KEY_C,"pause":KEY_P,"workspace":KEY_W,"lens":KEY_F,"mic":KEY_V,"panel":KEY_TAB,"confirm":KEY_ENTER}
 
 func _ready() -> void:
+	Input.joy_connection_changed.connect(_pad_connection)
 	var args := OS.get_cmdline_user_args()
 	verification = "--qa" in args
 	demo = "--showcase" in args
@@ -179,6 +181,7 @@ func notice(label:String,seconds:float=2.8) -> void:
 	message_time=seconds
 
 func enter(which:String,carry:bool=false) -> void:
+	circuit_input.clear(self)
 	if tape.active:tape.finish()
 	rushes.reset(board)
 	desk.online_evidence.clear()
@@ -279,9 +282,16 @@ func _process(delta:float) -> void:
 		message_time=0.
 		hud.queue_redraw()
 		return
+	if screens.kind=="arcade" and screens.arcade.at_hub:
+		circuit_input.clear(self)
+		screens.end()
+		_back_to_room()
+		panel="screen-room"
+		message_time=0.
 	desk_input.frame(self)
 	message_time=maxf(0,message_time-delta)
-	screens.hold(s.paused)
+	screens.hold(s.paused or (screens.kind=="arcade" and (s.act=="hand-over" or not panel.is_empty())))
+	circuit_input.frame(self)
 	if not s.paused:
 		stage_age+=delta
 		_activity_age+=delta
@@ -652,6 +662,9 @@ func title_text() -> String:
 	return s.title()
 
 func subtitle_text() -> String:
+	if screens.kind=="arcade":return "ON SET   /   "+screens.headline.to_upper()
+	if screens.opened:return "PROJECTION   /   "+screens.headline.to_upper()
+	if s.mode=="stage" and activity=="stage":return "MEETINGS LAB   /   OPEN STUDIO"
 	if in_booth and take.duet_mode:return ("ROLEPLAY DESK" if private_take else "REHEARSAL")+"   /   TWO ROLES"
 	if in_booth:return "ROLEPLAY DESK" if private_take else "MEETINGS LAB   /   04"
 	if private_mail:return "FLEET MAIL   /   LOCAL"
@@ -662,6 +675,14 @@ func subtitle_text() -> String:
 	return "DIRECTOR’S CUT   /   PRACTICE"
 
 func cue_text() -> String:
+	if screens.kind=="arcade":
+		if screens.arcade.trouble:return screens.arcade.trouble
+		if s.act=="hand-over":return "Game paused for the pass. The new player can take over when the device lands."
+		if screens.paused:return "The game is on hold. Select Play to continue."
+		if screens.arcade.complete():return screens.arcade.outcome()+"   /   Try again or choose a game in Sources."
+		if not screens.arcade.ready_for_input():return screens.status()
+		if circuit_input.focused:return "You control the game. Press Esc, F2 or pad Back to return to the studio."
+		return "Tap the game to play. Enlarge the view to see small controls."
 	if s.mode=="zoo-shift" and s.shift.rehearsal_mode:
 		if s.scene=="shift":return "Unscored rehearsal. Use local cues without the browser. Progress stays here."
 		if s.scene=="raid" and s.shift.waiting:return "Confirm the practice cue before the three-second timer runs out."
@@ -688,6 +709,7 @@ func cue_text() -> String:
 	return s.line()
 
 func role_label() -> String:
+	if screens.kind=="arcade":return str(s.cast[s.owner]).to_upper()+"    /    "+screens.headline.to_upper()+"    /    "+("GAME" if circuit_input.focused else "STUDIO")
 	if in_booth:return "DIRECTOR" if _outro else str(take.snapshot().speaker).to_upper()
 	if s.scene=="witness":return "EAGLE   /   %d OF 40"%mini(40,s.witness)
 	if s.scene in ["quiet-take","read-card"]:return "BOARD OWNER   /   EAGLE"
@@ -724,6 +746,20 @@ func choices() -> Array:
 		if not browser.online:return [["workspace","Retry Stean"],["free-studio","Studio"]]
 		if seat.awaiting:return [["seat-match","Match "+seat.awaiting.replace("-"," ")],["stean","Workspace"]]
 		return [["stean","Workspace"],["seat-toggle","Play / pause"],["seat-step","Next cue"],["hand-over","Pass Deck"],["seat-break","Hold take"]]
+	if s.mode=="stage" and screens.kind=="arcade":
+		if not screens.arcade.active:
+			return [["film-retry","Retry"],["screen-room","Sources"],["film-stop","Live cameras"]]
+		var lens:=["lens","Reduce" if magnify else "Enlarge"]
+		var small:bool=hud.mobile or hud.width<=1000
+		if screens.arcade.complete():
+			var final:=[["film-retry","Try again"],["hand-over","Pass result"],["camera","Camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
+			if small:final.insert(2,lens)
+			return final
+		var live:=[["film-hold","Play" if screens.manual_hold else "Pause"],
+			["hand-over","Pass game"],lens if small else ["film-input","Release keys" if circuit_input.focused else "Game keys"],
+			["film-native","Original view" if screens.arcade.wanted_board else "3D board"],
+			["film-slope","Turn board"] if screens.arcade.wanted_board else ["camera","Camera"],["screen-room","Sources"]]
+		return live
 	if s.mode=="stage" and screens.opened:
 		return [["film-hold","Play" if screens.paused else "Hold frame"],["hand-over","Pass device"],["show-screen","Show screen"],["camera","Next camera"],["screen-room","Sources"],["film-stop","Live cameras"]]
 	if s.mode=="stage":return [["wave","Wave"],["hand-over","Pass Deck"],["show-page","Printout"],["write","Write"],["beads","Japa"],["more","More"]]
@@ -774,6 +810,9 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		partner_context=""
 		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
 	if not _allowed(id,who,source):return false
+	if screens.kind=="arcade" and id in ["hand-over","pause","menu","settings","screen-room","lens","film-native","film-slope","film-hold"]:
+		circuit_input.clear(self)
+		if id=="hand-over":magnify=false
 	focus_seat=clampi(who,0,1)
 	if id=="palette":
 		if panel=="palette":cues.cancel(self)
@@ -999,7 +1038,7 @@ func _allowed(id:String,who:int,source:String) -> bool:
 		if (id in ["other-left","other-right","lock-b"] and who!=1) or (id in ["left","right","lock-a"] and who!=0):
 			notice("Use the controls for your own seat.")
 			return false
-	if coop==1 and id=="work-input" and seat.writers.enabled and not seat.writers.ready(who):
+	if coop==1 and id=="work-input" and source!="arcade" and seat.writers.enabled and not seat.writers.ready(who):
 		notice(seat.writers.refusal)
 		return false
 	if coop==1 and _owns_command(id):
@@ -1083,6 +1122,7 @@ func projection(uv:Vector2,who:int,second:bool) -> bool:
 	var where:String = hit.get("where","")
 	if not where:return false
 	if where=="button":
+		if screens.kind=="arcade":return circuit_input.press_button(self,hit.key,who)
 		match hit.key:
 			"A":return command("seat-step" if activity=="stean" else "hand-over",who)
 			"B":return command("back",who)
@@ -1090,6 +1130,8 @@ func projection(uv:Vector2,who:int,second:bool) -> bool:
 			"Y":return command("camera",who)
 		return false
 	if screens.opened and where in ["deck","wall"] and screens.picture(where=="wall"):
+		if screens.kind=="arcade":
+			return circuit_input.direct(self,who,screens.arcade_wall_uv(hit.uv) if where=="wall" else hit.uv)
 		return command("film-hold",who)
 	if nested_return and route()=="stean" and where in ["deck","wall"]:
 		return command("stean",who)
@@ -1121,6 +1163,9 @@ func _input(ev:InputEvent) -> void:
 	if not running or not hud: return
 	if gallery:
 		gallery.process_input(ev)
+		get_viewport().set_input_as_handled()
+		return
+	if screens.kind=="arcade" and circuit_input.handle(self,ev):
 		get_viewport().set_input_as_handled()
 		return
 	if ev is InputEventMouseMotion:
@@ -1245,10 +1290,29 @@ func _input(ev:InputEvent) -> void:
 	for token in ["pause","camera","workspace","lens"]:
 		if key==binding[token]:command(token,focus_seat);return
 
+# Bind on first use, not plug-in, and retain the surviving controller's
+# original seat when the other one is unplugged.
+func _pad_connection(device:int,connected:bool)->void:
+	if connected or not input_device.has(device):return
+	var lost:int=input_device[device]
+	input_device.erase(device)
+	_joystick[lost]=Vector2.ZERO
+	if not coop:_joystick[0]=Vector2.ZERO
+	if not running:return
+	if screens.kind=="arcade" and screens.opened and not screens.arcade.complete():
+		circuit_input.clear(self)
+		if not screens.manual_hold:screens.toggle()
+		notice("Controller disconnected. Connect a pad, then choose Play.",3.2)
+	elif not demo and not gallery and not s.paused and not s.replaying and not ledger.playback:
+		voice.stop()
+		desk_input.cancel(self)
+		command("pause",lost,"controller")
+		notice("A controller disconnected. Reconnect to resume.",3.2)
+
 func _pad(device:int) -> int:
 	if not input_device.has(device):
 		if input_device.size()>=2:return -1
-		input_device[device]=input_device.size()
+		input_device[device]=1 if 0 in input_device.values() else 0
 	return input_device[device] if coop else 0
 
 func _notification(what:int) -> void:
@@ -1258,6 +1322,7 @@ func _notification(what:int) -> void:
 			gallery.queue_redraw()
 			return
 		held_keys.clear()
+		circuit_input.clear(self)
 		voice.stop()
 		cues.reset(self)
 		speech.stop()
@@ -1274,6 +1339,7 @@ func _go_arcade() -> void:
 	get_tree().change_scene_to_file("res://app/stage.tscn")
 
 func _exit_tree() -> void:
+	if Input.joy_connection_changed.is_connected(_pad_connection):Input.joy_connection_changed.disconnect(_pad_connection)
 	if tape.active:tape.finish()
 	if running:
 		screens.end()
@@ -1363,23 +1429,42 @@ func resume_layer(layer:Dictionary) -> void:
 func screen_action(action:String) -> bool:
 	if private_active() or s.replaying or ledger.playback or demo:return false
 	match action:
+		"input":
+			if circuit_input.focused:circuit_input.clear(self)
+			else:return circuit_input.place(self,focus_seat)
+		"native","slope":
+			if screens.kind!="arcade" or not screens.opened:return false
+			if action=="native":
+				screens.arcade.request_board(not screens.arcade.wanted_board)
+				if screens.arcade.wanted_board and not screens.arcade.game.scene_frame().has("board"):notice("The 3D board appears when play begins.")
+			else:screens.arcade.change_angle()
 		"aperture":
 			screens.output=(screens.output+1)%screens.PORTS.size()
 		"actor":screens.next_actor()
 		"mode":screens.next_mode()
 		"stop":
+			circuit_input.clear(self)
+			magnify=false
 			screens.end()
 			panel=""
 			notice("Back on the two live cameras.")
 		"hold":
 			if not screens.toggle():return false
 			panel=""
-			notice(screens.status())
-		"highlight","stream","reel","cinema":
+			if screens.kind!="arcade":notice(screens.status())
+			else:message_time=0.
+		"retry":
+			if screens.kind!="arcade":return false
+			screens.target_mode=screens.Insert.HIGHLIGHTS.find(screens.arcade.mode)
+			return screen_action("arcade")
+		"highlight","stream","reel","cinema","arcade":
 			if _linked or (s.mode!="stage" and s.scene not in ["result","shift-end"]):
 				notice("Finish the current take or return to Open studio before changing video.")
 				return false
 			if in_booth or s.mode!="stage" or activity!="stage":enter("stage")
+			circuit_input.clear(self)
+			magnify=false
+			if browser.pid>0:_end_bridge()
 			if not screens.start(action):
 				panel="screen-room"
 				notice(screens.fault,3.4)
@@ -1389,7 +1474,8 @@ func screen_action(action:String) -> bool:
 			s.prop="handheld"
 			s.shot=0
 			cut_now=true
-			notice(screens.status())
+			if screens.kind!="arcade":notice(screens.status())
+			else:message_time=0.
 		_:return false
 	return true
 

@@ -80,6 +80,9 @@ class SuiteAndCommandTests(unittest.TestCase):
                 "duel-comparison",
                 "script-director",
                 "solo-partner",
+                "game-pads",
+                "director-lens",
+                "panda-grip",
             },
         )
         self.assertEqual(
@@ -97,6 +100,35 @@ class SuiteAndCommandTests(unittest.TestCase):
             )
         self.assertEqual(command[1:4], ["--headless", "--audio-driver", "Dummy"])
         self.assertEqual(command[-1], "res://qa/voice_router.gd")
+
+    def test_new_headless_cases_have_pass_markers_and_safe_commands(self) -> None:
+        expected = {
+            "game-pads": ("game_pads.gd", '"schema":"world-circuit-game-pads/1"'),
+            "director-lens": ("director_lens.gd", "DIRECTOR_LENS_QA"),
+            "panda-grip": ("panda_grip.gd", "PANDA FLOOR SUMMARY"),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, (script, marker) in expected.items():
+                case = run_studio.validate_case_name(name)
+                self.assertEqual(case.script, script)
+                self.assertIn(marker, case.pass_marker)
+                command = run_studio.build_command(
+                    Path("/godot"), case, root / "project", root / f"{name}.log"
+                )
+                self.assertEqual(command[1:4], ["--headless", "--audio-driver", "Dummy"])
+                self.assertEqual(command[-1], f"res://qa/{script}")
+
+    def test_new_case_pass_markers_match_clean_reports(self) -> None:
+        outputs = {
+            "game-pads": '{"audio_driver":"Dummy","checks":[],"failures":[],"schema":"world-circuit-game-pads/1"}',
+            "director-lens": 'DIRECTOR_LENS_QA {"checks":[],"failures":[]}',
+            "panda-grip": 'PANDA FLOOR SUMMARY {"samples":16} errors []',
+        }
+        for name, output in outputs.items():
+            with self.subTest(name=name):
+                case = run_studio.validate_case_name(name)
+                self.assertEqual(run_studio.classify_output(0, output, case.pass_marker), [])
 
     def test_every_command_requires_headless_and_dummy_audio(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

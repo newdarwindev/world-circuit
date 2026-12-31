@@ -1187,6 +1187,13 @@ func mouse_button(button: int, p: Vector2, pressed: bool, twice := false) -> voi
 		return
 	if button!=MOUSE_BUTTON_LEFT: return
 	stop_tour()
+	if gaming and tabletop.active and (not board.enabled or board.primary=="game"):
+		var inside:=project_canvas(p)
+		if board.enabled:inside=board.local_uv(inside,false)
+		var code:int=tabletop.title.quick_key(inside)
+		if code:
+			game.press_cue(code)
+			return
 	if board.enabled:
 		var panel:=project_canvas(p)
 		if panel.x>=0.:

@@ -131,6 +131,7 @@ func update(shot:Dictionary,armed:bool,dt:float,allow_ready:=false)->bool:
 	if prior_time<0. or step<0. or step>.32 or session!=visit:step=0.
 	var captions:Array=[]
 	if mode=="director-cut":
+		drama.angle=angle
 		casting=drama.present(view.get("cue",{}))
 		if not casting:
 			off()

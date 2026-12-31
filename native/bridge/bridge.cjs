@@ -430,6 +430,19 @@ function main() {
         if (typeof command.text === 'string' && command.text.length <= 128 && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(command.text))
           await page.keyboard.insertText(command.text);
         break;
+      case 'pause-menu': {
+        // A delayed tap on the pause menu must never enter a resumed game.
+        const { x, y } = command;
+        if (!paused || mode === 'hub' || !Number.isFinite(x) || !Number.isFinite(y)
+            || x < 0 || y < 0 || x > 1 || y > 1) return;
+        await page.evaluate(({ x, y }) => {
+          const overlay = document.getElementById('paused');
+          if (!overlay || overlay.hidden || getComputedStyle(overlay).display === 'none') return;
+          const button = document.elementFromPoint(Math.round(x * 1199), Math.round(y * 719))?.closest('button');
+          if (button && ['resume', 'freeze', 'leave', 'pause-exit'].includes(button.id)) button.click();
+        }, { x, y });
+        break;
+      }
       case 'pause':
         if (typeof command.value !== 'boolean' || mode === 'hub') return;
         if (command.value !== paused) {

@@ -36,6 +36,7 @@ var receiver:SubViewport
 var lens:Camera3D
 var return_lens := Camera3D.new()
 var projection_desk = null
+var audience:=preload("res://floor/arcade_acting.gd").new()
 var monitor := Monitor.new()
 var monitor_vp:SubViewport
 var call := Monitor.new()
@@ -262,6 +263,7 @@ func camera_update(dt:float) -> void:
 func update_set(delta:float) -> void:
 	if not running: return
 	var active := s.active_role
+	audience.advance(projection_desk,s.owner,delta,freeze_motion,s.blocked() or in_booth or s.mode!="stage")
 	var act := s.act
 	var p := s.amount()
 	var talking := false
@@ -350,6 +352,10 @@ func update_set(delta:float) -> void:
 	var kind := "tablet" if paper_page else s.prop
 	deck.present(kind,device_texture(),pulse,live_time,holding)
 	ensemble.perform(s.cast,s.owner,active,"show-page" if paper_page else act,1.0 if paper_page and act!="show-page" else p,live_time,deck,act!="beads")
+	if audience.active:
+		for i in 2:
+			audience.animate(ensemble.actors[i],i)
+			if not s.paused:audience.animate(feeds[i].runner,i,true)
 	if s.mode=="zoo-shift" and s.scene=="reveal":
 		ensemble.relay_mark(board.trace,deck)
 	if is_ink and ensemble.actors[0]:

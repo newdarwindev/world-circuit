@@ -217,6 +217,14 @@ func key(code: int, pressed: bool) -> void:
 		if pressed: down[symbol] = true
 		else: down.erase(symbol)
 
+# Preserve already-held keyboard inputs and never generate a repeated edge.
+func press_cue(code:int) -> bool:
+	if code<KEY_1 or code>KEY_6 or down.has(key_name(code)):return false
+	var before:=writes
+	key(code,true)
+	key(code,false)
+	return writes==before+2 and not down.has(key_name(code))
+
 func release_inputs() -> void:
 	for symbol in down.keys(): send({"op":"key","key":symbol,"down":false})
 	down.clear()

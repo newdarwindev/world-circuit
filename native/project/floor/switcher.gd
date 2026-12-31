@@ -286,7 +286,7 @@ func _strip(y:float,h:float) -> void:
 		var span:=width-pad*2
 		if not mobile and width>1000:
 			span-=251.
-			var lens_label:="Enlarge"
+			var lens_label:="Reduce" if room.magnify else "Enlarge"
 			if room.s.scene=="duel" and room.s.shift.turn>=3:lens_label="Compare" if room.magnify else "Studio"
 			btn("lens",lens_label,Rect2(width-pad-228,y+45,108,46),room.magnify,false,-1,false,16)
 			var voice:String="Speak" if room.permissioned_voice else "Commands"
@@ -379,7 +379,9 @@ func _takes(area:Rect2)->void:
 func _lens(area:Rect2) -> void:
 	box(area,Color("060e18e5"))
 	var tex:Texture2D=room.device_texture()
-	if room.paper_page:tex=room.cards.texture(room.paper_page)
+	if room.screens and room.screens.kind=="arcade":
+		tex=room.screens.arcade.picture()
+	elif room.paper_page:tex=room.cards.texture(room.paper_page)
 	if not tex:return
 	var bounds:=aspect(area.grow(-18),float(tex.get_width())/tex.get_height())
 	glass=scaled(bounds)
@@ -434,11 +436,11 @@ func _panel() -> void:
 	match name:
 		"menu":
 			lead="Start with the interview. The same device carries your evidence into the next scene."
-			items=[["home","Meeting 04","Lion interviews Eagle"],["start-meeting","Director’s Cut","Direct a review and prove the departure"],["play-shift","Zoo Shift","Four linked, two-seat contests"],["free-studio","Open studio","Cast, prop and movement rehearsal"],["workspace","Stean","Operate the original Paper Bay player"],["library","Private library","Reviewed takes and Fleet Gnus"],["review","Screening room","Replay, checkpoints and results"],["open-circuit","Arcade wing",str(Engine.get_meta("wc_badges",{}).get("count","Eight original games"))],["demo","Watch a shift","Silent, fictional scenes"],["settings","Controls","Input, audio and accessibility"],["screen-room","Projection desk","Place a film on the shared screen"],["conduit","Conduit","Check a handoff in Wasm"]]
+			items=[["home","Meeting 04","Lion interviews Eagle"],["start-meeting","Director’s Cut","Direct a review and prove the departure"],["play-shift","Zoo Shift","Four linked, two-seat contests"],["free-studio","Open studio","Cast, prop and movement rehearsal"],["workspace","Stean","Operate the original Paper Bay player"],["library","Private library","Reviewed takes and Fleet Gnus"],["review","Screening room","Replay, checkpoints and results"],["open-circuit","Arcade wing",str(Engine.get_meta("wc_badges",{}).get("count","Eight original games"))],["demo","Watch a shift","Silent, fictional scenes"],["settings","Controls","Input, audio and accessibility"],["screen-room","Projection desk","Play live or project a film"],["conduit","Conduit","Check a handoff in Wasm"]]
 		"screen-room":
 			var feed=room.screens
 			lead=feed.status()
-			items=[["film-mode","Next game",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"]]
+			items=[["film-mode","Next game",feed.title()],["film-arcade","Play live",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"]]
 		"proposals":
 			var control_h:=minf(192.,body.size.y*.38)
 			room.proposals.paint(Rect2(body.position,Vector2(body.size.x,body.size.y-control_h-12)))

@@ -20,6 +20,10 @@ var active:=false
 var shadows:=[]
 var last_age:=-1.
 var assembled:=false
+## Director lens: 0 is the original fit, 1 is a low left three-quarter, 2 a high right three-quarter.
+var angle:=0
+var last_camera_target:=Vector3.ZERO
+var last_camera_position:=Vector3.ZERO
 
 func porcelain(col:Color,metal:float,roughness:float,emission:=0.)->StandardMaterial3D:
 	var surface:=StandardMaterial3D.new()
@@ -199,9 +203,25 @@ func present(cue:Dictionary)->bool:
 		foot.scale=Vector3(.94-hop*.6,1.,.69-hop*.6)
 	var lean:=float(lead)*2.-1.
 	var pan:=0. if still else .095*sin(age*.62)
-	lens.position=Vector3(lean*.98+pan,1.45,3.74) if tight else Vector3(pan,1.63,5.54)
-	lens.look_at(Vector3(lean*.73 if tight else 0.,1.105 if tight else .965,0))
-	lens.fov=34. if tight else 32.25
+	var target:=Vector3(lean*.73 if tight else 0.,1.105 if tight else .965,0)
+	match clampi(angle,0,2):
+		0:
+			# Keep the shipped fit composition byte-for-byte in its original camera geometry.
+			lens.position=Vector3(lean*.98+pan,1.45,3.74) if tight else Vector3(pan,1.63,5.54)
+			lens.fov=34. if tight else 32.25
+		1:
+			# A modest left shoulder offset gives the far wing a distinct parallax layer.
+			lens.position=Vector3(-.43+pan,1.56 if not tight else 1.47,5.55 if not tight else 4.88)
+			target=Vector3(-.08,1.015 if not tight else 1.09,0.)
+			lens.fov=36. if not tight else 39.
+		2:
+			# Elevated right-side view reveals the parquet ellipse without cropping either performer.
+			lens.position=Vector3(.52+pan,2.10 if not tight else 1.92,5.90 if not tight else 5.20)
+			target=Vector3(.03,.99 if not tight else 1.06,0.)
+			lens.fov=37. if not tight else 40.
+	lens.look_at(target)
+	last_camera_target=target
+	last_camera_position=lens.position
 	render_target_update_mode=SubViewport.UPDATE_ONCE
 	last_state=cue
 	last_age=age
