@@ -22,6 +22,9 @@ var selected := [-1,-1]
 var main_view := Rect2()
 var second_view := Rect2()
 var glass := Rect2()
+var game_region := Rect2(0,0,1,1)
+var _game_close := false
+var _game_center := Vector2(.5,.5)
 var article := Rect2()
 var direct := Rect2()
 var source_uv:=Rect2(0,0,1,1)
@@ -61,6 +64,32 @@ func seat_for(pt:Vector2) -> int:
 func browser_at(pt:Vector2) -> Vector2:
 	if direct.has_area() and direct.has_point(pt):return source_uv.position+((pt-direct.position)/direct.size)*source_uv.size
 	return Vector2(-1,-1)
+
+func game_uv(point:Vector2) -> Vector2:
+	if not glass.has_point(point):return Vector2(-1,-1)
+	return game_region.position+((point-glass.position)/glass.size)*game_region.size
+
+func _can_read_game() -> bool:
+	if not mobile or not room.magnify or room.panel or room.presenter or room.s.paused:return false
+	if room.screens.kind!="arcade" or not room.screens.arcade.active:return false
+	var picture:Texture2D=room.screens.arcade.picture()
+	return picture!=null and picture.get_width()>size.x
+
+func game_lens_action(id:String) -> bool:
+	if not _can_read_game() or room.circuit_input.pointer!=-2:return false
+	match id:
+		"game-lens-zoom","game-lens-fit":
+			_game_close=id=="game-lens-zoom"
+			_game_center=Vector2(.5,.5)
+		"game-lens-left","game-lens-up","game-lens-down","game-lens-right":
+			if not _game_close:return false
+			var step:Vector2={"left":Vector2.LEFT,"up":Vector2.UP,"down":Vector2.DOWN,"right":Vector2.RIGHT}[id.trim_prefix("game-lens-")]
+			var half:=game_region.size*.5
+			# Keep a fifth of the previous view for following lines across the cut.
+			_game_center=(game_region.get_center()+step*game_region.size*.8).clamp(half,Vector2.ONE-half)
+		_:return false
+	queue_redraw()
+	return true
 
 func move(direction:int,seat:int) -> void:
 	if keys.is_empty():return
@@ -139,6 +168,8 @@ func _draw() -> void:
 	source_uv=Rect2(0,0,1,1)
 	article=Rect2()
 	glass=Rect2()
+	game_region=Rect2(0,0,1,1)
+	if not _can_read_game():_game_close=false
 	if _last_panel!=room.panel:scroll=0;page_text=0;_last_panel=room.panel
 	box(Rect2(0,0,width,height),INK)
 	var top:=66. if not mobile else 72.
@@ -310,6 +341,8 @@ func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 		row_gap=gap
 		bottom=2./k
 	var base:=height-(bh+row_gap)*lines-bottom
+	var reading:=_can_read_game()
+	var reading_row:=Rect2(pad,base-row_gap-bh,width-pad*2,bh)
 	box(Rect2(0,y,width,h),PANEL)
 	draw_line(Vector2(0,y),Vector2(width,y),HAIR,1.)
 	if not room.presenter:
@@ -337,7 +370,9 @@ func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 		var area:=Rect2(pad,y+44,span,maxf(40,base-y-52))
 		if compact:
 			area=Rect2(pad,baseline+4./k,span,base-baseline-9./k)
-			paragraph(room.cue_text(),area,ceili(16./k) if mobile else ceili(14./k),FOAM,false,4 if mobile else 2)
+			if reading:area.size.y=reading_row.position.y-area.position.y-4./k
+			var full_caption:=mobile and not reading
+			paragraph(room.cue_text(),area,ceili(16./k) if full_caption else ceili(14./k),FOAM,false,4 if full_caption else 2)
 		elif room.s.mode=="zoo-shift" and room.s.scene in ["relay","raid","answer","reveal","duel","conceal"]:
 			_contest(area)
 		elif room.captions or not room.in_booth or room.private_take:
@@ -355,6 +390,17 @@ func _strip(y:float,h:float,choices:Array,columns:int,lines:int) -> void:
 		if room.s.scene=="raid" and room.coop==1:
 			seat_id=1 if item[0] in ["lock-b","other-left","other-right"] else 0
 		btn(item[0],str(item[1]).replace("\n"," "),r,i==0,true,seat_id,true,18 if not mobile else 19)
+	if reading:_game_lens_controls(reading_row,gap)
+
+func _game_lens_controls(row:Rect2,gap:float) -> void:
+	if not _game_close:
+		btn("game-lens-zoom","Zoom in to read",row)
+		return
+	var labels:=["Left","Up","Fit","Down","Right"]
+	var w:=(row.size.x-gap*(labels.size()-1))/labels.size()
+	for i in labels.size():
+		var r:=Rect2(row.position.x+i*(w+gap),row.position.y,w,row.size.y)
+		btn("game-lens-"+labels[i].to_lower(),labels[i],r,labels[i]=="Fit")
 
 func _contest(r:Rect2) -> void:
 	var s=room.s
@@ -452,6 +498,9 @@ func _lens(area:Rect2,inset:float=18.) -> void:
 		tex=room.screens.arcade.picture()
 	elif room.paper_page:tex=room.cards.texture(room.paper_page)
 	if not tex:return
+	if _game_close:
+		_game_detail(tex,area.grow(-inset))
+		return
 	var bounds:=aspect(area.grow(-inset),float(tex.get_width())/tex.get_height())
 	glass=scaled(bounds)
 	if room.route()=="stean" and room.browser.online and room.surface_kind!=2:direct=glass
@@ -460,6 +509,26 @@ func _lens(area:Rect2,inset:float=18.) -> void:
 	# A second lens target over the image steals input from the game.
 	if compact_actions() and not rows.has("lens"):
 		btn("lens","Close",Rect2(area.end.x-88./k,area.position.y+6./k,80./k,44./k),false,false,-1,false)
+
+func _game_detail(tex:Texture2D,area:Rect2) -> void:
+	# One screen pixel per texel. The exact same crop maps touch and drag input.
+	var pixels:=tex.get_size()
+	var available:=scaled(area)
+	var extent:=available.size.floor().min(pixels)
+	var origin:=(_game_center*pixels-extent*.5).round().clamp(Vector2.ZERO,pixels-extent)
+	game_region=Rect2(origin/pixels,extent/pixels)
+	glass=Rect2((available.get_center()-extent*.5).round(),extent)
+	var bounds:=Rect2(glass.position/k,glass.size/k)
+	box(bounds.grow(5),DUSK,8,HAIR)
+	draw_texture_rect_region(tex,bounds,Rect2(origin,extent))
+	var track:=Rect2(bounds.position.x,bounds.end.y+6./k,bounds.size.x,3./k)
+	box(track,HAIR,2)
+	box(Rect2(track.position.x+track.size.x*game_region.position.x,track.position.y,
+		track.size.x*game_region.size.x,track.size.y),BRASS,2)
+	track=Rect2(bounds.end.x+6./k,bounds.position.y,3./k,bounds.size.y)
+	box(track,HAIR,2)
+	box(Rect2(track.position.x,track.position.y+track.size.y*game_region.position.y,
+		track.size.x,track.size.y*game_region.size.y),BRASS,2)
 
 func _panel() -> void:
 	var name:String=room.panel

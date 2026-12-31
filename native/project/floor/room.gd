@@ -823,6 +823,12 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 	if id=="relay-go":return toggle_tape()
 	if id=="relay-share":return save_relay()
 	if id in ["relay-audience","relay-view"]:return open_gallery(id=="relay-audience")
+	# A visible partner proposal needs a fresh player confirmation. Do not let
+	# a queued cue clear demo mode or confirm through another view.
+	if id.begins_with("assist-") or id=="coach-pass":
+		if private_active() or s.replaying or ledger.playback or _linked:return false
+		if demo or source not in ["player", "keyboard"] or who not in [0, 1]:return false
+		if panel or pending_confirm or seat.interruption or s.blocked():return false
 	if demo and source not in ["demo","fixture","queue"]:
 		set_demo(false)
 		if id=="demo":return true
@@ -839,6 +845,9 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		if not teammate.is_current(s,proposal) or proposal.action_id!=id.trim_prefix("assist-"):return false
 		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
 	if not _allowed(id,who,source):return false
+	if id.begins_with("game-lens-"):
+		if screens.kind!="arcade" or not magnify or panel:return false
+		return hud.game_lens_action(id)
 	if screens.kind=="arcade" and id in ["hand-over","pause","menu","settings","screen-room","lens","film-native","film-slope","film-hold"]:
 		circuit_input.clear(self)
 		if id=="hand-over":magnify=false

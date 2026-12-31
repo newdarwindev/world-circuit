@@ -60,7 +60,7 @@ func locate(room,point:Vector2)->Dictionary:
 	if room.magnify:
 		var glass:Rect2=ui.glass
 		if not glass.has_point(point) or not room.screens.arcade.picture():return {}
-		return {"surface":"lens","uv":(point-glass.position)/glass.size,"second":false}
+		return {"surface":"lens","uv":ui.game_uv(point),"second":false}
 	var second:bool=ui.second_view.has_point(point)
 	var area:Rect2=ui.second_view if second else ui.main_view
 	if not area.has_point(point):return {}

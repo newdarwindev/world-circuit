@@ -19,9 +19,14 @@ func screen_tap(id: String) -> bool:
 	var item := button_info(id)
 	if item.is_empty():
 		return false
+	await touch_at(item.r.get_center())
+	return true
+
+
+func touch_at(point: Vector2) -> void:
 	var event := InputEventScreenTouch.new()
 	event.index = 0
-	event.position = item.r.get_center()
+	event.position = point
 	event.pressed = true
 	root.push_input(event, true)
 	await frame(3)
@@ -29,7 +34,6 @@ func screen_tap(id: String) -> bool:
 	event.pressed = false
 	root.push_input(event, true)
 	await frame(3)
-	return true
 
 
 func check_targets(where: String) -> void:
@@ -87,6 +91,43 @@ func wait_mode(arcade, mode: String, timeout_ms: int) -> bool:
 	, timeout_ms)
 
 
+func check_reading_lens(arcade, fitted: Rect2) -> void:
+	var before: int = arcade.game.writes
+	var pixels: Vector2 = arcade.game.pixels.get_size()
+	if not check("portrait zoom opens by touch", await screen_tap("game-lens-zoom")):
+		return
+	var close: Rect2 = room.hud.glass
+	var crop: Rect2 = room.hud.game_region
+	check("close-up shows native pixels without stretching", close.size.is_equal_approx(crop.size * pixels)
+		and close.size.y > fitted.size.y and crop.size.x < 1.0 and crop.size.y < 1.0,
+		{"texture": pixels, "crop": crop, "glass": close})
+	check_targets("portrait close-up")
+	await snap("compact-03a-portrait-close")
+	var moved := await screen_tap("game-lens-left") and await screen_tap("game-lens-down")
+	await snap("compact-03b-portrait-rules")
+	moved = moved and await screen_tap("game-lens-left")
+	crop = room.hud.game_region
+	check("pan reaches bottom-left rules without sending game input", moved and is_zero_approx(crop.position.x)
+		and is_equal_approx(crop.end.y, 1.0) and room.hud.glass == close and arcade.game.writes == before,
+		{"crop": crop, "writes_delta": arcade.game.writes - before})
+	# Independently count from the source's left and bottom edges at 1:1 scale.
+	var point := close.position + close.size * Vector2(.74, .37)
+	var expected := Vector2((point.x - close.position.x) / pixels.x, 1.0 - (close.end.y - point.y) / pixels.y)
+	await touch_at(point)
+	var actual: Vector2 = arcade.game.previous_target
+	check("panned touch reaches the original X and Y and releases", actual.distance_to(expected) < .001
+		and arcade.game.writes == before + 2 and room.circuit_input.pointer == -2 and not arcade.game.dragging,
+		{"screen": point, "expected": expected, "actual": actual, "writes_delta": arcade.game.writes - before})
+	var after_touch: int = arcade.game.writes
+	var returned := await screen_tap("game-lens-right") and await screen_tap("game-lens-up")
+	var opposite: Rect2 = room.hud.game_region
+	check("pan reverses on both axes", returned and opposite.position.x > crop.position.x
+		and opposite.position.y < crop.position.y, {"from": crop, "to": opposite})
+	check("Fit restores the whole game without sending another input", await screen_tap("game-lens-fit")
+		and room.hud.game_region == Rect2(0,0,1,1) and room.hud.glass == fitted and arcade.game.writes == after_touch,
+		{"glass": room.hud.glass, "crop": room.hud.game_region, "writes_delta": arcade.game.writes - after_touch})
+
+
 func layout() -> void:
 	if not check("meeting room ready", room.running and room.screens != null, {"running": room.running}):
 		return
@@ -141,6 +182,7 @@ func layout() -> void:
 		portrait_glass = room.hud.glass
 		check_targets("enlarged portrait")
 		await snap("compact-03-portrait-enlarged")
+		await check_reading_lens(arcade, portrait_glass)
 		var close_writes: int = arcade.game.writes
 		check("touch Reduce closes lens once", await screen_tap("lens") and not room.magnify and not room.hud.glass.has_area(),
 			{"magnify": room.magnify, "game_write_delta": arcade.game.writes - close_writes})
