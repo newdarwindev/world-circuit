@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -19,6 +20,10 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_REPO = HERE.parents[1]
 SCHEMA = "wc-native-local-kit/1"
 PLAYWRIGHT_VERSION = "1.66.1"
+GNUS_VERSION = "0.7.0-preview.2"
+GNUS_VENDOR_ROOT = "native/partners/gnus/vendor"
+GNUS_VENDOR = f"{GNUS_VENDOR_ROOT}/{GNUS_VERSION}"
+GNUS_MANIFEST = f"{GNUS_VENDOR}/native-manifest.json"
 GIT_OVERLAY_PATHS = (
     "src/games/perspective-break/index.html",
     "native/models/boards/perspective-break.js",
@@ -54,11 +59,15 @@ def safe_path(root: Path, relative: str) -> Path:
     return current
 
 
-def read_regular(root: Path, relative: str, max_size: int = MAX_LOCAL_FILE) -> tuple[bytes, int]:
+def read_regular(
+    root: Path, relative: str, max_size: int = MAX_LOCAL_FILE, *, single_link: bool = False,
+) -> tuple[bytes, int]:
     path = safe_path(root, relative)
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode):
         raise ValueError(f"not a regular file: {relative}")
+    if single_link and info.st_nlink != 1:
+        raise ValueError(f"hard link is not allowed: {relative}")
     if info.st_size > max_size:
         raise ValueError(f"file exceeds size bound: {relative}")
     return path.read_bytes(), stat.S_IMODE(info.st_mode)
@@ -162,6 +171,70 @@ def scan_directory(root: Path, relative: str, allowed_names: set[str], excluded_
         raise ValueError(f"unexpected content in allowlisted input directory {relative}: {', '.join(unexpected)}")
 
 
+def gnus_pins(launcher: bytes) -> tuple[str, str]:
+    """Read the selected revision's literal pins without importing or running its launcher."""
+    try:
+        statements = ast.parse(launcher).body
+    except SyntaxError as exc:
+        raise ValueError("invalid tracked Gnus launcher") from exc
+    pins = {}
+    for node in statements:
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            continue
+        target = node.targets[0]
+        if not isinstance(target, ast.Name) or target.id not in {"VERSION", "REVISION", "MANIFEST_SHA256"}:
+            continue
+        if target.id in pins or not isinstance(node.value, ast.Constant) or not isinstance(node.value.value, str):
+            raise ValueError("ambiguous or nonliteral Gnus pin")
+        pins[target.id] = node.value.value
+    if (pins.get("VERSION") != GNUS_VERSION
+            or not re.fullmatch(r"[0-9a-f]{40}", pins.get("REVISION", ""))
+            or not re.fullmatch(r"[0-9a-f]{64}", pins.get("MANIFEST_SHA256", ""))):
+        raise ValueError("missing or unsupported tracked Gnus pins")
+    return pins["REVISION"], pins["MANIFEST_SHA256"]
+
+
+def gnus_files(root: Path, launcher: bytes) -> dict[str, tuple[bytes, int]]:
+    """Return just the verified private pilot package, never a service or profile directory."""
+    if not safe_path(root, GNUS_VENDOR).exists():
+        return {}
+    revision, manifest_hash = gnus_pins(launcher)
+    data, mode = read_regular(root, GNUS_MANIFEST, 1024 * 1024, single_link=True)
+    if digest(data) != manifest_hash:
+        raise ValueError("Gnus manifest differs from the tracked pin")
+    manifest = json.loads(data)
+    if (not isinstance(manifest, dict) or manifest.get("version") != GNUS_VERSION
+            or manifest.get("commit") != revision):
+        raise ValueError("Gnus version or source revision differs from the tracked pin")
+    entries = manifest.get("files")
+    if not isinstance(entries, dict) or len(entries) != 52:
+        raise ValueError("unexpected Gnus file inventory")
+
+    # Check each expected directory before reading a single listed file.
+    directories = {GNUS_VENDOR: {"native-manifest.json"}}
+    for name in entries:
+        relative = PurePosixPath(name)
+        if (len(relative.parts) < 2 or relative.parts[0] not in {"native", "offline", "workbench"}
+                or relative.as_posix() != name or "\\" in name
+                or any(part.startswith(".") or part in BANNED_NAMES for part in relative.parts)):
+            raise ValueError("unsafe Gnus manifest path")
+        parent = GNUS_VENDOR
+        for part in relative.parts:
+            directories.setdefault(parent, set()).add(part)
+            parent += "/" + part
+    for directory, names in sorted(directories.items()):
+        scan_directory(root, directory, names)
+
+    rows = {GNUS_MANIFEST: (data, mode)}
+    for name, expected in sorted(entries.items()):
+        path = GNUS_VENDOR + "/" + name
+        data, mode = read_regular(root, path, single_link=True)
+        if digest(data) != expected:
+            raise ValueError(f"Gnus file differs from the pinned manifest: {name}")
+        rows[path] = (data, mode)
+    return rows
+
+
 def package_files(root: Path) -> dict[str, tuple[bytes, int]]:
     package_root = "native/bridge/node_modules/playwright-core"
     package_dir = safe_path(root, package_root)
@@ -210,6 +283,9 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
     absent = sorted(required_base - payload.keys())
     if absent:
         raise ValueError("public native stage lacks Meeting Studio components: " + ", ".join(absent))
+    if any(path.startswith(GNUS_VENDOR_ROOT + "/") for path in payload):
+        raise ValueError("Gnus vendor files must be local-only")
+    gnus = gnus_files(repo, payload.get("native/partners/gnus/run.py", b""))
 
     # Validate allowlisted local generated artifacts and reject unexpected siblings.
     scan_directory(repo, "native/partners/stean", {
@@ -227,7 +303,7 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
     scan_directory(repo, "native/bench/stream/fixtures", {"game-loop.mjpg", "motion.mp4"})
     scan_directory(repo, "native/project/partners", {
         "conduit_desk.gd", "dispatch.gd", "dispatch.gd.uid", "inbound.gd", "mail_io.gd",
-        "proposal_desk.gd", "take_reader.gd", "paper-bay.json",
+        "proposal_desk.gd", "take_reader.gd", "paper-bay.json", "gnus-rehearsal.json",
     }, {"dispatch-pack.json"})
 
     overlay_rows: list[dict[str, object]] = []
@@ -287,16 +363,20 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
         raise ValueError("public bridge does not pin the required Playwright version")
     package_dir = safe_path(repo, "native/bridge/node_modules/playwright-core")
     dependency = package_files(repo) if package_dir.exists() else {}
-    for path, (data, mode) in sorted(dependency.items()):
-        if path in payload:
-            raise ValueError(f"dependency path collides with public stage: {path}")
-        payload[path] = data
-        modes[path] = mode
-        overlay_rows.append({
-            "path": path, "source_path": path, "source_sha256": digest(data),
-            "sha256": digest(data), "size": len(data), "mode": f"{mode:04o}",
-            "dependency": "playwright-core", "version": PLAYWRIGHT_VERSION,
-        })
+    for package, version, files in (
+        ("playwright-core", PLAYWRIGHT_VERSION, dependency),
+        ("gnus-workbench", GNUS_VERSION, gnus),
+    ):
+        for path, (data, mode) in sorted(files.items()):
+            if path in payload:
+                raise ValueError(f"dependency path collides with public stage: {path}")
+            payload[path] = data
+            modes[path] = mode
+            overlay_rows.append({
+                "path": path, "source_path": path, "source_sha256": digest(data),
+                "sha256": digest(data), "size": len(data), "mode": f"{mode:04o}",
+                "dependency": package, "version": version,
+            })
 
     public_rows = []
     for path, data in sorted(payload.items()):
@@ -310,6 +390,11 @@ def build_local_payload(repo: Path, revision: str) -> tuple[dict[str, bytes], di
         "layout": "Original native/ root retained so launch/Play.command and bridge/workspace.cjs resolve their source-relative paths.",
         "files": sorted(public_rows + overlay_rows, key=lambda row: str(row["path"])),
         "playwright_core": {"version": PLAYWRIGHT_VERSION, "present": bool(dependency)},
+        "gnus_workbench": {
+            "version": GNUS_VERSION, "present": bool(gnus), "local_only": True,
+            "status": "verified" if gnus else "unavailable", "files": len(gnus),
+            "manifest_sha256": digest(payload[GNUS_MANIFEST]) if gnus else None,
+        },
         "excluded": [
             "Godot and browser binaries", "all other node_modules packages", "symlinks",
             "recordings, logs, credentials, mail, transcripts, local-inputs, user data, caches, and .git",
@@ -361,16 +446,23 @@ def main(argv: list[str] | None = None) -> int:
         out = validate_output(args.out) if args.out else None
         if not args.check and not args.dry_run and out is None:
             raise ValueError("provide --out, --check, or --dry-run")
+        summary = {
+            "revision": revision, "files": len(payload),
+            "public_manifest_sha256": manifest["public_manifest"]["sha256"],
+            "playwright_core": PLAYWRIGHT_VERSION if manifest["playwright_core"]["present"] else None,
+            "gnus_workbench": manifest["gnus_workbench"],
+        }
         if args.check:
-            print(json.dumps({"revision": revision, "files": len(payload), "bytes": sum(len(x) for x in payload.values()), "public_manifest_sha256": manifest["public_manifest"]["sha256"], "playwright_core": PLAYWRIGHT_VERSION if manifest["playwright_core"]["present"] else None, "static_resources": "ok"}, indent=2, sort_keys=True))
+            summary.update(bytes=sum(map(len, payload.values())), static_resources="ok")
+            print(json.dumps(summary, indent=2, sort_keys=True))
             return 0
         if args.dry_run:
             rows = [{"path": name, "size": len(data), "sha256": digest(data), "mode": f"{modes.get(name, 0o644):04o}"} for name, data in sorted(payload.items())]
-            print(json.dumps({"revision": revision, "out": str(out) if out else None, "files": rows}, indent=2, sort_keys=True))
+            print(json.dumps({**summary, "out": str(out) if out else None, "files": rows}, indent=2, sort_keys=True))
             return 0
         assert out is not None
         write_stage(out, payload, modes)
-        print(json.dumps({"revision": revision, "out": str(out), "files": len(payload), "public_manifest_sha256": manifest["public_manifest"]["sha256"], "playwright_core": PLAYWRIGHT_VERSION if manifest["playwright_core"]["present"] else None}, sort_keys=True))
+        print(json.dumps({**summary, "out": str(out)}, sort_keys=True))
         return 0
     except (OSError, UnicodeError, ValueError, json.JSONDecodeError, subprocess.SubprocessError, ET.ParseError) as exc:
         print(f"local-kit: {exc}", file=sys.stderr)

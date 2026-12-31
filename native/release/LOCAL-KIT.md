@@ -61,6 +61,27 @@ provenance metadata in tracked public source is retained. The local seat
 fixture-builder is source-only and keeps its existing behavior; it is not run
 by this packager.
 
+## Optional Gnus Fleet Workbench
+
+The owner-local kit can include the installed `0.7.0-preview.2` pilot from
+`native/partners/gnus/vendor/0.7.0-preview.2/`. Keep this directory out of Git
+and keep any kit or archive containing it private. The supplied package has
+no license declaration. Running the integration also requires local Emacs
+with Gnus.
+
+The builder reads the version, revision and manifest SHA-256 from the selected
+Git revision's `native/partners/gnus/run.py` without executing it. It verifies
+`native-manifest.json` and the hashes of exactly 52 listed files, including
+the package's fictional message fixtures. Missing or modified files, unexpected
+entries, symbolic links and hard-linked files stop the build. The builder
+does not copy a Gnus profile, real messages, service outputs or local state.
+
+If the version directory is absent, the kit still builds. The `gnus_workbench`
+entry in `--check` output and `LOCAL-MANIFEST.json` reports `unavailable`.
+A verified package reports `verified`, its manifest hash and 53 files in total.
+This status covers package integrity. The builder does not run Emacs or
+the Gnus service.
+
 ## Validation and exclusions
 
 The builder validates PB-01 cue shape, WCSeat fixture IDs, Harbor SVG geometry,
@@ -70,9 +91,9 @@ It checks the complete project through the public stage builder before adding
 the local overlay.
 
 Only the named generated artifacts, specified Conduit wasm, pinned game-source
-files, synthetic HTTP-film source and inputs, and pinned Playwright package are
-added. Symlinks, engine/browser binaries, other dependency packages, caches,
-logs, credentials, user data, mail contents, transcripts, recordings, and
+files, synthetic HTTP-film source and inputs, and pinned Playwright and Gnus
+packages are added. Symlinks, engine/browser binaries, other packages, caches,
+logs, credentials, user data, real mail, transcripts, recordings, and
 local-inputs are not copied. Existing generated partner dispatch output is
 excluded. The staged source pins mention an optional local Conduit validation
 route; all paths pinned by that route are included, so its provenance check can

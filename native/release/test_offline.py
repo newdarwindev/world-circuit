@@ -87,6 +87,8 @@ class OfflinePackagerTests(unittest.TestCase):
             "native/docs/GODOT-NOTICES.txt",
         )
         rejected = (
+            "native/partners/gnus/vendor/manifest.json",
+            "native/partners/gnus/vendor/subdir/workbench.el",
             "native/project/qa/floor_pose.gd",
             "native/project/qa/pipe.gd.uid",
             "native/project/qa/map.json",

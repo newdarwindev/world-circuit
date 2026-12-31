@@ -110,7 +110,7 @@ def included_path(path: str) -> bool:
     """Return the single explicit inclusion decision for a repo-relative path."""
     if path in NATIVE_EXACT:
         return True
-    if path in NATIVE_EXCLUDED:
+    if path in NATIVE_EXCLUDED or path.startswith("native/partners/gnus/vendor/"):
         return False
     if path.startswith("native/partners/"):
         rel_partner = PurePosixPath(path[len("native/partners/") :])
