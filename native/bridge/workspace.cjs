@@ -75,7 +75,8 @@ function validCommand(value) {
       (args.entry === undefined || ['catalog', 'workspace', 'task'].includes(args.entry)) &&
       Object.keys(args).every(k => k === 'fixtureId' || k === 'entry');
     if (value.action === 'exit_fixture') return Object.keys(args).length === 0;
-    if (value.action === 'fixture_command') return FIXTURE_COMMANDS.has(args.id) && onlyKeys(args, ['id']);
+    if (value.action === 'fixture_command') return FIXTURE_COMMANDS.has(args.id) && onlyKeys(args, ['id', 'nonce']) &&
+      (args.nonce === undefined || (Number.isSafeInteger(args.nonce) && args.nonce > 0 && args.nonce <= 2000000000));
     if (value.action === 'paper_action') return PAPER_ACTIONS.has(args.action) && onlyKeys(args, ['action', 'args', 'expected_revision']) &&
       (args.expected_revision === undefined || (Number.isSafeInteger(args.expected_revision) && args.expected_revision >= 1 && args.expected_revision <= 2147483647)) &&
       (args.args === undefined ||

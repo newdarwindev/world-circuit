@@ -9,11 +9,11 @@ const CONFIRM_MAX_AGE_MS := 6000
 
 const CATEGORIES := ["show", "close", "switch", "gesture", "apply", "discard", "restore", "cue", "transport", "count"]
 const SCORED_ACTIONS := ["apply", "discard", "restore", "hand-over"]
-const ANIMALS := ["lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"]
+const ANIMALS := ["lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"]
 const SCREEN_NAMES := ["left-screen", "right-screen"]
-const STATIONS := ["deck", "mail", "paper", "screen", "board", "feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"]
+const STATIONS := ["deck", "mail", "paper", "screen", "board", "feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"]
 const CATEGORY_TARGETS := {
-	"show": ["deck", "mail", "paper", "screen", "board", "left-screen", "right-screen", "screen-a", "screen-b", "feed-a", "feed-b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"],
+	"show": ["deck", "mail", "paper", "screen", "board", "left-screen", "right-screen", "screen-a", "screen-b", "feed-a", "feed-b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"],
 	"close": ["feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen"],
 	"switch": ["board"],
 	"gesture": ["wave", "bow"],
@@ -244,7 +244,7 @@ func _route(action: String, target: String, now: int) -> Dictionary:
 		route_scored = bool(_seat_scored.get(seat, false))
 		if station.is_empty():
 			return _reject("seat-station-not-bound")
-		if explicit_name:
+		if explicit_name or target in ["screen-a","screen-b","feed-a","feed-b"]:
 			if not _named_targets.has(target):
 				return _reject("unbound-named-target")
 			if int(_named_targets[target].seat) != seat:

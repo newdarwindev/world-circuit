@@ -168,7 +168,14 @@ func story() -> void:
 	await frame(8)
 	await tap("confirm")
 	await tap("show-screen")
-	await tap("hand-over")
+	if args.has("--confirm-pass"):
+		await wait_until(func():return not room.s.blocked())
+		var count:int=room.s.handover_count
+		check("confirmed voice gate",room.cues.phrase(room,"pass the deck") and room.panel=="voice-yes" and room.s.owner==0 and room.s.handover_count==count)
+		await snap("09-confirmation")
+		await tap("confirm-voice")
+		check("authorized action once",room.s.act=="hand-over" and not room.command("confirm-voice"))
+	else:await tap("hand-over")
 	await settle(1.27)
 	await snap("10-pass")
 	var held:int=room.original_deck_id

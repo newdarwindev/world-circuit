@@ -32,6 +32,7 @@ var _seat_timeout:=0.
 var desk := preload("res://floor/desk_link.gd").new()
 var ledger := Journal.new()
 var voice := Voice.new()
+var cues:=preload("res://floor/cue_desk.gd").new()
 var speech := Speech.new()
 var mail:MailPanel
 var mailbox:SubViewport
@@ -127,7 +128,7 @@ func _ready() -> void:
 	speech.output_muted = true
 	voice.command.connect(spoken)
 	voice.recovery.connect(_recovery)
-	voice.confirmation_required.connect(_confirmation)
+	voice.routed_by_host=true
 	_install_ui()
 	conduit.setup(hud)
 	proposals.setup(hud)
@@ -183,6 +184,7 @@ func enter(which:String,carry:bool=false) -> void:
 	_back_to_room()
 	speech.stop()
 	voice.stop()
+	cues.reset(self)
 	s.replaying=false
 	s.setup("stage" if which=="opening" else which,314159)
 	if s.mode=="stage": s.cast=Pair.duplicate()
@@ -280,6 +282,7 @@ func _process(delta:float) -> void:
 	split=feed_layout==2 or coop==1 or paired_window()
 	voice.set_focus(focus_seat,"deck" if route()=="stean" else "screen",seat.season==2 or s.mode in ["director-cut","zoo-shift"])
 	voice.set_suppressed(speech.speaking or (s.act=="beads") or demo)
+	cues.clock_step(self,Time.get_ticks_msec())
 	voice.step(delta)
 	_aim_input(delta)
 	update_set(delta)
@@ -463,6 +466,7 @@ func _mail_updated(op:String,ok:bool) -> void:
 
 func close_private() -> void:
 	voice.stop()
+	cues.reset(self)
 	speech.stop()
 	if mail:
 		mail.close()
@@ -618,6 +622,11 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 	if demo and source not in ["demo","fixture","queue"]:
 		set_demo(false)
 		if id=="demo":return true
+	if id in ["confirm-voice","cancel-voice"]:
+		return cues.decision(self,id=="confirm-voice",who)
+	if id=="back" and panel in ["voice-type","voice-groups","voice-target","voice-yes","palette"]:
+		cues.cancel(self)
+		return true
 	if id.begins_with("assist-"):
 		if not teammate.enabled or coop!=0 or private_active() or s.replaying or demo:return false
 		var proposal:=teammate.propose(s)
@@ -626,6 +635,12 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		return command(proposal.action_id,int(proposal.seat),str(proposal.source))
 	if not _allowed(id,who,source):return false
 	focus_seat=clampi(who,0,1)
+	if id=="palette":
+		if panel=="palette":cues.cancel(self)
+		else:cues.open(self)
+		return true
+	if id.begins_with("cue-") or id.begins_with("say-"):
+		return cues.button(self,id.trim_prefix("cue-"))
 	if id.begins_with("film-"):return screen_action(id.trim_prefix("film-"))
 	if id.begins_with("card-review-"):return review_action(id.trim_prefix("card-review-"))
 	if id=="seat-sync":
@@ -677,7 +692,7 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			elif private_active():enter("opening")
 			else:panel="menu"
 			return true
-		"menu","more","view","settings","inputs","library","log","extras","palette","review","caption","tools","co-op":
+		"menu","more","view","settings","inputs","library","log","extras","review","caption","tools","co-op":
 			panel="" if panel==id else id
 			return true
 		"mail":
@@ -746,10 +761,6 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			return true
 		"voice":
 			return listen("timed",true)
-		"confirm-voice","cancel-voice":
-			pending_confirm=""
-			voice.confirm(id=="confirm-voice")
-			return true
 		"voice-retry":return listen("timed",true)
 		"aim":
 			return projection(aim[focus_seat],focus_seat,false)
@@ -807,7 +818,7 @@ func _allowed(id:String,who:int,source:String) -> bool:
 	return true
 
 func _owns_command(id:String)->bool:
-	return id in ["hand-over","show-screen","show-page","apply-18","aim","work-input"] or id.begins_with("seat-")
+	return id in ["hand-over","show-screen","show-page","apply-18","discard-19","restore-17","aim","work-input"] or id.begins_with("seat-")
 
 func _configure(key:String) -> bool:
 	match key:
@@ -847,17 +858,21 @@ func _configure(key:String) -> bool:
 func listen(mode:String,enabled:bool) -> bool:
 	if not permissioned_voice:
 		if enabled:
-			notice("Voice capture is off. Open the voice launcher to opt in. The command panel is always available.",4.)
-			panel="palette"
+			cues.open(self)
 		return false
 	if enabled and speech.speaking:
 		notice("Let the animal finish speaking first.")
 		return false
-	if enabled: options.clear();target_stage=""
+	if enabled:
+		if private_active() or s.replaying or ledger.playback or demo or s.act=="beads" or not cues.pending.is_empty():return false
+		options.clear()
+		target_stage=""
+		cues.capture(self)
 	voice.capture(mode,enabled)
 	return true
 
 func _recovery(stage:String,items:Array,_heard:String) -> void:
+	cues.capture_serial=-1
 	target_stage=stage
 	options=items.duplicate()
 	if stage=="palette":
@@ -868,43 +883,8 @@ func _recovery(stage:String,items:Array,_heard:String) -> void:
 		panel="palette"
 	else:notice("Try one command, or choose a button.")
 
-func _confirmation(action:String,target:String,_heard:String) -> void:
-	pending_confirm=action+" "+target
-	notice("Confirm the scored action before it changes your take.",4.)
-
 func spoken(action:String,target:String) -> void:
-	var id:=""
-	var requested_role:=s.cast.find(target)
-	if requested_role>=0 and requested_role<2:
-		if speech_target==2 and requested_role!=focus_seat:
-			notice("That animal belongs to another station.")
-			return
-		s.active_role=requested_role
-		id="shot-3"
-	elif speech_target==1 and target.is_empty():
-		notice("Name a screen or an animal.")
-		return
-	else:
-		match action:
-			"show":
-				id={"paper":"show-page","mail":"show-mail","deck":"show-deck","screen":"show-screen","board":"switch-board","left-screen":"shot-1","right-screen":"shot-2"}.get(target,"")
-			"close":
-				if target in ["feed-a","screen-a","left-screen"]:id="close-a"
-				if target in ["feed-b","screen-b","right-screen"]:id="close-b"
-			"switch":id="switch-board"
-			"gesture","transport":id=target
-			"cue":id="next"
-			"count":id="beads"
-			"apply":id="apply-18"
-			"discard":id="discard-19"
-			"restore":id="restore-17"
-			_:id=action if action in seat.COMMANDS else ""
-	if not id:return
-	if browser.online and route()=="stean" and (id in seat.COMMANDS or id in ["apply-18","restore-17","discard-19"]):
-		if _allowed(id,focus_seat,"voice"):browser.action("fixture_command",{"id":id})
-	elif id=="show-deck" and not private_active():open_seat()
-	elif id=="show-mail" and not private_active():notice("Open the private desk from the library to show local excerpts.")
-	else:command(id,focus_seat,"voice")
+	cues.recognizer(self,action,target)
 
 func projection(uv:Vector2,who:int,second:bool) -> bool:
 	var hit := world_click(uv,second)
@@ -1040,6 +1020,9 @@ func _input(ev:InputEvent) -> void:
 		command("back",focus_seat)
 		return
 	if ev.ctrl_pressed or ev.meta_pressed or ev.alt_pressed:return
+	if panel=="voice-type":
+		cues.type_key(self,ev)
+		return
 	if direct_focus and browser.online and panel=="stean" and key!=KEY_F2:
 		var codes:={KEY_TAB:"Tab",KEY_SPACE:"Space",KEY_ENTER:"Enter",KEY_LEFT:"ArrowLeft",KEY_RIGHT:"ArrowRight",KEY_UP:"ArrowUp",KEY_DOWN:"ArrowDown"}
 		var code:String=codes.get(key,"")
@@ -1082,6 +1065,7 @@ func _notification(what:int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and running and not verification and not demo:
 		held_keys.clear()
 		voice.stop()
+		cues.reset(self)
 		speech.stop()
 		if _drag_screen:
 			browser.pointer("up",_last_uv)
@@ -1101,6 +1085,7 @@ func _exit_tree() -> void:
 	if running:
 		screens.end()
 		voice.stop()
+		cues.reset(self)
 		speech.stop()
 		if mail:mail.close()
 		seat.close()

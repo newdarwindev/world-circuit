@@ -53,11 +53,12 @@ def _phrases() -> dict[str, dict[str, str]]:
     add("count", "beads", "count beads", "show bead count")
     for category in ("show", "close", "switch", "gesture", "apply", "discard", "restore", "cue", "transport", "count"):
         add("category", category, category)
-    for target in ("deck", "mail", "paper", "screen", "left screen", "right screen", "screen a", "screen b", "board", "feed a", "feed b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha", "amber", "blue", "wave", "bow", "beads", "pause", "resume", "stop", "next", "draft"):
+    for target in ("deck", "mail", "paper", "screen", "left screen", "right screen", "screen a", "screen b", "board", "feed a", "feed b", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha", "amber", "blue", "wave", "bow", "beads", "pause", "resume", "stop", "next", "draft"):
         add("target", target.replace(" ", "-"), f"target {target}")
     # Category then target: each is a complete single utterance in the grammar.
     for action, targets in {
-        "show": ("deck", "mail", "paper", "screen", "board"),
+        "show": ("deck", "mail", "paper", "screen", "board", "left screen", "right screen", "screen a", "screen b",
+                 "lion", "eagle", "owl", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "ganesha"),
         "close": ("feed a", "feed b", "screen a", "screen b"),
         "gesture": ("wave", "bow"),
         "apply": ("amber", "blue"),

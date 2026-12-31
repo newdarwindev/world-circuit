@@ -18,6 +18,8 @@ const ADAPTER := "res://../partners/voice/voice_intent.py"
 const SCORED_ACTIONS := ["apply", "discard", "restore", "hand-over", "score", "award", "finish", "win"]
 const RECOVERY_OPTIONS := ["show deck", "show board", "pause", "resume", "stop rehearsal"]
 
+## With a room host all phrase, seat and confirmation decisions are centralized.
+var routed_by_host := false
 var _mode := "hold"
 var _state := "off"
 var _enabled := false
@@ -365,6 +367,9 @@ func _handle_payload(payload: Dictionary) -> void:
 		return
 	var action := str(payload.get("action", ""))
 	var target := str(payload.get("target", ""))
+	if routed_by_host:
+		_dispatch(action, target, _last_transcript)
+		return
 	if action == "category":
 		_target_category = target
 		_set_state("awaiting_target")
@@ -383,6 +388,10 @@ func _dispatch(action: String, target: String, transcript: String) -> void:
 	if action.is_empty() or action.length() > 48 or target.length() > 64:
 		_reject("invalid-command", transcript)
 		return
+	if routed_by_host:
+		_set_state("idle")
+		command.emit(action, target)
+		return
 	var resolved := target
 	if resolved.is_empty():
 		resolved = _focus_device
@@ -400,7 +409,7 @@ func _dispatch(action: String, target: String, transcript: String) -> void:
 
 func _targets_for(category: String) -> Array:
 	match category:
-		"show": return ["deck", "mail", "paper", "screen", "left-screen", "right-screen", "board", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "ganesha"]
+		"show": return ["deck", "mail", "paper", "screen", "left-screen", "right-screen", "board", "lion", "tiger", "bear", "panda", "otter", "wolf", "fox", "cat", "leopard", "bat", "frog", "beetle", "eagle", "owl", "ganesha"]
 		"close": return ["feed-a", "feed-b", "screen-a", "screen-b", "left-screen", "right-screen"]
 		"switch": return ["board"]
 		"gesture": return ["wave", "bow"]

@@ -145,7 +145,12 @@
     if(name==='exit_fixture'){const previousFixture=active;active='paper-bay/PB-01';selected=active;select.value=active;nativeState=null;nativeImageMeta=null;byId('frame').removeAttribute('src');delete byId('frame').dataset.depth;byId('frame').alt='Awaiting a game frame';byId('stateFrame').textContent='—';byId('nativeImageMeta').textContent='No active game';byId('status').textContent='Offline · Paper Bay';showFixture(active);byId('playerShell').dataset.mode='full';eventFor('fixture.exit',{previousFixture});announce('Returned to Paper Bay');return {accepted:true,previousFixture};}
     if(name==='fixture_command'){
       if(!allowed.has(args.id))return {accepted:false,reason:'unsupported_command'};
-      eventFor('fixture.command',{id:args.id});announce(`Fixture · ${args.id}`);return {accepted:true,id:args.id};
+      const detail={id:args.id};
+      if(args.nonce!==undefined){
+        if(!Number.isSafeInteger(args.nonce)||args.nonce<=0||args.nonce>2000000000)return {accepted:false,reason:'invalid_nonce'};
+        detail.nonce=args.nonce;
+      }
+      eventFor('fixture.command',detail);announce(`Fixture · ${args.id}`);return {accepted:true,id:args.id};
     }
     if(name==='lock_seek'){if(typeof args.locked!=='boolean')return {accepted:false,reason:'invalid_lock'};seekLocked=args.locked;byId('seek').disabled=seekLocked;byId('seekGo').disabled=seekLocked;paper.contentWindow.postMessage({channel:'stean.paper-bay.bridge/1',type:'action',request_id:`seat-${++seq}`,action:'lock_seek',args:{locked:seekLocked}},'*');eventFor('seek.lock',{locked:seekLocked});return {accepted:true,locked:seekLocked};}
     if(name==='paper_action'){

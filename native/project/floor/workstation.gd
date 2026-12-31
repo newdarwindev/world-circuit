@@ -210,6 +210,9 @@ func dispatch(kind:String,d:Dictionary) -> void:
 		"fixture.command":
 			if room.route()!="stean" and active==BAY: return
 			var id := str(d.get("id",""))
+			if d.has("nonce"):
+				if room.cues.echo(room,id,int(d.nonce)):note("command",{"id":id})
+				return
 			if id in COMMANDS:
 				room.from_seat(id)
 				note("command",{"id":id})

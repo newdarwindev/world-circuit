@@ -358,7 +358,7 @@ func _panel() -> void:
 		"menu":"Choose a scene","proposals":"Proposal review","screen-room":"Projection desk","conduit":"Handoff inspector","more":"Direct a gesture","settings":"Control room","inputs":"Key bindings",
 		"view":"Camera desk","compare":"Compare the printouts","log":"Turn log  /  04","library":"Local library",
 		"prologue":"Before the interview","epilogue":"After the interview","shield":"Private library paused",
-		"co-op":"Two seats","review":"Screening room","palette":"Command panel","tools":"Stean controls",
+		"co-op":"Two seats","review":"Screening room","palette":"Command panel","voice-type":"Type a cue","voice-groups":"Choose a command","voice-target":"Choose a target","voice-yes":"Confirm a cue","tools":"Stean controls",
 		"extras":"More from the workshop","caption":"Caption desk"}.get(name,"World Circuit")
 	var left:=plate.position.x+26
 	var top:=plate.position.y+24
@@ -436,9 +436,10 @@ func _panel() -> void:
 		"shield":
 			lead="Private material hidden. Choose whether to resume or leave the desk."
 			items=[["resume","Resume privately"],["home","Close the private scene"]]
-		"palette":
-			lead="Hold V to speak or tap once for four seconds. Audio capture is off unless you started Studio with voice input."
-			items=[["voice","Listen once"],["show-screen","Show screen"],["show-page","Show printout"],["hand-over","Pass device"],["wave","Wave"],["beads","Japa"],["workspace","Show Stean"],["set-target","Voice target",room.TARGET[room.speech_target]],["pause","Pause or resume"],["menu","Scenes"]]
+		"palette","voice-type","voice-yes","voice-target","voice-groups":
+			var cue_menu:Array=room.cues.menu(room)
+			lead=cue_menu[0]
+			items=cue_menu[1]
 	if lead:
 		var lh:=minf(body.size.y*.3,122. if mobile else 86.)
 		paragraph(lead,Rect2(body.position,Vector2(body.size.x,lh)),20,LIGHT,false,5 if mobile else 3)
@@ -477,7 +478,7 @@ func _work(which:String) -> void:
 		var detail:String=("Paper Bay    /    "+room.s.stean_active+"     "+room.seat.observed) if desk else "Private exercise    /    No live delivery"
 		if desk and room.seat.writers.enabled:detail=room.seat.writers.summary(room.focus_seat)+"    /    "+room.s.stean_active
 		txt(fit(detail,17,width-462,true),165,51,17,FOAM,true)
-		if desk:btn("tools","Options",Rect2(head.end.x-260,23,124,44),false,false,-1,true)
+		if desk:btn("palette","Commands",Rect2(head.end.x-260,23,124,44),false,false,-1,true)
 	btn("back","To set",Rect2(head.end.x-128,23,115,44),true,false,-1,true)
 	var controls:=[]
 	if desk:
