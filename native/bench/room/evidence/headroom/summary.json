@@ -1,0 +1,389 @@
+{
+  "percentile_method": "nearest rank: sorted[ceil(n*p)-1]",
+  "raw_csv": "raw-timing.csv; allowlisted numeric fields only",
+  "run_settings_note": "requested_fps_cap and requested_vsync_state are caller-supplied; wc-room-timing/1 does not record them",
+  "runs": [
+    {
+      "errors_count": 0,
+      "period_s": 20.0,
+      "renderer": "mobile",
+      "requested_fps_cap": 120,
+      "requested_vsync_state": "disabled",
+      "run": "J",
+      "target_ms": 16.667,
+      "validated_checks_passed": 5,
+      "validated_checks_total": 5,
+      "warmup_s": 4.0,
+      "window": [
+        1440,
+        900
+      ],
+      "workloads": [
+        {
+          "detail": 2,
+          "draw_calls_max": 422,
+          "draw_calls_mean": 400.079,
+          "draw_calls_min": 396,
+          "duration_s": 20.002474,
+          "low_rigs": true,
+          "n": 2382,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 16.983,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.356,
+            "p95_ms": 10.314,
+            "p99_ms": 11.291
+          },
+          "primitives_max": 144204,
+          "primitives_mean": 124752.766,
+          "primitives_min": 119223,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.337,
+            "p95_ms": 9.754,
+            "p99_ms": 10.679,
+            "samples": 2382
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 2382,
+            "feed_b_frames": 2382,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            1280,
+            536
+          ],
+          "workload": "set"
+        },
+        {
+          "detail": 2,
+          "draw_calls_max": 400,
+          "draw_calls_mean": 381.433,
+          "draw_calls_min": 377,
+          "duration_s": 20.000758,
+          "low_rigs": true,
+          "n": 2382,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 21.194,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.36,
+            "p95_ms": 10.362,
+            "p99_ms": 11.716
+          },
+          "primitives_max": 142501,
+          "primitives_mean": 123211.686,
+          "primitives_min": 118319,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.336,
+            "p95_ms": 9.734,
+            "p99_ms": 11.208,
+            "samples": 2382
+          },
+          "upload_totals": {
+            "desk_drops": 6,
+            "desk_frames": 33,
+            "feed_a_frames": 2382,
+            "feed_b_frames": 2382,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            1280,
+            536
+          ],
+          "workload": "desk"
+        },
+        {
+          "detail": 2,
+          "draw_calls_max": 406,
+          "draw_calls_mean": 385.082,
+          "draw_calls_min": 381,
+          "duration_s": 20.003941,
+          "low_rigs": true,
+          "n": 2343,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 15.089,
+            "over_16_667_ms": 0,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.384,
+            "p95_ms": 11.631,
+            "p99_ms": 12.936
+          },
+          "primitives_max": 143916,
+          "primitives_mean": 124500.597,
+          "primitives_min": 119015,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 0,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.339,
+            "p95_ms": 11.349,
+            "p99_ms": 12.759,
+            "samples": 2343
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 2343,
+            "feed_b_frames": 2343,
+            "film_drops": 0,
+            "film_frames": 600
+          },
+          "viewport": [
+            1280,
+            536
+          ],
+          "workload": "film"
+        },
+        {
+          "detail": 2,
+          "draw_calls_max": 446,
+          "draw_calls_mean": 429.527,
+          "draw_calls_min": 408,
+          "duration_s": 20.003194,
+          "low_rigs": true,
+          "n": 2370,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 13.816,
+            "over_16_667_ms": 0,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.351,
+            "p95_ms": 10.421,
+            "p99_ms": 11.428
+          },
+          "primitives_max": 149750,
+          "primitives_mean": 143552.222,
+          "primitives_min": 137630,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 0,
+            "over_33_334_ms": 0,
+            "p50_ms": 8.337,
+            "p95_ms": 10.032,
+            "p99_ms": 11.204,
+            "samples": 2370
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 2370,
+            "feed_b_frames": 2370,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            898,
+            602
+          ],
+          "workload": "two-seats"
+        }
+      ]
+    },
+    {
+      "errors_count": 0,
+      "period_s": 20.0,
+      "renderer": "forward_plus",
+      "requested_fps_cap": 120,
+      "requested_vsync_state": "disabled",
+      "run": "K",
+      "target_ms": 16.667,
+      "validated_checks_passed": 5,
+      "validated_checks_total": 5,
+      "warmup_s": 4.0,
+      "window": [
+        1440,
+        900
+      ],
+      "workloads": [
+        {
+          "detail": 0,
+          "draw_calls_max": 1057,
+          "draw_calls_mean": 973.16,
+          "draw_calls_min": 914,
+          "duration_s": 20.005894,
+          "low_rigs": false,
+          "n": 1999,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 17.685,
+            "over_16_667_ms": 3,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.583,
+            "p95_ms": 12.858,
+            "p99_ms": 14.394
+          },
+          "primitives_max": 1679593,
+          "primitives_mean": 1498153.681,
+          "primitives_min": 1391569,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 3,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.59,
+            "p95_ms": 12.866,
+            "p99_ms": 14.328,
+            "samples": 1999
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 1999,
+            "feed_b_frames": 1999,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            1440,
+            602
+          ],
+          "workload": "set"
+        },
+        {
+          "detail": 0,
+          "draw_calls_max": 1038,
+          "draw_calls_mean": 977.712,
+          "draw_calls_min": 895,
+          "duration_s": 20.000959,
+          "low_rigs": false,
+          "n": 2100,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 17.571,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.117,
+            "p95_ms": 12.252,
+            "p99_ms": 13.491
+          },
+          "primitives_max": 1678717,
+          "primitives_mean": 1539485.396,
+          "primitives_min": 1390689,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.119,
+            "p95_ms": 12.282,
+            "p99_ms": 13.511,
+            "samples": 2100
+          },
+          "upload_totals": {
+            "desk_drops": 12,
+            "desk_frames": 27,
+            "feed_a_frames": 2100,
+            "feed_b_frames": 2100,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            1440,
+            602
+          ],
+          "workload": "desk"
+        },
+        {
+          "detail": 0,
+          "draw_calls_max": 1042,
+          "draw_calls_mean": 957.647,
+          "draw_calls_min": 899,
+          "duration_s": 20.010996,
+          "low_rigs": false,
+          "n": 2080,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 17.988,
+            "over_16_667_ms": 4,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.28,
+            "p95_ms": 12.566,
+            "p99_ms": 14.641
+          },
+          "primitives_max": 1679385,
+          "primitives_mean": 1497183.688,
+          "primitives_min": 1391361,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 2,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.276,
+            "p95_ms": 12.538,
+            "p99_ms": 14.57,
+            "samples": 2080
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 2080,
+            "feed_b_frames": 2080,
+            "film_drops": 0,
+            "film_frames": 600
+          },
+          "viewport": [
+            1440,
+            602
+          ],
+          "workload": "film"
+        },
+        {
+          "detail": 0,
+          "draw_calls_max": 1006,
+          "draw_calls_mean": 982.821,
+          "draw_calls_min": 953,
+          "duration_s": 20.006999,
+          "low_rigs": false,
+          "n": 2115,
+          "post_draw_ms": {
+            "approx_missed_intervals": 0,
+            "max_ms": 16.872,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.059,
+            "p95_ms": 12.164,
+            "p99_ms": 13.473
+          },
+          "primitives_max": 1650643,
+          "primitives_mean": 1621143.501,
+          "primitives_min": 1581257,
+          "process_ms": {
+            "approx_missed_intervals": 0,
+            "over_16_667_ms": 1,
+            "over_33_334_ms": 0,
+            "p50_ms": 9.069,
+            "p95_ms": 12.119,
+            "p99_ms": 13.333,
+            "samples": 2115
+          },
+          "upload_totals": {
+            "desk_drops": 0,
+            "desk_frames": 0,
+            "feed_a_frames": 2115,
+            "feed_b_frames": 2115,
+            "film_drops": 0,
+            "film_frames": 0
+          },
+          "viewport": [
+            898,
+            602
+          ],
+          "workload": "two-seats"
+        }
+      ]
+    }
+  ],
+  "schema": "wc-room-timing-evidence/1",
+  "source_schema": "wc-room-timing/1"
+}
