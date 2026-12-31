@@ -76,7 +76,9 @@ function validCommand(value) {
       Object.keys(args).every(k => k === 'fixtureId' || k === 'entry');
     if (value.action === 'exit_fixture') return Object.keys(args).length === 0;
     if (value.action === 'fixture_command') return FIXTURE_COMMANDS.has(args.id) && onlyKeys(args, ['id']);
-    if (value.action === 'paper_action') return PAPER_ACTIONS.has(args.action) && onlyKeys(args, ['action', 'args']) && (args.args === undefined ||
+    if (value.action === 'paper_action') return PAPER_ACTIONS.has(args.action) && onlyKeys(args, ['action', 'args', 'expected_revision']) &&
+      (args.expected_revision === undefined || (Number.isSafeInteger(args.expected_revision) && args.expected_revision >= 1 && args.expected_revision <= 2147483647)) &&
+      (args.args === undefined ||
       (args.args && typeof args.args === 'object' && !Array.isArray(args.args) &&
        Buffer.byteLength(JSON.stringify(args.args)) <= 1024 &&
        (['seek_cue', 'advance_to'].includes(args.action) ? Number.isInteger(args.args.time_seconds) &&

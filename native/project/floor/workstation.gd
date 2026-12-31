@@ -10,6 +10,7 @@ const PERF := {0:"nod",115:"raise",150:"show-screen",285:"bow",315:"hand-over",4
 const BUTTONS := {"blue":0,"preview":115,"accept":150,"reject":285,"discard":315,"restore":440}
 const REVISIONS := {0:"R17",115:"R17",150:"R18",285:"R18",315:"R18",440:"R17"}
 const COMMANDS := ["wave","bow","show-page","write","show-screen","beads","hand-over","raise","nod","read","show-deck","show-mail","switch-board","pause","resume","stop","close-a","close-b","next","play-shift","free-studio","start-meeting"]
+var writers:=preload("res://floor/two_seats.gd").new()
 var room
 var browser
 var active := BAY
@@ -55,6 +56,7 @@ func _failed(reason:String) -> void:
 	room.notice(reason)
 
 func _appeared() -> void:
+	writers.setup(room.coop==1 and room.control_mode==2)
 	room.notice("Stean is live. Tap the screen or bring it closer.")
 	_need_init = true
 
@@ -122,7 +124,15 @@ func paper_action(op:String,args:Dictionary={}) -> bool:
 	if not browser.online or active!=BAY:
 		room.notice("Return to Paper Bay first.")
 		return false
-	return browser.action("paper_action",{"action":op,"args":args})
+	var envelope:={"action":op,"args":args}
+	if writers.enabled and op in writers.WRITES and room.s.mode=="stage":
+		if not writers.begin(room.focus_seat,op,Time.get_ticks_msec()):
+			room.notice(writers.refusal)
+			return false
+		envelope.expected_revision=writers.current
+	var sent:bool=browser.action("paper_action",envelope)
+	if not sent:writers.cancel("Could not reach the local player.")
+	return sent
 
 func advance_to(seconds:int) -> bool:
 	if locks or lock_pending or season==2 or request>=0 or seconds not in [0,115,150,165,285,315,440,450]:return false
@@ -148,6 +158,15 @@ func seek(seconds:int) -> bool:
 
 func dispatch(kind:String,d:Dictionary) -> void:
 	if not room.running or room.private_active(): return
+	if kind in ["paper.action","paper.result"]:
+		writers.event(kind,d)
+		if kind=="paper.result" and not d.get("result",{}).get("accepted",false):
+			var reason:String=d.get("result",{}).get("reason","")
+			if d.get("action") in ["seek_cue","advance_to"]:request=-1
+			if reason=="stale_revision":room.notice("The other seat changed the view. Sync first.")
+			elif d.get("action")=="next_cue":room.notice("Press Play before stepping through cues.")
+			else:room.notice("That action is unavailable here. Check the current take.")
+		return
 	match kind:
 		"fixture.launch":
 			if room.route()!="stean" and not room._linked: return
@@ -223,6 +242,7 @@ func confirm_state(data:Dictionary) -> void:
 	if data.get("fixture")!="PB-01" or data.get("source")!="synthetic / offline": return
 	var seconds := int(data.get("time_seconds",-1))
 	if seconds<0 or seconds>480: return
+	writers.observe(int(data.get("view_revision",0)))
 	var raw := str(data.get("visible_fixture_text",""))
 	var revision := "R18" if raw.contains("R18") else ("R17" if raw.contains("R17") else "")
 	if revision.is_empty(): return
@@ -303,6 +323,9 @@ func receipt(status:String) -> bool:
 
 func tick(delta:float) -> void:
 	if not browser.online or room.private_active(): return
+	var coupled:bool=room.coop==1 and room.control_mode==2 and room.s.mode=="stage" and active==BAY
+	if writers.enabled!=coupled:writers.setup(coupled)
+	writers.step(Time.get_ticks_msec())
 	if browser.last.get("paper") is Dictionary:
 		confirm_state(browser.last.paper)
 	if browser.last.has("seekLocked"):

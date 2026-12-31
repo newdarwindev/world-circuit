@@ -123,8 +123,8 @@ function runBrowser() {
       const selected = await ack(inputSeq++, 'select_fixture', { fixtureId: 'paper-bay/PB-01' });
       assert.equal(selected.receipt.metadata.detail?.result?.accepted, true);
       const before = (await waitFor(value => value.metadata.state?.paper && value.metadata.state.paper.time_seconds !== undefined)).metadata.state.paper.time_seconds;
-      const paper = async (action, expected) => {
-        const sent = await ack(inputSeq++, 'paper_action', {action, args:{}});
+      const paper = async (action, expected, revision, args={}) => {
+        const sent = await ack(inputSeq++, 'paper_action', {action, args, expected_revision:revision});
         const id = sent.receipt.metadata.detail?.result?.requestId;
         assert.ok(id, 'missing submission receipt for '+action);
         const response = await waitFor(p => p.metadata.event === 'paper.result' && p.metadata.detail?.requestId === id);
@@ -139,14 +139,21 @@ function runBrowser() {
       await waitFor(p => p.metadata.state?.paper?.mode === 'Playing');
       await paper('play_pause', true);
       await waitFor(p => p.metadata.state?.paper?.mode === 'Paused');
+      const observed = packets.slice().reverse().find(p => p.metadata.state?.paper?.mode === 'Paused');
+      const base = observed.metadata.state.paper.view_revision;
+      assert.ok(Number.isInteger(base) && base > 0);
       const beforeFrames = new Set(packets.filter(p => p.metadata.tag === 'frame').map(p => sha(p.image)));
       const advanceStarted = performance.now();
-      await paper('next_cue', true);
+      await paper('next_cue', true, base);
       await waitFor(value => value.metadata.event === 'paper.state' &&
         Number(value.metadata.state?.paper?.time_seconds) > Number(before), 7000);
       const sourceAdvanceMs = performance.now() - advanceStarted;
       await waitFor(value => value.metadata.tag === 'frame' && !beforeFrames.has(sha(value.image)), 5000);
 
+      const stale = await paper('advance_to', false, base, {time_seconds:150});
+      assert.equal(stale.metadata.detail.result.reason, 'stale_revision');
+      assert.ok(stale.metadata.detail.view_revision > base);
+      assert.equal(stale.metadata.state.paper.time_seconds, 5);
       const commandLatency = async label => {
         const startAt = performance.now();
         const firstPacket = packets.length;
@@ -176,7 +183,7 @@ function runBrowser() {
       const report = {
         schema: 'wc-workspace-benchmark/1', viewport: VIEWPORT, renderer: 'Playwright Chromium headless, GPU enabled, offline file allowlist',
         entry: 'native/partners/seat/seat.html', liveFixture: 'native/partners/stean/working-copy.html',
-        sourceAdvance: { paperBayNextCueMs: Number(sourceAdvanceMs.toFixed(2)), visibleFrameChanged: true, readyNextRejected: true, playPauseObserved: true },
+        sourceAdvance: { paperBayNextCueMs: Number(sourceAdvanceMs.toFixed(2)), visibleFrameChanged: true, readyNextRejected: true, playPauseObserved: true, staleEditRejected: true },
         inputGesture: { effect: 'fixture.command:wave', accepted: clickReceipt.metadata.ack === clickSeq, commandToReceiptMs: Number(inputGestureMs.toFixed(2)) },
         modes: [push, poll],
         bridgeRoundTripMs: { cdp: push.receipt, poll: poll.receipt },

@@ -44,6 +44,7 @@ func hit(pt:Vector2) -> String:
 func seat_for(pt:Vector2) -> int:
 	for i in range(targets.size()-1,-1,-1):
 		if targets[i].r.has_point(pt) and targets[i].seat>=0:return targets[i].seat
+	if room.panel:return room.focus_seat
 	if second_view.has_point(pt) and room.split:return 1
 	if main_view.has_point(pt) and room.split:return 0
 	return room.focus_seat
@@ -474,7 +475,8 @@ func _work(which:String) -> void:
 	txt("Stean" if desk else "Gnus",42,52,24,BRASS,true)
 	if not mobile:
 		var detail:String=("Paper Bay    /    "+room.s.stean_active+"     "+room.seat.observed) if desk else "Private exercise    /    No live delivery"
-		txt(detail,165,51,17,FOAM,true)
+		if desk and room.seat.writers.enabled:detail=room.seat.writers.summary(room.focus_seat)+"    /    "+room.s.stean_active
+		txt(fit(detail,17,width-462,true),165,51,17,FOAM,true)
 		if desk:btn("tools","Options",Rect2(head.end.x-260,23,124,44),false,false,-1,true)
 	btn("back","To set",Rect2(head.end.x-128,23,115,44),true,false,-1,true)
 	var controls:=[]
@@ -485,6 +487,8 @@ func _work(which:String) -> void:
 				controls.append(["seat-studio","Open studio"] if room.seat.active==room.seat.SHIFT else ["seat-shift","Open Zoo Shift"])
 		else:
 			controls=[["seat-toggle","Play / pause"],["seat-step","Next"],["seat-preview","Preview"],["seat-accept","Accept"],["seat-reject","Reject R19"],["seat-discard","Discard"],["seat-restore","Restore"],["seat-slips","Receipts"],["seat-entry",room.seat.entries[room.seat.current_entry].capitalize()],["seat-shift","Zoo Shift"],["seat-studio","Open studio"],["tools","Options"]]
+			if room.seat.writers.enabled:
+				controls[8]=["seat-sync","Sync seat "+("A" if room.focus_seat==0 else "B")]
 	else:
 		controls=[["mail-task-0","Evidence"],["mail-task-1","Relay"],["mail-task-2","Display"],["mail-focus","Focus"],["mail-submit","Submit local"],["mail-receipts","Receipts"]]
 	var cols:=3 if mobile else mini(6,controls.size())

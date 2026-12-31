@@ -24,6 +24,19 @@
   };
   const safeText = (id) => (byId(id)?.textContent || "").trim().slice(0, 512);
 
+  // A branch can return to R17. The serial still advances so a queued
+  // edit from the first R17 cannot be applied to the restored scene.
+  let viewSerial = 0;
+  let priorView = "";
+  function viewRevision() {
+    const key = JSON.stringify([
+      Math.floor(clockSeconds(safeText("timer")) / 5), safeText("shot"),
+      safeText("active"), safeText("mode"), safeText("count"), Boolean(byId("panel")?.open),
+    ]);
+    if (key !== priorView) { priorView = key; viewSerial += 1; }
+    return viewSerial;
+  }
+
   function snapshot() {
     const panel = byId("panel");
     const details = panel?.open
@@ -35,6 +48,7 @@
       : [];
     return {
       fixture: "PB-01",
+      view_revision: viewRevision(),
       source: "synthetic / offline",
       time_seconds: clockSeconds(safeText("timer")),
       chapter: safeText("chapter"),
@@ -184,9 +198,15 @@
     const message = event.data;
     if (!message || message.channel !== CHANNEL || message.type !== "action") return;
     const requestId = typeof message.request_id === "string" ? message.request_id.slice(0, 64) : "";
-    const result = dispatch(message.action, message.args || {});
+    const current = viewRevision();
+    const stale = message.expected_revision !== undefined &&
+      (!Number.isSafeInteger(message.expected_revision) || message.expected_revision !== current);
+    const result = stale ? {accepted: false, reason: "stale_revision"} :
+      dispatch(message.action, message.args || {});
+    if (stale) queueState();
     emit("paper_bay.action_result", {
       request_id: requestId,
+      view_revision: viewRevision(),
       action: ALLOWED.has(message.action) ? message.action : "unsupported",
       ...result,
     });

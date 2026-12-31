@@ -628,6 +628,10 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 	focus_seat=clampi(who,0,1)
 	if id.begins_with("film-"):return screen_action(id.trim_prefix("film-"))
 	if id.begins_with("card-review-"):return review_action(id.trim_prefix("card-review-"))
+	if id=="seat-sync":
+		var ok:=seat.writers.refresh(focus_seat)
+		notice("Synced the new screen for seat "+("A." if focus_seat==0 else "B.") if ok else "Wait for the active edit to finish.",1.45)
+		return ok
 	if id.begins_with("seat-"): return seat.action(id.trim_prefix("seat-"))
 	if id.begins_with("line-"):
 		if panel!="lines" or not choice_mode or not in_booth:return false
@@ -792,6 +796,9 @@ func _allowed(id:String,who:int,source:String) -> bool:
 		if (id in ["other-left","other-right","lock-b"] and who!=1) or (id in ["left","right","lock-a"] and who!=0):
 			notice("Use the controls for your own seat.")
 			return false
+	if coop==1 and id=="work-input" and seat.writers.enabled and not seat.writers.ready(who):
+		notice(seat.writers.refusal)
+		return false
 	if coop==1 and _owns_command(id):
 		var expected:int=s.owner if control_mode==0 else operator_seat
 		if control_mode!=2 and who!=expected:
@@ -1038,7 +1045,7 @@ func _input(ev:InputEvent) -> void:
 		var code:String=codes.get(key,"")
 		if key>=KEY_A and key<=KEY_Z: code="Key"+String.chr(key)
 		if key>=KEY_0 and key<=KEY_9:code="Digit"+String.chr(key)
-		if code:browser.send({"op":"key","key":code})
+		if code and _allowed("work-input",focus_seat,"keyboard"):browser.send({"op":"key","key":code})
 		return
 	if key==KEY_F2:direct_focus=false;return
 	if key==KEY_F12:command("open-circuit");return
