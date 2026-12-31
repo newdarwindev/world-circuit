@@ -17,7 +17,7 @@ const STEAN_BRIDGE = path.join(STEAN_DIR, 'stean-bridge.js');
 const VIEWPORT = Object.freeze({ width: 1024, height: 576 });
 const MAX_LINE = 8192;
 const MAX_ARGS = 4096;
-const INPUT_OPS = new Set(['click', 'move', 'down', 'up', 'key', 'action', 'pause', 'resume', 'stop', 'mode', 'result', 'image']);
+const INPUT_OPS = new Set(['click', 'move', 'down', 'up', 'wheel', 'key', 'action', 'pause', 'resume', 'stop', 'mode', 'result', 'image']);
 const FIXTURES = new Set(['paper-bay/PB-01', 'world-circuit/play-shift', 'world-circuit/free-studio']);
 const FIXTURE_COMMANDS = new Set([
   'start-meeting', 'show-deck', 'show-mail', 'close-a', 'close-b', 'switch-board', 'hand-over',
@@ -30,7 +30,7 @@ const ACTIONS = new Set([
   'set_layout', 'cue_mode', 'spoken_mode', 'stage_mode', 'lock_seek',
 ]);
 const KEYS = new Set([
-  'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'Space', 'Tab',
+  'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'Space', 'Tab', 'Shift+Tab', 'PageDown', 'PageUp', 'Home', 'End',
   ...Array.from({ length: 26 }, (_, i) => `Key${String.fromCharCode(65 + i)}`),
   ...Array.from({ length: 10 }, (_, i) => `Digit${i}`),
 ]);
@@ -58,7 +58,10 @@ function validCommand(value) {
       !Number.isSafeInteger(value.seq) || value.seq < 1 || value.seq > 0xffffffff) return false;
   if (value.op === 'click' || value.op === 'move' || value.op === 'down' || value.op === 'up')
     return numericUnit(value.u) && numericUnit(value.v);
-  if (value.op === 'key') return KEYS.has(value.key);
+  if (value.op === 'wheel') return numericUnit(value.u) && numericUnit(value.v) &&
+    Number.isSafeInteger(value.dy) && value.dy !== 0 && Math.abs(value.dy) <= 576 &&
+    onlyKeys(value, ['op','seq','u','v','dy']);
+  if (value.op === 'key') return KEYS.has(value.key) && onlyKeys(value,['op','seq','key']);
   if (value.op === 'mode') return value.mode === 'push' || value.mode === 'poll';
   if (value.op === 'image') return Number.isSafeInteger(value.frame) && value.frame >= 0 && value.frame <= 0xffffffff &&
     (value.depth === 1 || value.depth === 2) && Number.isInteger(value.part) && value.part >= 0 && value.part < 80 &&
@@ -318,6 +321,9 @@ function createRuntime() {
       else if (command.op === 'click') await page.mouse.click(x, y);
       else if (command.op === 'down') await page.mouse.move(x, y).then(() => page.mouse.down());
       else await page.mouse.move(x, y).then(() => page.mouse.up());
+    } else if (command.op === 'wheel') {
+      await page.mouse.move(command.u * VIEWPORT.width, command.v * VIEWPORT.height);
+      await page.mouse.wheel(0, command.dy);
     } else if (command.op === 'key') {
       await page.keyboard.press(command.key);
     } else if (command.op === 'action') {

@@ -196,9 +196,10 @@ func camera_update(dt:float) -> void:
 	var desired := rad_to_deg(2*atan((extent*.56+.06)/1.28*9./16.))
 	if s.act == "write":
 		rx = center + Vector3(.23,1.12,.79)
-	elif s.act == "beads" and s.cast[0]=="ganesha":
-		center = ensemble._bead_center(s.owner)
-		rx = center + Vector3(.14,.16,1.12)
+	elif s.act == "beads" or s.flags.has("bead_count"):
+		center = ensemble._bead_center(s.owner)-Vector3(0,.12,0)
+		rx = center + Vector3(.14,.12,1.31)
+		desired = 30.
 	if split and feed_layout == 2:
 		rx = Vector3(1.12,2.08,3.48)
 		return_lens.position = rx
@@ -209,6 +210,7 @@ func camera_update(dt:float) -> void:
 		return_lens.look_at(center)
 		return_lens.fov = clampf(desired,23.,52.)
 	current_shot = s.shot
+	if (s.act=="beads" or s.flags.has("bead_count")) and current_shot==2:current_shot=1
 	if cover_mode == 2 and s.scene == "witness": current_shot = 1
 	if current_shot == 0:
 		if aspect < 1.68: pos.z = .4+4.95*1.68/maxf(aspect,.64)
@@ -242,6 +244,11 @@ func update_set(delta:float) -> void:
 	var act := s.act
 	var p := s.amount()
 	var talking := false
+	ensemble.count_start=int(s.flags.get("bead_count",0))
+	ensemble.count_span=1 if s.flags.has("bead_count") else 5
+	if s.flags.has("bead_count") and act.is_empty():
+		act="beads"
+		p=0.
 	if in_booth:
 		var cue := take.snapshot()
 		active = cue.actor

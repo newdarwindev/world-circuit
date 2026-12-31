@@ -105,8 +105,7 @@ var _queued_scene := ""
 var _scene_label := ""
 var _track := "first"
 var _speaker_line := ""
-var _drag_screen := ""
-var _last_uv := Vector2(-1,-1)
+var desk_input:=preload("res://floor/desk_input.gd").new()
 var _played_score := false
 var _joystick := [Vector2.ZERO,Vector2.ZERO]
 var _focus_key := ""
@@ -256,6 +255,7 @@ func save_controls() -> void:
 
 func _process(delta:float) -> void:
 	if not running:return
+	desk_input.frame(self)
 	message_time=maxf(0,message_time-delta)
 	screens.hold(s.paused)
 	if not s.paused:
@@ -281,7 +281,7 @@ func _process(delta:float) -> void:
 	nested_return=_linked
 	split=feed_layout==2 or coop==1 or paired_window()
 	voice.set_focus(focus_seat,"deck" if route()=="stean" else "screen",seat.season==2 or s.mode in ["director-cut","zoo-shift"])
-	voice.set_suppressed(speech.speaking or (s.act=="beads") or demo)
+	voice.set_suppressed(speech.speaking or (s.act=="beads") or s.flags.has("bead_count") or demo)
 	cues.clock_step(self,Time.get_ticks_msec())
 	voice.step(delta)
 	_aim_input(delta)
@@ -556,6 +556,10 @@ func subtitle_text() -> String:
 	return "DIRECTOR’S CUT   /   PRACTICE"
 
 func cue_text() -> String:
+	if s.flags.has("bead_count"):
+		return "A quiet count   ·   %d of 27. No score or time limit."%int(s.flags.bead_count)
+	if s.act=="beads":
+		return "A moment of silence   ·   %d of 5"%mini(5,1+floori(s.amount()*5))
 	if in_booth:
 		if _outro:return "Now check the evidence in the meeting log."
 		return take.line_page(take_page,188).text
@@ -584,6 +588,8 @@ func choices() -> Array:
 	if ledger.playback or s.replaying:return [["end-replay","Leave playback"]]
 	if seat.interruption:return [["seat-recover","Resume confirmed take"],["home","Home"]]
 	if s.paused:return [["resume","Resume"],["settings","Controls"],["home","Back to opening"]]
+	if s.flags.has("bead_count"):
+		return [["bead-next","Next bead"] if int(s.flags.bead_count)<27 else ["bead-again","Begin again"],["shot-1","Close view"],["shot-0","Two shot"],["bead-end","End practice"]]
 	if pending_confirm:return [["confirm-voice","Confirm"],["cancel-voice","Cancel"]]
 	if in_booth:
 		if _outro:return [["start-meeting","Check evidence"],["take-restart","Replay interview"]]
@@ -643,6 +649,21 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 		return cues.button(self,id.trim_prefix("cue-"))
 	if id.begins_with("film-"):return screen_action(id.trim_prefix("film-"))
 	if id.begins_with("card-review-"):return review_action(id.trim_prefix("card-review-"))
+	if id=="bead-open":
+		speech.stop()
+		voice.stop()
+		cues.reset(self)
+	if id in ["pan-left","pan-right"] and panel=="stean":
+		hud.pan_fraction=clampf(hud.pan_fraction+(.46 if id=="pan-right" else -.46),0.,1.)
+		return true
+	if id=="seat-zoom":
+		hud.pan_fraction=0.
+		if not browser.online or seat.active!=seat.BAY:return false
+		desk_input.cancel(self)
+		direct_focus=false
+		return browser.action("set_layout",{"mode":"full" if browser.last.get("layout","")=="focus" else "focus"})
+	if id in ["seat-up","seat-down"]:
+		return desk_input.wheel(self,Vector2(.46,.58),-324 if id=="seat-up" else 324)
 	if id=="seat-sync":
 		var ok:=seat.writers.refresh(focus_seat)
 		notice("Synced the new screen for seat "+("A." if focus_seat==0 else "B.") if ok else "Wait for the active edit to finish.",1.45)
@@ -929,14 +950,17 @@ func _input(ev:InputEvent) -> void:
 	if not running or not hud: return
 	if ev is InputEventMouseMotion:
 		hud.hover=ev.position
-		if _drag_screen and browser.online:
-			var drag_uv:Vector2=hud.browser_at(ev.position)
-			if drag_uv.x>=0 and drag_uv.distance_to(_last_uv)>.002:
-				browser.pointer("move",drag_uv)
-				_last_uv=drag_uv
+		if ev.device!=InputEvent.DEVICE_ID_EMULATION:desk_input.hover(self,ev.position)
+		return
+	if ev is InputEventScreenDrag:
+		desk_input.drag(self,ev)
 		return
 	if ev is InputEventMouseButton or ev is InputEventScreenTouch:
-		if ev is InputEventMouseButton and ev.button_index!=MOUSE_BUTTON_LEFT:return
+		if ev is InputEventMouseButton and ev.button_index!=MOUSE_BUTTON_LEFT:
+			if ev.pressed and ev.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+				var dist:=roundi(maxf(.2,ev.factor)*128.)*(-1 if ev.button_index==MOUSE_BUTTON_WHEEL_UP else 1)
+				desk_input.wheel(self,desk_input.uv_for(self,ev.position),dist)
+			return
 		if ev is InputEventMouseButton and ev.device==InputEvent.DEVICE_ID_EMULATION:return
 		if ev.pressed:
 			var pt:Vector2 = ev.position
@@ -946,11 +970,8 @@ func _input(ev:InputEvent) -> void:
 				command(action,seat_id)
 				return
 			var uv:Vector2=hud.browser_at(pt)
-			if uv.x>=0 and browser.online and _allowed("work-input",seat_id,"desk"):
-				_drag_screen="live"
-				_last_uv=uv
-				direct_focus=true
-				browser.pointer("down",uv)
+			if uv.x>=0 and browser.online:
+				desk_input.begin(self,ev,uv,seat_id)
 				return
 			if panel=="mail" and hud.article.has_point(pt):
 				mail.touch((pt-hud.article.position)/hud.article.size)
@@ -970,9 +991,7 @@ func _input(ev:InputEvent) -> void:
 			if aim_mode==1:command("lens",seat_id)
 			elif aim_mode==0:projection(ray_uv,seat_id,other)
 			else:notice("Point selected. Confirm with Enter or A.")
-		elif _drag_screen:
-			browser.pointer("up",_last_uv)
-			_drag_screen=""
+		else:desk_input.release(self,ev)
 		return
 	if ev is InputEventJoypadMotion:
 		var seat_id:=_pad(ev.device)
@@ -1023,12 +1042,8 @@ func _input(ev:InputEvent) -> void:
 	if panel=="voice-type":
 		cues.type_key(self,ev)
 		return
-	if direct_focus and browser.online and panel=="stean" and key!=KEY_F2:
-		var codes:={KEY_TAB:"Tab",KEY_SPACE:"Space",KEY_ENTER:"Enter",KEY_LEFT:"ArrowLeft",KEY_RIGHT:"ArrowRight",KEY_UP:"ArrowUp",KEY_DOWN:"ArrowDown"}
-		var code:String=codes.get(key,"")
-		if key>=KEY_A and key<=KEY_Z: code="Key"+String.chr(key)
-		if key>=KEY_0 and key<=KEY_9:code="Digit"+String.chr(key)
-		if code and _allowed("work-input",focus_seat,"keyboard"):browser.send({"op":"key","key":code})
+	if direct_focus and browser.online and (panel=="stean" or magnify and not panel) and key!=KEY_F2:
+		desk_input.key(self,ev)
 		return
 	if key==KEY_F2:direct_focus=false;return
 	if key==KEY_F12:command("open-circuit");return
@@ -1067,9 +1082,7 @@ func _notification(what:int) -> void:
 		voice.stop()
 		cues.reset(self)
 		speech.stop()
-		if _drag_screen:
-			browser.pointer("up",_last_uv)
-			_drag_screen=""
+		desk_input.cancel(self)
 		if not s.paused and not ledger.playback:
 			command("pause",focus_seat,"focus")
 			s.paused_for_focus=true

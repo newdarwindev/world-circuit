@@ -1,0 +1,38 @@
+extends "res://qa/meeting_lab.gd"
+func layout() -> void:
+	room.enter("stage")
+	await frame(3)
+	for who in 2:
+		if who==1:
+			await tap("hand-over")
+			await wait_until(func():return room.s.owner==1 and room.s.act=="")
+		await tap("wave")
+		await settle(.69)
+		var current:Dictionary=room.ensemble.grip_metrics()
+		check("one hand wave "+str(who),room.s.act=="wave" and room.ensemble._palm_height>.25 and current.samples==1 and current.max_error<.045,{"height":room.ensemble._palm_height,"grip_mm":current.max_error*1000.})
+		await snap("01-wave-"+str(who))
+	await tap("more")
+	await tap("bead-open")
+	check("quiet controls",room.s.flags.get("bead_count")==0 and not room.speech.speaking)
+	await tap("bead-next")
+	await settle(.4)
+	await snap("02-pull")
+	await tap("shot-1")
+	await settle(.55)
+	check("first counted",room.s.flags.get("bead_count")==1 and room.s.score==0)
+	await snap("03-close")
+	await tap("bead-next")
+	await tap("bead-end")
+	check("clear quiet",not room.s.flags.has("bead_count") and room.s.score==0)
+	room.command("shot-0")
+	room.s.cast=["ganesha","eagle","lion","bear"]
+	room.s.owner=0
+	await tap("more")
+	await tap("bead-open")
+	await tap("bead-next")
+	await settle(.35)
+	await snap("04-quiet")
+	await tap("shot-1")
+	await settle(.42)
+	await snap("05-close")
+	await tap("bead-end")

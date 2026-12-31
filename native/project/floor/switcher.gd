@@ -22,6 +22,8 @@ var second_view := Rect2()
 var glass := Rect2()
 var article := Rect2()
 var direct := Rect2()
+var source_uv:=Rect2(0,0,1,1)
+var pan_fraction:=0.
 var selected_signature := ""
 var saved_uv := Vector2.ZERO
 var scroll := 0
@@ -50,7 +52,7 @@ func seat_for(pt:Vector2) -> int:
 	return room.focus_seat
 
 func browser_at(pt:Vector2) -> Vector2:
-	if direct.has_area() and direct.has_point(pt):return (pt-direct.position)/direct.size
+	if direct.has_area() and direct.has_point(pt):return source_uv.position+((pt-direct.position)/direct.size)*source_uv.size
 	return Vector2(-1,-1)
 
 func move(direction:int,seat:int) -> void:
@@ -122,6 +124,7 @@ func _draw() -> void:
 	rows.clear()
 	second_view=Rect2()
 	direct=Rect2()
+	source_uv=Rect2(0,0,1,1)
 	article=Rect2()
 	glass=Rect2()
 	if _last_panel!=room.panel:scroll=0;page_text=0;_last_panel=room.panel
@@ -137,6 +140,8 @@ func _draw() -> void:
 	if room.magnify:_lens(viewport)
 	if room.panel:
 		keys.clear();targets.clear();rows.clear()
+		direct=Rect2()
+		article=Rect2()
 		_panel()
 	if room.message_time>0 and room.panel not in ["shield","prologue","epilogue"]:
 		var w:=minf(width-42,maxf(275.,length_of(room.message,16,true)+44))
@@ -399,6 +404,7 @@ func _panel() -> void:
 			lead="Choose a gesture. The camera, screen and device stay live during the take."
 			for id in ["wave","bow","show-screen","hand-over","show-page","write","beads","raise","nod","read"]:
 				items.append(["gesture-"+id,id.replace("-"," ").capitalize()])
+			items.append(["bead-open","Quiet practice","One bead at a time"])
 			items.append(["swap-cast","Next pair"])
 			items.append(["switch-board","Switch surface"])
 		"view":
@@ -474,10 +480,14 @@ func _work(which:String) -> void:
 	var head:=Rect2(20,16,width-40,58)
 	box(head,PANEL,13,HAIR)
 	txt("Stean" if desk else "Gnus",42,52,24,BRASS,true)
+	var reading:bool=desk and room.seat.active==room.seat.BAY and room.browser.last.get("layout","")=="focus"
+	if desk and room.seat.active==room.seat.BAY:
+		btn("seat-zoom","Fit page" if reading else "Read close",Rect2(head.end.x-(254 if mobile else 393),23,118,44),false,false,-1,true,16)
 	if not mobile:
 		var detail:String=("Paper Bay    /    "+room.s.stean_active+"     "+room.seat.observed) if desk else "Private exercise    /    No live delivery"
 		if desk and room.seat.writers.enabled:detail=room.seat.writers.summary(room.focus_seat)+"    /    "+room.s.stean_active
-		txt(fit(detail,17,width-462,true),165,51,17,FOAM,true)
+		if desk and room.direct_focus:detail="Keyboard in player   /   F2 to release"
+		txt(fit(detail,17,width-594,true),165,51,17,FOAM,true)
 		if desk:btn("palette","Commands",Rect2(head.end.x-260,23,124,44),false,false,-1,true)
 	btn("back","To set",Rect2(head.end.x-128,23,115,44),true,false,-1,true)
 	var controls:=[]
@@ -488,19 +498,37 @@ func _work(which:String) -> void:
 				controls.append(["seat-studio","Open studio"] if room.seat.active==room.seat.SHIFT else ["seat-shift","Open Zoo Shift"])
 		else:
 			controls=[["seat-toggle","Play / pause"],["seat-step","Next"],["seat-preview","Preview"],["seat-accept","Accept"],["seat-reject","Reject R19"],["seat-discard","Discard"],["seat-restore","Restore"],["seat-slips","Receipts"],["seat-entry",room.seat.entries[room.seat.current_entry].capitalize()],["seat-shift","Zoo Shift"],["seat-studio","Open studio"],["tools","Options"]]
+			if reading:
+				controls[9]=["seat-up","Scroll up"]
+				controls[10]=["seat-down","Scroll down"]
 			if room.seat.writers.enabled:
 				controls[8]=["seat-sync","Sync seat "+("A" if room.focus_seat==0 else "B")]
 	else:
 		controls=[["mail-task-0","Evidence"],["mail-task-1","Relay"],["mail-task-2","Display"],["mail-focus","Focus"],["mail-submit","Submit local"],["mail-receipts","Receipts"]]
+	if reading and mobile:
+		controls=[["pan-left","Pan left"],["seat-up","Scroll up"],["pan-right","Pan right"],["seat-toggle","Play / pause"],["seat-down","Scroll down"],["seat-step","Next"],["palette","Commands"],["seat-slips","Receipts"],["tools","Options"]]
 	var cols:=3 if mobile else mini(6,controls.size())
 	var num:=ceili(float(controls.size())/cols)
 	var y:=height-18-num*55
 	var area:=Rect2(20,89,width-40,maxf(108,y-102))
 	var fit_rect:=aspect(area)
+	if reading and mobile:
+		# Display the actual PB-01 iframe at approximately one screen pixel
+		# per texel. Keep tap and drag coordinates in the same source region.
+		var extent:=clampf(465.*area.size.x/area.size.y,347.,1008.)
+		var x:=8.+(1008.-extent)*pan_fraction
+		source_uv=Rect2(x/1024.,101./576.,extent/1024.,465./576.)
+		fit_rect=aspect(area,extent/465.)
+		var track:=Rect2(20,fit_rect.end.y+6,width-40,4)
+		box(track,HAIR,1)
+		box(Rect2(track.position+Vector2(track.size.x*source_uv.position.x,0),Vector2(track.size.x*source_uv.size.x,4)),BRASS,1)
 	box(fit_rect.grow(4),PANEL,8,Color("587485"))
 	if desk:
 		if room.browser.pixels:
-			photo(room.browser.pixels,fit_rect)
+			if reading and mobile:
+				var image_size:Vector2=room.browser.pixels.get_size()
+				draw_texture_rect_region(room.browser.pixels,fit_rect,Rect2(source_uv.position*image_size,source_uv.size*image_size))
+			else:photo(room.browser.pixels,fit_rect)
 			direct=scaled(fit_rect)
 		else:center(room.cue_text(),fit_rect,19,ASH)
 	else:

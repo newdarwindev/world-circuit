@@ -228,6 +228,8 @@ func complete_take()->void:
 	var next:=queued
 	act=""
 	queued=""
+	if done=="beads" and flags.has("bead_count"):
+		flags.bead_count=int(flags.bead_count)+1
 	if done=="hand-over":
 		owner=1-origin
 		handover_count+=1
@@ -539,6 +541,22 @@ func stop()->void:
 	jump("stopped")
 
 func studio(id:String)->bool:
+	if flags.has("bead_count"):
+		if id=="bead-end":
+			flags.erase("bead_count")
+			return true
+		if id=="bead-again" and int(flags.bead_count)==27:
+			flags.bead_count=0
+			return true
+		if id=="bead-next" and int(flags.bead_count)<27:
+			if not animate("beads"):return false
+			act_duration=.94
+			return true
+		return false
+	if id=="bead-open":
+		flags.bead_count=0
+		shot=0
+		return true
 	if id=="swap-cast":
 		change_cast(chosen+1)
 		owner=0

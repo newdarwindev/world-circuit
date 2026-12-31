@@ -21,6 +21,11 @@ var _last_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _expected_hand_targets: Array[Dictionary] = [{}, {}]
 var trunks := [null,null]
 var _mala: Array[MeshInstance3D] = []
+var _silk: Array[MeshInstance3D] = []
+var count_start:=0
+var count_span:=5
+var _palm_height:=0.
+var _active_seat:=0
 var _stylus: MeshInstance3D
 var _tip_mark:MeshInstance3D
 var signal_error:=0.
@@ -102,6 +107,8 @@ func perform(cast: Array, owner: int, active: int, act: String, progress: float,
 	_last_grips = grip_targets.duplicate()
 	_expected_hand_targets = [{}, {}]
 	_last_action = action
+	_active_seat=active
+	_palm_height=0.
 	_last_progress = p
 
 	for seat in 2:
@@ -244,19 +251,30 @@ func _update_grip(actor: Node3D, seat: int, owner: int, receiver: int, action: S
 	if action != "write" and _stylus:
 		_stylus.visible = false
 	if action == "beads" and seat == owner:
-		weight = 0.92
-		var beads := _bead_center(owner)
-		_balance(actor,{"l":[beads+Vector3(-.16,0,0),weight],"r":[beads+Vector3(.16,0,0),weight]})
-		for rig_side in ["l", "r"]:
-			var at := _bead_center(owner) + Vector3(-0.16 if rig_side == "l" else 0.16,0.0,0.0)
-			_solve_hand(actor, rig_side, at, weight)
-			_expected_hand_targets[seat][rig_side] = at
+		var edge:=_bead_center(owner)
+		var points:={}
+		for side in hand_sides:
+			var sign_x:=-1. if side=="l" else 1.
+			var pull:=_bead_pull(p) if side=="r" else 0.
+			var at:=edge+Vector3(sign_x*(.241-.037*pull),.006+.035*pull,-.095)
+			if actor.artist=="ganesha":at+=Vector3(sign_x*.044,-.08,-.018)
+			points[side]=[at,1.]
+		_balance(actor,points)
+		for side in points:
+			var joint:Vector3=points[side][0]
+			_solve_hand(actor,side,joint,1.)
+			if actor.artist=="ganesha":_turn_palm(actor,side,Vector3(.46,.09 if side=="l" else -.09,-.35 if side=="l" else .27))
+			_expected_hand_targets[seat][side]=joint
 		return
 	var goals := {}
 	for side in hand_sides:
 		var hand_side := 0 if side == "l" else 1
 		var target := grip_targets[hand_side]
 		var blend := weight
+		if action in ["wave","raise"] and seat==_active_seat and hand_side==seat:
+			# The outside wrist must release the prop. The inside wrist keeps
+			# the same grip target throughout the greeting.
+			blend=0.
 		if action == "hand-over":
 			# The outside paw lets go first. The supporting palm slides along
 			# the lower rim as both performers step in, share, and separate.
@@ -278,8 +296,44 @@ func _update_grip(actor: Node3D, seat: int, owner: int, receiver: int, action: S
 		_solve_hand(actor,side,target,reach)
 		if reach >= .90:
 			_expected_hand_targets[seat][side] = target
+	if action in ["wave","raise"] and seat==_active_seat:
+		_lift_palm(actor,seat,p,grip_targets[seat],action=="wave",should_hold and owner==seat)
 	_last_targets[seat] = (grip_targets[0] + grip_targets[1]) * 0.5
 
+
+func _turn_palm(actor:Node3D,side:String,rotation:Vector3)->void:
+	var hand:=_limb(actor.aim,side).z
+	if hand<0:return
+	var rig:Skeleton3D=actor.rig
+	rig.force_update_all_bone_transforms()
+	var parent:=rig.global_basis*rig.get_bone_global_pose(rig.get_bone_parent(hand)).basis
+	var turn:=parent.orthonormalized()
+	var world_delta:=turn.inverse()*Basis.from_euler(rotation)*turn
+	rig.set_bone_pose_rotation(hand,world_delta.get_rotation_quaternion()*rig.get_bone_pose_rotation(hand))
+
+func _lift_palm(actor:Node3D,seat:int,p:float,grip:Vector3,wave:bool,from_grip:bool)->void:
+	var side:="l" if seat==0 else "r"
+	var rig:Skeleton3D=actor.rig
+	var bones:=_limb(actor.aim,side)
+	if bones.x<0 or bones.y<0 or bones.z<0:return
+	rig.force_update_all_bone_transforms()
+	var shoulder:=rig.to_global(rig.get_bone_global_pose(bones.x).origin)
+	var elbow:=rig.to_global(rig.get_bone_global_pose(bones.y).origin)
+	var palm:=rig.to_global(rig.get_bone_global_pose(bones.z).origin)
+	var span:=shoulder.distance_to(elbow)+elbow.distance_to(palm)
+	var envelope:=smoothstep(.015,.255,p)*(1.-smoothstep(.755,.985,p))
+	var sweep:=sin((p-.25)*TAU*3.6) if wave else 0.
+	var direction:=-1. if seat==0 else 1.
+	var reach:=Vector3(direction*(.38+.19*sweep),.71-.05*sweep*sweep,.32+.05*sin(TAU*p))
+	var target:=shoulder+span*reach.limit_length(.95)
+	var start:=grip if from_grip else palm
+	var lifted:=start.lerp(target,envelope)
+	lifted.z+=.145*sin(PI*envelope)
+	_solve_hand(actor,side,lifted,1.)
+	if actor.artist=="eagle":
+		_turn_palm(actor,side,Vector3((1.39+.16*sweep)*envelope,0.,direction*.33*envelope))
+	rig.force_update_all_bone_transforms()
+	_palm_height=rig.to_global(rig.get_bone_global_pose(bones.z).origin).y-shoulder.y
 
 func _limb(aim: Variant, side: String) -> Vector3i:
 	var suffix := "."+side
@@ -311,7 +365,9 @@ func _balance(actor: Node3D, goals: Dictionary) -> void:
 			step.x += (difference.x-signf(difference.x)*spread*.74)*factor
 		var forward := sqrt(maxf(.0,spread*spread-pow(difference.x-step.x,2)))
 		step.z = maxf(step.z,(difference.z-forward)*factor)
-	actor.position += Vector3(clampf(step.x,-.41,.41),0.,clampf(step.z,0.,.55))
+	# The short supporting wing needs a deeper lean when the other one waves.
+	var reach_limit:=.72 if _last_action in ["wave","raise"] and goals.size()==1 else .55
+	actor.position += Vector3(clampf(step.x,-.41,.41),0.,clampf(step.z,0.,reach_limit))
 
 
 func _solve_hand(actor: Node3D, side: String, world_target: Vector3, weight: float) -> void:
@@ -377,15 +433,18 @@ func _gesture_envelope(p: float) -> float:
 
 func _build_mala() -> void:
 	var count := 27
-	var beads := [Color("456b63"), Color("956344"), Color("be9860"), Color("33564f")]
+	var beads := [Color("276253"), Color("b66832"), Color("e7b45f"), Color("286451")]
 	for i in count:
-		var size := 0.038 if not low_detail else 0.029
+		var size := .052 if i%3 else .055
 		if i == 0:
 			size *= 1.22
 		var bead: MeshInstance3D = kit.orb(self, Vector3.ZERO, Vector3.ONE * size, beads[i % beads.size()], 0.18 if i % 3 else 0.36, 0.0)
 		bead.name = "Japa bead %02d" % i
 		bead.visible = false
 		_mala.append(bead)
+		var strand:MeshInstance3D=kit.post(self,Vector3.ZERO,.006,.03,Color("d3a161"),.23)
+		strand.visible=false
+		_silk.append(strand)
 
 
 func _build_stylus() -> void:
@@ -398,24 +457,46 @@ func _build_stylus() -> void:
 
 func _bead_center(owner: int) -> Vector3:
 	if is_instance_valid(actors[owner]) and actors[owner].artist == "ganesha":
-		return Vector3(-1.02 if owner == 0 else 1.02, 1.34, 1.24)
-	return Vector3(HELD_X[owner], 1.34, 1.01)
+		return Vector3(-1.09 if owner == 0 else 1.09, 1.42, 1.33)
+	return Vector3(HELD_X[owner], 1.43, 1.09)
 
 
-func _update_mala(owner: int, action: String, progress: float, t: float, held_z: float) -> void:
-	var enabled := action == "beads"
-	if not enabled:
-		for bead in _mala:
-			bead.visible = false
+# One small pull, slow release and a rest on each bead. The curved strand
+# runs across the top and hangs under gravity between the two hands.
+func _bead_pull(p:float)->float:
+	var phase:=fposmod(p*count_span,1.)
+	return smoothstep(.05,.36,phase)*(1.-smoothstep(.55,.94,phase))
+
+func _strand_at(u:float,pull:float)->Vector3:
+	u=fposmod(u,1.)
+	var across:=u<.32
+	var angle:=0. if across else (u-.32)/.68*PI
+	var x:=u/.32 if across else .5+.5*cos(angle)
+	var h:=.032-.052*sin(x*PI) if across else .032-.336*sin(angle)
+	var y:=h+pull*.035*x
+	return Vector3(lerpf(-.224,.224-.037*pull,x),y,.132-.022*h+.009*pull)
+
+func _update_mala(owner:int,action:String,progress:float,_t:float,_held_z:float)->void:
+	if action!="beads":
+		for i in _mala.size():
+			_mala[i].visible=false
+			_silk[i].visible=false
 		return
-	var center := _bead_center(owner)
-	var phase := progress * TAU + 0.035 * sin(t * 1.7)
-	var count := _mala.size()
+	var center:=_bead_center(owner)
+	var pull:=_bead_pull(progress)
+	var whole:=floorf(progress*count_span)
+	var offset:=float(count_start)+whole+smoothstep(.14,.66,progress*count_span-whole)
+	var count:=_mala.size()
 	for i in count:
-		var angle := TAU * float(i) / float(count) + phase
-		var point := center + Vector3(0.16 * cos(angle), -0.10 + 0.13 * sin(angle), 0.035 * sin(angle * 2.0))
-		_mala[i].global_position = point
-		_mala[i].visible = true
+		var u:=(float(i)-offset)/float(count)
+		var point:=center+_strand_at(u,pull)
+		var axis:=center+_strand_at(u+1./count,pull)-point
+		_mala[i].global_position=point
+		_mala[i].visible=true
+		_silk[i].global_position=point+axis*.5
+		_silk[i].quaternion=Quaternion(Vector3.UP,axis.normalized())
+		_silk[i].scale=Vector3(.012,axis.length(),.012)
+		_silk[i].visible=true
 
 
 func grip_metrics() -> Dictionary:

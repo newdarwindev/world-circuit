@@ -41,6 +41,12 @@ function inputValidation() {
   assert.equal(validCommand({ op: 'image', frame: 7, depth: 1, part: 0, parts: 2, jpeg: 'AAAA', seq: 7 }), true);
   assert.equal(validCommand({ op: 'image', frame: 7, depth: 1, part: 80, parts: 81, jpeg: 'AAAA', seq: 8 }), false);
   assert.equal(validCommand({ op: 'image', frame: 7, depth: 3, part: 0, parts: 1, jpeg: 'AAAA', seq: 9 }), false);
+  const roll = dy => validCommand({op:'wheel', u:.55, v:.47, dy, seq:11});
+  assert.equal(roll(210), true);
+  assert.equal(roll(-576), true);
+  for (const dy of [0, -589, 712, 4.4, null, '-55', NaN, Infinity]) assert.equal(roll(dy), false);
+  assert.equal(validCommand({op:'key', key:'PageDown', seq:16}), true);
+  assert.equal(validCommand({op:'key', key:'Meta+R', seq:16}), false);
   const cue = nonce => validCommand({op:'action', action:'fixture_command', args:{id:'wave', nonce}, seq:12});
   assert.equal(cue(1), true);
   for (const nonce of [0, -1, '2', 0.01, 2000000001, true, null]) assert.equal(cue(nonce), false);

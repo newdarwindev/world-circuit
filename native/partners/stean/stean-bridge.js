@@ -49,6 +49,12 @@
     return {
       fixture: "PB-01",
       view_revision: viewRevision(),
+      viewport: {
+        width: innerWidth, height: innerHeight, top: Math.round(scrollY),
+        documentHeight: document.documentElement.scrollHeight,
+        focused: ["primary","next","repeat","evidence","dismiss","scrub","stopRun"].includes(document.activeElement?.id)
+          ? document.activeElement.id : ""
+      },
       source: "synthetic / offline",
       time_seconds: clockSeconds(safeText("timer")),
       chapter: safeText("chapter"),
@@ -212,6 +218,10 @@
     });
   });
 
+  // Reading or focusing is observable without invalidating the content revision.
+  for (const type of ["scroll", "resize", "focusin", "focusout"]) {
+    window.addEventListener(type, queueState, { passive: true });
+  }
   const observer = new MutationObserver(queueState);
   for (const id of ["chapter", "title", "mode", "shot", "active", "focusTitle", "rows", "caption", "count", "panel"]) {
     const element = byId(id);
