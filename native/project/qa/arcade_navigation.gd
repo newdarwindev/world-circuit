@@ -29,6 +29,13 @@ func layout() -> void:
 	await browser_click(535,355)
 	if not check("in-game Resume releases studio",await wait_until(func():return live.ready_for_input() and not desk.manual_hold and not desk.paused,3300)):return
 	await tap("screen-room")
+	if not check("sources creates an automatic hold only",await wait_until(func():return game.last.get("paused",false),2400) and desk.paused and not desk.manual_hold):return
+	await tap("film-hold")
+	if not check("Hold frame keeps the game paused after leaving Sources",await wait_until(func():return room.panel.is_empty() and desk.manual_hold and desk.paused and game.last.get("paused",false),2400)):return
+	await tap("screen-room")
+	await tap("film-hold")
+	if not check("Play on Sources returns to the same live game",await wait_until(func():return live.ready_for_input() and not desk.manual_hold and not desk.paused and not game.last.get("paused",true),3800) and game.pid==pid):return
+	await tap("screen-room")
 	await tap("film-aperture")
 	await tap("back")
 	if not check("wall active and deck unpatched",await wait_until(func():return live.ready_for_input() and desk.picture(true)!=null and desk.picture(false)==null,4000)):return

@@ -172,6 +172,9 @@ func _draw() -> void:
 	if not _can_read_game():_game_close=false
 	if _last_panel!=room.panel:scroll=0;page_text=0;_last_panel=room.panel
 	box(Rect2(0,0,width,height),INK)
+	if room.panel=="shield":
+		_panel()
+		return
 	var top:=66. if not mobile else 72.
 	var foot:=215. if not mobile else clampf(height*.33,280.,386.)
 	if height<727. and not mobile:top=54;foot=179
@@ -580,7 +583,7 @@ func _panel() -> void:
 		"screen-room":
 			var feed=room.screens
 			lead=feed.status()
-			items=[["film-mode","Next game",feed.title()],["film-arcade","Play live",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.paused else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"],["film-signal","Signal Jam","Replay a 3D handoff"],["film-takes","Your takes","Saved and received scenes"]]
+			items=[["film-mode","Next game",feed.title()],["film-arcade","Play live",feed.title()],["film-highlight","Play game clip",feed.title()],["film-stream","Start HTTP film","Silent  /  local stream"],["film-aperture","Send to",feed.PORTS[feed.output]],["film-cinema","Lion and Eagle","Blender  /  Relay"],["film-hold","Play" if feed.manual_hold else "Hold frame","On the set"],["film-actor","Next performer",feed.actor_id().capitalize()],["film-reel","Play local reel","Optional  /  "+feed.actor_id().capitalize()],["film-stop","Live cameras","Return to the studio"],["film-signal","Signal Jam","Replay a 3D handoff"],["film-takes","Your takes","Saved and received scenes"]]
 		"rehearsals":
 			lead="Rebuild a scene from public game cues. Nothing is recorded from your display. The cast can pass the replay without changing either score."
 			items=[["film-signal","Signal Jam","Watch both sides of a handoff"],["film-saved","Saved here","From the screening room"],["film-inbox","Received","From the local inbox"],["screen-room","Sources","Return to the projection desk"]]

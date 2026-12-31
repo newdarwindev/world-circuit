@@ -32,6 +32,9 @@ MARKERS = {
     "arcade_acting": r'ARCADE_ACTING \{"checks":[1-9]\d*,"issues":\[\]\}',
     "solo_decisions": r"SOLO_DECISIONS checks=[1-9]\d* failures=\[\]",
     "partner_room": r"PARTNER_ROOM checks=[1-9]\d* failures=\[\]",
+    "demo_takeover": r"DEMO TAKEOVER [1-9]\d* checks \[\]",
+    "demo_takeover-cli": r"DEMO TAKEOVER [1-9]\d* checks \[\]",
+    "workspace_lifecycle": r"Workspace synthetic lifecycle checks passed",
     "ledger_restore": r"LEDGER RESTORE [1-9]\d* checks \[\]",
     "shift_replay": r"SHIFT REPLAY [1-9]\d* checks \[\]",
     "ink_registration": r'INK_REGISTRATION \{"failures":\[\],"takes":\[\{.+\]\}',
@@ -115,7 +118,7 @@ def missing(script: str, env: dict[str, str], native: Path) -> list[str]:
 
 
 def check(case: str, root: Path, godot: Path | None, env: dict[str, str]) -> dict:
-    script = case.removesuffix("-low")
+    script = case.removesuffix("-low").removesuffix("-cli")
     native = root / "native"
     reasons = ["godot"] if godot is None else missing(script, env, native)
     if reasons:
@@ -125,6 +128,8 @@ def check(case: str, root: Path, godot: Path | None, env: dict[str, str]) -> dic
                "--path", str(native / "project"), "--script", f"res://qa/{script}.gd", "--", "--qa"]
     if case.endswith("-low"):
         command.append("--low")
+    if case == "demo_takeover-cli":
+        command.extend(["--showcase", "--stean", "--observer"])
     started = time.monotonic()
     timed_out = False
     try:

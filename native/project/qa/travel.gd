@@ -80,6 +80,7 @@ func route() -> void:
 	room=current_scene
 	await frame(15)
 	check("reopened scene browser",room.running and room.panel=="menu" and Engine.get_meta("wc_stop",-1)==3)
+	check("no relaunch of showcase or observer on return",not room.demo and not room.gallery and not room.ledger.file_dir.is_empty() and not Engine.has_meta("wc_back_from_arcade"))
 	await snap("03-return")
 	await tap("open-circuit")
 	if not await wait_until(func():return current_scene and current_scene.name=="WorldCircuit"):failures.append("second trip");return

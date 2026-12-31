@@ -100,13 +100,14 @@ function validCommand(value) {
 }
 
 function createRuntime() {
-  let browser;
-  let context;
+  let launching;
+  let creatingContext;
   let page;
   let cdp;
   let mode = 'push';
   let paused = false;
   let stopping = false;
+  let closing;
   let packetSeq = 0;
   let lastAck = 0;
   let lastInputSeq = 0;
@@ -133,7 +134,7 @@ function createRuntime() {
       format: image.length ? format : null, tag, tick: Number.isFinite(tick) ? tick : 0,
       state, ack: lastAck, event, detail,
     };
-    if (process.stdout.destroyed || process.stdout.writableLength > MAX_STDOUT_BACKLOG) return false;
+    if (stopping || process.stdout.destroyed || process.stdout.writableLength > MAX_STDOUT_BACKLOG) return false;
     try {
       const bytes = encodePacket(data, image);
       return process.stdout.write(bytes);
@@ -169,6 +170,7 @@ function createRuntime() {
   }
 
   function startPolling() {
+    if (stopping) return;
     stopPolling();
     pollTimer = setInterval(() => { void capturePoll(); }, 40);
   }
@@ -196,7 +198,7 @@ function createRuntime() {
   }
 
   async function startPush() {
-    if (!cdp || cdpStarted) return;
+    if (stopping || !cdp || cdpStarted) return;
     await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 72, maxWidth: VIEWPORT.width,
       maxHeight: VIEWPORT.height, everyNthFrame: 1 });
     cdpStarted = true;
@@ -268,6 +270,7 @@ function createRuntime() {
   }
 
   async function dispatchCommand(command) {
+    if (stopping) return;
     if (!validCommand(command)) {
       packet('error', { detail: 'invalid command' });
       return;
@@ -287,7 +290,7 @@ function createRuntime() {
     }
     if (command.op === 'stop') {
       lastAck = command.seq;
-      packet('state', { detail: 'stopping', state: await snapshot() });
+      packet('state', { detail: 'stopping' });
       await shutdown();
       return;
     }
@@ -353,12 +356,16 @@ function createRuntime() {
     if (chromeOverride && (!path.isAbsolute(chromeOverride) || !fs.existsSync(chromeOverride) ||
         !fs.statSync(chromeOverride).isFile() || !(fs.statSync(chromeOverride).mode & 0o111)))
       throw new Error('WC_CHROME must name an executable browser file');
-    browser = await require('./owned-browser.cjs').ownedLaunch(chromium, { ...(chromeOverride ? { executablePath: chromeOverride } : { channel: 'chrome' }), headless: true, args: [
+    launching = require('./owned-browser.cjs').ownedLaunch(chromium, { ...(chromeOverride ? { executablePath: chromeOverride } : { channel: 'chrome' }), headless: true, args: [
       '--enable-gpu', '--ignore-gpu-blocklist', '--disable-background-networking', '--disable-sync',
       '--metrics-recording-only', '--disable-component-update', '--no-first-run', '--no-default-browser-check', '--mute-audio',
     ] });
-    context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, serviceWorkers: 'block',
+    const browser = await launching;
+    if (stopping) return closing;
+    creatingContext = browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, serviceWorkers: 'block',
       acceptDownloads: false, reducedMotion: 'reduce', offline: true });
+    const context = await creatingContext;
+    if (stopping) return closing;
     await context.route('**/*', async route => {
       try {
         const requestUrl = new URL(route.request().url());
@@ -423,18 +430,37 @@ function createRuntime() {
     const initialTick = await page.evaluate(() => performance.now());
     lastFrameTick = initialTick;
     packet('frame', { image: initialImage, format: 'jpeg', tick: initialTick });
-    stateTimer = setInterval(() => { void emitState(); }, 50);
+    if (!stopping) stateTimer = setInterval(() => { void emitState(); }, 50);
   }
 
-  async function shutdown() {
-    if (stopping) return;
+  function shutdown() {
+    if (closing) return closing;
     stopping = true;
-    if (stateTimer) clearInterval(stateTimer);
-    stopPolling();
+    closing = closeSession();
+    return closing;
+  }
+
+  async function closeContext() {
+    const context = await creatingContext?.catch(() => null);
     await stopPush();
     await context?.close().catch(() => {});
-    await require('./owned-browser.cjs').closeOwned(browser).catch(() => { process.exitCode = 1; });
+  }
+
+  async function closeSession() {
     if (!process.stdin.destroyed) process.stdin.pause();
+    if (stateTimer) clearInterval(stateTimer);
+    stopPolling();
+    // Never abandon an in-flight launch. Once we have the owned handle,
+    // a stalled CDP or context must not prevent closing that browser.
+    const browser = await launching?.catch(() => null);
+    let timer;
+    try {
+      await Promise.race([
+        closeContext(),
+        new Promise(resolve => { timer = setTimeout(resolve, 1000); }),
+      ]);
+    } finally { clearTimeout(timer); }
+    await require('./owned-browser.cjs').closeOwned(browser).catch(() => { process.exitCode = 1; });
     setImmediate(() => process.exit(process.exitCode ?? 0));
   }
 
@@ -469,8 +495,13 @@ function createRuntime() {
     });
     process.stdin.on('end', () => { if (pending.trim()) input(pending); void shutdown(); });
     process.stdin.on('close', () => { void shutdown(); });
+    process.stdin.on('error', () => { void shutdown(); });
+    process.stdout.on('error', () => { void shutdown(); });
+    process.on('SIGINT', () => { void shutdown(); });
+    process.on('SIGTERM', () => { void shutdown(); });
     try { await open(); }
     catch (error) {
+      if (stopping) return closing;
       packet('error', { detail: String(error?.message || error).slice(0, 240) });
       process.exitCode = 1;
       await shutdown();

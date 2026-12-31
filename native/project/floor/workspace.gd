@@ -58,6 +58,7 @@ func start_benchmark(channel:int) -> bool:
 
 func _open(script:String,args:Array) -> bool:
 	if pid > 0: return problem.is_empty()
+	problem = ""
 	var exe := OS.get_environment("WC_NODE")
 	if exe.is_empty(): exe = "node"
 	var proc := OS.execute_with_pipe(exe,[_root().path_join(script)] + args,false)
@@ -73,7 +74,6 @@ func _open(script:String,args:Array) -> bool:
 	_signal = Semaphore.new()
 	if not stream.start(proc.stdio,proc.stderr) or _decoder.start(_decode) != OK:
 		_fail("The screen workers could not be started.")
-		stop()
 		return false
 	received = 0
 	dropped = 0
@@ -82,7 +82,6 @@ func _open(script:String,args:Array) -> bool:
 	input_seq = 0
 	startup = Time.get_ticks_msec()
 	online = false
-	problem = ""
 	warning = ""
 	buffer.clear()
 	_outbox.clear()
@@ -95,9 +94,10 @@ func _open(script:String,args:Array) -> bool:
 
 func _fail(message:String) -> void:
 	if problem: return
+	# Release the failed session before listeners can retry. Keep send()
+	# available for the graceful stop command until the pipe is closed.
+	stop()
 	problem = message
-	online = false
-	set_process(false)
 	failed.emit(message)
 
 func send(data:Dictionary) -> bool:
@@ -119,28 +119,36 @@ func action(name:String,args:Dictionary={}) -> bool:
 func receipt(data:Dictionary) -> bool:
 	return send({"op":"result","data":data})
 
+func _child_running() -> bool:
+	return OS.is_process_running(pid)
+
 func _process(_dt:float) -> void:
 	if not stream or pid <= 0: return
+	var current := stream
 	pump()
-	if not stream: return
+	if stream != current: return
 	if not stream.healthy():
 		_fail("The workstation input queue closed.")
-	elif not OS.is_process_running(pid):
+	elif not _child_running():
+		pid = -1 # No reader remains for a stop command.
 		_fail("The workstation closed. Check local Chromium and the seat files.")
 	elif received == 0 and Time.get_ticks_msec()-startup > 20000:
 		_fail("No browser frame arrived. Retry the workstation.")
 
 func pump() -> void:
 	if not stream: return
-	feed(stream.take())
+	var current := stream
+	feed(current.take())
+	if stream != current: return
 	_upload()
-	_write_credit()
+	if stream == current: _write_credit()
 
 func feed(chunk:PackedByteArray) -> void:
 	if chunk.is_empty() or problem: return
 	if buffer.size()+chunk.size() > 2*(MAX_METADATA+MAX_IMAGE+12):
 		_fail("Screen backlog too large.")
 		return
+	var current := stream
 	buffer.append_array(chunk)
 	var pos := 0
 	while buffer.size()-pos >= 12:
@@ -182,6 +190,7 @@ func feed(chunk:PackedByteArray) -> void:
 		elif tag != "state":
 			_fail("Unrecognized browser record.")
 			return
+		if stream != current: return
 		pos = end
 		if pos >= buffer.size(): break
 	if pos: buffer = buffer.slice(pos)
@@ -267,6 +276,13 @@ func stop() -> void:
 	online = false
 	pid = -1
 	buffer.clear()
+	pixels = null
+	last = {}
+	frame_meta = {}
+	_bad = false
+	_outbox.clear()
+	_credit = 0
+	_credit_at = 0
 
 func _exit_tree() -> void:
 	stop()

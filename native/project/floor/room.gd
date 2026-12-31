@@ -132,7 +132,8 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(_pad_connection)
 	var args := OS.get_cmdline_user_args()
 	verification = "--qa" in args
-	demo = "--showcase" in args
+	var returning:=Engine.has_meta("wc_back_from_arcade")
+	demo = "--showcase" in args and not returning
 	library_path=ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir().get_base_dir().path_join(PATH_ROOT)
 	permissioned_voice = not verification and not demo and bool(ProjectSettings.get_setting("audio/driver/enable_input",false))
 	build_set("--lite" in args or "--low" in args)
@@ -154,7 +155,7 @@ func _ready() -> void:
 	_load_controls()
 	if demo:
 		set_demo(true)
-	elif Engine.has_meta("wc_back_from_arcade"):
+	elif returning:
 		Engine.remove_meta("wc_back_from_arcade")
 		enter("opening")
 		panel="menu"
@@ -171,7 +172,7 @@ func _ready() -> void:
 	elif "--director" in args: enter("director-cut")
 	else: enter("opening")
 	update_set(.016)
-	if args.has("--observer") and not demo:open_gallery(true)
+	if args.has("--observer") and not demo and not returning:open_gallery(true)
 
 func _install_ui() -> void:
 	var Switcher:Script = load("res://floor/switcher.gd")
@@ -281,6 +282,9 @@ func save_controls() -> void:
 
 func _process(delta:float) -> void:
 	if not running:return
+	if panel=="shield":
+		hud.queue_redraw()
+		return
 	if gallery:
 		gallery.advance(delta)
 		if gallery.left:close_gallery()
@@ -815,6 +819,12 @@ func choices() -> Array:
 
 func command(id:String,who:int=0,source:String="player") -> bool:
 	if id.is_empty() or not running: return false
+	if panel=="shield":
+		if who not in [0,1] or source not in ["player","keyboard"] or id not in ["resume","home"]:return false
+		if id=="resume":
+			if s.paused and not ledger.perform(s,"resume",source):return false
+			panel="mail" if private_mail else ""
+			return true
 	if gallery:
 		if id in ["close","back"]:return gallery.direct("close")
 		return false
@@ -1049,7 +1059,7 @@ func command(id:String,who:int=0,source:String="player") -> bool:
 			return projection(aim[focus_seat],focus_seat,false)
 		"reset-feeds":id="retry"
 	if ledger.playback:return false
-	if panel in ["compare","log","palette","shield","more"] and id not in ["pause"]:panel=""
+	if panel in ["compare","log","palette","more"] and id not in ["pause"]:panel=""
 	if seat.awaiting==id: return seat.perform(id)
 	if id=="pause" and s.paused: id="resume"
 	if id in ["pause","resume"]:
@@ -1149,6 +1159,7 @@ func _configure(key:String) -> bool:
 	return true
 
 func listen(mode:String,enabled:bool) -> bool:
+	if panel=="shield" or private_active():return false
 	if not permissioned_voice:
 		if enabled:
 			cues.open(self)
@@ -1166,6 +1177,7 @@ func listen(mode:String,enabled:bool) -> bool:
 	return true
 
 func _recovery(stage:String,items:Array,_heard:String) -> void:
+	if panel=="shield" or private_active() or demo:return
 	cues.capture_serial=-1
 	target_stage=stage
 	options=items.duplicate()
@@ -1178,6 +1190,7 @@ func _recovery(stage:String,items:Array,_heard:String) -> void:
 	else:notice("Try one command, or choose a button.")
 
 func spoken(action:String,target:String) -> void:
+	if panel=="shield" or private_active() or demo:return
 	cues.recognizer(self,action,target)
 
 func projection(uv:Vector2,who:int,second:bool) -> bool:
@@ -1222,8 +1235,32 @@ func _aim_input(dt:float) -> void:
 			aim[seat_id]=(aim[seat_id]+v.limit_length()*.60*dt).clamp(Vector2(.01,.01),Vector2(.99,.99))
 			focus_seat=seat_id
 
+func _shield_input(ev:InputEvent) -> void:
+	# Ignore the old view's hit boxes until the opaque panel has drawn.
+	if hud._last_panel!="shield":return
+	if ev is InputEventMouseButton or ev is InputEventScreenTouch:
+		if ev.device==InputEvent.DEVICE_ID_EMULATION or not ev.pressed:return
+		if ev is InputEventMouseButton and ev.button_index!=MOUSE_BUTTON_LEFT:return
+		command(hud.hit(ev.position),focus_seat)
+	elif ev is InputEventKey and ev.pressed and not ev.echo:
+		if ev.alt_pressed or ev.meta_pressed or ev.ctrl_pressed:return
+		if ev.keycode in [KEY_UP,KEY_LEFT]:hud.move(-1,focus_seat)
+		elif ev.keycode in [KEY_DOWN,KEY_RIGHT]:hud.move(1,focus_seat)
+		elif ev.keycode in [KEY_ENTER,KEY_KP_ENTER,binding.confirm]:hud.choose(focus_seat)
+	elif ev is InputEventJoypadButton and ev.pressed:
+		var who:=_pad(ev.device)
+		if who<0:return
+		match ev.button_index:
+			JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_UP:hud.move(-1,who)
+			JOY_BUTTON_DPAD_RIGHT,JOY_BUTTON_DPAD_DOWN:hud.move(1,who)
+			JOY_BUTTON_A:hud.choose(who)
+
 func _input(ev:InputEvent) -> void:
 	if not running or not hud: return
+	if panel=="shield":
+		_shield_input(ev)
+		get_viewport().set_input_as_handled()
+		return
 	if gallery:
 		gallery.process_input(ev)
 		get_viewport().set_input_as_handled()
@@ -1380,20 +1417,26 @@ func _pad(device:int) -> int:
 
 func _notification(what:int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and running and not verification and not demo:
-		if gallery:
-			gallery.held=true
-			gallery.queue_redraw()
-			return
-		held_keys.clear()
-		circuit_input.clear(self)
-		voice.stop()
-		cues.reset(self)
-		speech.stop()
-		desk_input.cancel(self)
-		if not s.paused and not ledger.playback:
-			command("pause",focus_seat,"focus")
-			s.paused_for_focus=true
-		if private_active():panel="shield"
+		_pause_for_focus()
+
+func _pause_for_focus() -> void:
+	if gallery:
+		gallery.held=true
+		gallery.queue_redraw()
+		return
+	held_keys.clear()
+	circuit_input.clear(self)
+	voice.stop()
+	cues.reset(self)
+	speech.stop()
+	desk_input.cancel(self)
+	if not s.paused and not ledger.playback:
+		command("pause",focus_seat,"focus")
+		s.paused_for_focus=true
+	if private_active():
+		_rebinding=""
+		panel="shield"
+		hud.queue_redraw()
 
 func _go_arcade() -> void:
 	if verification and "--travel" not in OS.get_cmdline_user_args():return
